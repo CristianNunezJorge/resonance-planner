@@ -7,6 +7,7 @@ import com.resonanceplanner.agent.client.ChatCompletionJson.FunctionCall;
 import com.resonanceplanner.agent.client.ChatCompletionJson.FunctionDefinition;
 import com.resonanceplanner.agent.client.ChatCompletionJson.Message;
 import com.resonanceplanner.agent.client.ChatCompletionJson.Provider;
+import com.resonanceplanner.agent.client.ChatCompletionJson.Reasoning;
 import com.resonanceplanner.agent.client.ChatCompletionJson.Request;
 import com.resonanceplanner.agent.client.ChatCompletionJson.Response;
 import com.resonanceplanner.agent.client.ChatCompletionJson.Tool;
@@ -49,6 +50,9 @@ public class OpenRouterClient implements ModelClient {
     static final String COMPLETIONS_URL = "https://openrouter.ai/api/v1/chat/completions";
     // A chat answer is short; the cap also keeps the reply under the read limits of Jackson (D110, D126)
     static final int MAX_OUTPUT_TOKENS = 2048;
+    // The thinking of a reasoning model counts in MAX_OUTPUT_TOKENS: with the default effort GLM-5.3 could spend all
+    // of it and answer nothing. Low keeps it to about 100 tokens (D144); our free models all support the parameter
+    static final String REASONING_EFFORT = "low";
     // A real reply is a few KB: a bigger one is read no further, so it cannot fill the 512 MB of the free server
     static final int MAX_REPLY_BYTES = 1_000_000;
 
@@ -169,7 +173,8 @@ public class OpenRouterClient implements ModelClient {
                 .map(tool -> new Tool("function",
                         new FunctionDefinition(tool.name(), tool.description(), tool.parameters())))
                 .toList();
-        return new Request(model, messages, tools, MAX_OUTPUT_TOKENS, new Provider(true));
+        return new Request(model, messages, tools, MAX_OUTPUT_TOKENS, new Reasoning(REASONING_EFFORT),
+                new Provider(true));
     }
 
     private static Message toJson(ModelMessage message) {

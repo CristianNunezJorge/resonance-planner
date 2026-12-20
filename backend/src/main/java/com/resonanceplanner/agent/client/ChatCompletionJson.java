@@ -20,7 +20,11 @@ final class ChatCompletionJson {
             List<Message> messages,
             List<Tool> tools,
             @JsonProperty("max_tokens") int maxTokens,
+            Reasoning reasoning,
             Provider provider) {}
+
+    /** How much a reasoning model thinks before it answers: its thinking counts in max_tokens (D144). */
+    record Reasoning(String effort) {}
 
     /** Only providers that support every parameter of the request, tools included. */
     record Provider(@JsonProperty("require_parameters") boolean requireParameters) {}
