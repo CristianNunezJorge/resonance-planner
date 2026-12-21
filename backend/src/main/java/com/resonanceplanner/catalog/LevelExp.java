@@ -47,6 +47,14 @@ public class LevelExp {
         this.expToNext = expToNext;
     }
 
+    public ExpTrack getTrack() {
+        return track;
+    }
+
+    public Integer getRarity() {
+        return rarity;
+    }
+
     public Integer getLevel() {
         return level;
     }

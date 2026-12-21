@@ -253,7 +253,7 @@ Le prove sul sito online sono nelle checklist di rilascio, [`docs/rilascio-v1.md
 - **Render gratuito:** il backend si sveglia in circa tre minuti, e il database gratuito scade dopo 30 giorni e va ricreato.
 - **Fuso orario:** "oggi" è sempre in ora italiana, per tutti gli utenti (D41).
 - **Token:** dopo "Esci" il token resta tecnicamente valido fino alla scadenza, 24 ore; se l'account viene eliminato, il server rifiuta comunque le sue richieste (D45, D102).
-- **Dataset curato:** sei personaggi, tre eventi. Il calcolo copre livelli e ascensioni dei personaggi; di abilità e armi ci sono i costi nel catalogo, ma non ancora il calcolo. Alcune quantità medie sono stime, e l'applicazione lo segnala.
+- **Dataset curato:** sei personaggi, tre eventi. Il calcolo copre personaggi, abilità, armi ed eco; abilità, armi ed eco si salvano per ora solo dall'API, le pagine arrivano dopo. Alcune quantità medie sono stime, e l'applicazione lo segnala.
 - **Pianificatore:** sceglie giorno per giorno la soluzione migliore, senza risparmiare Waveplate in vista di eventi futuri (D57).
 - **Ricompense doppie:** nel calendario si vede il limite giornaliero di un evento, ma non ancora quante ricompense doppie restano quel giorno.
 - **Agente gratuito:**

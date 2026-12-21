@@ -53,7 +53,6 @@ Fonte principale: [Wuthering Waves Wiki](https://wutheringwaves.fandom.com) su F
 - I testi di abilità, armi, eco e set sono copiati dal wiki come testo semplice (CC BY-SA), refusi compresi: si correggono alla fonte, non qui.
 - Armi ed eco sono un campione: l'elenco completo arriva con la fase 3 di D141.
 - Il limite di 400 uccisioni al giorno per categoria di nemici comuni e la ricomparsa delle specialità locali non sono modellati: con le quantità della demo non vengono mai raggiunti.
-- Il calcolo copre livelli e ascensioni dei personaggi; quello di abilità, armi ed eco arriva con la card A07.
-- Il numero di Tuner per accordare un eco non è sul wiki: ci sono i materiali e le fonti, non il conteggio.
-- Il limite di 3 ricompense settimanali dei boss è nelle regole, ma il pianificatore non lo usa ancora. Gli stampi delle armi dati dai boss settimanali non sono modellati.
+- Il numero di Tuner per accordare un eco non è sul wiki: ci sono i materiali e le fonti, ma il calcolo non li conta.
+- Gli stampi delle armi dati dai boss settimanali non sono modellati.
 - La Tacet Suppression è una fonte sola, senza i set di eco di ogni campo.

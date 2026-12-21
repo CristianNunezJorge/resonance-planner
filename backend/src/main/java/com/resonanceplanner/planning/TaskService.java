@@ -130,12 +130,15 @@ public class TaskService {
             boostedRuns = CompletionRewards.boostedRuns(runs, effect.get().dailyLimit(), runsAlreadyDone);
             multiplier = effect.get().multiplier();
         }
-        Map<String, Long> gained = CompletionRewards.gained(dropsOf(userId, source), runs, boostedRuns, multiplier);
+        Map<String, Long> gained = CompletionRewards.gainedCents(dropsOf(userId, source), runs, boostedRuns,
+                multiplier);
         List<InventoryItemResponse> added = new ArrayList<>();
-        gained.forEach((materialId, quantity) -> {
-            int capped = (int) Math.min(quantity, InventoryItem.MAX_QUANTITY);
-            inventoryItemRepository.addQuantity(userId, materialId, capped, InventoryItem.MAX_QUANTITY);
-            added.add(new InventoryItemResponse(materialId, capped));
+        gained.forEach((materialId, cents) -> {
+            int units = inventoryItemRepository.addCents(userId, materialId, cents, InventoryItem.MAX_QUANTITY);
+            // Less than a unit, also with what was left before: nothing to show yet
+            if (units > 0) {
+                added.add(new InventoryItemResponse(materialId, units));
+            }
         });
         return added;
     }

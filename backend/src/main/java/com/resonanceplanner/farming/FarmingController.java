@@ -29,7 +29,7 @@ public class FarmingController {
     }
 
     @GetMapping("/farming-plan")
-    @Operation(summary = "Il mio piano di farming", description = "Tutto il roster insieme: i materiali che servono (l'EXP è la riga `character-exp`, in punti: le Resonance Potion dell'inventario contano per la loro EXP), le run di ogni fonte nell'ordine del calcolo, le Waveplate, i minuti e i giorni stimati (`null` se il tempo di gioco non è ancora stato scelto). L'inventario si conta una volta sola. `containsEstimates` è vero se una fonte usata ha un drop stimato.")
+    @Operation(summary = "Il mio piano di farming", description = "Tutto il roster insieme, con abilità, eco e armi, anche quelle senza personaggio: i materiali che servono (l'EXP è nelle righe `character-exp`, `weapon-exp` ed `echo-exp`, in punti: pozioni, nuclei e tubi dell'inventario contano per la loro EXP), le run di ogni fonte nell'ordine del calcolo, le Waveplate, i minuti e i giorni stimati (`null` se il tempo di gioco non è ancora stato scelto). L'inventario si conta una volta sola. `containsEstimates` è vero se una fonte usata ha un drop stimato.")
     public ApiResponse<FarmingPlanResponse> plan(@AuthenticationPrincipal AuthenticatedUser user) {
         return ApiResponse.success(farmingService.planFor(user.id()));
     }

@@ -10,7 +10,6 @@ import com.resonanceplanner.farming.FarmingCatalog.Source;
 import com.resonanceplanner.farming.FarmingYields;
 import com.resonanceplanner.farming.Need;
 import com.resonanceplanner.planner.NeedPool.Target;
-import com.resonanceplanner.planner.PlannerInput.CharacterGoal;
 import com.resonanceplanner.planner.PlannerInput.EventTodo;
 import com.resonanceplanner.planner.PlannerInput.PlannerDay;
 import com.resonanceplanner.planner.ScheduleDraft.Coverage;
@@ -19,6 +18,7 @@ import com.resonanceplanner.planner.ScheduleDraft.DraftTask;
 import com.resonanceplanner.planning.CompletionRewards;
 import com.resonanceplanner.planning.PlannedTask;
 import com.resonanceplanner.planning.TaskKind;
+import com.resonanceplanner.roster.RosterGoal;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
@@ -26,13 +26,15 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Predicate;
 
 /**
  * The planner day by day (D57, D123): event activities first, then the runs boosted by an event up to the daily
- * limit, then the other runs in order of priority, as long as there are Waveplate and minutes. Pure calculation and
+ * limit, then the other runs in order of priority, as long as there are Waveplate, minutes and, for the weekly bosses,
+ * claims in the week (D145). Pure calculation and
  * deterministic: the same data give the same plan. The numbers come from {@link FarmingYields} and
  * {@link CompletionRewards}, the same as the farming calculation and the completion of a task.
  */
@@ -59,27 +61,29 @@ public class Planner {
     }
 
     public ScheduleDraft plan(PlannerInput input) {
-        NeedPool pool = new NeedPool(input.characters(), input.inventory(), yields);
+        NeedPool pool = new NeedPool(input.goals(), input.inventory(), yields);
+        WeeklyClaims weeklyClaims = new WeeklyClaims(catalog.weeklyBossClaims(), input.weeklyRunsTaken());
         Set<String> onceDone = new HashSet<>();
         List<DayPlan> days = new ArrayList<>();
         for (PlannerDay day : input.days()) {
             days.add(day.excluded()
                     ? new DayPlan(day.date(), true, 0, 0, 0, 0, List.of())
-                    : new DayWork(day, pool, onceDone).plan());
+                    : new DayWork(day, pool, weeklyClaims, onceDone).plan());
         }
         List<Coverage> coverage = pool.initialMaterials().stream()
                 .map(materialId -> new Coverage(materialId, yields.nameOf(materialId), pool.initialMissing(materialId),
                         pool.initialMissing(materialId) - pool.stillMissing(materialId)))
                 .toList();
         boolean complete = coverage.stream().allMatch(line -> line.covered() == line.missing());
-        List<String> priority = input.characters().stream().map(CharacterGoal::characterId).toList();
+        List<String> priority = input.goals().stream().map(RosterGoal::characterId).filter(Objects::nonNull)
+                .toList();
         return new ScheduleDraft(priority, days, coverage, complete, containsEstimates(days),
                 warnings(input, days, pool, complete));
     }
 
     private List<String> warnings(PlannerInput input, List<DayPlan> days, NeedPool pool, boolean complete) {
         List<String> warnings = new ArrayList<>();
-        if (input.characters().isEmpty()) {
+        if (input.goals().isEmpty()) {
             warnings.add(EMPTY_ROSTER);
         } else if (pool.initialMaterials().isEmpty()) {
             warnings.add(NOTHING_TO_FARM);
@@ -97,12 +101,9 @@ public class Planner {
     private String daysStillNeeded(NeedPool pool, int minutesPerDay) {
         Map<String, Long> materials = new HashMap<>();
         for (String materialId : pool.initialMaterials()) {
-            if (!materialId.equals(FarmingYields.EXP_ID)) {
-                materials.put(materialId, pool.stillMissing(materialId));
-            }
+            materials.put(materialId, pool.stillMissing(materialId));
         }
-        Need rest = new Need(pool.stillMissing(FarmingYields.EXP_ID), materials);
-        long days = new FarmingCalculator(catalog).plan(rest, Map.of(), minutesPerDay).estimatedDays();
+        long days = new FarmingCalculator(catalog).plan(new Need(materials), Map.of(), minutesPerDay).estimatedDays();
         String needed = days == 1 ? "serve circa un altro giorno" : "servono circa altri " + days + " giorni";
         return "Il piano non copre tutto il fabbisogno: al ritmo scelto " + needed + ".";
     }
@@ -120,15 +121,17 @@ public class Planner {
 
         private final PlannerDay day;
         private final NeedPool pool;
+        private final WeeklyClaims weeklyClaims;
         private final Set<String> onceDone;
         private final List<TaskDraft> tasks = new ArrayList<>();
         private final Map<String, TaskDraft> farmingBySource = new HashMap<>();
         private int waveplates;
         private int minutes;
 
-        DayWork(PlannerDay day, NeedPool pool, Set<String> onceDone) {
+        DayWork(PlannerDay day, NeedPool pool, WeeklyClaims weeklyClaims, Set<String> onceDone) {
             this.day = day;
             this.pool = pool;
+            this.weeklyClaims = weeklyClaims;
             this.onceDone = onceDone;
             this.waveplates = day.waveplates();
             this.minutes = day.minutes();
@@ -208,7 +211,8 @@ public class Planner {
         private int affordable(Source source) {
             long byMinutes = minutes / source.minutesPerRun();
             long byWaveplates = source.waveplateCost() == 0 ? byMinutes : waveplates / source.waveplateCost();
-            return (int) Math.min(byMinutes, byWaveplates);
+            long affordable = Math.min(byMinutes, byWaveplates);
+            return (int) (source.isWeekly() ? Math.min(affordable, weeklyClaims.left(day.date())) : affordable);
         }
 
         private long yieldOf(Pick pick) {
@@ -225,6 +229,9 @@ public class Planner {
             pool.add(gained);
             waveplates -= runs * source.waveplateCost();
             minutes -= runs * source.minutesPerRun();
+            if (source.isWeekly()) {
+                weeklyClaims.use(day.date(), runs);
+            }
             TaskDraft task = farmingBySource.computeIfAbsent(source.id(), id -> {
                 TaskDraft created = TaskDraft.farming(source, pick.target().characterId());
                 tasks.add(created);

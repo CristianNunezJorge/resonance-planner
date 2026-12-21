@@ -4,21 +4,21 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * What one or more characters need to reach their goal, before the inventory (D112): the EXP in points and the
- * other materials (Shell Credit included) by id. The quantities are {@code long} because they are summed (D108).
+ * What some goals need before the inventory (D112): the units of each material by id, Shell Credit included, and the
+ * EXP in points by the id of its {@link ExpLine}. The quantities are {@code long} because they are summed (D108).
  */
-public record Need(long exp, Map<String, Long> materials) {
+public record Need(Map<String, Long> quantities) {
 
-    public static final Need NONE = new Need(0, Map.of());
+    public static final Need NONE = new Need(Map.of());
 
     public Need {
-        materials = Map.copyOf(materials);
+        quantities = Map.copyOf(quantities);
     }
 
-    /** The need of two characters together; it never overflows in silence. */
+    /** Two needs together; it never overflows in silence. */
     public Need plus(Need other) {
-        Map<String, Long> sum = new HashMap<>(materials);
-        other.materials.forEach((materialId, quantity) -> sum.merge(materialId, quantity, Math::addExact));
-        return new Need(Math.addExact(exp, other.exp), sum);
+        Map<String, Long> sum = new HashMap<>(quantities);
+        other.quantities.forEach((id, quantity) -> sum.merge(id, quantity, Math::addExact));
+        return new Need(sum);
     }
 }

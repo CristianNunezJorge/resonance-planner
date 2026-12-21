@@ -26,19 +26,22 @@ import org.springframework.transaction.annotation.Transactional;
 public class RosterService {
 
     private static final String ALREADY_IN_ROSTER = "Questo personaggio è già nel tuo roster.";
-    private static final String NOT_IN_ROSTER = "Questo personaggio non è nel tuo roster.";
+    static final String NOT_IN_ROSTER = "Questo personaggio non è nel tuo roster.";
 
     private final OwnedCharacterRepository ownedCharacterRepository;
     private final GameCharacterRepository gameCharacterRepository;
     private final UserRepository userRepository;
     private final RosterRules rules;
+    private final BuildService buildService;
 
     public RosterService(OwnedCharacterRepository ownedCharacterRepository,
-            GameCharacterRepository gameCharacterRepository, UserRepository userRepository, RosterRules rules) {
+            GameCharacterRepository gameCharacterRepository, UserRepository userRepository, RosterRules rules,
+            BuildService buildService) {
         this.ownedCharacterRepository = ownedCharacterRepository;
         this.gameCharacterRepository = gameCharacterRepository;
         this.userRepository = userRepository;
         this.rules = rules;
+        this.buildService = buildService;
     }
 
     public List<RosterEntryResponse> list(Long userId) {
@@ -77,18 +80,21 @@ public class RosterService {
         return RosterEntryResponse.from(owned);
     }
 
+    /** Changes the levels; ranks that the saved skills do not allow are refused, naming the skill (D145). */
     @Transactional
     public RosterEntryResponse update(Long userId, String characterId, UpdateCharacterRequest request) {
         Integer unionLevel = requireUnionLevel(userId);
         OwnedCharacter owned = requireOwned(userId, characterId);
         rules.requireValid(request.progress(), unionLevel);
+        buildService.requireRanksFor(userId, owned, request.progress());
         owned.changeProgress(request.progress());
         return RosterEntryResponse.from(owned);
     }
 
+    /** Skills and echoes go away with the character, its weapon stays. The user is locked, like for every weapon. */
     @Transactional
     public void delete(Long userId, String characterId) {
-        requireUser(userId);
+        userRepository.lockById(userId).orElseThrow(UnauthorizedException::new);
         // One statement: two requests that delete the same character at the same moment get one 204 and one 404
         if (ownedCharacterRepository.deleteOne(userId, characterId) == 0) {
             throw new NotFoundException(NOT_IN_ROSTER);
