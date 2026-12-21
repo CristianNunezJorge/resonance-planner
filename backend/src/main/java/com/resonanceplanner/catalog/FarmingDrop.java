@@ -35,15 +35,22 @@ public class FarmingDrop {
     @Column(nullable = false)
     private boolean estimated;
 
+    // The SOL3 phase these quantities belong to, from 1 to 8 (D145). Named here: the default naming is not sure for
+    // a digit followed by a capital letter
+    @Column(name = "sol3_phase", nullable = false)
+    private Integer sol3Phase;
+
     protected FarmingDrop() {
         // for JPA
     }
 
-    public FarmingDrop(FarmingSource farmingSource, Material material, BigDecimal avgQuantity, boolean estimated) {
+    public FarmingDrop(FarmingSource farmingSource, Material material, BigDecimal avgQuantity, boolean estimated,
+            int sol3Phase) {
         this.farmingSource = farmingSource;
         this.material = material;
         this.avgQuantity = avgQuantity;
         this.estimated = estimated;
+        this.sol3Phase = sol3Phase;
     }
 
     public Long getId() {
@@ -64,5 +71,9 @@ public class FarmingDrop {
 
     public boolean isEstimated() {
         return estimated;
+    }
+
+    public Integer getSol3Phase() {
+        return sol3Phase;
     }
 }

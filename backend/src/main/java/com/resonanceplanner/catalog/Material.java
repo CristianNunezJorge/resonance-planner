@@ -26,8 +26,14 @@ public class Material {
     @Column(nullable = false)
     private MaterialCategory category;
 
-    // Only for CHARACTER_EXP materials
+    // Only for the EXP materials of characters, weapons and echoes
     private Integer exp;
+
+    // The materials synthesized 3 to 1 (LF, MF, HF and FF Howler Core, for example) share a series; tier goes from 1
+    // to 4. Both null for the others (D145)
+    private String series;
+
+    private Integer tier;
 
     private String icon;
 
@@ -41,10 +47,12 @@ public class Material {
     }
 
     /** Copies the values of the JSON file: used both for new and for existing materials (D39). */
-    public void update(String name, MaterialCategory category, Integer exp, String icon) {
+    public void update(String name, MaterialCategory category, Integer exp, String series, Integer tier, String icon) {
         this.name = name;
         this.category = category;
         this.exp = exp;
+        this.series = series;
+        this.tier = tier;
         this.icon = icon;
     }
 
@@ -62,6 +70,14 @@ public class Material {
 
     public Integer getExp() {
         return exp;
+    }
+
+    public String getSeries() {
+        return series;
+    }
+
+    public Integer getTier() {
+        return tier;
     }
 
     public String getIcon() {

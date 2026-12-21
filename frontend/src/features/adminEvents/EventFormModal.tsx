@@ -23,7 +23,10 @@ const MAX_ACTIVITIES = 20
 const TYPE_OPTIONS = (Object.keys(EVENT_TYPE_LABEL) as EventType[]).map((type) => ({ value: type, label: EVENT_TYPE_LABEL[type] }))
 const SOURCE_OPTIONS: { value: FarmingSourceType; label: string }[] = [
   { value: 'SIMULATION_TRAINING', label: 'Simulation Training' },
+  { value: 'FORGERY_CHALLENGE', label: 'Forgery Challenge' },
   { value: 'BOSS_CHALLENGE', label: 'Boss Challenge' },
+  { value: 'WEEKLY_CHALLENGE', label: 'Weekly Challenge' },
+  { value: 'TACET_FIELD', label: 'Tacet Field' },
   { value: 'OVERWORLD_ENEMIES', label: 'Nemici comuni' },
   { value: 'OVERWORLD_COLLECTION', label: 'Raccolta' },
 ]

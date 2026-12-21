@@ -9,6 +9,7 @@ import jakarta.validation.constraints.Positive;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Game rules read from game-rules.json at startup (D33): a few constants that never change
@@ -24,13 +25,21 @@ public record GameRules(
         @NotNull LocalDate demoEventsAnchorDate,
         @NotEmpty List<Integer> playTimeOptionsMinutes,
         @Positive int maxUnionLevel,
-        @NotEmpty List<Integer> minUnionLevelByRank) {
+        @NotEmpty List<Integer> minUnionLevelByRank,
+        @NotEmpty Map<SkillType, @NotNull @Positive Integer> skillMaxLevels,
+        @Positive int statBonusesPerCharacter) {
 
     // Read-only copies; a missing list stays null so that the validation can report it
     public GameRules {
         ascensionLevels = ascensionLevels == null ? null : List.copyOf(ascensionLevels);
         playTimeOptionsMinutes = playTimeOptionsMinutes == null ? null : List.copyOf(playTimeOptionsMinutes);
         minUnionLevelByRank = minUnionLevelByRank == null ? null : List.copyOf(minUnionLevelByRank);
+        skillMaxLevels = skillMaxLevels == null ? null : Map.copyOf(skillMaxLevels);
+    }
+
+    /** The highest level of a skill of this type (D145), or null when the type has no levels, like the outro skill. */
+    public Integer maxSkillLevel(SkillType type) {
+        return skillMaxLevels.get(type);
     }
 
     /** The lowest Union Level that allows an ascension rank (D145): rank 0 is the first value. The rank must exist. */

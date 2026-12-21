@@ -21,11 +21,12 @@ public record FarmingSourceResponse(
             @Schema(example = "advanced-resonance-potion") String materialId,
             @Schema(example = "Advanced Resonance Potion") String materialName,
             @Schema(description = "Quantità media per run", example = "2.18") BigDecimal avgQuantity,
-            @Schema(description = "true se la quantità è una stima", example = "false") boolean estimated) {
+            @Schema(description = "true se la quantità è una stima", example = "false") boolean estimated,
+            @Schema(description = "La fase SOL3 in cui la quantità è questa", example = "4") Integer sol3Phase) {
 
         static DropResponse from(FarmingDrop drop) {
             return new DropResponse(drop.getMaterial().getId(), drop.getMaterial().getName(), drop.getAvgQuantity(),
-                    drop.isEstimated());
+                    drop.isEstimated(), drop.getSol3Phase());
         }
     }
 

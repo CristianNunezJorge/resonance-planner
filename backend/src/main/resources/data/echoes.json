@@ -1,0 +1,182 @@
+[
+  {
+    "id": "jue",
+    "name": "Jué",
+    "cost": 4,
+    "echoClass": "CALAMITY",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["celestial-light"],
+    "skills": [
+      { "rarity": 2, "description": "Summon Jué to the aid. Jué soars through the air, dealing 34.96% Spectro DMG, and summons thunderbolts that strike nearby enemies up to 5 times, each hit dealing 13.98% Spectro DMG. Jué then spirals downward, attacking surrounding enemies twice, each hit dealing 34.96% Spectro DMG. Casting this Echo Skill grants the Resonator a Blessing of Time effect that lasts 15s, during when:\n- The Resonator gains 16.00% Resonance Skill DMG Bonus.\n- When the Resonator's Resonance Skill hits the target, inflict 11.50% Spectro DMG 1 time per second for 15s, considered as the Resonator's Resonance Skill DMG." },
+      { "rarity": 3, "description": "Summon Jué to the aid. Jué soars through the air, dealing 39.52% Spectro DMG, and summons thunderbolts that strike nearby enemies up to 5 times, each hit dealing 15.81% Spectro DMG. Jué then spirals downward, attacking surrounding enemies twice, each hit dealing 39.52% Spectro DMG. Casting this Echo Skill grants the Resonator a Blessing of Time effect that lasts 15s, during when:\n- The Resonator gains 16.00% Resonance Skill DMG Bonus.\n- When the Resonator's Resonance Skill hits the target, inflict 13.00% Spectro DMG 1 time per second for 15s, considered as the Resonator's Resonance Skill DMG." },
+      { "rarity": 4, "description": "Summon Jué to the aid. Jué soars through the air, dealing 44.08% Spectro DMG, and summons thunderbolts that strike nearby enemies up to 5 times, each hit dealing 17.63% Spectro DMG. Jué then spirals downward, attacking surrounding enemies twice, each hit dealing 44.08% Spectro DMG. Casting this Echo Skill grants the Resonator a Blessing of Time effect that lasts 15s, during when:\n- The Resonator gains 16.00% Resonance Skill DMG Bonus.\n- When the Resonator's Resonance Skill hits the target, inflict 14.50% Spectro DMG 1 time per second for 15s, considered as the Resonator's Resonance Skill DMG." },
+      { "rarity": 5, "description": "Summon Jué to the aid. Jué soars through the air, dealing 48.64% Spectro DMG, and summons thunderbolts that strike nearby enemies up to 5 times, each hit dealing 19.46% Spectro DMG. Jué then spirals downward, attacking surrounding enemies twice, each hit dealing 48.64% Spectro DMG. Casting this Echo Skill grants the Resonator a Blessing of Time effect that lasts 15s, during when:\n- The Resonator gains 16.00% Resonance Skill DMG Bonus.\n- When the Resonator's Resonance Skill hits the target, inflict 16.00% Spectro DMG 1 time per second for 15s, considered as the Resonator's Resonance Skill DMG." }
+    ]
+  },
+  {
+    "id": "bell-borne-geochelone",
+    "name": "Bell-Borne Geochelone",
+    "cost": 4,
+    "echoClass": "CALAMITY",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["rejuvenating-glow", "moonlit-clouds"],
+    "skills": [
+      { "rarity": 2, "description": "Activate the protection of Bell-Borne Geochelone. Deal Glacio DMG based on 91.20% of the current character's DEF to nearby enemies, and obtain a Bell-Borne Shield that lasts for 15s\nThe Bell-Borne Shield provides 50.00% DMG Reduction and 10.00% DMG Boost for the current team members, and disappears after the current character is hit for 3 times." },
+      { "rarity": 3, "description": "Activate the protection of Bell-Borne Geochelone. Deal Glacio DMG based on 104.88% of the current character's DEF to nearby enemies, and obtain a Bell-Borne Shield that lasts for 15s\nThe Bell-Borne Shield provides 50.00% DMG Reduction and 10.00% DMG Boost for the current team members, and disappears after the current character is hit for 3 times." },
+      { "rarity": 4, "description": "Activate the protection of Bell-Borne Geochelone. Deal Glacio DMG based on 118.56% of the current character's DEF to nearby enemies, and obtain a Bell-Borne Shield that lasts for 15s\nThe Bell-Borne Shield provides 50.00% DMG Reduction and 10.00% DMG Boost for the current team members, and disappears after the current character is hit for 3 times." },
+      { "rarity": 5, "description": "Activate the protection of Bell-Borne Geochelone. Deal Glacio DMG based on 132.24% of the current character's DEF to nearby enemies, and obtain a Bell-Borne Shield that lasts for 15s\nThe Bell-Borne Shield provides 50.00% DMG Reduction and 10.00% DMG Boost for the current team members, and disappears after the current character is hit for 3 times." }
+    ]
+  },
+  {
+    "id": "dreamless",
+    "name": "Dreamless",
+    "cost": 4,
+    "echoClass": "CALAMITY",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["havoc-eclipse"],
+    "skills": [
+      { "rarity": 2, "description": "Transforms into Dreamless and perform 6 consecutive attacks. The first 5 attacks deal 38.87% Havoc DMG each, and the last attack deals 194.35% Havoc DMG.\nThe DMG of this Echo Skill is increased by 50.00% during the first 5s after Rover-Havoc casts Resonance Liberation." },
+      { "rarity": 3, "description": "Transforms into Dreamless and perform 6 consecutive attacks. The first 5 attacks deal 43.94% Havoc DMG each, and the last attack deals 219.70% Havoc DMG.\nThe DMG of this Echo Skill is increased by 50.00% during the first 5s after Rover-Havoc casts Resonance Liberation." },
+      { "rarity": 4, "description": "Transforms into Dreamless and perform 6 consecutive attacks. The first 5 attacks deal 49.01% Havoc DMG each, and the last attack deals 245.05% Havoc DMG.\nThe DMG of this Echo Skill is increased by 50.00% during the first 5s after Rover-Havoc casts Resonance Liberation." },
+      { "rarity": 5, "description": "Transforms into Dreamless and perform 6 consecutive attacks. The first 5 attacks deal 54.08% Havoc DMG each, and the last attack deals 270.40% Havoc DMG.\nThe DMG of this Echo Skill is increased by 50.00% during the first 5s after Rover-Havoc casts Resonance Liberation." }
+    ]
+  },
+  {
+    "id": "crownless",
+    "name": "Crownless",
+    "cost": 4,
+    "echoClass": "OVERLORD",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["havoc-eclipse"],
+    "skills": [
+      { "rarity": 2, "description": "Transform into Crownless and perform up to 4 consecutive attacks. The first 2 attacks deal 96.37% Havoc DMG each, the 3rd attack deals 72.28% Havoc DMG 2 times, and the 4th attack deals 48.19% Havoc DMG 3 times.\nAfter the transformation, increase current character's Havoc DMG by 12.00% and Resonance Skill DMG by 12.00% for 15s.\nCD: 20s" },
+      { "rarity": 3, "description": "Transform into Crownless and perform up to 4 consecutive attacks. The first 2 attacks deal 108.94% Havoc DMG each, the 3rd attack deals 81.71% Havoc DMG 2 times, and the 4th attack deals 54.47% Havoc DMG 3 times.\nAfter the transformation, increase current character's Havoc DMG by 12.00% and Resonance Skill DMG by 12.00% for 15s.\nCD: 20s" },
+      { "rarity": 4, "description": "Transform into Crownless and perform up to 4 consecutive attacks. The first 2 attacks deal 121.51% Havoc DMG each, the 3rd attack deals 91.13% Havoc DMG 2 times, and the 4th attack deals 60.76% Havoc DMG 3 times.\nAfter the transformation, increase current character's Havoc DMG by 12.00% and Resonance Skill DMG by 12.00% for 15s.\nCD: 20s" },
+      { "rarity": 5, "description": "Transform into Crownless and perform up to 4 consecutive attacks. The first 2 attacks deal 134.08% Havoc DMG each, the 3rd attack deals 100.56% Havoc DMG 2 times, and the 4th attack deals 67.04% Havoc DMG 3 times.\nAfter the transformation, increase current character's Havoc DMG by 12.00% and Resonance Skill DMG by 12.00% for 15s.\nCD: 20s" }
+    ]
+  },
+  {
+    "id": "feilian-beringal",
+    "name": "Feilian Beringal",
+    "cost": 4,
+    "echoClass": "OVERLORD",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["sierra-gale"],
+    "skills": [
+      { "rarity": 2, "description": "Transform into Feilian Beringal to perform a powerful kick. If the kick lands on an enemy, immediately perform a follow-up strike. The kick deals 166.64% Aero DMG, and the follow-up strike deals 203.67% Aero DMG.\nAfter the follow-up strike hits, the current character's Aero DMG increases by 12.00%, and the Heavy Attack DMG increases by 12.00% for 15s\n\nCD: 20s" },
+      { "rarity": 3, "description": "Transform into Feilian Beringal to perform a powerful kick. If the kick lands on an enemy, immediately perform a follow-up strike. The kick deals 188.37% Aero DMG, and the follow-up strike deals 230.23% Aero DMG.\nAfter the follow-up strike hits, the current character's Aero DMG increases by 12.00%, and the Heavy Attack DMG increases by 12.00% for 15s\n\nCD: 20s" },
+      { "rarity": 4, "description": "Transform into Feilian Beringal to perform a powerful kick. If the kick lands on an enemy, immediately perform a follow-up strike. The kick deals 210.11% Aero DMG, and the follow-up strike deals 256.80% Aero DMG.\nAfter the follow-up strike hits, the current character's Aero DMG increases by 12.00%, and the Heavy Attack DMG increases by 12.00% for 15s\n\nCD: 20s" },
+      { "rarity": 5, "description": "Transform into Feilian Beringal to perform a powerful kick. If the kick lands on an enemy, immediately perform a follow-up strike. The kick deals 231.84% Aero DMG, and the follow-up strike deals 283.36% Aero DMG.\nAfter the follow-up strike hits, the current character's Aero DMG increases by 12.00%, and the Heavy Attack DMG increases by 12.00% for 15s\n\nCD: 20s" }
+    ]
+  },
+  {
+    "id": "impermanence-heron",
+    "name": "Impermanence Heron",
+    "cost": 4,
+    "echoClass": "OVERLORD",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["moonlit-clouds", "midnight-veil"],
+    "skills": [
+      { "rarity": 2, "description": "Transform into Impermanence Heron to fly up and smack down, dealing 223.22% Havoc DMG. Long press to stay as Impermanence Heron and continuously spit flames, each attack dealing 40.05% Havoc DMG.\nOnce the initial attack lands on any enemy, the current character regains 10 Resonance Energy. If the current character uses their Outro Skill within the next 15s, the next character’s damage dealt will be boosted by 12% for 15s.\n\nCD: 20s" },
+      { "rarity": 3, "description": "Transform into Impermanence Heron to fly up and smack down, dealing 252.33% Havoc DMG. Long press to stay as Impermanence Heron and continuously spit flames, each attack dealing 45.28% Havoc DMG.\nOnce the initial attack lands on any enemy, the current character regains 10 Resonance Energy. If the current character uses their Outro Skill within the next 15s, the next character’s damage dealt will be boosted by 12% for 15s.\n\nCD: 20s" },
+      { "rarity": 4, "description": "Transform into Impermanence Heron to fly up and smack down, dealing 281.45% Havoc DMG. Long press to stay as Impermanence Heron and continuously spit flames, each attack dealing 50.50% Havoc DMG.\nOnce the initial attack lands on any enemy, the current character regains 10 Resonance Energy. If the current character uses their Outro Skill within the next 15s, the next character’s damage dealt will be boosted by 12% for 15s.\n\nCD: 20s" },
+      { "rarity": 5, "description": "Transform into Impermanence Heron to fly up and smack down, dealing 310.56% Havoc DMG. Long press to stay as Impermanence Heron and continuously spit flames, each attack dealing 55.73% Havoc DMG.\nOnce the initial attack lands on any enemy, the current character regains 10 Resonance Energy. If the current character uses their Outro Skill within the next 15s, the next character’s damage dealt will be boosted by 12% for 15s.\n\nCD: 20s" }
+    ]
+  },
+  {
+    "id": "inferno-rider",
+    "name": "Inferno Rider",
+    "cost": 4,
+    "echoClass": "OVERLORD",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["molten-rift"],
+    "skills": [
+      { "rarity": 2, "description": "Transform into Inferno Rider to launch up to 3 consecutive slashes in a row, each slash dealing 174.23%, 203.26%, and 203.26% Fusion DMG respectively. After the final hit, increase the current character’s Fusion DMG by 12.00% and Basic Attack DMG by 12.00% for 15s.\nLong press the Echo Skill to transform into Inferno Rider and enter the Riding Mode. When exiting the Riding Mode, deal 203.26% Fusion DMG to enemies in front." },
+      { "rarity": 3, "description": "Transform into Inferno Rider to launch up to 3 consecutive slashes in a row, each slash dealing 196.95%, 229.78%, and 229.78% Fusion DMG respectively. After the final hit, increase the current character’s Fusion DMG by 12.00% and Basic Attack DMG by 12.00% for 15s.\nLong press the Echo Skill to transform into Inferno Rider and enter the Riding Mode. When exiting the Riding Mode, deal 229.78% Fusion DMG to enemies in front." },
+      { "rarity": 4, "description": "Transform into Inferno Rider to launch up to 3 consecutive slashes in a row, each slash dealing 219.68%, 256.29%, and 256.29% Fusion DMG respectively. After the final hit, increase the current character’s Fusion DMG by 12.00% and Basic Attack DMG by 12.00% for 15s.\nLong press the Echo Skill to transform into Inferno Rider and enter the Riding Mode. When exiting the Riding Mode, deal 256.29% Fusion DMG to enemies in front." },
+      { "rarity": 5, "description": "Transform into Inferno Rider to launch up to 3 consecutive slashes in a row, each slash dealing 242.40%, 282.80%, and 282.80% Fusion DMG respectively. After the final hit, increase the current character’s Fusion DMG by 12.00% and Basic Attack DMG by 12.00% for 15s.\nLong press the Echo Skill to transform into Inferno Rider and enter the Riding Mode. When exiting the Riding Mode, deal 282.80% Fusion DMG to enemies in front." }
+    ]
+  },
+  {
+    "id": "lampylumen-myriad",
+    "name": "Lampylumen Myriad",
+    "cost": 4,
+    "echoClass": "OVERLORD",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["freezing-frost"],
+    "skills": [
+      { "rarity": 2, "description": "Transform into Lampylumen Myriad. Perform up to 3 consecutive attacks.\n\nUnleash a freezing shock by performing consecutive forward strikes, with the initial two strikes inflicting 143.86% and 143.86% Glacio DMG respectively, and the final strike dealing 191.82% Glacio DMG. Enemies will be frozen on hit.\n\nEach shock increases the current character's Glacio DMG by 4.00% and Resonance Skill DMG dealt by 4.00% for 15s, stacking up to 3 times" },
+      { "rarity": 3, "description": "Transform into Lampylumen Myriad. Perform up to 3 consecutive attacks.\n\nUnleash a freezing shock by performing consecutive forward strikes, with the initial two strikes inflicting 162.63% and 162.63% Glacio DMG respectively, and the final strike dealing 216.84% Glacio DMG. Enemies will be frozen on hit.\n\nEach shock increases the current character's Glacio DMG by 4.00% and Resonance Skill DMG dealt by 4.00% for 15s, stacking up to 3 times" },
+      { "rarity": 4, "description": "Transform into Lampylumen Myriad. Perform up to 3 consecutive attacks.\n\nUnleash a freezing shock by performing consecutive forward strikes, with the initial two strikes inflicting 181.39% and 181.39% Glacio DMG respectively, and the final strike dealing 241.86% Glacio DMG. Enemies will be frozen on hit.\n\nEach shock increases the current character's Glacio DMG by 4.00% and Resonance Skill DMG dealt by 4.00% for 15s, stacking up to 3 times" },
+      { "rarity": 5, "description": "Transform into Lampylumen Myriad. Perform up to 3 consecutive attacks.\n\nUnleash a freezing shock by performing consecutive forward strikes, with the initial two strikes inflicting 200.16% and 200.16% Glacio DMG respectively, and the final strike dealing 266.88% Glacio DMG. Enemies will be frozen on hit.\n\nEach shock increases the current character's Glacio DMG by 4.00% and Resonance Skill DMG dealt by 4.00% for 15s, stacking up to 3 times" }
+    ]
+  },
+  {
+    "id": "tempest-mephis",
+    "name": "Tempest Mephis",
+    "cost": 4,
+    "echoClass": "OVERLORD",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["void-thunder"],
+    "skills": [
+      { "rarity": 2, "description": "Transform into Tempest Memphis to perform tail swing attacks followed by a claw attack. The lightning strike summoned by the tail swing deals 73.65% Electro DMG each time, while the claw attack deals 126.27% Electro DMG.\nAfter the claw hit, increase current character's Electro DMG by 12.00% and Heavy Attack DMG by 12.00% for 15s." },
+      { "rarity": 3, "description": "Transform into Tempest Memphis to perform tail swing attacks followed by a claw attack. The lightning strike summoned by the tail swing deals 83.26% Electro DMG each time, while the claw attack deals 142.74% Electro DMG.\nAfter the claw hit, increase current character's Electro DMG by 12.00% and Heavy Attack DMG by 12.00% for 15s." },
+      { "rarity": 4, "description": "Transform into Tempest Memphis to perform tail swing attacks followed by a claw attack. The lightning strike summoned by the tail swing deals 92.87% Electro DMG each time, while the claw attack deals 159.21% Electro DMG.\nAfter the claw hit, increase current character's Electro DMG by 12.00% and Heavy Attack DMG by 12.00% for 15s." },
+      { "rarity": 5, "description": "Transform into Tempest Memphis to perform tail swing attacks followed by a claw attack. The lightning strike summoned by the tail swing deals 102.48% Electro DMG each time, while the claw attack deals 175.68% Electro DMG.\nAfter the claw hit, increase current character's Electro DMG by 12.00% and Heavy Attack DMG by 12.00% for 15s." }
+    ]
+  },
+  {
+    "id": "hoochief",
+    "name": "Hoochief",
+    "cost": 3,
+    "echoClass": "ELITE",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["sierra-gale", "rejuvenating-glow"],
+    "skills": [
+      { "rarity": 2, "description": "Transform into Hoochief and smack the enemies, dealing 178.80% Aero DMG." },
+      { "rarity": 3, "description": "Transform into Hoochief and smack the enemies, dealing 208.60% Aero DMG." },
+      { "rarity": 4, "description": "Transform into Hoochief and smack the enemies, dealing 238.40% Aero DMG." },
+      { "rarity": 5, "description": "Transform into Hoochief and smack the enemies, dealing 268.20% Aero DMG." }
+    ]
+  },
+  {
+    "id": "tick-tack",
+    "name": "Tick Tack",
+    "cost": 1,
+    "echoClass": "COMMON",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["havoc-eclipse", "rejuvenating-glow", "lingering-tunes"],
+    "skills": [
+      { "rarity": 2, "description": "Summon a Tick Tack that charges and bites the enemy. The charge from Tick Tack will deal 49.22% Havoc DMG to the enemy, and the bite will deal 73.83% Havoc DMG to the enemy. Reduces enemy Vibration Strength by up to 5.00% during 5s.\n\nCD: 15s" },
+      { "rarity": 3, "description": "Summon a Tick Tack that charges and bites the enemy. The charge from Tick Tack will deal 55.64% Havoc DMG to the enemy, and the bite will deal 83.46% Havoc DMG to the enemy. Reduces enemy Vibration Strength by up to 5.00% during 5s.\n\nCD: 15s" },
+      { "rarity": 4, "description": "Summon a Tick Tack that charges and bites the enemy. The charge from Tick Tack will deal 62.06% Havoc DMG to the enemy, and the bite will deal 93.09% Havoc DMG to the enemy. Reduces enemy Vibration Strength by up to 5.00% during 5s.\n\nCD: 15s" },
+      { "rarity": 5, "description": "Summon a Tick Tack that charges and bites the enemy. The charge from Tick Tack will deal 68.48% Havoc DMG to the enemy, and the bite will deal 102.72% Havoc DMG to the enemy. Reduces enemy Vibration Strength by up to 5.00% during 5s.\n\nCD: 15s" }
+    ]
+  },
+  {
+    "id": "whiff-whaff",
+    "name": "Whiff Whaff",
+    "cost": 1,
+    "echoClass": "COMMON",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["rejuvenating-glow", "moonlit-clouds", "sierra-gale"],
+    "skills": [
+      { "rarity": 2, "description": "Summon a Whiff Whaff that triggers an air explosion dealing 36.92% Aero DMG and produces a Low-pressure Zone. The Low-pressure Zone continuously oull enemies nearby towards the center for 2s, dealing 14.35% Aero DMG up to 6 times." },
+      { "rarity": 3, "description": "Summon a Whiff Whaff that triggers an air explosion dealing 41.73% Aero DMG and produces a Low-pressure Zone. The Low-pressure Zone continuously oull enemies nearby towards the center for 2s, dealing 16.22% Aero DMG up to 6 times." },
+      { "rarity": 4, "description": "Summon a Whiff Whaff that triggers an air explosion dealing 46.55% Aero DMG and produces a Low-pressure Zone. The Low-pressure Zone continuously oull enemies nearby towards the center for 2s, dealing 18.10% Aero DMG up to 6 times." },
+      { "rarity": 5, "description": "Summon a Whiff Whaff that triggers an air explosion dealing 51.36% Aero DMG and produces a Low-pressure Zone. The Low-pressure Zone continuously oull enemies nearby towards the center for 2s, dealing 19.97% Aero DMG up to 6 times." }
+    ]
+  }
+]

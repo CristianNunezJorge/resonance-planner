@@ -1,0 +1,137 @@
+[
+  {
+    "id": "ages-of-harvest",
+    "name": "Ages of Harvest",
+    "weaponType": "BROADBLADE",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Divine Blessing",
+    "refinements": [
+      { "refinement": 1, "description": "Grants 12% Attribute DMG Bonus.\nCasting Intro Skill gives the equipper Ageless Marking, which grants 24% Resonance Skill DMG Bonus for 12s.\nCasting Resonance Skill gives the equipper Ethereal Endowment, which grants 24% Resonance Skill DMG Bonus for 12s." },
+      { "refinement": 2, "description": "Grants 15% Attribute DMG Bonus.\nCasting Intro Skill gives the equipper Ageless Marking, which grants 30% Resonance Skill DMG Bonus for 12s.\nCasting Resonance Skill gives the equipper Ethereal Endowment, which grants 30% Resonance Skill DMG Bonus for 12s." },
+      { "refinement": 3, "description": "Grants 18% Attribute DMG Bonus.\nCasting Intro Skill gives the equipper Ageless Marking, which grants 36% Resonance Skill DMG Bonus for 12s.\nCasting Resonance Skill gives the equipper Ethereal Endowment, which grants 36% Resonance Skill DMG Bonus for 12s." },
+      { "refinement": 4, "description": "Grants 21% Attribute DMG Bonus.\nCasting Intro Skill gives the equipper Ageless Marking, which grants 42% Resonance Skill DMG Bonus for 12s.\nCasting Resonance Skill gives the equipper Ethereal Endowment, which grants 42% Resonance Skill DMG Bonus for 12s." },
+      { "refinement": 5, "description": "Grants 24% Attribute DMG Bonus.\nCasting Intro Skill gives the equipper Ageless Marking, which grants 48% Resonance Skill DMG Bonus for 12s.\nCasting Resonance Skill gives the equipper Ethereal Endowment, which grants 48% Resonance Skill DMG Bonus for 12s." }
+    ]
+  },
+  {
+    "id": "blazing-brilliance",
+    "name": "Blazing Brilliance",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "secondaryStat": "Crit. DMG",
+    "effectName": "Crimson Phoenix",
+    "refinements": [
+      { "refinement": 1, "description": "ATK increased by 12%. The wielder gains 1 stack of Searing Feather upon dealing damage, which can be triggered once every 0.5s, and gains 5 stacks of the same effect upon casting Resonance Skill. Each stack of Searing Feather gives 4% additional Resonance Skill DMG Bonus for up to 14 stacks. After reaching the max stacks, all stacks will be removed in 12s." },
+      { "refinement": 2, "description": "ATK increased by 15%. The wielder gains 1 stack of Searing Feather upon dealing damage, which can be triggered once every 0.5s, and gains 5 stacks of the same effect upon casting Resonance Skill. Each stack of Searing Feather gives 5% additional Resonance Skill DMG Bonus for up to 14 stacks. After reaching the max stacks, all stacks will be removed in 12s." },
+      { "refinement": 3, "description": "ATK increased by 18%. The wielder gains 1 stack of Searing Feather upon dealing damage, which can be triggered once every 0.5s, and gains 5 stacks of the same effect upon casting Resonance Skill. Each stack of Searing Feather gives 6% additional Resonance Skill DMG Bonus for up to 14 stacks. After reaching the max stacks, all stacks will be removed in 12s." },
+      { "refinement": 4, "description": "ATK increased by 21%. The wielder gains 1 stack of Searing Feather upon dealing damage, which can be triggered once every 0.5s, and gains 5 stacks of the same effect upon casting Resonance Skill. Each stack of Searing Feather gives 7% additional Resonance Skill DMG Bonus for up to 14 stacks. After reaching the max stacks, all stacks will be removed in 12s." },
+      { "refinement": 5, "description": "ATK increased by 24%. The wielder gains 1 stack of Searing Feather upon dealing damage, which can be triggered once every 0.5s, and gains 5 stacks of the same effect upon casting Resonance Skill. Each stack of Searing Feather gives 8% additional Resonance Skill DMG Bonus for up to 14 stacks. After reaching the max stacks, all stacks will be removed in 12s." }
+    ]
+  },
+  {
+    "id": "stringmaster",
+    "name": "Stringmaster",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Electric Amplification",
+    "refinements": [
+      { "refinement": 1, "description": "Grants 12% Attribute DMG Bonus. When dealing Resonance Skill DMG, increases ATK by 12%, stacking up to 2 times. This effect lasts for 5s. When the wielder is not on the field, increases their ATK by an additional 12%." },
+      { "refinement": 2, "description": "Grants 15% Attribute DMG Bonus. When dealing Resonance Skill DMG, increases ATK by 15%, stacking up to 2 times. This effect lasts for 5s. When the wielder is not on the field, increases their ATK by an additional 15%." },
+      { "refinement": 3, "description": "Grants 18% Attribute DMG Bonus. When dealing Resonance Skill DMG, increases ATK by 18%, stacking up to 2 times. This effect lasts for 5s. When the wielder is not on the field, increases their ATK by an additional 18%." },
+      { "refinement": 4, "description": "Grants 21% Attribute DMG Bonus. When dealing Resonance Skill DMG, increases ATK by 21%, stacking up to 2 times. This effect lasts for 5s. When the wielder is not on the field, increases their ATK by an additional 21%." },
+      { "refinement": 5, "description": "Grants 24% Attribute DMG Bonus. When dealing Resonance Skill DMG, increases ATK by 24%, stacking up to 2 times. This effect lasts for 5s. When the wielder is not on the field, increases their ATK by an additional 24%." }
+    ]
+  },
+  {
+    "id": "abyss-surges",
+    "name": "Abyss Surges",
+    "weaponType": "GAUNTLETS",
+    "rarity": 5,
+    "secondaryStat": "ATK",
+    "effectName": "Stormy Resolution",
+    "refinements": [
+      { "refinement": 1, "description": "Increases Energy Regen by 12.8%. When hitting a target with Resonance Skill, increases Basic Attack DMG Bonus by 10%, lasting for 8s. When hitting a target with Basic Attacks, increases Resonance Skill DMG Bonus by 10%, lasting for 8s." },
+      { "refinement": 2, "description": "Increases Energy Regen by 16%. When hitting a target with Resonance Skill, increases Basic Attack DMG Bonus by 12.5%, lasting for 8s. When hitting a target with Basic Attacks, increases Resonance Skill DMG Bonus by 12.5%, lasting for 8s." },
+      { "refinement": 3, "description": "Increases Energy Regen by 19.2%. When hitting a target with Resonance Skill, increases Basic Attack DMG Bonus by 15%, lasting for 8s. When hitting a target with Basic Attacks, increases Resonance Skill DMG Bonus by 15%, lasting for 8s." },
+      { "refinement": 4, "description": "Increases Energy Regen by 22.4%. When hitting a target with Resonance Skill, increases Basic Attack DMG Bonus by 17.5%, lasting for 8s. When hitting a target with Basic Attacks, increases Resonance Skill DMG Bonus by 17.5%, lasting for 8s." },
+      { "refinement": 5, "description": "Increases Energy Regen by 25.6%. When hitting a target with Resonance Skill, increases Basic Attack DMG Bonus by 20%, lasting for 8s. When hitting a target with Basic Attacks, increases Resonance Skill DMG Bonus by 20%, lasting for 8s." }
+    ]
+  },
+  {
+    "id": "static-mist",
+    "name": "Static Mist",
+    "weaponType": "PISTOLS",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Stormy Resolution",
+    "refinements": [
+      { "refinement": 1, "description": "Increases Energy Regen by 12.8%. Incoming Resonator's ATK is increased by 10% for 14s, stackable for up to 1 times after the wielder casts Outro Skill." },
+      { "refinement": 2, "description": "Increases Energy Regen by 16%. Incoming Resonator's ATK is increased by 12.5% for 14s, stackable for up to 1 times after the wielder casts Outro Skill." },
+      { "refinement": 3, "description": "Increases Energy Regen by 19.2%. Incoming Resonator's ATK is increased by 15% for 14s, stackable for up to 1 times after the wielder casts Outro Skill." },
+      { "refinement": 4, "description": "Increases Energy Regen by 22.4%. Incoming Resonator's ATK is increased by 17.55% for 14s, stackable for up to 1 times after the wielder casts Outro Skill." },
+      { "refinement": 5, "description": "Increases Energy Regen by 25.6%. Incoming Resonator's ATK is increased by 20% for 14s, stackable for up to 1 times after the wielder casts Outro Skill." }
+    ]
+  },
+  {
+    "id": "autumntrace",
+    "name": "Autumntrace",
+    "weaponType": "BROADBLADE",
+    "rarity": 4,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Edge Direction",
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 4% upon dealing Basic Attack DMG or Heavy Attack DMG, stacking up to 5 time(s). This effect lasts for 7s and can be triggered 1 time(s) every 1s." },
+      { "refinement": 2, "description": "Increases ATK by 6.2% upon dealing Basic Attack DMG or Heavy Attack DMG, stacking up to 5 time(s). This effect lasts for 7s and can be triggered 1 time(s) every 1s." },
+      { "refinement": 3, "description": "Increases ATK by 8.4% upon dealing Basic Attack DMG or Heavy Attack DMG, stacking up to 5 time(s). This effect lasts for 7s and can be triggered 1 time(s) every 1s." },
+      { "refinement": 4, "description": "Increases ATK by 10.6% upon dealing Basic Attack DMG or Heavy Attack DMG, stacking up to 5 time(s). This effect lasts for 7s and can be triggered 1 time(s) every 1s." },
+      { "refinement": 5, "description": "Increases ATK by 12.8% upon dealing Basic Attack DMG or Heavy Attack DMG, stacking up to 5 time(s). This effect lasts for 7s and can be triggered 1 time(s) every 1s." }
+    ]
+  },
+  {
+    "id": "broadblade-of-night",
+    "name": "Broadblade of Night",
+    "weaponType": "BROADBLADE",
+    "rarity": 3,
+    "secondaryStat": "ATK",
+    "effectName": "Valiance",
+    "refinements": [
+      { "refinement": 1, "description": "When Intro Skill is cast, increases ATK by 8%, lasting for 10s." },
+      { "refinement": 2, "description": "When Intro Skill is cast, increases ATK by 10%, lasting for 10s." },
+      { "refinement": 3, "description": "When Intro Skill is cast, increases ATK by 12%, lasting for 10s." },
+      { "refinement": 4, "description": "When Intro Skill is cast, increases ATK by 14%, lasting for 10s." },
+      { "refinement": 5, "description": "When Intro Skill is cast, increases ATK by 16%, lasting for 10s." }
+    ]
+  },
+  {
+    "id": "tyro-broadblade",
+    "name": "Tyro Broadblade",
+    "weaponType": "BROADBLADE",
+    "rarity": 2,
+    "secondaryStat": "ATK",
+    "effectName": "Prologue",
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 5%." },
+      { "refinement": 2, "description": "Increases ATK by 6.25%." },
+      { "refinement": 3, "description": "Increases ATK by 7.5%." },
+      { "refinement": 4, "description": "Increases ATK by 8.75%." },
+      { "refinement": 5, "description": "Increases ATK by 10%." }
+    ]
+  },
+  {
+    "id": "training-broadblade",
+    "name": "Training Broadblade",
+    "weaponType": "BROADBLADE",
+    "rarity": 1,
+    "secondaryStat": "ATK",
+    "effectName": "Persevere",
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 4%." },
+      { "refinement": 2, "description": "Increases ATK by 5%." },
+      { "refinement": 3, "description": "Increases ATK by 6%." },
+      { "refinement": 4, "description": "Increases ATK by 7%." },
+      { "refinement": 5, "description": "Increases ATK by 8%." }
+    ]
+  }
+]

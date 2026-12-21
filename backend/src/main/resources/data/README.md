@@ -17,6 +17,12 @@ Fonte principale: [Wuthering Waves Wiki](https://wutheringwaves.fandom.com) su F
 | `farming-sources.json` | Ricompense medie della Simulation Training: Resonance Potion | Simulation Training: Resonance Potion | Medie misurate dalla community su 81 run (fase 4) |
 | `farming-sources.json` | Crediti della Simulation Training: Shell Credit | Simulation Training: Shell Credit/Jinzhou | — |
 | `farming-sources.json` | Ricompense medie dei boss, boss di ogni materiale | Bosses (Boss Challenge), pagine dei materiali | Medie misurate dalla community su 40 run (fase 4) |
+| `farming-sources.json` | `sol3Phase`: la fase SOL3 delle quantità, oggi sempre 4 (D145) | Le stesse pagine delle ricompense | — |
+| `game-rules.json` | Livello massimo di ogni tipo di abilità e 4 bonus alle statistiche per personaggio (D145) | Pagine `<Personaggio>/Combat` (sezione Forte) e modulo `Skill Upgrade` | — |
+| `character-skills.json` | Abilità e catena di risonanza dei sei personaggi, letti il 21/12/2026 | Categorie `<Personaggio> Skills` e `<Personaggio> Sequence Nodes` | File identico ai testi letti dal wiki (SHA-256) |
+| `sonatas.json` | I 37 set di eco con gli effetti, letti il 21/12/2026 | Pagine dei set (Sonata Effect) | Come sopra |
+| `weapons.json` | Campione di 9 armi: tutti i tipi e le rarità da 1 a 5, con l'effetto per ogni affinamento, lette il 21/12/2026 | Pagine delle singole armi | Come sopra |
+| `echoes.json` | Campione di 12 eco: tutte le classi e i costi, con l'abilità per ogni rarità, letti il 21/12/2026 | Pagine `<Nemico>/Echo` | Come sopra |
 | `events.json` | Bountiful Crescendo | Bountiful Crescendo | — |
 | `events.json` | Lament Recon: Solaris Soldier | Lament Recon: Solaris Soldier | — |
 | `events.json` | By Moon's Grace | By Moon's Grace | — |
@@ -41,6 +47,8 @@ Fonte principale: [Wuthering Waves Wiki](https://wutheringwaves.fandom.com) su F
 
 ## Limiti noti
 
+- I testi di abilità, armi, eco e set sono copiati dal wiki come testo semplice (CC BY-SA), refusi compresi: si correggono alla fonte, non qui.
+- Armi ed eco sono un campione: l'elenco completo arriva con la fase 3 di D141.
 - Il limite di 400 uccisioni al giorno per categoria di nemici comuni e la ricomparsa delle specialità locali non sono modellati: con le quantità della demo non vengono mai raggiunti.
 - La Forgery Challenge non è modellata: nessun materiale della demo ne ha bisogno.
 - La Basic Resonance Potion non cade alla fase 4, ma resta nel catalogo perché l'utente può averla nell'inventario.

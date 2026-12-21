@@ -2,9 +2,14 @@ package com.resonanceplanner.catalog;
 
 import com.resonanceplanner.catalog.dto.CharacterDetailResponse;
 import com.resonanceplanner.catalog.dto.CharacterSummaryResponse;
+import com.resonanceplanner.catalog.dto.EchoDetailResponse;
+import com.resonanceplanner.catalog.dto.EchoSummaryResponse;
 import com.resonanceplanner.catalog.dto.FarmingSourceResponse;
 import com.resonanceplanner.catalog.dto.GameRulesResponse;
 import com.resonanceplanner.catalog.dto.MaterialResponse;
+import com.resonanceplanner.catalog.dto.SonataResponse;
+import com.resonanceplanner.catalog.dto.WeaponDetailResponse;
+import com.resonanceplanner.catalog.dto.WeaponSummaryResponse;
 import com.resonanceplanner.common.api.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -18,7 +23,7 @@ import org.springframework.web.bind.annotation.RestController;
 /** Public catalog of the game, readable without login (D49). */
 @RestController
 @RequestMapping("/api/game")
-@Tag(name = "Catalogo", description = "Personaggi, materiali, fonti di farming e regole di gioco. Non serve il login.")
+@Tag(name = "Catalogo", description = "Personaggi, armi, eco, set, materiali, fonti di farming e regole di gioco. Non serve il login.")
 public class CatalogController {
 
     private final CatalogService catalogService;
@@ -34,20 +39,52 @@ public class CatalogController {
     }
 
     @GetMapping("/characters")
-    @Operation(summary = "Elenco dei personaggi", description = "I sei personaggi della demo, in ordine di nome.")
+    @Operation(summary = "Elenco dei personaggi", description = "Tutti i personaggi del catalogo, in ordine di nome.")
     public ApiResponse<List<CharacterSummaryResponse>> listCharacters() {
         return ApiResponse.success(catalogService.listCharacters());
     }
 
     @GetMapping("/characters/{id}")
-    @Operation(summary = "Dettaglio di un personaggio", description = "Il personaggio con i materiali di ogni ascensione. 404 se l'identificativo non esiste.")
+    @Operation(summary = "Dettaglio di un personaggio", description = "Il personaggio con i materiali di ogni ascensione, le abilità e la catena di risonanza. 404 se l'identificativo non esiste.")
     public ApiResponse<CharacterDetailResponse> getCharacter(
             @Parameter(description = "Identificativo del personaggio", example = "jinhsi") @PathVariable String id) {
         return ApiResponse.success(catalogService.getCharacter(id));
     }
 
+    @GetMapping("/weapons")
+    @Operation(summary = "Elenco delle armi", description = "Dalle più rare, poi in ordine di nome.")
+    public ApiResponse<List<WeaponSummaryResponse>> listWeapons() {
+        return ApiResponse.success(catalogService.listWeapons());
+    }
+
+    @GetMapping("/weapons/{id}")
+    @Operation(summary = "Dettaglio di un'arma", description = "L'arma con il testo dell'effetto per ogni affinamento. 404 se l'identificativo non esiste.")
+    public ApiResponse<WeaponDetailResponse> getWeapon(
+            @Parameter(description = "Identificativo dell'arma", example = "ages-of-harvest") @PathVariable String id) {
+        return ApiResponse.success(catalogService.getWeapon(id));
+    }
+
+    @GetMapping("/sonatas")
+    @Operation(summary = "Elenco dei set di eco", description = "I set (Sonata Effect) con i loro effetti, in ordine di nome.")
+    public ApiResponse<List<SonataResponse>> listSonatas() {
+        return ApiResponse.success(catalogService.listSonatas());
+    }
+
+    @GetMapping("/echoes")
+    @Operation(summary = "Elenco degli eco", description = "Dal costo più alto, poi in ordine di nome, con i set a cui possono appartenere.")
+    public ApiResponse<List<EchoSummaryResponse>> listEchoes() {
+        return ApiResponse.success(catalogService.listEchoes());
+    }
+
+    @GetMapping("/echoes/{id}")
+    @Operation(summary = "Dettaglio di un eco", description = "L'eco con il testo dell'abilità per ogni rarità. 404 se l'identificativo non esiste.")
+    public ApiResponse<EchoDetailResponse> getEcho(
+            @Parameter(description = "Identificativo dell'eco", example = "hoochief") @PathVariable String id) {
+        return ApiResponse.success(catalogService.getEcho(id));
+    }
+
     @GetMapping("/materials")
-    @Operation(summary = "Elenco dei materiali", description = "Tutti i materiali usati dalla demo.")
+    @Operation(summary = "Elenco dei materiali", description = "Tutti i materiali del catalogo.")
     public ApiResponse<List<MaterialResponse>> listMaterials() {
         return ApiResponse.success(catalogService.listMaterials());
     }

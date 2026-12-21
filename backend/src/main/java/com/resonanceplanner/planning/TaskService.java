@@ -1,6 +1,7 @@
 package com.resonanceplanner.planning;
 
 import com.resonanceplanner.catalog.FarmingSource;
+import com.resonanceplanner.catalog.GameRules;
 import com.resonanceplanner.common.error.ConflictException;
 import com.resonanceplanner.common.error.FieldValidationException;
 import com.resonanceplanner.common.error.NotFoundException;
@@ -46,14 +47,16 @@ public class TaskService {
     private final InventoryItemRepository inventoryItemRepository;
     private final UserRepository userRepository;
     private final EventService eventService;
+    private final GameRules gameRules;
     private final Clock clock;
 
     public TaskService(PlannedTaskRepository taskRepository, InventoryItemRepository inventoryItemRepository,
-            UserRepository userRepository, EventService eventService, Clock clock) {
+            UserRepository userRepository, EventService eventService, GameRules gameRules, Clock clock) {
         this.taskRepository = taskRepository;
         this.inventoryItemRepository = inventoryItemRepository;
         this.userRepository = userRepository;
         this.eventService = eventService;
+        this.gameRules = gameRules;
         this.clock = clock;
     }
 
@@ -140,8 +143,9 @@ public class TaskService {
                 .toList();
     }
 
-    private static List<Drop> dropsOf(FarmingSource source) {
-        return source.getDrops().stream()
+    // The drops of the SOL3 phase of the rules, the same ones the calculation uses (D145)
+    private List<Drop> dropsOf(FarmingSource source) {
+        return source.getDropsAt(gameRules.sol3Phase()).stream()
                 .map(drop -> new Drop(drop.getMaterial().getId(), drop.getAvgQuantity(), drop.isEstimated()))
                 .toList();
     }

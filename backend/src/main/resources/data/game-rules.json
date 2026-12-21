@@ -8,5 +8,10 @@
   "demoEventsAnchorDate": "2026-10-01",
   "playTimeOptionsMinutes": [30, 60, 120],
   "maxUnionLevel": 80,
-  "minUnionLevelByRank": [1, 10, 20]
+  "minUnionLevelByRank": [1, 10, 20],
+  "skillMaxLevels": {
+    "NORMAL_ATTACK": 10, "RESONANCE_SKILL": 10, "FORTE_CIRCUIT": 10, "RESONANCE_LIBERATION": 10, "INTRO_SKILL": 10,
+    "INHERENT_SKILL": 1, "STAT_BONUS": 2
+  },
+  "statBonusesPerCharacter": 4
 }

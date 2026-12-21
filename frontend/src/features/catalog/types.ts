@@ -26,14 +26,27 @@ export interface BannerFocus {
   y: number
 }
 
-export type MaterialCategory = 'CREDIT' | 'CHARACTER_EXP' | 'ENEMY_DROP' | 'BOSS_DROP' | 'LOCAL_SPECIALTY'
+export type MaterialCategory =
+  | 'CREDIT'
+  | 'CHARACTER_EXP'
+  | 'WEAPON_EXP'
+  | 'ECHO_EXP'
+  | 'ENEMY_DROP'
+  | 'FORGERY_DROP'
+  | 'BOSS_DROP'
+  | 'WEEKLY_BOSS_DROP'
+  | 'LOCAL_SPECIALTY'
+  | 'TUNER'
 
 export interface MaterialSummary {
   id: string
   name: string
   category: MaterialCategory
-  // Only for the Resonance Potions: the EXP of one potion
+  // Only for the materials that give EXP: the points of one
   exp: number | null
+  // The family and the grade (1-4) of the materials synthesized 3 to 1; both null for the others (D145)
+  series: string | null
+  tier: number | null
   icon: string | null
 }
 
