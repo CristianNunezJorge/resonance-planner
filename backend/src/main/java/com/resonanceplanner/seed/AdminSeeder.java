@@ -20,11 +20,14 @@ public class AdminSeeder {
 
     private static final Logger log = LoggerFactory.getLogger(AdminSeeder.class);
 
+    private final SeedLock seedLock;
     private final AppProperties appProperties;
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public AdminSeeder(AppProperties appProperties, UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public AdminSeeder(SeedLock seedLock, AppProperties appProperties, UserRepository userRepository,
+            PasswordEncoder passwordEncoder) {
+        this.seedLock = seedLock;
         this.appProperties = appProperties;
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
@@ -32,6 +35,7 @@ public class AdminSeeder {
 
     @Transactional
     public void seed() {
+        seedLock.acquire();
         String email = User.normalizeEmail(appProperties.admin().email());
         Optional<User> existing = userRepository.findByEmail(email);
         if (existing.isPresent()) {

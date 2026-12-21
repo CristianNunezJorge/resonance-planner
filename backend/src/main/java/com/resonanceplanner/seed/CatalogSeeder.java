@@ -36,6 +36,7 @@ public class CatalogSeeder {
     // The JSON files of data/ are the catalog of Wuthering Waves (D145)
     private static final String GAME = Games.WUTHERING_WAVES;
 
+    private final SeedLock seedLock;
     private final MaterialRepository materialRepository;
     private final FarmingSourceRepository farmingSourceRepository;
     private final GameCharacterRepository gameCharacterRepository;
@@ -44,9 +45,11 @@ public class CatalogSeeder {
     private final EquipmentSeeder equipmentSeeder;
     private final ProgressionSeeder progressionSeeder;
 
-    public CatalogSeeder(MaterialRepository materialRepository, FarmingSourceRepository farmingSourceRepository,
-            GameCharacterRepository gameCharacterRepository, FarmingSourceSeeder farmingSourceSeeder,
-            SkillSeeder skillSeeder, EquipmentSeeder equipmentSeeder, ProgressionSeeder progressionSeeder) {
+    public CatalogSeeder(SeedLock seedLock, MaterialRepository materialRepository,
+            FarmingSourceRepository farmingSourceRepository, GameCharacterRepository gameCharacterRepository,
+            FarmingSourceSeeder farmingSourceSeeder, SkillSeeder skillSeeder, EquipmentSeeder equipmentSeeder,
+            ProgressionSeeder progressionSeeder) {
+        this.seedLock = seedLock;
         this.materialRepository = materialRepository;
         this.farmingSourceRepository = farmingSourceRepository;
         this.gameCharacterRepository = gameCharacterRepository;
@@ -59,6 +62,7 @@ public class CatalogSeeder {
     /** All or nothing: if a file is wrong, the catalog stays as it was and the application stops. */
     @Transactional
     public void seed(SeedData data) {
+        seedLock.acquire();
         MaterialIndex materials = seedMaterials(data.materials());
         farmingSourceSeeder.seed(data.farmingSources(), data.farmingRewards(), materials);
         Map<String, GameCharacter> characters = seedCharacters(data.characters());
