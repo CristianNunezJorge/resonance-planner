@@ -41,16 +41,7 @@ public class FarmingDrop {
     private Integer sol3Phase;
 
     protected FarmingDrop() {
-        // for JPA
-    }
-
-    public FarmingDrop(FarmingSource farmingSource, Material material, BigDecimal avgQuantity, boolean estimated,
-            int sol3Phase) {
-        this.farmingSource = farmingSource;
-        this.material = material;
-        this.avgQuantity = avgQuantity;
-        this.estimated = estimated;
-        this.sol3Phase = sol3Phase;
+        // for JPA: the loader writes the rows directly (CatalogRows)
     }
 
     public Long getId() {

@@ -1,7 +1,5 @@
 package com.resonanceplanner.seed;
 
-import com.resonanceplanner.catalog.FarmingDrop;
-import com.resonanceplanner.catalog.FarmingDropRepository;
 import com.resonanceplanner.catalog.FarmingSource;
 import com.resonanceplanner.catalog.FarmingSourceRepository;
 import com.resonanceplanner.catalog.Games;
@@ -24,20 +22,20 @@ import org.springframework.transaction.annotation.Transactional;
 public class FarmingSourceSeeder {
 
     private final FarmingSourceRepository farmingSourceRepository;
-    private final FarmingDropRepository farmingDropRepository;
+    private final CatalogRows catalogRows;
 
-    public FarmingSourceSeeder(FarmingSourceRepository farmingSourceRepository,
-            FarmingDropRepository farmingDropRepository) {
+    public FarmingSourceSeeder(FarmingSourceRepository farmingSourceRepository, CatalogRows catalogRows) {
         this.farmingSourceRepository = farmingSourceRepository;
-        this.farmingDropRepository = farmingDropRepository;
+        this.catalogRows = catalogRows;
     }
 
     @Transactional(propagation = Propagation.MANDATORY)
     public void seed(List<FarmingSourceData> sources, List<FarmingRewardData> rewards, MaterialIndex materials) {
         Map<String, FarmingRewardData> rewardsById = new HashMap<>();
         rewards.forEach(reward -> rewardsById.put(reward.id(), reward));
-        farmingDropRepository.deleteAllInBatch();
-        List<FarmingDrop> drops = new ArrayList<>();
+        // One query for all of them: findById below finds them already in memory
+        farmingSourceRepository.findAll();
+        List<Object[]> drops = new ArrayList<>();
         for (FarmingSourceData item : sources) {
             FarmingRewardData reward = rewardsById.get(item.rewards());
             if (reward == null) {
@@ -47,11 +45,13 @@ public class FarmingSourceSeeder {
             FarmingSource source = farmingSourceRepository.findById(item.id())
                     .orElseGet(() -> new FarmingSource(item.id(), Games.WUTHERING_WAVES));
             source.update(item.name(), item.type(), item.waveplateCost(), item.minutesPerRun());
-            FarmingSource saved = farmingSourceRepository.save(source);
-            reward.phases().forEach(phase -> phase.drops().forEach(drop -> drops.add(new FarmingDrop(saved,
-                    materialOf(drop, item, materials), drop.avgQuantity(), drop.estimated(), phase.sol3Phase()))));
+            farmingSourceRepository.save(source);
+            reward.phases().forEach(phase -> phase.drops().forEach(drop -> drops.add(new Object[] {
+                    item.id(), materialOf(drop, item, materials).getId(), drop.avgQuantity(), drop.estimated(),
+                    phase.sol3Phase()})));
         }
-        farmingDropRepository.saveAll(drops);
+        catalogRows.replace("farming_drop",
+                List.of("farming_source_id", "material_id", "avg_quantity", "estimated", "sol3_phase"), drops);
     }
 
     private static Material materialOf(DropData drop, FarmingSourceData source, MaterialIndex materials) {

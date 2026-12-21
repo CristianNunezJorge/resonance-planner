@@ -22,7 +22,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Brings the catalog in line with the JSON files at every startup (D39).
+ * Brings the catalog in line with the JSON files at the startup (D39), only when something changed (D147).
  * Materials, sources and characters are updated by id, so the rows that user data points to never change identity.
  * Drops, EXP tables and upgrade costs are deleted and inserted again: no other table uses them.
  * Entries removed from the JSON files stay in the database, because user data may still refer to them:
@@ -37,6 +37,7 @@ public class CatalogSeeder {
     private static final String GAME = Games.WUTHERING_WAVES;
 
     private final SeedLock seedLock;
+    private final CatalogFingerprint fingerprint;
     private final MaterialRepository materialRepository;
     private final FarmingSourceRepository farmingSourceRepository;
     private final GameCharacterRepository gameCharacterRepository;
@@ -45,11 +46,12 @@ public class CatalogSeeder {
     private final EquipmentSeeder equipmentSeeder;
     private final ProgressionSeeder progressionSeeder;
 
-    public CatalogSeeder(SeedLock seedLock, MaterialRepository materialRepository,
+    public CatalogSeeder(SeedLock seedLock, CatalogFingerprint fingerprint, MaterialRepository materialRepository,
             FarmingSourceRepository farmingSourceRepository, GameCharacterRepository gameCharacterRepository,
             FarmingSourceSeeder farmingSourceSeeder, SkillSeeder skillSeeder, EquipmentSeeder equipmentSeeder,
             ProgressionSeeder progressionSeeder) {
         this.seedLock = seedLock;
+        this.fingerprint = fingerprint;
         this.materialRepository = materialRepository;
         this.farmingSourceRepository = farmingSourceRepository;
         this.gameCharacterRepository = gameCharacterRepository;
@@ -63,6 +65,10 @@ public class CatalogSeeder {
     @Transactional
     public void seed(SeedData data) {
         seedLock.acquire();
+        if (fingerprint.isAlreadyLoaded()) {
+            log.info("Catalog already loaded: nothing changed since the last time");
+            return;
+        }
         MaterialIndex materials = seedMaterials(data.materials());
         farmingSourceSeeder.seed(data.farmingSources(), data.farmingRewards(), materials);
         Map<String, GameCharacter> characters = seedCharacters(data.characters());
@@ -71,6 +77,7 @@ public class CatalogSeeder {
         int levels = progressionSeeder.seedLevels(data.levels());
         progressionSeeder.seedCosts(data.upgradeCosts(), data.characters(), data.weapons(), materials);
         warnAboutEntriesNoLongerInTheFiles(data);
+        fingerprint.save();
         log.info("Catalog loaded: {} materials, {} farming sources, {} levels, {} characters, {} skills, {} weapons,"
                 + " {} sonatas, {} echoes", materials.size(), data.farmingSources().size(), levels,
                 characters.size(), skills, data.weapons().size(), data.sonatas().size(), data.echoes().size());
@@ -95,6 +102,8 @@ public class CatalogSeeder {
     }
 
     private MaterialIndex seedMaterials(List<MaterialData> items) {
+        // One query for all of them: findById below finds them already in memory
+        materialRepository.findAll();
         List<Material> materials = new ArrayList<>();
         for (MaterialData item : items) {
             Material material = materialRepository.findById(item.id()).orElseGet(() -> new Material(item.id(), GAME));

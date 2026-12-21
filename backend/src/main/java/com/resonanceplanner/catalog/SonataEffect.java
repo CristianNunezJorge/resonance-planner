@@ -30,13 +30,7 @@ public class SonataEffect {
     private String description;
 
     protected SonataEffect() {
-        // for JPA
-    }
-
-    public SonataEffect(Sonata sonata, int pieces, String description) {
-        this.sonata = sonata;
-        this.pieces = pieces;
-        this.description = description;
+        // for JPA: the loader writes the rows directly (CatalogRows)
     }
 
     public Long getId() {

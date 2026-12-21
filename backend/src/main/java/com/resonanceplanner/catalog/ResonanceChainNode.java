@@ -34,14 +34,7 @@ public class ResonanceChainNode {
     private String description;
 
     protected ResonanceChainNode() {
-        // for JPA
-    }
-
-    public ResonanceChainNode(GameCharacter character, int position, String name, String description) {
-        this.character = character;
-        this.position = position;
-        this.name = name;
-        this.description = description;
+        // for JPA: the loader writes the rows directly (CatalogRows)
     }
 
     public Long getId() {

@@ -36,15 +36,7 @@ public class LevelExp {
     private Integer expToNext;
 
     protected LevelExp() {
-        // for JPA
-    }
-
-    public LevelExp(String gameId, ExpTrack track, Integer rarity, int level, int expToNext) {
-        this.gameId = gameId;
-        this.track = track;
-        this.rarity = rarity;
-        this.level = level;
-        this.expToNext = expToNext;
+        // for JPA: the loader writes the rows directly (CatalogRows)
     }
 
     public ExpTrack getTrack() {

@@ -1,17 +1,11 @@
 package com.resonanceplanner.seed;
 
 import com.resonanceplanner.catalog.ExpTrack;
-import com.resonanceplanner.catalog.GameCharacterRepository;
 import com.resonanceplanner.catalog.GameRules;
 import com.resonanceplanner.catalog.Games;
-import com.resonanceplanner.catalog.LevelExp;
-import com.resonanceplanner.catalog.LevelExpRepository;
 import com.resonanceplanner.catalog.Material;
 import com.resonanceplanner.catalog.MaterialCategory;
-import com.resonanceplanner.catalog.UpgradeCost;
-import com.resonanceplanner.catalog.UpgradeCostRepository;
 import com.resonanceplanner.catalog.UpgradeTrack;
-import com.resonanceplanner.catalog.WeaponRepository;
 import com.resonanceplanner.seed.SeedData.CharacterData;
 import com.resonanceplanner.seed.UpgradeCostData.LineData;
 import com.resonanceplanner.seed.UpgradeCostData.UpgradeMaterialsData;
@@ -34,26 +28,18 @@ import org.springframework.transaction.annotation.Transactional;
 @Component
 public class ProgressionSeeder {
 
-    private final LevelExpRepository levelExpRepository;
-    private final UpgradeCostRepository upgradeCostRepository;
-    private final GameCharacterRepository gameCharacterRepository;
-    private final WeaponRepository weaponRepository;
+    private final CatalogRows catalogRows;
     private final GameRules gameRules;
 
-    public ProgressionSeeder(LevelExpRepository levelExpRepository, UpgradeCostRepository upgradeCostRepository,
-            GameCharacterRepository gameCharacterRepository, WeaponRepository weaponRepository, GameRules gameRules) {
-        this.levelExpRepository = levelExpRepository;
-        this.upgradeCostRepository = upgradeCostRepository;
-        this.gameCharacterRepository = gameCharacterRepository;
-        this.weaponRepository = weaponRepository;
+    public ProgressionSeeder(CatalogRows catalogRows, GameRules gameRules) {
+        this.catalogRows = catalogRows;
         this.gameRules = gameRules;
     }
 
     /** Returns how many levels were written. */
     @Transactional(propagation = Propagation.MANDATORY)
     public int seedLevels(List<LevelExpData> tables) {
-        levelExpRepository.deleteAllInBatch();
-        List<LevelExp> levels = new ArrayList<>();
+        List<Object[]> levels = new ArrayList<>();
         Set<String> found = new HashSet<>();
         for (LevelExpData table : tables) {
             int expected = gameRules.maxLevel(table.track(), table.rarity()) - table.firstLevel();
@@ -62,12 +48,12 @@ public class ProgressionSeeder {
                         + expected + " levels: found " + table.expToNext().size());
             }
             for (int index = 0; index < table.expToNext().size(); index++) {
-                levels.add(new LevelExp(Games.WUTHERING_WAVES, table.track(), table.rarity(),
-                        table.firstLevel() + index, table.expToNext().get(index)));
+                levels.add(new Object[] {Games.WUTHERING_WAVES, table.track().name(), table.rarity(),
+                        table.firstLevel() + index, table.expToNext().get(index)});
             }
         }
         requireEveryTable(found);
-        levelExpRepository.saveAll(levels);
+        catalogRows.replace("level_exp", List.of("game_id", "track", "rarity", "level", "exp_to_next"), levels);
         return levels.size();
     }
 
@@ -93,8 +79,7 @@ public class ProgressionSeeder {
                         + template.rarity() + ") once, with " + expected + " steps");
             }
         }
-        upgradeCostRepository.deleteAllInBatch();
-        List<UpgradeCost> costs = new ArrayList<>();
+        List<Object[]> costs = new ArrayList<>();
         for (CharacterData item : characters) {
             for (UpgradeTrack track : UpgradeTrack.values()) {
                 if (track != UpgradeTrack.WEAPON_ASCENSION) {
@@ -105,22 +90,22 @@ public class ProgressionSeeder {
         for (WeaponData item : weapons) {
             addWeaponCosts(costs, item, template(byKey, UpgradeTrack.WEAPON_ASCENSION, item.rarity()), materials);
         }
-        upgradeCostRepository.saveAll(costs);
+        catalogRows.replace("upgrade_cost",
+                List.of("character_id", "weapon_id", "track", "step", "material_id", "quantity"), costs);
     }
 
-    private void addCharacterCosts(List<UpgradeCost> costs, CharacterData item, UpgradeCostData template,
+    private static void addCharacterCosts(List<Object[]> costs, CharacterData item, UpgradeCostData template,
             MaterialIndex materials) {
-        var character = gameCharacterRepository.getReferenceById(item.id());
-        template.steps().forEach(step -> step.cost().forEach(line -> costs.add(UpgradeCost.ofCharacter(character,
-                template.track(), step.step(), materialOf(line, item.materials(), materials, "character " + item.id()),
-                line.quantity()))));
+        template.steps().forEach(step -> step.cost().forEach(line -> costs.add(new Object[] {
+                item.id(), null, template.track().name(), step.step(),
+                materialOf(line, item.materials(), materials, "character " + item.id()).getId(), line.quantity()})));
     }
 
-    private void addWeaponCosts(List<UpgradeCost> costs, WeaponData item, UpgradeCostData template,
+    private static void addWeaponCosts(List<Object[]> costs, WeaponData item, UpgradeCostData template,
             MaterialIndex materials) {
-        var weapon = weaponRepository.getReferenceById(item.id());
-        template.steps().forEach(step -> step.cost().forEach(line -> costs.add(UpgradeCost.ofWeapon(weapon,
-                step.step(), materialOf(line, item.materials(), materials, "weapon " + item.id()), line.quantity()))));
+        template.steps().forEach(step -> step.cost().forEach(line -> costs.add(new Object[] {
+                null, item.id(), template.track().name(), step.step(),
+                materialOf(line, item.materials(), materials, "weapon " + item.id()).getId(), line.quantity()})));
     }
 
     private static UpgradeCostData template(Map<TemplateKey, UpgradeCostData> templates, UpgradeTrack track,

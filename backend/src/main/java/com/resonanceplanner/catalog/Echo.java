@@ -57,7 +57,7 @@ public class Echo {
     @OrderBy("name")
     private Set<Sonata> sonatas = new LinkedHashSet<>();
 
-    // Read-only side: the skills are written through EchoSkillRepository
+    // Read-only side: the skills are written by the startup loader
     @OneToMany(mappedBy = "echo")
     @OrderBy("rarity")
     private List<EchoSkill> skills = new ArrayList<>();

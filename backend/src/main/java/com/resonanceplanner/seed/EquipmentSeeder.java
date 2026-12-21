@@ -2,16 +2,10 @@ package com.resonanceplanner.seed;
 
 import com.resonanceplanner.catalog.Echo;
 import com.resonanceplanner.catalog.EchoRepository;
-import com.resonanceplanner.catalog.EchoSkill;
-import com.resonanceplanner.catalog.EchoSkillRepository;
 import com.resonanceplanner.catalog.Games;
 import com.resonanceplanner.catalog.Sonata;
-import com.resonanceplanner.catalog.SonataEffect;
-import com.resonanceplanner.catalog.SonataEffectRepository;
 import com.resonanceplanner.catalog.SonataRepository;
 import com.resonanceplanner.catalog.Weapon;
-import com.resonanceplanner.catalog.WeaponRefinement;
-import com.resonanceplanner.catalog.WeaponRefinementRepository;
 import com.resonanceplanner.catalog.WeaponRepository;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -40,21 +34,16 @@ public class EquipmentSeeder {
     private static final String GAME = Games.WUTHERING_WAVES;
 
     private final WeaponRepository weaponRepository;
-    private final WeaponRefinementRepository weaponRefinementRepository;
     private final SonataRepository sonataRepository;
-    private final SonataEffectRepository sonataEffectRepository;
     private final EchoRepository echoRepository;
-    private final EchoSkillRepository echoSkillRepository;
+    private final CatalogRows catalogRows;
 
-    public EquipmentSeeder(WeaponRepository weaponRepository, WeaponRefinementRepository weaponRefinementRepository,
-            SonataRepository sonataRepository, SonataEffectRepository sonataEffectRepository,
-            EchoRepository echoRepository, EchoSkillRepository echoSkillRepository) {
+    public EquipmentSeeder(WeaponRepository weaponRepository, SonataRepository sonataRepository,
+            EchoRepository echoRepository, CatalogRows catalogRows) {
         this.weaponRepository = weaponRepository;
-        this.weaponRefinementRepository = weaponRefinementRepository;
         this.sonataRepository = sonataRepository;
-        this.sonataEffectRepository = sonataEffectRepository;
         this.echoRepository = echoRepository;
-        this.echoSkillRepository = echoSkillRepository;
+        this.catalogRows = catalogRows;
     }
 
     @Transactional(propagation = Propagation.MANDATORY)
@@ -72,37 +61,38 @@ public class EquipmentSeeder {
     }
 
     private void seedWeapons(List<WeaponData> items) {
-        weaponRefinementRepository.deleteAllInBatch();
-        List<WeaponRefinement> refinements = new ArrayList<>();
+        // One query for all of them: findById below finds them already in memory
+        weaponRepository.findAll();
+        List<Object[]> refinements = new ArrayList<>();
         for (WeaponData item : items) {
             Weapon weapon = weaponRepository.findById(item.id()).orElseGet(() -> new Weapon(item.id(), GAME));
             weapon.update(item.name(), item.weaponType(), item.rarity(), item.secondaryStat(), item.effectName(),
                     item.icon());
-            Weapon saved = weaponRepository.save(weapon);
+            weaponRepository.save(weapon);
             item.refinements().forEach(refinement -> refinements.add(
-                    new WeaponRefinement(saved, refinement.refinement(), refinement.description())));
+                    new Object[] {item.id(), refinement.refinement(), refinement.description()}));
         }
-        weaponRefinementRepository.saveAll(refinements);
+        catalogRows.replace("weapon_refinement", List.of("weapon_id", "refinement", "description"), refinements);
     }
 
     private Map<String, Sonata> seedSonatas(List<SonataData> items) {
-        sonataEffectRepository.deleteAllInBatch();
+        sonataRepository.findAll();
         Map<String, Sonata> sonatasById = new HashMap<>();
-        List<SonataEffect> effects = new ArrayList<>();
+        List<Object[]> effects = new ArrayList<>();
         for (SonataData item : items) {
             Sonata sonata = sonataRepository.findById(item.id()).orElseGet(() -> new Sonata(item.id(), GAME));
             sonata.update(item.name(), item.icon());
-            Sonata saved = sonataRepository.save(sonata);
-            sonatasById.put(item.id(), saved);
-            item.effects().forEach(effect -> effects.add(new SonataEffect(saved, effect.pieces(), effect.description())));
+            sonatasById.put(item.id(), sonataRepository.save(sonata));
+            item.effects().forEach(effect -> effects.add(
+                    new Object[] {item.id(), effect.pieces(), effect.description()}));
         }
-        sonataEffectRepository.saveAll(effects);
+        catalogRows.replace("sonata_effect", List.of("sonata_id", "pieces", "description"), effects);
         return sonatasById;
     }
 
     private void seedEchoes(List<EchoData> items, Map<String, Sonata> sonatas) {
-        echoSkillRepository.deleteAllInBatch();
-        List<EchoSkill> skills = new ArrayList<>();
+        echoRepository.findAll();
+        List<Object[]> skills = new ArrayList<>();
         for (EchoData item : items) {
             List<Sonata> echoSonatas = item.sonatas().stream()
                     .map(sonataId -> requireSonata(sonatas, sonataId, item.id()))
@@ -110,10 +100,11 @@ public class EquipmentSeeder {
             Echo echo = echoRepository.findById(item.id()).orElseGet(() -> new Echo(item.id(), GAME));
             echo.update(item.name(), item.cost(), item.echoClass(), item.minRarity(), item.maxRarity(), item.icon(),
                     echoSonatas);
-            Echo saved = echoRepository.save(echo);
-            item.skills().forEach(skill -> skills.add(new EchoSkill(saved, skill.rarity(), skill.description())));
+            echoRepository.save(echo);
+            item.skills().forEach(skill -> skills.add(
+                    new Object[] {item.id(), skill.rarity(), skill.description()}));
         }
-        echoSkillRepository.saveAll(skills);
+        catalogRows.replace("echo_skill", List.of("echo_id", "rarity", "description"), skills);
     }
 
     private static Sonata requireSonata(Map<String, Sonata> sonatas, String sonataId, String echoId) {
