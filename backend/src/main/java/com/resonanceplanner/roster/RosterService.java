@@ -51,12 +51,12 @@ public class RosterService {
     /** Adds a character; if anything is wrong nothing is saved and every wrong field is named in the answer. */
     @Transactional
     public RosterEntryResponse add(Long userId, AddCharacterRequest request) {
-        requireUser(userId);
+        Integer unionLevel = requireUnionLevel(userId);
         Map<String, String> problems = new LinkedHashMap<>();
         if (!gameCharacterRepository.existsById(request.characterId())) {
             problems.put("characterId", "Questo personaggio non esiste.");
         }
-        problems.putAll(rules.problems(request.progress()));
+        problems.putAll(rules.problems(request.progress(), unionLevel));
         if (!problems.isEmpty()) {
             throw new FieldValidationException(problems);
         }
@@ -79,9 +79,9 @@ public class RosterService {
 
     @Transactional
     public RosterEntryResponse update(Long userId, String characterId, UpdateCharacterRequest request) {
-        requireUser(userId);
+        Integer unionLevel = requireUnionLevel(userId);
         OwnedCharacter owned = requireOwned(userId, characterId);
-        rules.requireValid(request.progress());
+        rules.requireValid(request.progress(), unionLevel);
         owned.changeProgress(request.progress());
         return RosterEntryResponse.from(owned);
     }
@@ -98,6 +98,16 @@ public class RosterService {
     private OwnedCharacter requireOwned(Long userId, String characterId) {
         return ownedCharacterRepository.findByUserIdAndCharacterId(userId, characterId)
                 .orElseThrow(() -> new NotFoundException(NOT_IN_ROSTER));
+    }
+
+    /**
+     * The Union Level of the user, null if never written (D145); 401 if the user does not exist anymore (D102). The row
+     * of the user stays locked until the end of the transaction (D118): a change of the Union Level in the profile
+     * waits for this write, and the other way round, so neither checks values the other is changing.
+     */
+    private Integer requireUnionLevel(Long userId) {
+        userRepository.lockById(userId).orElseThrow(UnauthorizedException::new);
+        return userRepository.findById(userId).orElseThrow(UnauthorizedException::new).getUnionLevel();
     }
 
     private void requireUser(Long userId) {

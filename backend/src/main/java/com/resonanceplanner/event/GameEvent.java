@@ -37,6 +37,10 @@ public class GameEvent {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // The game of the row (D145): written when the row is created, it never changes
+    @Column(name = "game_id", nullable = false, updatable = false)
+    private String gameId;
+
     // Identifier of the JSON file for demo events; empty for events created by the admin
     @Column(unique = true)
     private String code;
@@ -85,7 +89,9 @@ public class GameEvent {
         // for JPA
     }
 
-    private GameEvent(String code, String name, EventType type, String description, ScheduleType scheduleType) {
+    private GameEvent(String gameId, String code, String name, EventType type, String description,
+            ScheduleType scheduleType) {
+        this.gameId = gameId;
         this.code = code;
         this.name = name;
         this.type = type;
@@ -94,9 +100,9 @@ public class GameEvent {
     }
 
     /** A demo event that repeats every repeatEveryDays, starting startOffsetDays after the anchor date (D29). */
-    public static GameEvent recurring(String code, String name, EventType type, String description,
+    public static GameEvent recurring(String gameId, String code, String name, EventType type, String description,
             int startOffsetDays, int durationDays, int repeatEveryDays) {
-        GameEvent event = new GameEvent(code, name, type, description, ScheduleType.RECURRING);
+        GameEvent event = new GameEvent(gameId, code, name, type, description, ScheduleType.RECURRING);
         event.startOffsetDays = startOffsetDays;
         event.durationDays = durationDays;
         event.repeatEveryDays = repeatEveryDays;
@@ -107,8 +113,8 @@ public class GameEvent {
      * An event created by the admin (D14): no code, because it is not in events.json. The schedule must be set with
      * {@link #scheduleFixed} or {@link #scheduleRecurring} before it is saved.
      */
-    public static GameEvent custom(String name, EventType type, String description) {
-        return new GameEvent(null, name, type, description, ScheduleType.FIXED);
+    public static GameEvent custom(String gameId, String name, EventType type, String description) {
+        return new GameEvent(gameId, null, name, type, description, ScheduleType.FIXED);
     }
 
     public void changeDetails(String name, EventType type, String description) {

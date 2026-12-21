@@ -52,4 +52,7 @@ export interface GameRules {
   playTimeOptionsMinutes: number[]
   // The day from which the offset of a recurring event is counted (D29), as "2026-10-01"
   demoEventsAnchorDate: string
+  maxUnionLevel: number
+  // The lowest Union Level of each ascension rank, from rank 0, for example [1, 10, 20] (D145)
+  minUnionLevelByRank: number[]
 }

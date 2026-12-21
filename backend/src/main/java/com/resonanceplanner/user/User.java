@@ -50,6 +50,9 @@ public class User {
     // Empty until the guided setup is complete (D16)
     private Integer playTimeMinutes;
 
+    // Optional, written in the profile: it limits the ascension ranks of the roster (D145)
+    private Integer unionLevel;
+
     @Column(nullable = false)
     private boolean onboardingCompleted;
 
@@ -94,6 +97,10 @@ public class User {
         this.playTimeMinutes = playTimeMinutes;
     }
 
+    public void changeUnionLevel(int unionLevel) {
+        this.unionLevel = unionLevel;
+    }
+
     public void recordWaveplate(WaveplateSnapshot waveplate) {
         this.waveplate = waveplate;
     }
@@ -120,6 +127,10 @@ public class User {
 
     public Integer getPlayTimeMinutes() {
         return playTimeMinutes;
+    }
+
+    public Integer getUnionLevel() {
+        return unionLevel;
     }
 
     public WaveplateSnapshot getWaveplate() {

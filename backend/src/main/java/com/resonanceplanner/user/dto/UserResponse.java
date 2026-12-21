@@ -13,10 +13,13 @@ public record UserResponse(
         @Schema(description = "Minuti di gioco al giorno; null prima della configurazione guidata", nullable = true,
                 example = "60")
         Integer playTimeMinutes,
-        @Schema(example = "true") boolean onboardingCompleted) {
+        @Schema(example = "true") boolean onboardingCompleted,
+        @Schema(description = "Livello Union del gioco; null finché l'utente non lo scrive nel profilo", nullable = true,
+                example = "45")
+        Integer unionLevel) {
 
     public static UserResponse from(User user) {
         return new UserResponse(user.getId(), user.getUsername(), user.getEmail(), user.getRole(),
-                user.getPlayTimeMinutes(), user.isOnboardingCompleted());
+                user.getPlayTimeMinutes(), user.isOnboardingCompleted(), user.getUnionLevel());
     }
 }

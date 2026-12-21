@@ -6,8 +6,8 @@ import java.time.LocalDate;
 import java.util.List;
 
 /**
- * The game rules the frontend needs: Waveplate limits, ascension levels, play time options and the day from which
- * the offset of a recurring event is counted (D29, D122).
+ * The game rules the frontend needs: Waveplate limits, ascension levels, play time options, the day from which the
+ * offset of a recurring event is counted (D29, D122) and the Union Levels of the ranks (D145).
  */
 public record GameRulesResponse(
         Regeneration waveplate,
@@ -17,7 +17,10 @@ public record GameRulesResponse(
         @Schema(description = "Minuti di gioco al giorno che si possono scegliere", example = "[30, 60, 120]")
         List<Integer> playTimeOptionsMinutes,
         @Schema(description = "Il giorno da cui si contano le partenze degli eventi ricorrenti", example = "2026-10-01")
-        LocalDate demoEventsAnchorDate) {
+        LocalDate demoEventsAnchorDate,
+        @Schema(description = "Il livello Union più alto del gioco", example = "80") int maxUnionLevel,
+        @Schema(description = "Il livello Union minimo di ogni grado di ascensione, dal grado 0", example = "[1, 10, 20]")
+        List<Integer> minUnionLevelByRank) {
 
     public record Regeneration(
             @Schema(example = "240") int max,
@@ -30,6 +33,8 @@ public record GameRulesResponse(
                 rules.ascensionLevels(),
                 rules.maxLevel(),
                 rules.playTimeOptionsMinutes(),
-                rules.demoEventsAnchorDate());
+                rules.demoEventsAnchorDate(),
+                rules.maxUnionLevel(),
+                rules.minUnionLevelByRank());
     }
 }

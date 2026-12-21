@@ -6,5 +6,7 @@
   "shellCreditPerExp": 0.35,
   "sol3Phase": 4,
   "demoEventsAnchorDate": "2026-10-01",
-  "playTimeOptionsMinutes": [30, 60, 120]
+  "playTimeOptionsMinutes": [30, 60, 120],
+  "maxUnionLevel": 80,
+  "minUnionLevelByRank": [1, 10, 20]
 }

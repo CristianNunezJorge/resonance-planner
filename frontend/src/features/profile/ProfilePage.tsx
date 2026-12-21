@@ -14,12 +14,19 @@ import { formatPlayTime } from '../progress/levels'
 import DeleteAccountModal from './DeleteAccountModal'
 import { deleteAccount, updateProfile, type ProfileChanges } from './profileApi'
 
-type FieldName = 'username' | 'playTimeMinutes'
+type FieldName = 'username' | 'playTimeMinutes' | 'unionLevel'
 
 const PLAY_TIME_ERROR_ID = 'profile-play-time-error'
 
+const WHOLE_NUMBER = /^\d{1,3}$/
+
 // The changes to send (D121): only what is different from the account, so an unchanged username is never checked
-function changesOf(user: User, username: string, playTimeMinutes: number | null): ProfileChanges {
+function changesOf(
+  user: User,
+  username: string,
+  playTimeMinutes: number | null,
+  unionLevel: number | null,
+): ProfileChanges {
   const changes: ProfileChanges = {}
   if (username.trim() !== user.username) {
     changes.username = username.trim()
@@ -27,10 +34,33 @@ function changesOf(user: User, username: string, playTimeMinutes: number | null)
   if (playTimeMinutes !== null && playTimeMinutes !== user.playTimeMinutes) {
     changes.playTimeMinutes = playTimeMinutes
   }
+  if (unionLevel !== null && unionLevel !== user.unionLevel) {
+    changes.unionLevel = unionLevel
+  }
   return changes
 }
 
-// Page P6, the profile (D102, D121): username and play time, the logout, and the deletion of the account (F12).
+// The Union Level typed in the form (D145): a number, or null if the field is empty. The range and the ranks of the
+// roster are checked by the server. Once saved it can change but not go away, because the API has no "remove".
+function readUnionLevel(user: User, text: string): { value: number | null } | { error: string } {
+  const typed = text.trim()
+  if (typed === '') {
+    return user.unionLevel === null
+      ? { value: null }
+      : { error: 'Il livello Union, una volta salvato, si può cambiare ma non togliere.' }
+  }
+  if (!WHOLE_NUMBER.test(typed)) {
+    return { error: 'Scrivi un numero intero, per esempio 45.' }
+  }
+  return { value: Number(typed) }
+}
+
+function unionLevelText(user: User): string {
+  return user.unionLevel === null ? '' : String(user.unionLevel)
+}
+
+// Page P6, the profile (D102, D121): username, play time and Union Level (D145), the logout, and the deletion of the
+// account (F12).
 // The route is protected, but the session can end in another tab while the page is open: then nothing is drawn
 // until the route sends the visitor away.
 function ProfilePage() {
@@ -49,12 +79,14 @@ function ProfileContent({ user }: { user: User }) {
   const rulesError = useAppSelector((state) => state.catalog.rulesError)
   const [username, setUsername] = useState(user.username)
   const [playTimeMinutes, setPlayTimeMinutes] = useState(user.playTimeMinutes)
+  const [unionLevel, setUnionLevel] = useState(() => unionLevelText(user))
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({})
   const [generalError, setGeneralError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const usernameRef = useRef<HTMLInputElement>(null)
   const playTimeRef = useRef<HTMLFieldSetElement>(null)
+  const unionLevelRef = useRef<HTMLInputElement>(null)
   const accountTitleId = useId()
   const dangerTitleId = useId()
   const isGuest = user.role === 'GUEST'
@@ -70,7 +102,13 @@ function ProfileContent({ user }: { user: User }) {
     }
     setErrors({})
     setGeneralError(null)
-    const changes = changesOf(user, username, playTimeMinutes)
+    const typedUnionLevel = readUnionLevel(user, unionLevel)
+    if ('error' in typedUnionLevel) {
+      setErrors({ unionLevel: typedUnionLevel.error })
+      unionLevelRef.current?.focus()
+      return
+    }
+    const changes = changesOf(user, username, playTimeMinutes, typedUnionLevel.value)
     if (Object.keys(changes).length === 0) {
       dispatch(toastShown('Non ci sono modifiche da salvare.', 'info'))
       return
@@ -81,6 +119,7 @@ function ProfileContent({ user }: { user: User }) {
       dispatch(userUpdated(updated))
       // The form shows what was saved: the server took away the spaces around the username
       setUsername(updated.username)
+      setUnionLevel(unionLevelText(updated))
       dispatch(toastShown('Profilo aggiornato.'))
     } catch (error) {
       const failure = describeError(error)
@@ -91,11 +130,16 @@ function ProfileContent({ user }: { user: User }) {
       if (failure.fields?.playTimeMinutes) {
         found.playTimeMinutes = failure.fields.playTimeMinutes
       }
+      if (failure.fields?.unionLevel) {
+        found.unionLevel = failure.fields.unionLevel
+      }
       setErrors(found)
       if (found.username) {
         usernameRef.current?.focus()
       } else if (found.playTimeMinutes) {
         playTimeRef.current?.querySelector('input')?.focus()
+      } else if (found.unionLevel) {
+        unionLevelRef.current?.focus()
       } else {
         setGeneralError(failure.message)
       }
@@ -207,6 +251,17 @@ function ProfileContent({ user }: { user: User }) {
                 )}
               </fieldset>
             )}
+            <FormField
+              id="profile-union-level"
+              label="Livello Union"
+              value={unionLevel}
+              onChange={setUnionLevel}
+              inputMode="numeric"
+              autoComplete="off"
+              hint="Facoltativo: è il livello del tuo account nel gioco. Decide i gradi di ascensione che i personaggi possono raggiungere."
+              error={errors.unionLevel}
+              inputRef={unionLevelRef}
+            />
             <div className="d-flex flex-wrap gap-2">
               <button type="submit" className="btn btn-primary" aria-disabled={saving || undefined}>
                 {saving ? 'Salvataggio…' : 'Salva'}

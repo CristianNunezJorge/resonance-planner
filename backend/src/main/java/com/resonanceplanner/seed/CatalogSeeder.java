@@ -8,6 +8,7 @@ import com.resonanceplanner.catalog.FarmingSource;
 import com.resonanceplanner.catalog.FarmingSourceRepository;
 import com.resonanceplanner.catalog.GameCharacter;
 import com.resonanceplanner.catalog.GameCharacterRepository;
+import com.resonanceplanner.catalog.Games;
 import com.resonanceplanner.catalog.LevelExp;
 import com.resonanceplanner.catalog.LevelExpRepository;
 import com.resonanceplanner.catalog.Material;
@@ -39,6 +40,9 @@ import org.springframework.transaction.annotation.Transactional;
 public class CatalogSeeder {
 
     private static final Logger log = LoggerFactory.getLogger(CatalogSeeder.class);
+
+    // The JSON files of data/ are the catalog of Wuthering Waves (D145)
+    private static final String GAME = Games.WUTHERING_WAVES;
 
     private final MaterialRepository materialRepository;
     private final FarmingSourceRepository farmingSourceRepository;
@@ -91,7 +95,7 @@ public class CatalogSeeder {
     private Map<String, Material> seedMaterials(List<MaterialData> items) {
         Map<String, Material> materialsById = new HashMap<>();
         for (MaterialData item : items) {
-            Material material = materialRepository.findById(item.id()).orElseGet(() -> new Material(item.id()));
+            Material material = materialRepository.findById(item.id()).orElseGet(() -> new Material(item.id(), GAME));
             material.update(item.name(), item.category(), item.exp(), item.icon());
             materialsById.put(item.id(), materialRepository.save(material));
         }
@@ -102,7 +106,7 @@ public class CatalogSeeder {
         farmingDropRepository.deleteAllInBatch();
         List<FarmingDrop> drops = new ArrayList<>();
         for (FarmingSourceData item : items) {
-            FarmingSource source = farmingSourceRepository.findById(item.id()).orElseGet(() -> new FarmingSource(item.id()));
+            FarmingSource source = farmingSourceRepository.findById(item.id()).orElseGet(() -> new FarmingSource(item.id(), GAME));
             source.update(item.name(), item.type(), item.waveplateCost(), item.minutesPerRun());
             FarmingSource saved = farmingSourceRepository.save(source);
             item.drops().forEach(drop -> drops.add(new FarmingDrop(saved,
@@ -114,7 +118,7 @@ public class CatalogSeeder {
 
     private void seedLevels(List<LevelExpData> items) {
         for (LevelExpData item : items) {
-            LevelExp level = levelExpRepository.findById(item.level()).orElseGet(() -> new LevelExp(item.level()));
+            LevelExp level = levelExpRepository.findById(item.level()).orElseGet(() -> new LevelExp(item.level(), GAME));
             level.update(item.expToNext());
             levelExpRepository.save(level);
         }
@@ -124,7 +128,7 @@ public class CatalogSeeder {
         ascensionCostRepository.deleteAllInBatch();
         List<AscensionCost> costs = new ArrayList<>();
         for (CharacterData item : items) {
-            GameCharacter character = gameCharacterRepository.findById(item.id()).orElseGet(() -> new GameCharacter(item.id()));
+            GameCharacter character = gameCharacterRepository.findById(item.id()).orElseGet(() -> new GameCharacter(item.id(), GAME));
             character.update(item.name(), item.element(), item.weaponType(), item.rarity(), item.role(), item.icon());
             character.updateBanner(item.banner(),
                     item.bannerFocus() == null ? null : item.bannerFocus().x(),

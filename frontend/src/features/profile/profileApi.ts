@@ -7,6 +7,7 @@ import type { User } from '../auth/types'
 export interface ProfileChanges {
   username?: string
   playTimeMinutes?: number
+  unionLevel?: number
 }
 
 export function updateProfile(token: string, changes: ProfileChanges): Promise<User> {
