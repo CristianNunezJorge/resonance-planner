@@ -14,9 +14,12 @@ import java.util.Optional;
 /**
  * What a farming task adds to the inventory when it is marked as done (D21, D94, D118). Pure calculation: every drop of
  * the source gives its average quantity for each run, and the runs inside the daily limit of an event are multiplied.
- * The total of the task is rounded down, so the inventory never counts a unit that the game may not have given.
+ * The result is in hundredths of a unit, because an average has at most two decimals (D98): the inventory counts the
+ * whole units and keeps the rest for the next task (D145).
  */
 public final class CompletionRewards {
+
+    private static final int CENTS_DIGITS = 2;
 
     // A missing limit means every run of the day gets the multiplier (D94)
     private static final Comparator<Effect> STRENGTH = Comparator.comparing(Effect::multiplier)
@@ -36,10 +39,10 @@ public final class CompletionRewards {
     }
 
     /**
-     * The quantity of each material, in the order of the drops: the runs without the multiplier count once, the
-     * boosted ones count {@code multiplier} times. A material whose total rounds down to 0 is left out.
+     * The hundredths of each material, in the order of the drops: the runs without the multiplier count once, the
+     * boosted ones count {@code multiplier} times. Less than a hundredth is rounded down.
      */
-    public static Map<String, Long> gained(List<Drop> drops, int runs, int boostedRuns, BigDecimal multiplier) {
+    public static Map<String, Long> gainedCents(List<Drop> drops, int runs, int boostedRuns, BigDecimal multiplier) {
         if (runs <= 0 || boostedRuns < 0 || boostedRuns > runs) {
             throw new IllegalArgumentException("Impossible runs: " + runs + " of which boosted " + boostedRuns);
         }
@@ -48,10 +51,9 @@ public final class CompletionRewards {
         Map<String, Long> gained = new LinkedHashMap<>();
         // A source lists each material once (unique key of farming_drop), so this is the total of the material
         for (Drop drop : drops) {
-            long quantity = drop.avgQuantity().multiply(effectiveRuns).setScale(0, RoundingMode.FLOOR).longValueExact();
-            if (quantity > 0) {
-                gained.merge(drop.materialId(), quantity, Math::addExact);
-            }
+            long cents = drop.avgQuantity().multiply(effectiveRuns).movePointRight(CENTS_DIGITS)
+                    .setScale(0, RoundingMode.FLOOR).longValueExact();
+            gained.merge(drop.materialId(), cents, Math::addExact);
         }
         return gained;
     }

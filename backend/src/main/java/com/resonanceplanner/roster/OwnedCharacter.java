@@ -38,6 +38,10 @@ public class OwnedCharacter {
     @Column(nullable = false)
     private int targetRank;
 
+    // How many nodes of the resonance chain are active, from 0 to 6 (D145)
+    @Column(nullable = false)
+    private int chainNodes;
+
     protected OwnedCharacter() {
         // for JPA
     }
@@ -53,6 +57,14 @@ public class OwnedCharacter {
         this.currentRank = progress.currentRank();
         this.targetLevel = progress.targetLevel();
         this.targetRank = progress.targetRank();
+    }
+
+    public void changeChainNodes(int chainNodes) {
+        this.chainNodes = chainNodes;
+    }
+
+    public int getChainNodes() {
+        return chainNodes;
     }
 
     public Progress getProgress() {

@@ -17,6 +17,7 @@ public interface InventoryItemRepository extends Repository<InventoryItem, Long>
     /**
      * Saves the quantity of a material, creating the row the first time, in one statement: with a check followed by an
      * insert, two requests for the same new material would both insert and one would hit the unique index.
+     * The remainder of the tasks starts again from 0: the user has just counted what the game shows (D145).
      * Pending changes are written first, but the persistence context is not cleared: an InventoryItem that was already
      * read in the same transaction stays as it was, so read the inventory again in a new transaction after saving.
      */
@@ -24,24 +25,27 @@ public interface InventoryItemRepository extends Repository<InventoryItem, Long>
     @Query(value = """
             insert into inventory_item (user_id, material_id, quantity)
             values (:userId, :materialId, :quantity)
-            on conflict (user_id, material_id) do update set quantity = excluded.quantity
+            on conflict (user_id, material_id) do update set quantity = excluded.quantity, remainder_cents = 0
             """, nativeQuery = true)
     void saveQuantity(@Param("userId") Long userId, @Param("materialId") String materialId,
             @Param("quantity") int quantity);
 
     /**
-     * Adds a quantity to a material, creating the row the first time, in one statement (D118): an addition that
-     * arrives together with a correction of the same material never loses one of the two, and the total stops at
-     * {@code maxQuantity}. The quantity must already be between 0 and maxQuantity, so the sum fits in an integer.
-     * Same note as {@link #saveQuantity} about the persistence context.
+     * Adds hundredths of a unit to a material, creating the row the first time, in one statement (D118): an addition
+     * that arrives together with a correction of the same material never loses one of the two. The whole units go to
+     * the quantity, which stops at {@code maxQuantity}, and what is left waits in the row for the next addition (D145).
+     * Returns the units really added: {@code old} and {@code new} in RETURNING need PostgreSQL 18 (D143). It is not a
+     * {@code @Modifying} query because it returns a value. Same note as {@link #saveQuantity} about the context.
      */
-    @Modifying(flushAutomatically = true)
     @Query(value = """
-            insert into inventory_item (user_id, material_id, quantity)
-            values (:userId, :materialId, :quantity)
-            on conflict (user_id, material_id)
-            do update set quantity = least(inventory_item.quantity + excluded.quantity, :maxQuantity)
+            insert into inventory_item (user_id, material_id, quantity, remainder_cents)
+            values (:userId, :materialId, least(:cents / 100, :maxQuantity), :cents % 100)
+            on conflict (user_id, material_id) do update set
+                quantity = least(inventory_item.quantity + (inventory_item.remainder_cents + :cents) / 100,
+                    :maxQuantity),
+                remainder_cents = (inventory_item.remainder_cents + :cents) % 100
+            returning new.quantity - coalesce(old.quantity, 0)
             """, nativeQuery = true)
-    void addQuantity(@Param("userId") Long userId, @Param("materialId") String materialId,
-            @Param("quantity") int quantity, @Param("maxQuantity") int maxQuantity);
+    int addCents(@Param("userId") Long userId, @Param("materialId") String materialId, @Param("cents") long cents,
+            @Param("maxQuantity") int maxQuantity);
 }

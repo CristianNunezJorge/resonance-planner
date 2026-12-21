@@ -79,6 +79,10 @@ public class UpgradeCost {
         return character;
     }
 
+    public Weapon getWeapon() {
+        return weapon;
+    }
+
     public UpgradeTrack getTrack() {
         return track;
     }

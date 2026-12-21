@@ -5,9 +5,12 @@ import com.resonanceplanner.event.EventService;
 import com.resonanceplanner.event.dto.EventResponse;
 import com.resonanceplanner.event.dto.EventResponse.Activity;
 import com.resonanceplanner.event.dto.EventResponse.Effect;
-import com.resonanceplanner.planner.PlannerInput.CharacterGoal;
-import com.resonanceplanner.roster.OwnedCharacterRepository;
 import com.resonanceplanner.roster.Progress;
+import com.resonanceplanner.roster.RosterGoal;
+import com.resonanceplanner.roster.RosterGoal.EchoGoal;
+import com.resonanceplanner.roster.RosterGoal.SkillGoal;
+import com.resonanceplanner.roster.RosterGoal.WeaponGoal;
+import com.resonanceplanner.roster.RosterGoalReader;
 import com.resonanceplanner.user.User;
 import com.resonanceplanner.user.UserRepository;
 import java.nio.charset.StandardCharsets;
@@ -21,24 +24,24 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * The fingerprint of the data a plan is made from (D23, D125): the roster with its goals, the events of the days of
- * the plan, and the SOL3 phase of the user, which decides the drops (D145). A proposal keeps it, and the calendar
- * compares it with the one of today's data. The inventory and the tasks done are left out on purpose: they change at
- * every "Segna come fatta".
+ * The fingerprint of the data a plan is made from (D23, D125): the roster with its goals (skills, echoes and weapons
+ * too), the events of the days of the plan, and the SOL3 phase of the user, which decides the drops (D145). A proposal
+ * keeps it, and the calendar compares it with the one of today's data. The inventory and the tasks done are left out on
+ * purpose: they change at every "Segna come fatta".
  */
 @Component
 public class PlanInputs {
 
     private static final String LINE = "\n";
 
-    private final OwnedCharacterRepository ownedCharacterRepository;
+    private final RosterGoalReader goalReader;
     private final EventService eventService;
     private final UserRepository userRepository;
     private final GameRules gameRules;
 
-    public PlanInputs(OwnedCharacterRepository ownedCharacterRepository, EventService eventService,
+    public PlanInputs(RosterGoalReader goalReader, EventService eventService,
             UserRepository userRepository, GameRules gameRules) {
-        this.ownedCharacterRepository = ownedCharacterRepository;
+        this.goalReader = goalReader;
         this.eventService = eventService;
         this.userRepository = userRepository;
         this.gameRules = gameRules;
@@ -47,9 +50,7 @@ public class PlanInputs {
     /** The fingerprint of today's data for the days of a plan, both included. */
     @Transactional(readOnly = true)
     public String fingerprint(Long userId, LocalDate firstDay, LocalDate lastDay) {
-        List<CharacterGoal> roster = ownedCharacterRepository.findAllByUserIdOrderByIdAsc(userId).stream()
-                .map(owned -> new CharacterGoal(owned.getCharacterId(), owned.getProgress()))
-                .toList();
+        List<RosterGoal> roster = goalReader.goalsOf(userId);
         // The default phase is left out: it is the one of a user without a Union Level and of the plans made before
         // D145, so writing a level of that phase does not look like a change
         Integer sol3Phase = userRepository.findById(userId)
@@ -65,9 +66,9 @@ public class PlanInputs {
      * field is written with its length first, so no text of the data (an event name, a title) can look like two
      * fields or two lines.
      */
-    static String fingerprintOf(List<CharacterGoal> roster, List<EventResponse> events, Integer sol3Phase) {
+    static String fingerprintOf(List<RosterGoal> roster, List<EventResponse> events, Integer sol3Phase) {
         List<String> lines = new ArrayList<>();
-        roster.stream().map(PlanInputs::lineOf).sorted().forEach(lines::add);
+        roster.stream().flatMap(goal -> linesOf(goal).stream()).sorted().forEach(lines::add);
         events.stream().map(PlanInputs::lineOf).sorted().forEach(lines::add);
         if (sol3Phase != null) {
             lines.add(join("sol3Phase", sol3Phase));
@@ -75,10 +76,29 @@ public class PlanInputs {
         return sha256(String.join(LINE, lines));
     }
 
-    private static String lineOf(CharacterGoal goal) {
-        Progress progress = goal.progress();
-        return join("character", goal.characterId(), progress.currentLevel(), progress.currentRank(),
-                progress.targetLevel(), progress.targetRank());
+    // Skills, echoes and weapons have lines of their own, only if there are any: a roster without them gives the same
+    // fingerprint as before D145
+    private static List<String> linesOf(RosterGoal goal) {
+        List<String> lines = new ArrayList<>();
+        if (goal.progress() != null) {
+            lines.add(lineOf("character", goal.characterId(), goal.progress()));
+        }
+        for (SkillGoal skill : goal.skills()) {
+            lines.add(join("skill", skill.skillId(), skill.currentLevel(), skill.targetLevel()));
+        }
+        for (EchoGoal echo : goal.echoes()) {
+            lines.add(join("echo", goal.characterId(), echo.slot(), echo.rarity(), echo.currentLevel(),
+                    echo.targetLevel()));
+        }
+        for (WeaponGoal weapon : goal.weapons()) {
+            lines.add(join("weapon", goal.characterId(), lineOf("progress", weapon.weaponId(), weapon.progress())));
+        }
+        return lines;
+    }
+
+    private static String lineOf(String kind, String id, Progress progress) {
+        return join(kind, id, progress.currentLevel(), progress.currentRank(), progress.targetLevel(),
+                progress.targetRank());
     }
 
     private static String lineOf(EventResponse event) {

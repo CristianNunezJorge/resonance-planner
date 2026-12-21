@@ -6,11 +6,12 @@ import com.resonanceplanner.farming.dto.CharacterRequirementsResponse;
 import com.resonanceplanner.farming.dto.FarmingPlanResponse;
 import com.resonanceplanner.inventory.InventoryItem;
 import com.resonanceplanner.inventory.InventoryItemRepository;
-import com.resonanceplanner.roster.OwnedCharacter;
-import com.resonanceplanner.roster.OwnedCharacterRepository;
+import com.resonanceplanner.roster.RosterGoal;
+import com.resonanceplanner.roster.RosterGoalReader;
 import com.resonanceplanner.user.User;
 import com.resonanceplanner.user.UserRepository;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,40 +28,46 @@ public class FarmingService {
     private static final String NOT_IN_ROSTER = "Questo personaggio non è nel tuo roster.";
 
     private final UserRepository userRepository;
-    private final OwnedCharacterRepository ownedCharacterRepository;
+    private final RosterGoalReader goalReader;
     private final InventoryItemRepository inventoryItemRepository;
     private final FarmingCatalogLoader catalogLoader;
 
-    public FarmingService(UserRepository userRepository, OwnedCharacterRepository ownedCharacterRepository,
+    public FarmingService(UserRepository userRepository, RosterGoalReader goalReader,
             InventoryItemRepository inventoryItemRepository, FarmingCatalogLoader catalogLoader) {
         this.userRepository = userRepository;
-        this.ownedCharacterRepository = ownedCharacterRepository;
+        this.goalReader = goalReader;
         this.inventoryItemRepository = inventoryItemRepository;
         this.catalogLoader = catalogLoader;
     }
 
-    /** The whole roster together: the needs are summed and the inventory is counted once (D112, point 7). */
+    /**
+     * The whole roster together, with the weapons that no character uses: the needs are summed and the inventory is
+     * counted once (D112, point 7).
+     */
     public FarmingPlanResponse planFor(Long userId) {
         User user = requireUser(userId);
-        FarmingCatalog catalog = catalogLoader.load(user.getUnionLevel());
+        List<RosterGoal> goals = goalReader.goalsOf(userId);
+        FarmingCatalog catalog = catalogLoader.load(user.getUnionLevel(), goals);
         NeedCalculator needs = new NeedCalculator(catalog);
-        Need need = Need.NONE;
-        for (OwnedCharacter owned : ownedCharacterRepository.findAllByUserIdOrderByIdAsc(userId)) {
-            need = need.plus(needs.needOf(owned.getCharacterId(), owned.getProgress()));
-        }
+        Need need = goals.stream().map(needs::needOf).reduce(Need.NONE, Need::plus);
         FarmingPlan plan = new FarmingCalculator(catalog).plan(need, inventoryOf(userId), user.getPlayTimeMinutes());
         return FarmingPlanResponse.from(plan);
     }
 
-    /** One character, as if the whole inventory were for it; 404 if it is not in the roster of this user. */
+    /**
+     * One character with its skills, echoes and weapon, as if the whole inventory were for it; 404 if it is not in the
+     * roster of this user.
+     */
     public CharacterRequirementsResponse requirementsFor(Long userId, String characterId) {
         User user = requireUser(userId);
-        OwnedCharacter owned = ownedCharacterRepository.findByUserIdAndCharacterId(userId, characterId)
+        RosterGoal goal = goalReader.goalsOf(userId).stream()
+                .filter(candidate -> characterId.equals(candidate.characterId()))
+                .findFirst()
                 .orElseThrow(() -> new NotFoundException(NOT_IN_ROSTER));
-        FarmingCatalog catalog = catalogLoader.load(user.getUnionLevel());
-        Need need = new NeedCalculator(catalog).needOf(owned.getCharacterId(), owned.getProgress());
+        FarmingCatalog catalog = catalogLoader.load(user.getUnionLevel(), List.of(goal));
+        Need need = new NeedCalculator(catalog).needOf(goal);
         FarmingPlan plan = new FarmingCalculator(catalog).plan(need, inventoryOf(userId), user.getPlayTimeMinutes());
-        return CharacterRequirementsResponse.from(owned.getCharacterId(), plan);
+        return CharacterRequirementsResponse.from(characterId, plan);
     }
 
     private Map<String, Long> inventoryOf(Long userId) {

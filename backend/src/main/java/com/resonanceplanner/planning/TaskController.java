@@ -60,7 +60,7 @@ public class TaskController {
     }
 
     @PostMapping("/{id}/complete")
-    @Operation(summary = "Segna come fatta", description = "Solo per un'attività confermata del calendario (409 se è già fatta o è ancora una proposta). Un'attività di farming aggiunge all'inventario la quantità media di ogni materiale per le sue run, arrotondata per difetto; se quel giorno un evento potenzia quel tipo di fonte, il moltiplicatore vale per le prime run del giorno fino al suo limite. `addedToInventory` dice cosa è stato aggiunto. Non si può annullare: l'inventario si corregge a mano.")
+    @Operation(summary = "Segna come fatta", description = "Solo per un'attività confermata del calendario (409 se è già fatta o è ancora una proposta). Un'attività di farming aggiunge all'inventario la quantità media di ogni materiale per le sue run: le unità intere si vedono subito, il resto si conserva e si somma all'attività dopo; se quel giorno un evento potenzia quel tipo di fonte, il moltiplicatore vale per le prime run del giorno fino al suo limite. `addedToInventory` dice cosa è stato aggiunto. Non si può annullare: l'inventario si corregge a mano.")
     public ApiResponse<CompletionResponse> complete(@AuthenticationPrincipal AuthenticatedUser user,
             @Parameter(description = "Identificativo dell'attività", example = "42") @PathVariable Long id) {
         return ApiResponse.success(taskService.complete(user.id(), id));

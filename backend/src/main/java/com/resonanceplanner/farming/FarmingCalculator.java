@@ -18,8 +18,7 @@ import java.util.Map;
  */
 public class FarmingCalculator {
 
-    /** The id of the EXP line: the EXP is not a material of the catalog, but a sum of potions (D112, point 2). */
-    public static final String EXP_ID = FarmingYields.EXP_ID;
+    private static final int DAYS_PER_WEEK = 7;
 
     private final FarmingCatalog catalog;
     private final FarmingYields yields;
@@ -36,21 +35,22 @@ public class FarmingCalculator {
         List<SourceLine> sources = sourceLines(runsBySource(missing));
         long waveplates = 0;
         long minutes = 0;
+        long weeklyRuns = 0;
         for (SourceLine line : sources) {
             waveplates = Math.addExact(waveplates, line.waveplates());
             minutes = Math.addExact(minutes, line.minutes());
+            weeklyRuns += yields.source(line.farmingSourceId()).isWeekly() ? line.runs() : 0;
         }
         boolean containsEstimates = sources.stream()
                 .flatMap(line -> yields.source(line.farmingSourceId()).drops().stream())
                 .anyMatch(Drop::estimated);
         return new FarmingPlan(materials, sources, waveplates, minutes,
-                estimatedDays(waveplates, minutes, playTimeMinutes), containsEstimates);
+                estimatedDays(waveplates, minutes, weeklyRuns, playTimeMinutes), containsEstimates);
     }
 
-    // The units of the EXP line and of every material with a quantity, in the order of the calculation
+    // Every line with a quantity, in the order of the calculation
     private Map<String, Long> requiredInOrder(Need need) {
-        Map<String, Long> units = new HashMap<>(need.materials());
-        units.put(EXP_ID, need.exp());
+        Map<String, Long> units = need.quantities();
         Map<String, Long> required = new LinkedHashMap<>();
         units.keySet().stream()
                 .filter(materialId -> units.get(materialId) > 0)
@@ -69,11 +69,10 @@ public class FarmingCalculator {
 
     private List<MaterialLine> materialLines(Map<String, Long> required, Map<String, Long> missing,
             Map<String, Long> inventory) {
-        long ownedExp = yields.ownedExp(inventory);
         List<MaterialLine> lines = new ArrayList<>();
         required.forEach((materialId, units) -> lines.add(new MaterialLine(materialId, yields.nameOf(materialId),
                 yields.categoryOf(materialId), units,
-                EXP_ID.equals(materialId) ? ownedExp : inventory.getOrDefault(materialId, 0L),
+                yields.owned(materialId, inventory),
                 yields.toUnits(materialId, missing.get(materialId)))));
         return lines;
     }
@@ -110,11 +109,20 @@ public class FarmingCalculator {
         return lines;
     }
 
-    // The slower of the two: the Waveplate that regenerate in a day and the minutes the user plays (D112, point 6)
-    private Long estimatedDays(long waveplates, long minutes, Integer playTimeMinutes) {
+    // The slowest: the Waveplate that regenerate in a day, the minutes the user plays (D112, point 6) and the claims
+    // of the weekly bosses in a week (D145)
+    private Long estimatedDays(long waveplates, long minutes, long weeklyRuns, Integer playTimeMinutes) {
         if (playTimeMinutes == null) {
             return null;
         }
-        return Math.max(Math.ceilDiv(waveplates, catalog.waveplatesPerDay()), Math.ceilDiv(minutes, playTimeMinutes));
+        long days = Math.max(Math.ceilDiv(waveplates, catalog.waveplatesPerDay()),
+                Math.ceilDiv(minutes, playTimeMinutes));
+        return Math.max(days, weeklyDays(weeklyRuns));
+    }
+
+    // The claims of a week can all be used on one day; the next ones wait for the week after
+    private long weeklyDays(long runs) {
+        long weeks = Math.ceilDiv(runs, catalog.weeklyBossClaims());
+        return weeks == 0 ? 0 : (weeks - 1) * DAYS_PER_WEEK + 1;
     }
 }

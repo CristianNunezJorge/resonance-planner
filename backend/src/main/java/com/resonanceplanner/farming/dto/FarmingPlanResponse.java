@@ -19,9 +19,9 @@ public record FarmingPlanResponse(
                 plan.containsEstimates());
     }
 
-    /** A needed material; the EXP is the line {@code character-exp}, in points. */
+    /** A needed material; the EXP is on the lines of {@code ExpLine}, in points. */
     public record MaterialNeed(
-            @Schema(description = "Identificativo del materiale; la riga character-exp è l'EXP, in punti",
+            @Schema(description = "Identificativo del materiale; le righe character-exp, weapon-exp ed echo-exp sono l'EXP, in punti",
                     example = "elegy-tacet-core")
             String materialId,
             @Schema(example = "Elegy Tacet Core") String name,
