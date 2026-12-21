@@ -14,6 +14,16 @@ export interface CharacterSummary {
   role: string
   // Path inside public/, for example "characters/jinhsi.webp" (D30)
   icon: string | null
+  // The illustration behind the card, for example "characters/banners/jinhsi.webp", and the point of it that stays
+  // in view; both null when the character has no illustration (D142)
+  banner: string | null
+  bannerFocus: BannerFocus | null
+}
+
+// Percent of the width (x) and of the height (y) of the illustration, from 0 to 100
+export interface BannerFocus {
+  x: number
+  y: number
 }
 
 export type MaterialCategory = 'CREDIT' | 'CHARACTER_EXP' | 'ENEMY_DROP' | 'BOSS_DROP' | 'LOCAL_SPECIALTY'

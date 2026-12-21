@@ -1,0 +1,196 @@
+// The card of a character in style C (D142): it tilts after the mouse, its layers stand at different depths and a
+// light follows the pointer. useTilt writes --tilt-x, --tilt-y, --glare-x and --glare-y on .showcase and sets
+// data-tilting while the mouse is on it; only transform and the light change, which the graphics card draws.
+
+$showcase-radius: $border-radius-lg;
+$showcase-perspective: 900px;
+
+// The colour of each element, for the banner, the border and the halo of the card
+@each $name, $color in $element-colors {
+  .showcase--#{$name} {
+    --element-color: #{$color};
+  }
+}
+
+// The card can be made of spans (inside a label), so every layer says how it is laid out. The radius is here too,
+// so a focus ring drawn on .showcase, which does not tilt, follows the corners of the card
+.showcase {
+  display: block;
+  height: 100%;
+  border-radius: $showcase-radius;
+  perspective: $showcase-perspective;
+}
+
+.showcase-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid color-mix(in srgb, var(--element-color) 35%, #{$border-tech});
+  border-radius: $showcase-radius;
+  background-color: $module;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 4px rgba(0, 0, 0, 0.5),
+    0 14px 32px rgba(0, 0, 0, 0.45);
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.3s ease;
+}
+
+// While the mouse is on the card it follows the pointer closely, and the halo takes the colour of the element
+.showcase[data-tilting] .showcase-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 4px 8px rgba(0, 0, 0, 0.5),
+    0 22px 44px rgba(0, 0, 0, 0.5),
+    0 0 30px color-mix(in srgb, var(--element-color) 30%, transparent);
+  transition:
+    transform 0.1s linear,
+    box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+// Behind everything, the banner: the colour of the element with the grid, strongest in the middle, and on it the
+// illustration of the character when there is one (D142, point 9). It has a fixed height and is almost gone where the
+// text starts (below the icon, about 8.9rem from the top), so the text stays AA even on a tall card, such as one of
+// the roster stretched by the details next to it
+$showcase-banner-height: 10rem;
+
+.showcase-banner {
+  display: block;
+  position: absolute;
+  inset: 0 0 auto;
+  height: $showcase-banner-height;
+  border-radius: $showcase-radius $showcase-radius 0 0;
+  background:
+    radial-gradient(80% 75% at 50% 45%, color-mix(in srgb, var(--element-color) 50%, transparent), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 18px 18px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 18px 18px,
+    linear-gradient(160deg, color-mix(in srgb, var(--element-color) 22%, #{$module-raised}), #{$module} 80%);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent);
+  mask-image: linear-gradient(180deg, #000 50%, transparent);
+}
+
+// The illustration: always as tall, so every character is cropped alike (head and chest), with its point in view (the
+// face, --focus-x and --focus-y from bannerFocus) above the middle of the banner and a little to the right, clear of
+// the icon badge in the bottom left corner even on a narrow card. It stays at the back, so it moves less than the icon
+// and the text when the card tilts
+$showcase-art-height: 30rem;
+
+.showcase-art {
+  position: absolute;
+  top: 36%;
+  left: 56%;
+  width: auto;
+  max-width: none;
+  height: $showcase-art-height;
+  transform: translate(calc(-1 * var(--focus-x, 50%)), calc(-1 * var(--focus-y, 15%)));
+}
+
+// A light figure (white clothes, white hair) under the start of the name would bring it below AA: with the
+// illustration the banner is gone at 85% of its height (8.5rem), before the text starts (8.85rem)
+.showcase--art .showcase-banner {
+  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 85%);
+  mask-image: linear-gradient(180deg, #000 45%, transparent 85%);
+}
+
+// A control in the top right corner of the card, such as the checkbox of the guided setup: it tilts with the card
+.showcase-corner {
+  display: block;
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  line-height: 0;
+  transform: translateZ(30px);
+}
+
+// In front of the banner, at different depths: the icon comes out the most, the text a little less. The portrait
+// keeps its height with or without the illustration, so the text starts at the same place on every card
+$showcase-portrait-height: 8.85rem;
+
+.showcase-portrait {
+  display: flex;
+  justify-content: center;
+  min-height: $showcase-portrait-height;
+  padding: 1.5rem 1rem 0.85rem;
+  transform: translateZ(40px);
+
+  .character-avatar {
+    border-color: color-mix(in srgb, var(--element-color) 70%, #fff);
+    box-shadow:
+      0 0 0 3px rgba($terminal-black, 0.6),
+      0 10px 24px rgba(0, 0, 0, 0.55),
+      0 0 22px color-mix(in srgb, var(--element-color) 45%, transparent);
+  }
+}
+
+// With the illustration the face is in the middle of the banner, so the icon becomes a small badge in the bottom left
+// corner, still in front: in the middle it would cover the face
+.showcase--art .showcase-portrait {
+  align-items: flex-end;
+  justify-content: flex-start;
+
+  .character-avatar {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: $border-radius;
+    font-size: 1.1rem;
+  }
+}
+
+.showcase-body {
+  display: block;
+  flex-grow: 1;
+  padding: 0 1rem 1.1rem;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+  transform: translateZ(24px);
+
+  .badge {
+    text-shadow: none;
+  }
+}
+
+// The light that follows the pointer, only while the mouse is on the card
+.showcase-glare {
+  display: block;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  // 12% at most: the grey text under the brightest point still has 4.8:1 (AA)
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 0%),
+    rgba(255, 255, 255, 0.12),
+    transparent 55%
+  );
+  opacity: 0;
+  transform: translateZ(1px);
+  transition: opacity 0.3s ease;
+}
+
+.showcase[data-tilting] .showcase-glare {
+  opacity: 1;
+}
+
+// On a phone, with a touch screen or with "reduce motion" the card stays still and keeps only its depth (D142, point 7).
+// The layers go back to the plane of the card too: with the perspective they would look a little larger and blurred
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .showcase-card {
+    transform: none;
+    transform-style: flat;
+    transition: none;
+  }
+
+  .showcase-portrait,
+  .showcase-body,
+  .showcase-corner,
+  .showcase-glare {
+    transform: none;
+  }
+}

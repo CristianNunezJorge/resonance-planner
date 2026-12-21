@@ -73,7 +73,7 @@ function AdminEventsPage() {
         </button>
       </div>
       <p className="text-body-secondary">Le modifiche si vedono subito nel calendario di tutti gli utenti.</p>
-      {status === 'loading' && <LoadingState />}
+      {status === 'loading' && <LoadingState size="page" />}
       {status === 'failed' && error && <ErrorState message={error} onRetry={() => void dispatch(loadAdminEvents())} />}
       {status === 'succeeded' && (
         <>

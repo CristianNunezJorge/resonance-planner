@@ -10,6 +10,7 @@ import com.resonanceplanner.event.EventType;
 import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.util.List;
+import java.util.regex.Pattern;
 
 /**
  * Content of the JSON files in data/, with the same names and shape (docs/03-dati-demo.md, D26).
@@ -45,10 +46,40 @@ public record SeedData(
     public record LevelExpData(Integer level, Integer expToNext) {}
 
     public record CharacterData(String id, String name, Element element, WeaponType weaponType, Integer rarity,
-            String role, String icon, List<AscensionData> ascensions) {
+            String role, String icon, String banner, BannerFocusData bannerFocus, List<AscensionData> ascensions) {
 
         public CharacterData {
             ascensions = readOnly(ascensions);
+            // The illustration and its point in view come together (D142): one without the other is a mistake in the file
+            if ((banner == null) != (bannerFocus == null)) {
+                throw new IllegalStateException("Character '" + id + "' needs both banner and bannerFocus, or neither");
+            }
+            // The same rule as characterImageUrl in the frontend: a path it refuses would leave the card without art
+            if (banner != null && (banner.length() > MAX_PATH_LENGTH || !IMAGE_PATH.matcher(banner).matches())) {
+                throw new IllegalStateException("Character '" + id + "' has banner '" + banner
+                        + "': use a .webp file of public/, lowercase letters, digits and hyphens, at most "
+                        + MAX_PATH_LENGTH + " characters");
+            }
+        }
+    }
+
+    // A path of an image in the frontend's public/ folder, such as "characters/banners/jinhsi.webp" (D142)
+    private static final Pattern IMAGE_PATH = Pattern.compile("(?:[a-z0-9-]+/)+[a-z0-9-]+\\.webp");
+
+    // The length of the column game_character.banner (V5)
+    private static final int MAX_PATH_LENGTH = 200;
+
+    // The point of the illustration that stays in view, in percent of its width (x) and height (y)
+    public record BannerFocusData(Integer x, Integer y) {
+
+        public BannerFocusData {
+            if (!isPercent(x) || !isPercent(y)) {
+                throw new IllegalStateException("bannerFocus needs x and y from 0 to 100, found x=" + x + ", y=" + y);
+            }
+        }
+
+        private static boolean isPercent(Integer value) {
+            return value != null && value >= 0 && value <= 100;
         }
     }
 

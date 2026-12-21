@@ -25,7 +25,7 @@ function ProtectedRoute({ role, onboarding = 'any' }: ProtectedRouteProps) {
   const { user, sessionStatus, sessionError } = useAppSelector((state) => state.auth)
 
   if (sessionStatus === 'restoring') {
-    return <LoadingState />
+    return <LoadingState size="page" />
   }
   if (sessionStatus === 'failed' && !user) {
     // The saved session could not be checked (server not reachable): the token is still saved, so retry

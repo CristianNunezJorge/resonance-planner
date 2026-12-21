@@ -46,7 +46,7 @@ function OnboardingPage() {
       <h1>Configurazione guidata</h1>
       {failureMessage !== null && <ErrorState message={failureMessage} onRetry={retry} />}
       {failureMessage === null && (charactersStatus !== 'succeeded' || rulesStatus !== 'succeeded' || !rules) && (
-        <LoadingState />
+        <LoadingState size="page" />
       )}
       {failureMessage === null && charactersStatus === 'succeeded' && rulesStatus === 'succeeded' && rules && (
         <>

@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** One of the six demo characters (D17). */
+/** A character of the catalog (D17), with its icon and the illustration behind its card (D142). */
 @Entity
 @Table(name = "game_character")
 public class GameCharacter {
@@ -40,6 +40,17 @@ public class GameCharacter {
     // Path of the icon in the frontend, for example "characters/jinhsi.webp" (D30)
     private String icon;
 
+    // Path of the illustration behind the card, for example "characters/banners/jinhsi.webp", and the point of it
+    // (percent of width and height) that stays in view; all three null when the character has no illustration (D142)
+    private String banner;
+
+    // Named here: the default naming would write "banner_focusx", without the underscore before the last letter
+    @Column(name = "banner_focus_x")
+    private Integer bannerFocusX;
+
+    @Column(name = "banner_focus_y")
+    private Integer bannerFocusY;
+
     // Read-only side: the costs are written through AscensionCostRepository
     @OneToMany(mappedBy = "character")
     @OrderBy("toRank, id")
@@ -60,6 +71,12 @@ public class GameCharacter {
         this.rarity = rarity;
         this.role = role;
         this.icon = icon;
+    }
+
+    public void updateBanner(String banner, Integer bannerFocusX, Integer bannerFocusY) {
+        this.banner = banner;
+        this.bannerFocusX = bannerFocusX;
+        this.bannerFocusY = bannerFocusY;
     }
 
     public String getId() {
@@ -88,6 +105,18 @@ public class GameCharacter {
 
     public String getIcon() {
         return icon;
+    }
+
+    public String getBanner() {
+        return banner;
+    }
+
+    public Integer getBannerFocusX() {
+        return bannerFocusX;
+    }
+
+    public Integer getBannerFocusY() {
+        return bannerFocusY;
     }
 
     public List<AscensionCost> getAscensionCosts() {

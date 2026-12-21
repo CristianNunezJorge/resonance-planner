@@ -4,6 +4,7 @@ import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import { toastShown } from '../../app/toastSlice'
 import ErrorState from '../../components/ErrorState'
 import FormField from '../../components/FormField'
+import LoadingState from '../../components/LoadingState'
 import { usePageTitle } from '../../components/usePageTitle'
 import { userUpdated } from '../auth/authSlice'
 import type { User } from '../auth/types'
@@ -168,6 +169,12 @@ function ProfileContent({ user }: { user: User }) {
                 message={`Non è stato possibile caricare le scelte del tempo di gioco. ${rulesError}`}
                 onRetry={() => void dispatch(fetchRules())}
               />
+            )}
+            {!rules && rulesStatus !== 'failed' && (
+              // The place of the choices while the rules arrive, so the rest of the page does not move down (CLS)
+              <div className="mb-3 play-time-loading">
+                <LoadingState size="compact" />
+              </div>
             )}
             {rules && (
               <fieldset ref={playTimeRef} className="mb-3">
