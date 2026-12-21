@@ -6,10 +6,10 @@
     "waveplateCost": 40,
     "minutesPerRun": 3,
     "drops": [
-      { "materialId": "premium-resonance-potion", "avgQuantity": 1.10, "estimated": false },
-      { "materialId": "advanced-resonance-potion", "avgQuantity": 5.04, "estimated": false },
-      { "materialId": "medium-resonance-potion", "avgQuantity": 2.35, "estimated": false },
-      { "materialId": "shell-credit", "avgQuantity": 3600, "estimated": false }
+      { "materialId": "premium-resonance-potion", "avgQuantity": 1.10, "estimated": false, "sol3Phase": 4 },
+      { "materialId": "advanced-resonance-potion", "avgQuantity": 5.04, "estimated": false, "sol3Phase": 4 },
+      { "materialId": "medium-resonance-potion", "avgQuantity": 2.35, "estimated": false, "sol3Phase": 4 },
+      { "materialId": "shell-credit", "avgQuantity": 3600, "estimated": false, "sol3Phase": 4 }
     ]
   },
   {
@@ -19,7 +19,7 @@
     "waveplateCost": 40,
     "minutesPerRun": 3,
     "drops": [
-      { "materialId": "shell-credit", "avgQuantity": 72000, "estimated": false }
+      { "materialId": "shell-credit", "avgQuantity": 72000, "estimated": false, "sol3Phase": 4 }
     ]
   },
 
@@ -30,9 +30,9 @@
     "waveplateCost": 60,
     "minutesPerRun": 4,
     "drops": [
-      { "materialId": "elegy-tacet-core", "avgQuantity": 2.0, "estimated": false },
-      { "materialId": "advanced-resonance-potion", "avgQuantity": 2.18, "estimated": false },
-      { "materialId": "shell-credit", "avgQuantity": 5760, "estimated": false }
+      { "materialId": "elegy-tacet-core", "avgQuantity": 2.0, "estimated": false, "sol3Phase": 4 },
+      { "materialId": "advanced-resonance-potion", "avgQuantity": 2.18, "estimated": false, "sol3Phase": 4 },
+      { "materialId": "shell-credit", "avgQuantity": 5760, "estimated": false, "sol3Phase": 4 }
     ]
   },
   {
@@ -42,9 +42,9 @@
     "waveplateCost": 60,
     "minutesPerRun": 4,
     "drops": [
-      { "materialId": "group-abomination-tacet-core", "avgQuantity": 2.0, "estimated": false },
-      { "materialId": "advanced-resonance-potion", "avgQuantity": 2.18, "estimated": false },
-      { "materialId": "shell-credit", "avgQuantity": 5760, "estimated": false }
+      { "materialId": "group-abomination-tacet-core", "avgQuantity": 2.0, "estimated": false, "sol3Phase": 4 },
+      { "materialId": "advanced-resonance-potion", "avgQuantity": 2.18, "estimated": false, "sol3Phase": 4 },
+      { "materialId": "shell-credit", "avgQuantity": 5760, "estimated": false, "sol3Phase": 4 }
     ]
   },
   {
@@ -54,9 +54,9 @@
     "waveplateCost": 60,
     "minutesPerRun": 4,
     "drops": [
-      { "materialId": "rage-tacet-core", "avgQuantity": 2.0, "estimated": false },
-      { "materialId": "advanced-resonance-potion", "avgQuantity": 2.18, "estimated": false },
-      { "materialId": "shell-credit", "avgQuantity": 5760, "estimated": false }
+      { "materialId": "rage-tacet-core", "avgQuantity": 2.0, "estimated": false, "sol3Phase": 4 },
+      { "materialId": "advanced-resonance-potion", "avgQuantity": 2.18, "estimated": false, "sol3Phase": 4 },
+      { "materialId": "shell-credit", "avgQuantity": 5760, "estimated": false, "sol3Phase": 4 }
     ]
   },
   {
@@ -66,9 +66,9 @@
     "waveplateCost": 60,
     "minutesPerRun": 4,
     "drops": [
-      { "materialId": "sound-keeping-tacet-core", "avgQuantity": 2.0, "estimated": false },
-      { "materialId": "advanced-resonance-potion", "avgQuantity": 2.18, "estimated": false },
-      { "materialId": "shell-credit", "avgQuantity": 5760, "estimated": false }
+      { "materialId": "sound-keeping-tacet-core", "avgQuantity": 2.0, "estimated": false, "sol3Phase": 4 },
+      { "materialId": "advanced-resonance-potion", "avgQuantity": 2.18, "estimated": false, "sol3Phase": 4 },
+      { "materialId": "shell-credit", "avgQuantity": 5760, "estimated": false, "sol3Phase": 4 }
     ]
   },
   {
@@ -78,9 +78,9 @@
     "waveplateCost": 60,
     "minutesPerRun": 4,
     "drops": [
-      { "materialId": "strife-tacet-core", "avgQuantity": 2.0, "estimated": false },
-      { "materialId": "advanced-resonance-potion", "avgQuantity": 2.18, "estimated": false },
-      { "materialId": "shell-credit", "avgQuantity": 5760, "estimated": false }
+      { "materialId": "strife-tacet-core", "avgQuantity": 2.0, "estimated": false, "sol3Phase": 4 },
+      { "materialId": "advanced-resonance-potion", "avgQuantity": 2.18, "estimated": false, "sol3Phase": 4 },
+      { "materialId": "shell-credit", "avgQuantity": 5760, "estimated": false, "sol3Phase": 4 }
     ]
   },
   {
@@ -90,9 +90,9 @@
     "waveplateCost": 60,
     "minutesPerRun": 4,
     "drops": [
-      { "materialId": "roaring-rock-fist", "avgQuantity": 2.0, "estimated": false },
-      { "materialId": "advanced-resonance-potion", "avgQuantity": 2.18, "estimated": false },
-      { "materialId": "shell-credit", "avgQuantity": 5760, "estimated": false }
+      { "materialId": "roaring-rock-fist", "avgQuantity": 2.0, "estimated": false, "sol3Phase": 4 },
+      { "materialId": "advanced-resonance-potion", "avgQuantity": 2.18, "estimated": false, "sol3Phase": 4 },
+      { "materialId": "shell-credit", "avgQuantity": 5760, "estimated": false, "sol3Phase": 4 }
     ]
   },
 
@@ -103,8 +103,8 @@
     "waveplateCost": 0,
     "minutesPerRun": 10,
     "drops": [
-      { "materialId": "lf-howler-core", "avgQuantity": 5, "estimated": true },
-      { "materialId": "mf-howler-core", "avgQuantity": 2, "estimated": true }
+      { "materialId": "lf-howler-core", "avgQuantity": 5, "estimated": true, "sol3Phase": 4 },
+      { "materialId": "mf-howler-core", "avgQuantity": 2, "estimated": true, "sol3Phase": 4 }
     ]
   },
   {
@@ -114,8 +114,8 @@
     "waveplateCost": 0,
     "minutesPerRun": 10,
     "drops": [
-      { "materialId": "lf-whisperin-core", "avgQuantity": 5, "estimated": true },
-      { "materialId": "mf-whisperin-core", "avgQuantity": 2, "estimated": true }
+      { "materialId": "lf-whisperin-core", "avgQuantity": 5, "estimated": true, "sol3Phase": 4 },
+      { "materialId": "mf-whisperin-core", "avgQuantity": 2, "estimated": true, "sol3Phase": 4 }
     ]
   },
   {
@@ -125,8 +125,8 @@
     "waveplateCost": 0,
     "minutesPerRun": 10,
     "drops": [
-      { "materialId": "crude-ring", "avgQuantity": 5, "estimated": true },
-      { "materialId": "basic-ring", "avgQuantity": 2, "estimated": true }
+      { "materialId": "crude-ring", "avgQuantity": 5, "estimated": true, "sol3Phase": 4 },
+      { "materialId": "basic-ring", "avgQuantity": 2, "estimated": true, "sol3Phase": 4 }
     ]
   },
 
@@ -137,7 +137,7 @@
     "waveplateCost": 0,
     "minutesPerRun": 10,
     "drops": [
-      { "materialId": "loongs-pearl", "avgQuantity": 6, "estimated": true }
+      { "materialId": "loongs-pearl", "avgQuantity": 6, "estimated": true, "sol3Phase": 4 }
     ]
   },
   {
@@ -147,7 +147,7 @@
     "waveplateCost": 0,
     "minutesPerRun": 10,
     "drops": [
-      { "materialId": "coriolus", "avgQuantity": 6, "estimated": true }
+      { "materialId": "coriolus", "avgQuantity": 6, "estimated": true, "sol3Phase": 4 }
     ]
   },
   {
@@ -157,7 +157,7 @@
     "waveplateCost": 0,
     "minutesPerRun": 10,
     "drops": [
-      { "materialId": "pavo-plum", "avgQuantity": 6, "estimated": true }
+      { "materialId": "pavo-plum", "avgQuantity": 6, "estimated": true, "sol3Phase": 4 }
     ]
   },
   {
@@ -167,7 +167,7 @@
     "waveplateCost": 0,
     "minutesPerRun": 10,
     "drops": [
-      { "materialId": "belle-poppy", "avgQuantity": 6, "estimated": true }
+      { "materialId": "belle-poppy", "avgQuantity": 6, "estimated": true, "sol3Phase": 4 }
     ]
   },
   {
@@ -177,7 +177,7 @@
     "waveplateCost": 0,
     "minutesPerRun": 10,
     "drops": [
-      { "materialId": "wintry-bell", "avgQuantity": 6, "estimated": true }
+      { "materialId": "wintry-bell", "avgQuantity": 6, "estimated": true, "sol3Phase": 4 }
     ]
   }
 ]

@@ -25,7 +25,10 @@ export const EVENT_TYPE_LABEL: Record<EventType, string> = {
 // "in Simulation Training", "nella raccolta": the preposition goes with the name
 const SOURCE_TYPE_TEXT: Record<FarmingSourceType, string> = {
   SIMULATION_TRAINING: 'in Simulation Training',
+  FORGERY_CHALLENGE: 'in Forgery Challenge',
   BOSS_CHALLENGE: 'in Boss Challenge',
+  WEEKLY_CHALLENGE: 'in Weekly Challenge',
+  TACET_FIELD: 'nei Tacet Field',
   OVERWORLD_ENEMIES: 'contro i nemici comuni',
   OVERWORLD_COLLECTION: 'nella raccolta',
 }

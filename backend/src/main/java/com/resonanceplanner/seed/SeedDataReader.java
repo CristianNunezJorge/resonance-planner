@@ -10,7 +10,7 @@ import java.util.List;
 import org.springframework.stereotype.Component;
 import tools.jackson.core.type.TypeReference;
 
-/** Reads the five JSON files of the catalog and of the demo events (D26). */
+/** Reads the JSON files of the catalog and of the demo events (D26, D145). */
 @Component
 public class SeedDataReader {
 
@@ -26,6 +26,10 @@ public class SeedDataReader {
                 dataFileReader.read("farming-sources.json", new TypeReference<List<FarmingSourceData>>() {}),
                 dataFileReader.read("level-exp.json", new TypeReference<List<LevelExpData>>() {}),
                 dataFileReader.read("characters.json", new TypeReference<List<CharacterData>>() {}),
-                dataFileReader.read("events.json", new TypeReference<List<EventData>>() {}));
+                dataFileReader.read("events.json", new TypeReference<List<EventData>>() {}),
+                dataFileReader.read("character-skills.json", new TypeReference<List<CharacterSkillsData>>() {}),
+                dataFileReader.read("weapons.json", new TypeReference<List<WeaponData>>() {}),
+                dataFileReader.read("sonatas.json", new TypeReference<List<SonataData>>() {}),
+                dataFileReader.read("echoes.json", new TypeReference<List<EchoData>>() {}));
     }
 }

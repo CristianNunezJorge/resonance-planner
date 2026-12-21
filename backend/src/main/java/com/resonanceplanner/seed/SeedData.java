@@ -10,7 +10,6 @@ import com.resonanceplanner.event.EventType;
 import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.util.List;
-import java.util.regex.Pattern;
 
 /**
  * Content of the JSON files in data/, with the same names and shape (docs/03-dati-demo.md, D26).
@@ -21,7 +20,11 @@ public record SeedData(
         List<FarmingSourceData> farmingSources,
         List<LevelExpData> levels,
         List<CharacterData> characters,
-        List<EventData> events) {
+        List<EventData> events,
+        List<CharacterSkillsData> characterSkills,
+        List<WeaponData> weapons,
+        List<SonataData> sonatas,
+        List<EchoData> echoes) {
 
     public SeedData {
         materials = readOnly(materials);
@@ -29,9 +32,25 @@ public record SeedData(
         levels = readOnly(levels);
         characters = readOnly(characters);
         events = readOnly(events);
+        characterSkills = readOnly(characterSkills);
+        weapons = readOnly(weapons);
+        sonatas = readOnly(sonatas);
+        echoes = readOnly(echoes);
     }
 
-    public record MaterialData(String id, String name, MaterialCategory category, Integer exp, String icon) {}
+    // series and tier only for the materials synthesized 3 to 1, both or neither (D145)
+    public record MaterialData(String id, String name, MaterialCategory category, Integer exp, String series,
+            Integer tier, String icon) {
+
+        public MaterialData {
+            if ((series == null) != (tier == null) || (tier != null && (tier < 1 || tier > MAX_TIER))) {
+                throw new IllegalStateException("Material '" + id + "' needs both series and a tier from 1 to "
+                        + MAX_TIER + ", or neither");
+            }
+        }
+    }
+
+    private static final int MAX_TIER = 4;
 
     public record FarmingSourceData(String id, String name, FarmingSourceType type, Integer waveplateCost,
             Integer minutesPerRun, List<DropData> drops) {
@@ -41,7 +60,18 @@ public record SeedData(
         }
     }
 
-    public record DropData(String materialId, BigDecimal avgQuantity, boolean estimated) {}
+    // sol3Phase: the phase of the Union Level these quantities belong to, from 1 to 8 (D92, D145)
+    public record DropData(String materialId, BigDecimal avgQuantity, boolean estimated, Integer sol3Phase) {
+
+        public DropData {
+            if (sol3Phase == null || sol3Phase < 1 || sol3Phase > MAX_SOL3_PHASE) {
+                throw new IllegalStateException("The drop of '" + materialId + "' needs a sol3Phase from 1 to "
+                        + MAX_SOL3_PHASE + ", found " + sol3Phase);
+            }
+        }
+    }
+
+    private static final int MAX_SOL3_PHASE = 8;
 
     public record LevelExpData(Integer level, Integer expToNext) {}
 
@@ -55,19 +85,9 @@ public record SeedData(
                 throw new IllegalStateException("Character '" + id + "' needs both banner and bannerFocus, or neither");
             }
             // The same rule as characterImageUrl in the frontend: a path it refuses would leave the card without art
-            if (banner != null && (banner.length() > MAX_PATH_LENGTH || !IMAGE_PATH.matcher(banner).matches())) {
-                throw new IllegalStateException("Character '" + id + "' has banner '" + banner
-                        + "': use a .webp file of public/, lowercase letters, digits and hyphens, at most "
-                        + MAX_PATH_LENGTH + " characters");
-            }
+            DataChecks.requireOptionalImagePath(banner, "Character '" + id + "'", "banner");
         }
     }
-
-    // A path of an image in the frontend's public/ folder, such as "characters/banners/jinhsi.webp" (D142)
-    private static final Pattern IMAGE_PATH = Pattern.compile("(?:[a-z0-9-]+/)+[a-z0-9-]+\\.webp");
-
-    // The length of the column game_character.banner (V5)
-    private static final int MAX_PATH_LENGTH = 200;
 
     // The point of the illustration that stays in view, in percent of its width (x) and height (y)
     public record BannerFocusData(Integer x, Integer y) {
@@ -112,6 +132,6 @@ public record SeedData(
     public record EffectData(EffectType type, FarmingSourceType sourceType, BigDecimal multiplier, Integer dailyLimit) {}
 
     private static <T> List<T> readOnly(List<T> list) {
-        return list == null ? List.of() : List.copyOf(list);
+        return DataChecks.readOnly(list);
     }
 }

@@ -57,7 +57,7 @@ public class FarmingCatalogLoader {
                     new MaterialInfo(material.getId(), material.getName(), material.getCategory(), material.getExp()));
         }
         List<Source> sources = farmingSourceRepository.findAllByOrderByTypeAscNameAsc().stream()
-                .map(FarmingCatalogLoader::toSource)
+                .map(source -> toSource(source, gameRules.sol3Phase()))
                 .toList();
         // 240: the Waveplate that regenerate in a day, one every 6 minutes (D28)
         int waveplatesPerDay = MINUTES_PER_DAY / gameRules.waveplate().regenMinutes();
@@ -82,9 +82,10 @@ public class FarmingCatalogLoader {
         return ascensions;
     }
 
-    private static Source toSource(FarmingSource source) {
+    // Only the drops of the SOL3 phase of the rules (D145)
+    private static Source toSource(FarmingSource source, int sol3Phase) {
         List<Drop> drops = new ArrayList<>();
-        for (FarmingDrop drop : source.getDrops()) {
+        for (FarmingDrop drop : source.getDropsAt(sol3Phase)) {
             drops.add(new Drop(drop.getMaterial().getId(), drop.getAvgQuantity(), drop.isEstimated()));
         }
         return new Source(source.getId(), source.getName(), source.getType(), source.getWaveplateCost(),

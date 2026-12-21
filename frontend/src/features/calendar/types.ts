@@ -4,7 +4,14 @@ export type Weekday = 'MONDAY' | 'TUESDAY' | 'WEDNESDAY' | 'THURSDAY' | 'FRIDAY'
 
 export type EventType = 'COMBAT_STAGES' | 'DOUBLE_DROP' | 'POINTS_SHOP'
 
-export type FarmingSourceType = 'SIMULATION_TRAINING' | 'BOSS_CHALLENGE' | 'OVERWORLD_ENEMIES' | 'OVERWORLD_COLLECTION'
+export type FarmingSourceType =
+  | 'SIMULATION_TRAINING'
+  | 'FORGERY_CHALLENGE'
+  | 'BOSS_CHALLENGE'
+  | 'WEEKLY_CHALLENGE'
+  | 'TACET_FIELD'
+  | 'OVERWORLD_ENEMIES'
+  | 'OVERWORLD_COLLECTION'
 
 export interface EventActivity {
   title: string

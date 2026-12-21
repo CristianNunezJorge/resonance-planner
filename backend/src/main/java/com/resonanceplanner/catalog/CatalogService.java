@@ -2,10 +2,16 @@ package com.resonanceplanner.catalog;
 
 import com.resonanceplanner.catalog.dto.CharacterDetailResponse;
 import com.resonanceplanner.catalog.dto.CharacterSummaryResponse;
+import com.resonanceplanner.catalog.dto.EchoDetailResponse;
+import com.resonanceplanner.catalog.dto.EchoSummaryResponse;
 import com.resonanceplanner.catalog.dto.FarmingSourceResponse;
 import com.resonanceplanner.catalog.dto.GameRulesResponse;
 import com.resonanceplanner.catalog.dto.MaterialResponse;
+import com.resonanceplanner.catalog.dto.SonataResponse;
+import com.resonanceplanner.catalog.dto.WeaponDetailResponse;
+import com.resonanceplanner.catalog.dto.WeaponSummaryResponse;
 import com.resonanceplanner.common.error.NotFoundException;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -20,16 +26,33 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class CatalogService {
 
+    // The order of the game: the kinds as SkillType lists them, then the position
+    private static final Comparator<CharacterSkill> SKILL_ORDER =
+            Comparator.comparing(CharacterSkill::getType).thenComparing(CharacterSkill::getPosition);
+
     private final GameCharacterRepository gameCharacterRepository;
+    private final CharacterSkillRepository characterSkillRepository;
+    private final ResonanceChainNodeRepository resonanceChainNodeRepository;
     private final MaterialRepository materialRepository;
     private final FarmingSourceRepository farmingSourceRepository;
+    private final WeaponRepository weaponRepository;
+    private final SonataRepository sonataRepository;
+    private final EchoRepository echoRepository;
     private final GameRules gameRules;
 
-    public CatalogService(GameCharacterRepository gameCharacterRepository, MaterialRepository materialRepository,
-            FarmingSourceRepository farmingSourceRepository, GameRules gameRules) {
+    public CatalogService(GameCharacterRepository gameCharacterRepository,
+            CharacterSkillRepository characterSkillRepository,
+            ResonanceChainNodeRepository resonanceChainNodeRepository, MaterialRepository materialRepository,
+            FarmingSourceRepository farmingSourceRepository, WeaponRepository weaponRepository,
+            SonataRepository sonataRepository, EchoRepository echoRepository, GameRules gameRules) {
         this.gameCharacterRepository = gameCharacterRepository;
+        this.characterSkillRepository = characterSkillRepository;
+        this.resonanceChainNodeRepository = resonanceChainNodeRepository;
         this.materialRepository = materialRepository;
         this.farmingSourceRepository = farmingSourceRepository;
+        this.weaponRepository = weaponRepository;
+        this.sonataRepository = sonataRepository;
+        this.echoRepository = echoRepository;
         this.gameRules = gameRules;
     }
 
@@ -38,9 +61,37 @@ public class CatalogService {
     }
 
     public CharacterDetailResponse getCharacter(String id) {
-        return gameCharacterRepository.findWithAscensionCostsById(id)
-                .map(character -> CharacterDetailResponse.from(character, gameRules.ascensionLevels()))
+        GameCharacter character = gameCharacterRepository.findWithAscensionCostsById(id)
                 .orElseThrow(() -> new NotFoundException("Personaggio non trovato."));
+        List<CharacterSkill> skills = characterSkillRepository.findByCharacterId(id).stream()
+                .sorted(SKILL_ORDER)
+                .toList();
+        return CharacterDetailResponse.from(character, skills,
+                resonanceChainNodeRepository.findByCharacterIdOrderByPositionAsc(id), gameRules);
+    }
+
+    public List<WeaponSummaryResponse> listWeapons() {
+        return weaponRepository.findAllByOrderByRarityDescNameAsc().stream().map(WeaponSummaryResponse::from).toList();
+    }
+
+    public WeaponDetailResponse getWeapon(String id) {
+        return weaponRepository.findWithRefinementsById(id)
+                .map(WeaponDetailResponse::from)
+                .orElseThrow(() -> new NotFoundException("Arma non trovata."));
+    }
+
+    public List<SonataResponse> listSonatas() {
+        return sonataRepository.findAllByOrderByNameAsc().stream().map(SonataResponse::from).toList();
+    }
+
+    public List<EchoSummaryResponse> listEchoes() {
+        return echoRepository.findAllByOrderByCostDescNameAsc().stream().map(EchoSummaryResponse::from).toList();
+    }
+
+    public EchoDetailResponse getEcho(String id) {
+        return echoRepository.findWithSkillsById(id)
+                .map(EchoDetailResponse::from)
+                .orElseThrow(() -> new NotFoundException("Eco non trovato."));
     }
 
     public List<MaterialResponse> listMaterials() {

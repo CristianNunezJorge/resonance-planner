@@ -82,4 +82,9 @@ public class FarmingSource {
     public List<FarmingDrop> getDrops() {
         return Collections.unmodifiableList(drops);
     }
+
+    /** The drops of one SOL3 phase: the calculations use only those of the phase in the game rules (D92, D145). */
+    public List<FarmingDrop> getDropsAt(int sol3Phase) {
+        return drops.stream().filter(drop -> drop.getSol3Phase() == sol3Phase).toList();
+    }
 }

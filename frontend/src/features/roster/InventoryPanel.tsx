@@ -11,8 +11,13 @@ import { saveQuantity } from './rosterSlice'
 const GROUPS: { category: MaterialCategory; title: string }[] = [
   { category: 'CREDIT', title: 'Crediti' },
   { category: 'CHARACTER_EXP', title: 'Pozioni EXP' },
+  { category: 'WEAPON_EXP', title: 'EXP delle armi' },
+  { category: 'ECHO_EXP', title: 'EXP degli eco' },
+  { category: 'TUNER', title: 'Tuner' },
   { category: 'ENEMY_DROP', title: 'Drop dei nemici comuni' },
+  { category: 'FORGERY_DROP', title: 'Drop della Forgery Challenge' },
   { category: 'BOSS_DROP', title: 'Drop dei boss' },
+  { category: 'WEEKLY_BOSS_DROP', title: 'Drop dei boss settimanali' },
   { category: 'LOCAL_SPECIALTY', title: 'Specialità locali' },
 ]
 
