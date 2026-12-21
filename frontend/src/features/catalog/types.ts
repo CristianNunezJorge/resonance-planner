@@ -59,7 +59,7 @@ export interface Regeneration {
 export interface GameRules {
   waveplate: Regeneration
   waveplateCrystals: Regeneration
-  // The levels where an ascension is needed, for example [20, 40] (D34)
+  // The levels where an ascension is needed, for example [20, 40, 50] (D34)
   ascensionLevels: number[]
   maxLevel: number
   playTimeOptionsMinutes: number[]

@@ -11,10 +11,11 @@ import java.util.stream.Collectors;
  * The part of the catalog that the farming calculation needs (D112), as plain values: the calculation works on it
  * without the database.
  *
- * @param expToNext EXP to go from each level to the next one
+ * @param expToNext EXP to go from each level of a character to the next one
  * @param ascensions the ascensions of each character, by character id
  * @param materials every material, by id
- * @param sources every farming source, with its average drops
+ * @param sources every farming source, with its average drops in the SOL3 phase of the user (D145)
+ * @param shellCreditPerExp the Shell Credit for each EXP of a character
  * @param waveplatesPerDay the Waveplate that regenerate in a day (240)
  */
 public record FarmingCatalog(
@@ -49,8 +50,12 @@ public record FarmingCatalog(
         return credits.getFirst();
     }
 
-    /** A material; {@code exp} is set only for the Resonance Potions (CHARACTER_EXP). */
-    public record MaterialInfo(String id, String name, MaterialCategory category, Integer exp) {}
+    /**
+     * A material; {@code exp} is set only for the materials that give EXP, {@code series} and {@code tier} only for the
+     * ones synthesized 3 to 1 (D145).
+     */
+    public record MaterialInfo(String id, String name, MaterialCategory category, Integer exp, String series,
+            Integer tier) {}
 
     /** The cost of reaching an ascension rank, as quantity by material id. */
     public record Ascension(int toRank, Map<String, Integer> cost) {

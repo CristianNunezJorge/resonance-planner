@@ -1,5 +1,6 @@
 package com.resonanceplanner.planner;
 
+import com.resonanceplanner.catalog.GameRules;
 import com.resonanceplanner.event.EventService;
 import com.resonanceplanner.event.dto.EventResponse;
 import com.resonanceplanner.event.dto.EventResponse.Activity;
@@ -7,6 +8,8 @@ import com.resonanceplanner.event.dto.EventResponse.Effect;
 import com.resonanceplanner.planner.PlannerInput.CharacterGoal;
 import com.resonanceplanner.roster.OwnedCharacterRepository;
 import com.resonanceplanner.roster.Progress;
+import com.resonanceplanner.user.User;
+import com.resonanceplanner.user.UserRepository;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -18,9 +21,10 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * The fingerprint of the data a plan is made from (D23, D125): the roster with its goals, and the events of the days
- * of the plan. A proposal keeps it, and the calendar compares it with the one of today's data. The inventory and the
- * tasks done are left out on purpose: they change at every "Segna come fatta".
+ * The fingerprint of the data a plan is made from (D23, D125): the roster with its goals, the events of the days of
+ * the plan, and the SOL3 phase of the user, which decides the drops (D145). A proposal keeps it, and the calendar
+ * compares it with the one of today's data. The inventory and the tasks done are left out on purpose: they change at
+ * every "Segna come fatta".
  */
 @Component
 public class PlanInputs {
@@ -29,10 +33,15 @@ public class PlanInputs {
 
     private final OwnedCharacterRepository ownedCharacterRepository;
     private final EventService eventService;
+    private final UserRepository userRepository;
+    private final GameRules gameRules;
 
-    public PlanInputs(OwnedCharacterRepository ownedCharacterRepository, EventService eventService) {
+    public PlanInputs(OwnedCharacterRepository ownedCharacterRepository, EventService eventService,
+            UserRepository userRepository, GameRules gameRules) {
         this.ownedCharacterRepository = ownedCharacterRepository;
         this.eventService = eventService;
+        this.userRepository = userRepository;
+        this.gameRules = gameRules;
     }
 
     /** The fingerprint of today's data for the days of a plan, both included. */
@@ -41,7 +50,14 @@ public class PlanInputs {
         List<CharacterGoal> roster = ownedCharacterRepository.findAllByUserIdOrderByIdAsc(userId).stream()
                 .map(owned -> new CharacterGoal(owned.getCharacterId(), owned.getProgress()))
                 .toList();
-        return fingerprintOf(roster, eventService.between(firstDay, lastDay));
+        // The default phase is left out: it is the one of a user without a Union Level and of the plans made before
+        // D145, so writing a level of that phase does not look like a change
+        Integer sol3Phase = userRepository.findById(userId)
+                .map(User::getUnionLevel)
+                .map(gameRules::sol3PhaseOf)
+                .filter(phase -> phase != gameRules.defaultSol3Phase())
+                .orElse(null);
+        return fingerprintOf(roster, eventService.between(firstDay, lastDay), sol3Phase);
     }
 
     /**
@@ -49,10 +65,13 @@ public class PlanInputs {
      * field is written with its length first, so no text of the data (an event name, a title) can look like two
      * fields or two lines.
      */
-    static String fingerprintOf(List<CharacterGoal> roster, List<EventResponse> events) {
+    static String fingerprintOf(List<CharacterGoal> roster, List<EventResponse> events, Integer sol3Phase) {
         List<String> lines = new ArrayList<>();
         roster.stream().map(PlanInputs::lineOf).sorted().forEach(lines::add);
         events.stream().map(PlanInputs::lineOf).sorted().forEach(lines::add);
+        if (sol3Phase != null) {
+            lines.add(join("sol3Phase", sol3Phase));
+        }
         return sha256(String.join(LINE, lines));
     }
 

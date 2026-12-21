@@ -5,12 +5,7 @@
     "type": "SIMULATION_TRAINING",
     "waveplateCost": 40,
     "minutesPerRun": 3,
-    "drops": [
-      { "materialId": "premium-resonance-potion", "avgQuantity": 1.10, "estimated": false, "sol3Phase": 4 },
-      { "materialId": "advanced-resonance-potion", "avgQuantity": 5.04, "estimated": false, "sol3Phase": 4 },
-      { "materialId": "medium-resonance-potion", "avgQuantity": 2.35, "estimated": false, "sol3Phase": 4 },
-      { "materialId": "shell-credit", "avgQuantity": 3600, "estimated": false, "sol3Phase": 4 }
-    ]
+    "rewards": "sim-resonance-potion"
   },
   {
     "id": "sim-shell-credit",
@@ -18,22 +13,69 @@
     "type": "SIMULATION_TRAINING",
     "waveplateCost": 40,
     "minutesPerRun": 3,
-    "drops": [
-      { "materialId": "shell-credit", "avgQuantity": 72000, "estimated": false, "sol3Phase": 4 }
-    ]
+    "rewards": "sim-shell-credit"
   },
-
+  {
+    "id": "sim-energy-core",
+    "name": "Simulation Training: Energy Core",
+    "type": "SIMULATION_TRAINING",
+    "waveplateCost": 40,
+    "minutesPerRun": 3,
+    "rewards": "sim-energy-core"
+  },
+  {
+    "id": "forgery-eroded-ruins",
+    "name": "Forgery Challenge: Eroded Ruins",
+    "type": "FORGERY_CHALLENGE",
+    "waveplateCost": 40,
+    "minutesPerRun": 3,
+    "rewards": "forgery-challenge",
+    "series": "waveworn-residue"
+  },
+  {
+    "id": "forgery-flaming-remnants",
+    "name": "Forgery Challenge: Flaming Remnants",
+    "type": "FORGERY_CHALLENGE",
+    "waveplateCost": 40,
+    "minutesPerRun": 3,
+    "rewards": "forgery-challenge",
+    "series": "metallic-drip"
+  },
+  {
+    "id": "forgery-marigold-woods",
+    "name": "Forgery Challenge: Marigold Woods",
+    "type": "FORGERY_CHALLENGE",
+    "waveplateCost": 40,
+    "minutesPerRun": 3,
+    "rewards": "forgery-challenge",
+    "series": "phlogiston"
+  },
+  {
+    "id": "forgery-misty-forest",
+    "name": "Forgery Challenge: Misty Forest",
+    "type": "FORGERY_CHALLENGE",
+    "waveplateCost": 40,
+    "minutesPerRun": 3,
+    "rewards": "forgery-challenge",
+    "series": "helix"
+  },
+  {
+    "id": "forgery-moonlit-groves",
+    "name": "Forgery Challenge: Moonlit Groves",
+    "type": "FORGERY_CHALLENGE",
+    "waveplateCost": 40,
+    "minutesPerRun": 3,
+    "rewards": "forgery-challenge",
+    "series": "cadence"
+  },
   {
     "id": "boss-mourning-aix",
     "name": "Boss Challenge: Mourning Aix",
     "type": "BOSS_CHALLENGE",
     "waveplateCost": 60,
     "minutesPerRun": 4,
-    "drops": [
-      { "materialId": "elegy-tacet-core", "avgQuantity": 2.0, "estimated": false, "sol3Phase": 4 },
-      { "materialId": "advanced-resonance-potion", "avgQuantity": 2.18, "estimated": false, "sol3Phase": 4 },
-      { "materialId": "shell-credit", "avgQuantity": 5760, "estimated": false, "sol3Phase": 4 }
-    ]
+    "rewards": "boss-challenge",
+    "uniqueMaterial": "elegy-tacet-core"
   },
   {
     "id": "boss-mech-abomination",
@@ -41,11 +83,8 @@
     "type": "BOSS_CHALLENGE",
     "waveplateCost": 60,
     "minutesPerRun": 4,
-    "drops": [
-      { "materialId": "group-abomination-tacet-core", "avgQuantity": 2.0, "estimated": false, "sol3Phase": 4 },
-      { "materialId": "advanced-resonance-potion", "avgQuantity": 2.18, "estimated": false, "sol3Phase": 4 },
-      { "materialId": "shell-credit", "avgQuantity": 5760, "estimated": false, "sol3Phase": 4 }
-    ]
+    "rewards": "boss-challenge",
+    "uniqueMaterial": "group-abomination-tacet-core"
   },
   {
     "id": "boss-inferno-rider",
@@ -53,11 +92,8 @@
     "type": "BOSS_CHALLENGE",
     "waveplateCost": 60,
     "minutesPerRun": 4,
-    "drops": [
-      { "materialId": "rage-tacet-core", "avgQuantity": 2.0, "estimated": false, "sol3Phase": 4 },
-      { "materialId": "advanced-resonance-potion", "avgQuantity": 2.18, "estimated": false, "sol3Phase": 4 },
-      { "materialId": "shell-credit", "avgQuantity": 5760, "estimated": false, "sol3Phase": 4 }
-    ]
+    "rewards": "boss-challenge",
+    "uniqueMaterial": "rage-tacet-core"
   },
   {
     "id": "boss-lampylumen-myriad",
@@ -65,11 +101,8 @@
     "type": "BOSS_CHALLENGE",
     "waveplateCost": 60,
     "minutesPerRun": 4,
-    "drops": [
-      { "materialId": "sound-keeping-tacet-core", "avgQuantity": 2.0, "estimated": false, "sol3Phase": 4 },
-      { "materialId": "advanced-resonance-potion", "avgQuantity": 2.18, "estimated": false, "sol3Phase": 4 },
-      { "materialId": "shell-credit", "avgQuantity": 5760, "estimated": false, "sol3Phase": 4 }
-    ]
+    "rewards": "boss-challenge",
+    "uniqueMaterial": "sound-keeping-tacet-core"
   },
   {
     "id": "boss-crownless",
@@ -77,11 +110,8 @@
     "type": "BOSS_CHALLENGE",
     "waveplateCost": 60,
     "minutesPerRun": 4,
-    "drops": [
-      { "materialId": "strife-tacet-core", "avgQuantity": 2.0, "estimated": false, "sol3Phase": 4 },
-      { "materialId": "advanced-resonance-potion", "avgQuantity": 2.18, "estimated": false, "sol3Phase": 4 },
-      { "materialId": "shell-credit", "avgQuantity": 5760, "estimated": false, "sol3Phase": 4 }
-    ]
+    "rewards": "boss-challenge",
+    "uniqueMaterial": "strife-tacet-core"
   },
   {
     "id": "boss-feilian-beringal",
@@ -89,23 +119,61 @@
     "type": "BOSS_CHALLENGE",
     "waveplateCost": 60,
     "minutesPerRun": 4,
-    "drops": [
-      { "materialId": "roaring-rock-fist", "avgQuantity": 2.0, "estimated": false, "sol3Phase": 4 },
-      { "materialId": "advanced-resonance-potion", "avgQuantity": 2.18, "estimated": false, "sol3Phase": 4 },
-      { "materialId": "shell-credit", "avgQuantity": 5760, "estimated": false, "sol3Phase": 4 }
-    ]
+    "rewards": "boss-challenge",
+    "uniqueMaterial": "roaring-rock-fist"
   },
-
+  {
+    "id": "weekly-bell-borne-geochelone",
+    "name": "Weekly Challenge: Bell-Borne Geochelone",
+    "type": "WEEKLY_CHALLENGE",
+    "waveplateCost": 60,
+    "minutesPerRun": 5,
+    "rewards": "weekly-challenge",
+    "uniqueMaterial": "monument-bell"
+  },
+  {
+    "id": "weekly-jue",
+    "name": "Weekly Challenge: Jué",
+    "type": "WEEKLY_CHALLENGE",
+    "waveplateCost": 60,
+    "minutesPerRun": 5,
+    "rewards": "weekly-challenge",
+    "uniqueMaterial": "sentinels-dagger"
+  },
+  {
+    "id": "weekly-dreamless",
+    "name": "Weekly Challenge: Dreamless",
+    "type": "WEEKLY_CHALLENGE",
+    "waveplateCost": 60,
+    "minutesPerRun": 5,
+    "rewards": "weekly-challenge",
+    "uniqueMaterial": "dreamless-feather"
+  },
+  {
+    "id": "weekly-scar",
+    "name": "Weekly Challenge: Scar",
+    "type": "WEEKLY_CHALLENGE",
+    "waveplateCost": 60,
+    "minutesPerRun": 5,
+    "rewards": "weekly-challenge",
+    "uniqueMaterial": "unending-destruction"
+  },
+  {
+    "id": "tacet-suppression",
+    "name": "Tacet Suppression",
+    "type": "TACET_FIELD",
+    "waveplateCost": 60,
+    "minutesPerRun": 3,
+    "rewards": "tacet-suppression"
+  },
   {
     "id": "overworld-howlers",
     "name": "Nemici comuni: Howler",
     "type": "OVERWORLD_ENEMIES",
     "waveplateCost": 0,
     "minutesPerRun": 10,
-    "drops": [
-      { "materialId": "lf-howler-core", "avgQuantity": 5, "estimated": true, "sol3Phase": 4 },
-      { "materialId": "mf-howler-core", "avgQuantity": 2, "estimated": true, "sol3Phase": 4 }
-    ]
+    "rewards": "overworld-enemies",
+    "series": "howler-core"
   },
   {
     "id": "overworld-whisperins",
@@ -113,10 +181,8 @@
     "type": "OVERWORLD_ENEMIES",
     "waveplateCost": 0,
     "minutesPerRun": 10,
-    "drops": [
-      { "materialId": "lf-whisperin-core", "avgQuantity": 5, "estimated": true, "sol3Phase": 4 },
-      { "materialId": "mf-whisperin-core", "avgQuantity": 2, "estimated": true, "sol3Phase": 4 }
-    ]
+    "rewards": "overworld-enemies",
+    "series": "whisperin-core"
   },
   {
     "id": "overworld-exiles",
@@ -124,21 +190,17 @@
     "type": "OVERWORLD_ENEMIES",
     "waveplateCost": 0,
     "minutesPerRun": 10,
-    "drops": [
-      { "materialId": "crude-ring", "avgQuantity": 5, "estimated": true, "sol3Phase": 4 },
-      { "materialId": "basic-ring", "avgQuantity": 2, "estimated": true, "sol3Phase": 4 }
-    ]
+    "rewards": "overworld-enemies",
+    "series": "ring"
   },
-
   {
     "id": "collect-loongs-pearl",
     "name": "Raccolta: Loong's Pearl",
     "type": "OVERWORLD_COLLECTION",
     "waveplateCost": 0,
     "minutesPerRun": 10,
-    "drops": [
-      { "materialId": "loongs-pearl", "avgQuantity": 6, "estimated": true, "sol3Phase": 4 }
-    ]
+    "rewards": "overworld-collection",
+    "uniqueMaterial": "loongs-pearl"
   },
   {
     "id": "collect-coriolus",
@@ -146,9 +208,8 @@
     "type": "OVERWORLD_COLLECTION",
     "waveplateCost": 0,
     "minutesPerRun": 10,
-    "drops": [
-      { "materialId": "coriolus", "avgQuantity": 6, "estimated": true, "sol3Phase": 4 }
-    ]
+    "rewards": "overworld-collection",
+    "uniqueMaterial": "coriolus"
   },
   {
     "id": "collect-pavo-plum",
@@ -156,9 +217,8 @@
     "type": "OVERWORLD_COLLECTION",
     "waveplateCost": 0,
     "minutesPerRun": 10,
-    "drops": [
-      { "materialId": "pavo-plum", "avgQuantity": 6, "estimated": true, "sol3Phase": 4 }
-    ]
+    "rewards": "overworld-collection",
+    "uniqueMaterial": "pavo-plum"
   },
   {
     "id": "collect-belle-poppy",
@@ -166,9 +226,8 @@
     "type": "OVERWORLD_COLLECTION",
     "waveplateCost": 0,
     "minutesPerRun": 10,
-    "drops": [
-      { "materialId": "belle-poppy", "avgQuantity": 6, "estimated": true, "sol3Phase": 4 }
-    ]
+    "rewards": "overworld-collection",
+    "uniqueMaterial": "belle-poppy"
   },
   {
     "id": "collect-wintry-bell",
@@ -176,8 +235,7 @@
     "type": "OVERWORLD_COLLECTION",
     "waveplateCost": 0,
     "minutesPerRun": 10,
-    "drops": [
-      { "materialId": "wintry-bell", "avgQuantity": 6, "estimated": true, "sol3Phase": 4 }
-    ]
+    "rewards": "overworld-collection",
+    "uniqueMaterial": "wintry-bell"
   }
 ]

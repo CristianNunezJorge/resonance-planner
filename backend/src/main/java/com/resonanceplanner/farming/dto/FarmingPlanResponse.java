@@ -28,7 +28,8 @@ public record FarmingPlanResponse(
             @Schema(example = "BOSS_DROP") MaterialCategory category,
             @Schema(example = "3") long required,
             @Schema(example = "0") long owned,
-            @Schema(example = "3") long missing) {
+            @Schema(description = "Quanti ne mancano, contando la sintesi 3 a 1 dei gradi più bassi che avanzano",
+                    example = "3") long missing) {
 
         static List<MaterialNeed> listOf(FarmingPlan plan) {
             return plan.materials().stream().map(MaterialNeed::from).toList();

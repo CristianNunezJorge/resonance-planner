@@ -9,26 +9,13 @@
     "icon": "characters/jinhsi.webp",
     "banner": "characters/banners/jinhsi.webp",
     "bannerFocus": { "x": 50, "y": 11 },
-    "ascensions": [
-      {
-        "toRank": 1,
-        "atLevel": 20,
-        "cost": [
-          { "materialId": "shell-credit", "quantity": 5000 },
-          { "materialId": "lf-howler-core", "quantity": 4 }
-        ]
-      },
-      {
-        "toRank": 2,
-        "atLevel": 40,
-        "cost": [
-          { "materialId": "shell-credit", "quantity": 10000 },
-          { "materialId": "elegy-tacet-core", "quantity": 3 },
-          { "materialId": "loongs-pearl", "quantity": 4 },
-          { "materialId": "mf-howler-core", "quantity": 4 }
-        ]
-      }
-    ]
+    "materials": {
+      "boss": "elegy-tacet-core",
+      "localSpecialty": "loongs-pearl",
+      "weeklyBoss": "sentinels-dagger",
+      "enemySeries": "howler-core",
+      "forgerySeries": "waveworn-residue"
+    }
   },
   {
     "id": "yinlin",
@@ -40,26 +27,13 @@
     "icon": "characters/yinlin.webp",
     "banner": "characters/banners/yinlin.webp",
     "bannerFocus": { "x": 45, "y": 13 },
-    "ascensions": [
-      {
-        "toRank": 1,
-        "atLevel": 20,
-        "cost": [
-          { "materialId": "shell-credit", "quantity": 5000 },
-          { "materialId": "lf-whisperin-core", "quantity": 4 }
-        ]
-      },
-      {
-        "toRank": 2,
-        "atLevel": 40,
-        "cost": [
-          { "materialId": "shell-credit", "quantity": 10000 },
-          { "materialId": "group-abomination-tacet-core", "quantity": 3 },
-          { "materialId": "coriolus", "quantity": 4 },
-          { "materialId": "mf-whisperin-core", "quantity": 4 }
-        ]
-      }
-    ]
+    "materials": {
+      "boss": "group-abomination-tacet-core",
+      "localSpecialty": "coriolus",
+      "weeklyBoss": "dreamless-feather",
+      "enemySeries": "whisperin-core",
+      "forgerySeries": "helix"
+    }
   },
   {
     "id": "changli",
@@ -71,26 +45,13 @@
     "icon": "characters/changli.webp",
     "banner": "characters/banners/changli.webp",
     "bannerFocus": { "x": 47, "y": 18 },
-    "ascensions": [
-      {
-        "toRank": 1,
-        "atLevel": 20,
-        "cost": [
-          { "materialId": "shell-credit", "quantity": 5000 },
-          { "materialId": "crude-ring", "quantity": 4 }
-        ]
-      },
-      {
-        "toRank": 2,
-        "atLevel": 40,
-        "cost": [
-          { "materialId": "shell-credit", "quantity": 10000 },
-          { "materialId": "rage-tacet-core", "quantity": 3 },
-          { "materialId": "pavo-plum", "quantity": 4 },
-          { "materialId": "basic-ring", "quantity": 4 }
-        ]
-      }
-    ]
+    "materials": {
+      "boss": "rage-tacet-core",
+      "localSpecialty": "pavo-plum",
+      "weeklyBoss": "sentinels-dagger",
+      "enemySeries": "ring",
+      "forgerySeries": "metallic-drip"
+    }
   },
   {
     "id": "lingyang",
@@ -102,26 +63,13 @@
     "icon": "characters/lingyang.webp",
     "banner": "characters/banners/lingyang.webp",
     "bannerFocus": { "x": 51, "y": 17 },
-    "ascensions": [
-      {
-        "toRank": 1,
-        "atLevel": 20,
-        "cost": [
-          { "materialId": "shell-credit", "quantity": 5000 },
-          { "materialId": "lf-whisperin-core", "quantity": 4 }
-        ]
-      },
-      {
-        "toRank": 2,
-        "atLevel": 40,
-        "cost": [
-          { "materialId": "shell-credit", "quantity": 10000 },
-          { "materialId": "sound-keeping-tacet-core", "quantity": 3 },
-          { "materialId": "coriolus", "quantity": 4 },
-          { "materialId": "mf-whisperin-core", "quantity": 4 }
-        ]
-      }
-    ]
+    "materials": {
+      "boss": "sound-keeping-tacet-core",
+      "localSpecialty": "coriolus",
+      "weeklyBoss": "unending-destruction",
+      "enemySeries": "whisperin-core",
+      "forgerySeries": "cadence"
+    }
   },
   {
     "id": "danjin",
@@ -133,26 +81,13 @@
     "icon": "characters/danjin.webp",
     "banner": "characters/banners/danjin.webp",
     "bannerFocus": { "x": 35, "y": 15 },
-    "ascensions": [
-      {
-        "toRank": 1,
-        "atLevel": 20,
-        "cost": [
-          { "materialId": "shell-credit", "quantity": 5000 },
-          { "materialId": "crude-ring", "quantity": 4 }
-        ]
-      },
-      {
-        "toRank": 2,
-        "atLevel": 40,
-        "cost": [
-          { "materialId": "shell-credit", "quantity": 10000 },
-          { "materialId": "strife-tacet-core", "quantity": 3 },
-          { "materialId": "belle-poppy", "quantity": 4 },
-          { "materialId": "basic-ring", "quantity": 4 }
-        ]
-      }
-    ]
+    "materials": {
+      "boss": "strife-tacet-core",
+      "localSpecialty": "belle-poppy",
+      "weeklyBoss": "dreamless-feather",
+      "enemySeries": "ring",
+      "forgerySeries": "metallic-drip"
+    }
   },
   {
     "id": "aalto",
@@ -164,25 +99,12 @@
     "icon": "characters/aalto.webp",
     "banner": "characters/banners/aalto.webp",
     "bannerFocus": { "x": 52, "y": 13 },
-    "ascensions": [
-      {
-        "toRank": 1,
-        "atLevel": 20,
-        "cost": [
-          { "materialId": "shell-credit", "quantity": 5000 },
-          { "materialId": "lf-howler-core", "quantity": 4 }
-        ]
-      },
-      {
-        "toRank": 2,
-        "atLevel": 40,
-        "cost": [
-          { "materialId": "shell-credit", "quantity": 10000 },
-          { "materialId": "roaring-rock-fist", "quantity": 3 },
-          { "materialId": "wintry-bell", "quantity": 4 },
-          { "materialId": "mf-howler-core", "quantity": 4 }
-        ]
-      }
-    ]
+    "materials": {
+      "boss": "roaring-rock-fist",
+      "localSpecialty": "wintry-bell",
+      "weeklyBoss": "monument-bell",
+      "enemySeries": "howler-core",
+      "forgerySeries": "phlogiston"
+    }
   }
 ]

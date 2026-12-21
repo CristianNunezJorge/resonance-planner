@@ -3,8 +3,6 @@ package com.resonanceplanner.seed;
 import com.resonanceplanner.common.data.DataFileReader;
 import com.resonanceplanner.seed.SeedData.CharacterData;
 import com.resonanceplanner.seed.SeedData.EventData;
-import com.resonanceplanner.seed.SeedData.FarmingSourceData;
-import com.resonanceplanner.seed.SeedData.LevelExpData;
 import com.resonanceplanner.seed.SeedData.MaterialData;
 import java.util.List;
 import org.springframework.stereotype.Component;
@@ -24,7 +22,9 @@ public class SeedDataReader {
         return new SeedData(
                 dataFileReader.read("materials.json", new TypeReference<List<MaterialData>>() {}),
                 dataFileReader.read("farming-sources.json", new TypeReference<List<FarmingSourceData>>() {}),
+                dataFileReader.read("farming-rewards.json", new TypeReference<List<FarmingRewardData>>() {}),
                 dataFileReader.read("level-exp.json", new TypeReference<List<LevelExpData>>() {}),
+                dataFileReader.read("upgrade-costs.json", new TypeReference<List<UpgradeCostData>>() {}),
                 dataFileReader.read("characters.json", new TypeReference<List<CharacterData>>() {}),
                 dataFileReader.read("events.json", new TypeReference<List<EventData>>() {}),
                 dataFileReader.read("character-skills.json", new TypeReference<List<CharacterSkillsData>>() {}),

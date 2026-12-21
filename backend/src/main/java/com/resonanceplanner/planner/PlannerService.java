@@ -100,7 +100,7 @@ public class PlannerService {
         List<EventResponse> editions = eventService.between(start, end);
         TasksInCalendar tasks = new TasksInCalendar(taskRepository.findInRange(userId, firstDayToRead(start, editions),
                 end, IN_CALENDAR), start);
-        FarmingCatalog catalog = catalogLoader.load();
+        FarmingCatalog catalog = catalogLoader.load(user.getUnionLevel());
         Set<LocalDate> excluded = request.excludedDates() == null ? Set.of() : new HashSet<>(request.excludedDates());
         boolean withActivities = !Boolean.FALSE.equals(request.includeEventActivities());
 

@@ -9,15 +9,16 @@ Fonte principale: [Wuthering Waves Wiki](https://wutheringwaves.fandom.com) su F
 | File | Dato | Pagina del wiki | Controllo incrociato |
 |---|---|---|---|
 | `game-rules.json` | Ricarica e massimi di Waveplate e Waveplate Crystals | Waveplate | — |
-| `game-rules.json` | 0,35 Shell Credit per ogni punto EXP | Resonator/Leveling | — |
-| `game-rules.json` | Livello Union minimo di ogni grado (1, 10 e 20 per i gradi 0, 1 e 2) e livello Union massimo (80), letti il 21/12/2026 (D145) | Resonator/Leveling (tabella "EXP Per Ascension") e Union EXP | Le stesse soglie nella tabella delle fasi SOL3 della pagina Union Level |
-| `level-exp.json` | EXP necessaria per ogni livello, 1-39 | Resonator/Leveling | Totali 1→20 (33.300) e 1→40 (208.800) ricalcolati dai valori per livello |
+| `game-rules.json` | Shell Credit per ogni punto EXP: personaggi 0,35, armi 0,4, eco 0,1; 2.000 per ogni accordatura di un eco | Resonator/Leveling, Weapon/Leveling, Echo/Leveling | — |
+| `game-rules.json` | Livello Union minimo di ogni grado (1, 10, 20, 30, 40, 50, 60) e di ogni fase SOL3 (gli stessi, più 70 per la fase 8) e livello Union massimo (80), letti il 21/12/2026 (D145) | Resonator/Leveling (tabella "EXP Per Ascension") e Union EXP | Le stesse soglie nella tabella delle fasi SOL3 della pagina Union Level |
+| `level-exp.json` | EXP necessaria per ogni livello: personaggi 1-89, armi per rarità (da 1 e 2 stelle fino al 70), eco per rarità dal livello 0, letti il 21/12/2026 (D145) | Resonator/Leveling, Weapon/Leveling, Echo/Leveling | Totali del wiki ricalcolati dai valori per livello (personaggi 2.438.000, armi da 5 stelle 2.692.400, eco da 5 stelle 142.600) |
 | `materials.json` | EXP delle Resonance Potion (1.000, 3.000, 8.000, 20.000) | Pagine delle singole pozioni | Totale EXP medio della Simulation Training ricalcolato |
-| `characters.json` | Elemento, arma, rarità, ruolo, costi delle ascensioni 0→1 e 1→2 | Pagine `<Personaggio>` e `<Personaggio>/Combat` | Materiali e totali di Aalto e Danjin confermati da [SI](https://videogames.si.com/guides/wuthering-waves-aalto) e [Sportskeeda](https://www.sportskeeda.com/esports/wuthering-waves-danjin-ascension-materials) |
-| `farming-sources.json` | Ricompense medie della Simulation Training: Resonance Potion | Simulation Training: Resonance Potion | Medie misurate dalla community su 81 run (fase 4) |
-| `farming-sources.json` | Crediti della Simulation Training: Shell Credit | Simulation Training: Shell Credit/Jinzhou | — |
-| `farming-sources.json` | Ricompense medie dei boss, boss di ogni materiale | Bosses (Boss Challenge), pagine dei materiali | Medie misurate dalla community su 40 run (fase 4) |
-| `farming-sources.json` | `sol3Phase`: la fase SOL3 delle quantità, oggi sempre 4 (D145) | Le stesse pagine delle ricompense | — |
+| `materials.json` | Le serie dei materiali di nemici e Forgery (gradi 1-4), Energy Core, Sealed Tube, Tuner e materiali dei boss settimanali, letti il 21/12/2026 (D145) | Pagine dei singoli materiali | — |
+| `upgrade-costs.json` | Costi di ascensioni, abilità, bonus e armi per rarità, letti il 21/12/2026 (D145): le quantità sono uguali per tutti, cambiano solo i materiali | Moduli `Character Ascensions and Stats`, `Skill Upgrade` e `Weapon Ascensions and Stats` | — |
+| `characters.json`, `weapons.json` | `materials`: quali materiali usa ogni personaggio e ogni arma, letti il 21/12/2026 (D145) | Pagine `<Personaggio>`, `<Personaggio>/Combat` e delle armi | — |
+| `characters.json` | Elemento, arma, rarità, ruolo | Pagine `<Personaggio>` e `<Personaggio>/Combat` | Materiali e totali di Aalto e Danjin confermati da [SI](https://videogames.si.com/guides/wuthering-waves-aalto) e [Sportskeeda](https://www.sportskeeda.com/esports/wuthering-waves-danjin-ascension-materials) |
+| `farming-rewards.json` | Ricompense medie di ogni tipo di fonte per le 8 fasi SOL3, letti il 21/12/2026 (D145) | Simulation Training (Resonance Potion, Energy Core, Shell Credit), Forgery Challenge, Bosses, Weekly Challenge, Tacet Suppression | Medie misurate dalla community; EXP totale per run ricalcolata dalle quantità |
+| `farming-sources.json` | Le fonti, con il materiale o la serie che danno | Bosses, Forgery Challenge, pagine dei materiali | — |
 | `game-rules.json` | Livello massimo di ogni tipo di abilità e 4 bonus alle statistiche per personaggio (D145) | Pagine `<Personaggio>/Combat` (sezione Forte) e modulo `Skill Upgrade` | — |
 | `character-skills.json` | Abilità e catena di risonanza dei sei personaggi, letti il 21/12/2026 | Categorie `<Personaggio> Skills` e `<Personaggio> Sequence Nodes` | File identico ai testi letti dal wiki (SHA-256) |
 | `sonatas.json` | I 37 set di eco con gli effetti, letti il 21/12/2026 | Pagine dei set (Sonata Effect) | Come sopra |
@@ -31,18 +32,20 @@ Fonte principale: [Wuthering Waves Wiki](https://wutheringwaves.fandom.com) su F
 
 ## Ipotesi
 
-- **Fase SOL3 4** (Union Level 30) per tutte le ricompense. Le ricompense del gioco cambiano con la fase; la demo ne usa una sola.
+- **La fase SOL3 segue il livello Union** scritto nel profilo; senza livello si usa la fase 4 (Union Level 30). Nel gioco alcune fasi chiedono anche una missione, che l'applicazione non può conoscere.
+- **Sintesi 3 a 1:** tre materiali di un grado ne danno uno del grado successivo. Il calcolo la usa solo verso l'alto.
 - **Date degli eventi:** le durate sono quelle reali (7, 39 e 44 giorni); data di inizio e ripetizione sono scelte per la demo, così c'è sempre un evento in corso o in arrivo.
 - **Descrizioni degli eventi** scritte da noi, non copiate.
-- **Medie con al massimo due decimali** (D98): la Premium Resonance Potion, misurata in 1,099, è arrotondata a 1,10.
+- **Medie con al massimo due decimali** (D98): la Premium Resonance Potion della fase 4, misurata in 1,099, è arrotondata a 1,10.
 
 ## Stime (`estimated: true` e durate)
 
 | Dato | Valore | Perché è una stima |
 |---|---|---|
-| Drop dei nemici comuni in 10 minuti | 5 materiali LF e 2 MF | Il wiki non riporta le probabilità di drop |
+| Fasi senza misure | Forgery Challenge fasi 1 e 2 (le ricompense del dominio di livello 40, misurate da giocatori alla fase 3) e 8 (come la 7); Energy Core alla fase 8 (come la 7) | Il wiki non ha run misurate: si usa la fase misurata più vicina |
+| Drop dei nemici comuni in 10 minuti, uguali in tutte le fasi | 5 materiali di grado 1 e 2 di grado 2 | Il wiki non riporta le probabilità di drop |
 | Specialità locali raccolte in 10 minuti | 6 | Dipende dal percorso; il wiki indica solo le zone |
-| Minuti per run | Simulation Training 3, Boss Challenge 4, esplorazione 10 | Il gioco non fornisce i tempi |
+| Minuti per run | Simulation Training, Forgery Challenge e Tacet Suppression 3, Boss Challenge 4, Weekly Challenge 5, esplorazione 10 | Il gioco non fornisce i tempi |
 | Minuti delle attività degli eventi | 15 per drill o per obiettivi del giorno, 5 per gli acquisti | Come sopra |
 
 ## Limiti noti
@@ -50,5 +53,7 @@ Fonte principale: [Wuthering Waves Wiki](https://wutheringwaves.fandom.com) su F
 - I testi di abilità, armi, eco e set sono copiati dal wiki come testo semplice (CC BY-SA), refusi compresi: si correggono alla fonte, non qui.
 - Armi ed eco sono un campione: l'elenco completo arriva con la fase 3 di D141.
 - Il limite di 400 uccisioni al giorno per categoria di nemici comuni e la ricomparsa delle specialità locali non sono modellati: con le quantità della demo non vengono mai raggiunti.
-- La Forgery Challenge non è modellata: nessun materiale della demo ne ha bisogno.
-- La Basic Resonance Potion non cade alla fase 4, ma resta nel catalogo perché l'utente può averla nell'inventario.
+- Il calcolo copre livelli e ascensioni dei personaggi; quello di abilità, armi ed eco arriva con la card A07.
+- Il numero di Tuner per accordare un eco non è sul wiki: ci sono i materiali e le fonti, non il conteggio.
+- Il limite di 3 ricompense settimanali dei boss è nelle regole, ma il pianificatore non lo usa ancora. Gli stampi delle armi dati dai boss settimanali non sono modellati.
+- La Tacet Suppression è una fonte sola, senza i set di eco di ogni campo.

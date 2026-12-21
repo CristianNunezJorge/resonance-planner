@@ -3,6 +3,7 @@ import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import { toastShown } from '../../app/toastSlice'
 import EmptyState from '../../components/EmptyState'
 import type { CharacterSummary, GameRules } from '../catalog/types'
+import { usualGoalOf } from '../progress/levels'
 import FarmingSummary from './FarmingSummary'
 import ProgressForm from './ProgressForm'
 import RosterCard from './RosterCard'
@@ -19,6 +20,7 @@ function CharactersPanel({ characters, rules }: CharactersPanelProps) {
   const dispatch = useAppDispatch()
   const entries = useAppSelector((state) => state.roster.entries)
   const plan = useAppSelector((state) => state.roster.plan)
+  const unionLevel = useAppSelector((state) => state.auth.user?.unionLevel ?? null)
   const [isAdding, setIsAdding] = useState(false)
   const headingRef = useRef<HTMLHeadingElement>(null)
   const addButtonRef = useRef<HTMLButtonElement>(null)
@@ -73,9 +75,9 @@ function CharactersPanel({ characters, rules }: CharactersPanelProps) {
           rules={rules}
           choices={choices}
           characterId=""
-          // The usual goal, as in the guided setup: from level 1 to the maximum, ascended (D111)
+          // The usual goal, as in the guided setup: from level 1 to the maximum, or as far as the Union Level allows
           current={{ level: 1, ascended: false }}
-          target={{ level: rules.maxLevel, ascended: true }}
+          target={usualGoalOf(unionLevel, rules)}
           submitLabel="Aggiungi"
           onSubmit={add}
           onCancel={closeForm}

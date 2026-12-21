@@ -17,9 +17,9 @@ public record AddCharacterRequest(
         @NotBlank(message = "Scegli un personaggio.")
         @Size(max = 60, message = "Questo personaggio non esiste.")
         @Pattern(regexp = "[a-z0-9-]*", message = "Questo personaggio non esiste.") String characterId,
-        @Schema(description = "Da 1 a 40", example = "1")
+        @Schema(description = "Da 1 a 90", example = "1")
         @NotNull(message = "Inserisci il livello attuale.") Integer currentLevel,
-        @Schema(description = "Ascensioni fatte: 0, 1 (al livello 20) o 2 (al 40)", example = "0")
+        @Schema(description = "Ascensioni fatte, da 0 a 6: ai livelli 20, 40, 50, 60, 70 e 80", example = "0")
         @NotNull(message = "Inserisci il grado attuale.") Integer currentRank,
         @Schema(example = "40") @NotNull(message = "Inserisci il livello obiettivo.") Integer targetLevel,
         @Schema(example = "2") @NotNull(message = "Inserisci il grado obiettivo.") Integer targetRank) {

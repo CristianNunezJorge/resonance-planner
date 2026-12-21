@@ -90,7 +90,7 @@ public class CatalogController {
     }
 
     @GetMapping("/farming-sources")
-    @Operation(summary = "Fonti di farming", description = "Dove si ottengono i materiali, con il costo in Waveplate e i drop medi; i valori stimati hanno estimated = true.")
+    @Operation(summary = "Fonti di farming", description = "Dove si ottengono i materiali, con il costo in Waveplate e i drop medi di ognuna delle 8 fasi SOL3 (sol3Phase); i valori stimati hanno estimated = true.")
     public ApiResponse<List<FarmingSourceResponse>> listFarmingSources() {
         return ApiResponse.success(catalogService.listFarmingSources());
     }

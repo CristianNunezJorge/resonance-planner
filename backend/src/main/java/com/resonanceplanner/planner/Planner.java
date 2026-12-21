@@ -170,11 +170,12 @@ public class Planner {
                     return;
                 }
                 int allowed = CompletionRewards.boostedRuns(pick.get().affordable(), effect.dailyLimit(), counted);
-                long perRun = boosted(yieldOf(pick.get()), effect.multiplier());
+                long perRun = yields.usablePoints(boosted(yields.pointsPerRun(pick.get().source().id()),
+                        effect.multiplier()), pick.get().target().materialId());
                 if (allowed == 0 || perRun == 0) {
                     return;
                 }
-                int runs = (int) Math.min(allowed, Math.ceilDiv(pick.get().target().missingCents(), perRun));
+                int runs = (int) Math.min(allowed, Math.ceilDiv(pick.get().target().missingPoints(), perRun));
                 doRuns(pick.get(), runs, runs, effect.multiplier());
                 counted += runs;
             }
@@ -188,7 +189,7 @@ public class Planner {
                     return;
                 }
                 int runs = (int) Math.min(pick.get().affordable(),
-                        Math.ceilDiv(pick.get().target().missingCents(), yieldOf(pick.get())));
+                        Math.ceilDiv(pick.get().target().missingPoints(), yieldOf(pick.get())));
                 doRuns(pick.get(), runs, 0, BigDecimal.ONE);
             }
         }
@@ -211,16 +212,16 @@ public class Planner {
         }
 
         private long yieldOf(Pick pick) {
-            return yields.centsPerRun(pick.source().id()).get(pick.target().materialId());
+            return yields.usablePoints(yields.pointsPerRun(pick.source().id()), pick.target().materialId());
         }
 
         // The runs inside the limit give the multiplier times their average, rounded down like at the completion
         private void doRuns(Pick pick, int runs, int boostedRuns, BigDecimal multiplier) {
             Source source = pick.source();
             Map<String, Long> gained = new HashMap<>();
-            yields.centsPerRun(source.id()).forEach((materialId, cents) -> gained.put(materialId, Math.addExact(
-                    Math.multiplyExact(cents, (long) runs - boostedRuns),
-                    Math.multiplyExact(boosted(cents, multiplier), boostedRuns))));
+            yields.pointsPerRun(source.id()).forEach((materialId, points) -> gained.put(materialId, Math.addExact(
+                    Math.multiplyExact(points, (long) runs - boostedRuns),
+                    Math.multiplyExact(boosted(points, multiplier), boostedRuns))));
             pool.add(gained);
             waveplates -= runs * source.waveplateCost();
             minutes -= runs * source.minutesPerRun();
@@ -232,8 +233,14 @@ public class Planner {
             task.addRuns(runs, boostedRuns);
         }
 
-        private static long boosted(long cents, BigDecimal multiplier) {
-            return BigDecimal.valueOf(cents).multiply(multiplier).setScale(0, RoundingMode.FLOOR).longValueExact();
+        private static Map<String, Long> boosted(Map<String, Long> points, BigDecimal multiplier) {
+            Map<String, Long> boosted = new HashMap<>();
+            points.forEach((materialId, quantity) -> boosted.put(materialId, boosted(quantity, multiplier)));
+            return boosted;
+        }
+
+        private static long boosted(long points, BigDecimal multiplier) {
+            return BigDecimal.valueOf(points).multiply(multiplier).setScale(0, RoundingMode.FLOOR).longValueExact();
         }
     }
 

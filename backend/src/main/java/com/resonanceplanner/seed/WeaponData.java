@@ -8,11 +8,12 @@ import static com.resonanceplanner.seed.DataChecks.requireOptionalText;
 import static com.resonanceplanner.seed.DataChecks.requireText;
 
 import com.resonanceplanner.catalog.WeaponType;
+import com.resonanceplanner.seed.UpgradeCostData.UpgradeMaterialsData;
 import java.util.List;
 
 /** A weapon of weapons.json (D145): the name of its effect and the text for each refinement from 1 to 5, in order. */
 public record WeaponData(String id, String name, WeaponType weaponType, Integer rarity, String secondaryStat,
-        String effectName, List<RefinementData> refinements, String icon) {
+        String effectName, UpgradeMaterialsData materials, List<RefinementData> refinements, String icon) {
 
     private static final int MAX_REFINEMENT = 5;
 
@@ -32,6 +33,9 @@ public record WeaponData(String id, String name, WeaponType weaponType, Integer 
         requireBetween(rarity, 1, 5, owner, "a rarity");
         requireOptionalText(secondaryStat, MAX_STAT_LENGTH, owner, "a secondaryStat");
         requireOptionalImagePath(icon, owner, "icon");
+        if (materials == null) {
+            throw new IllegalStateException(owner + " needs the materials of its ascensions");
+        }
         requireText(effectName, MAX_EFFECT_NAME_LENGTH, owner, "an effectName");
         if (refinements.size() != MAX_REFINEMENT) {
             throw new IllegalStateException(owner + " needs the text of refinements 1 to " + MAX_REFINEMENT);

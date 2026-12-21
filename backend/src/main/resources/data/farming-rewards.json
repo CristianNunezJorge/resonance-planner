@@ -1,0 +1,416 @@
+[
+  {
+    "id": "sim-resonance-potion",
+    "phases": [
+      { "sol3Phase": 1, "drops": [
+        { "materialId": "medium-resonance-potion", "avgQuantity": 6.0, "estimated": false },
+        { "materialId": "basic-resonance-potion", "avgQuantity": 4.82, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 1200, "estimated": false }
+      ] },
+      { "sol3Phase": 2, "drops": [
+        { "materialId": "advanced-resonance-potion", "avgQuantity": 2.0, "estimated": false },
+        { "materialId": "medium-resonance-potion", "avgQuantity": 6.69, "estimated": false },
+        { "materialId": "basic-resonance-potion", "avgQuantity": 2.0, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 2000, "estimated": false }
+      ] },
+      { "sol3Phase": 3, "drops": [
+        { "materialId": "premium-resonance-potion", "avgQuantity": 0.21, "estimated": false },
+        { "materialId": "advanced-resonance-potion", "avgQuantity": 4.14, "estimated": false },
+        { "materialId": "medium-resonance-potion", "avgQuantity": 5.55, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 2800, "estimated": false }
+      ] },
+      { "sol3Phase": 4, "drops": [
+        { "materialId": "premium-resonance-potion", "avgQuantity": 1.1, "estimated": false },
+        { "materialId": "advanced-resonance-potion", "avgQuantity": 5.04, "estimated": false },
+        { "materialId": "medium-resonance-potion", "avgQuantity": 2.35, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 3600, "estimated": false }
+      ] },
+      { "sol3Phase": 5, "drops": [
+        { "materialId": "premium-resonance-potion", "avgQuantity": 2.03, "estimated": false },
+        { "materialId": "advanced-resonance-potion", "avgQuantity": 3.77, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 3800, "estimated": false }
+      ] },
+      { "sol3Phase": 6, "drops": [
+        { "materialId": "premium-resonance-potion", "avgQuantity": 2.15, "estimated": false },
+        { "materialId": "advanced-resonance-potion", "avgQuantity": 4.0, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 4000, "estimated": false }
+      ] },
+      { "sol3Phase": 7, "drops": [
+        { "materialId": "premium-resonance-potion", "avgQuantity": 2.31, "estimated": false },
+        { "materialId": "advanced-resonance-potion", "avgQuantity": 4.08, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 4100, "estimated": false }
+      ] },
+      { "sol3Phase": 8, "drops": [
+        { "materialId": "premium-resonance-potion", "avgQuantity": 2.32, "estimated": false },
+        { "materialId": "advanced-resonance-potion", "avgQuantity": 4.2, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 4200, "estimated": false }
+      ] }
+    ]
+  },
+  {
+    "id": "sim-energy-core",
+    "phases": [
+      { "sol3Phase": 1, "drops": [
+        { "materialId": "medium-energy-core", "avgQuantity": 6.0, "estimated": false },
+        { "materialId": "basic-energy-core", "avgQuantity": 4.75, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 1200, "estimated": false }
+      ] },
+      { "sol3Phase": 2, "drops": [
+        { "materialId": "advanced-energy-core", "avgQuantity": 2.0, "estimated": false },
+        { "materialId": "medium-energy-core", "avgQuantity": 6.56, "estimated": false },
+        { "materialId": "basic-energy-core", "avgQuantity": 2.0, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 2000, "estimated": false }
+      ] },
+      { "sol3Phase": 3, "drops": [
+        { "materialId": "premium-energy-core", "avgQuantity": 0.14, "estimated": false },
+        { "materialId": "advanced-energy-core", "avgQuantity": 4.25, "estimated": false },
+        { "materialId": "medium-energy-core", "avgQuantity": 5.53, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 2800, "estimated": false }
+      ] },
+      { "sol3Phase": 4, "drops": [
+        { "materialId": "premium-energy-core", "avgQuantity": 1.05, "estimated": false },
+        { "materialId": "advanced-energy-core", "avgQuantity": 5.03, "estimated": false },
+        { "materialId": "medium-energy-core", "avgQuantity": 2.38, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 3600, "estimated": false }
+      ] },
+      { "sol3Phase": 5, "drops": [
+        { "materialId": "premium-energy-core", "avgQuantity": 2.11, "estimated": false },
+        { "materialId": "advanced-energy-core", "avgQuantity": 3.89, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 3800, "estimated": false }
+      ] },
+      { "sol3Phase": 6, "drops": [
+        { "materialId": "premium-energy-core", "avgQuantity": 2.28, "estimated": false },
+        { "materialId": "advanced-energy-core", "avgQuantity": 4.0, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 4000, "estimated": false }
+      ] },
+      { "sol3Phase": 7, "drops": [
+        { "materialId": "premium-energy-core", "avgQuantity": 2.47, "estimated": false },
+        { "materialId": "advanced-energy-core", "avgQuantity": 4.47, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 4100, "estimated": false }
+      ] },
+      { "sol3Phase": 8, "drops": [
+        { "materialId": "premium-energy-core", "avgQuantity": 2.47, "estimated": true },
+        { "materialId": "advanced-energy-core", "avgQuantity": 4.47, "estimated": true },
+        { "materialId": "shell-credit", "avgQuantity": 4200, "estimated": false }
+      ] }
+    ]
+  },
+  {
+    "id": "sim-shell-credit",
+    "phases": [
+      { "sol3Phase": 1, "drops": [
+        { "materialId": "shell-credit", "avgQuantity": 24000, "estimated": false }
+      ] },
+      { "sol3Phase": 2, "drops": [
+        { "materialId": "shell-credit", "avgQuantity": 40000, "estimated": false }
+      ] },
+      { "sol3Phase": 3, "drops": [
+        { "materialId": "shell-credit", "avgQuantity": 56000, "estimated": false }
+      ] },
+      { "sol3Phase": 4, "drops": [
+        { "materialId": "shell-credit", "avgQuantity": 72000, "estimated": false }
+      ] },
+      { "sol3Phase": 5, "drops": [
+        { "materialId": "shell-credit", "avgQuantity": 76000, "estimated": false }
+      ] },
+      { "sol3Phase": 6, "drops": [
+        { "materialId": "shell-credit", "avgQuantity": 80000, "estimated": false }
+      ] },
+      { "sol3Phase": 7, "drops": [
+        { "materialId": "shell-credit", "avgQuantity": 82000, "estimated": false }
+      ] },
+      { "sol3Phase": 8, "drops": [
+        { "materialId": "shell-credit", "avgQuantity": 84000, "estimated": false }
+      ] }
+    ]
+  },
+  {
+    "id": "boss-challenge",
+    "phases": [
+      { "sol3Phase": 1, "drops": [
+        { "unique": true, "avgQuantity": 1.0, "estimated": false },
+        { "materialId": "medium-resonance-potion", "avgQuantity": 2.36, "estimated": false },
+        { "materialId": "medium-energy-core", "avgQuantity": 2.41, "estimated": false },
+        { "materialId": "medium-sealed-tube", "avgQuantity": 1.41, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 2400, "estimated": false }
+      ] },
+      { "sol3Phase": 2, "drops": [
+        { "unique": true, "avgQuantity": 1.0, "estimated": false },
+        { "materialId": "medium-resonance-potion", "avgQuantity": 4.8, "estimated": false },
+        { "materialId": "medium-energy-core", "avgQuantity": 4.53, "estimated": false },
+        { "materialId": "medium-sealed-tube", "avgQuantity": 2.87, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 4800, "estimated": false }
+      ] },
+      { "sol3Phase": 3, "drops": [
+        { "unique": true, "avgQuantity": 1.45, "estimated": false },
+        { "materialId": "medium-resonance-potion", "avgQuantity": 5.3, "estimated": false },
+        { "materialId": "medium-energy-core", "avgQuantity": 5.27, "estimated": false },
+        { "materialId": "medium-sealed-tube", "avgQuantity": 3.09, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 5280, "estimated": false }
+      ] },
+      { "sol3Phase": 4, "drops": [
+        { "unique": true, "avgQuantity": 2.0, "estimated": false },
+        { "materialId": "advanced-resonance-potion", "avgQuantity": 2.18, "estimated": false },
+        { "materialId": "advanced-energy-core", "avgQuantity": 2.18, "estimated": false },
+        { "materialId": "advanced-sealed-tube", "avgQuantity": 2.13, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 5760, "estimated": false }
+      ] },
+      { "sol3Phase": 5, "drops": [
+        { "unique": true, "avgQuantity": 2.8, "estimated": false },
+        { "materialId": "advanced-resonance-potion", "avgQuantity": 2.29, "estimated": false },
+        { "materialId": "advanced-energy-core", "avgQuantity": 2.35, "estimated": false },
+        { "materialId": "advanced-sealed-tube", "avgQuantity": 2.33, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 6240, "estimated": false }
+      ] },
+      { "sol3Phase": 6, "drops": [
+        { "unique": true, "avgQuantity": 3.13, "estimated": false },
+        { "materialId": "advanced-resonance-potion", "avgQuantity": 2.68, "estimated": false },
+        { "materialId": "advanced-energy-core", "avgQuantity": 2.62, "estimated": false },
+        { "materialId": "advanced-sealed-tube", "avgQuantity": 2.74, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 7200, "estimated": false }
+      ] },
+      { "sol3Phase": 7, "drops": [
+        { "unique": true, "avgQuantity": 4.28, "estimated": false },
+        { "materialId": "advanced-resonance-potion", "avgQuantity": 3.61, "estimated": false },
+        { "materialId": "advanced-energy-core", "avgQuantity": 3.57, "estimated": false },
+        { "materialId": "advanced-sealed-tube", "avgQuantity": 3.59, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 9600, "estimated": false }
+      ] },
+      { "sol3Phase": 8, "drops": [
+        { "unique": true, "avgQuantity": 4.51, "estimated": false },
+        { "materialId": "advanced-resonance-potion", "avgQuantity": 3.6, "estimated": false },
+        { "materialId": "advanced-energy-core", "avgQuantity": 3.59, "estimated": false },
+        { "materialId": "advanced-sealed-tube", "avgQuantity": 3.63, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 10000, "estimated": false }
+      ] }
+    ]
+  },
+  {
+    "id": "weekly-challenge",
+    "phases": [
+      { "sol3Phase": 1, "drops": [
+        { "unique": true, "avgQuantity": 1.5, "estimated": false },
+        { "materialId": "medium-energy-core", "avgQuantity": 7.2, "estimated": false },
+        { "materialId": "medium-sealed-tube", "avgQuantity": 5.4, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 18000, "estimated": false }
+      ] },
+      { "sol3Phase": 2, "drops": [
+        { "unique": true, "avgQuantity": 1.56, "estimated": false },
+        { "materialId": "medium-energy-core", "avgQuantity": 7.31, "estimated": false },
+        { "materialId": "medium-sealed-tube", "avgQuantity": 5.5, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 18000, "estimated": false }
+      ] },
+      { "sol3Phase": 3, "drops": [
+        { "unique": true, "avgQuantity": 1.59, "estimated": false },
+        { "materialId": "medium-energy-core", "avgQuantity": 9.59, "estimated": false },
+        { "materialId": "medium-sealed-tube", "avgQuantity": 7.18, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 24000, "estimated": false }
+      ] },
+      { "sol3Phase": 4, "drops": [
+        { "unique": true, "avgQuantity": 1.8, "estimated": false },
+        { "materialId": "advanced-energy-core", "avgQuantity": 4.37, "estimated": false },
+        { "materialId": "advanced-sealed-tube", "avgQuantity": 5.61, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 30000, "estimated": false }
+      ] },
+      { "sol3Phase": 5, "drops": [
+        { "unique": true, "avgQuantity": 2.0, "estimated": false },
+        { "materialId": "advanced-energy-core", "avgQuantity": 5.06, "estimated": false },
+        { "materialId": "advanced-sealed-tube", "avgQuantity": 6.31, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 33600, "estimated": false }
+      ] },
+      { "sol3Phase": 6, "drops": [
+        { "unique": true, "avgQuantity": 2.38, "estimated": false },
+        { "materialId": "advanced-energy-core", "avgQuantity": 5.76, "estimated": false },
+        { "materialId": "advanced-sealed-tube", "avgQuantity": 7.29, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 38400, "estimated": false }
+      ] },
+      { "sol3Phase": 7, "drops": [
+        { "unique": true, "avgQuantity": 3.0, "estimated": false },
+        { "materialId": "advanced-energy-core", "avgQuantity": 8.12, "estimated": false },
+        { "materialId": "advanced-sealed-tube", "avgQuantity": 10.15, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 54000, "estimated": false }
+      ] },
+      { "sol3Phase": 8, "drops": [
+        { "unique": true, "avgQuantity": 3.0, "estimated": false },
+        { "materialId": "advanced-energy-core", "avgQuantity": 8.11, "estimated": false },
+        { "materialId": "advanced-sealed-tube", "avgQuantity": 10.08, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 54000, "estimated": false }
+      ] }
+    ]
+  },
+  {
+    "id": "forgery-challenge",
+    "phases": [
+      { "sol3Phase": 1, "drops": [
+        { "tier": 2, "avgQuantity": 1.0, "estimated": true },
+        { "tier": 1, "avgQuantity": 7.0, "estimated": true },
+        { "materialId": "shell-credit", "avgQuantity": 800, "estimated": true }
+      ] },
+      { "sol3Phase": 2, "drops": [
+        { "tier": 2, "avgQuantity": 1.0, "estimated": true },
+        { "tier": 1, "avgQuantity": 7.0, "estimated": true },
+        { "materialId": "shell-credit", "avgQuantity": 800, "estimated": true }
+      ] },
+      { "sol3Phase": 3, "drops": [
+        { "tier": 2, "avgQuantity": 2.91, "estimated": false },
+        { "tier": 1, "avgQuantity": 6.53, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 1200, "estimated": false }
+      ] },
+      { "sol3Phase": 4, "drops": [
+        { "tier": 3, "avgQuantity": 0.42, "estimated": false },
+        { "tier": 2, "avgQuantity": 3.22, "estimated": false },
+        { "tier": 1, "avgQuantity": 6.38, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 1600, "estimated": false }
+      ] },
+      { "sol3Phase": 5, "drops": [
+        { "tier": 4, "avgQuantity": 0.1, "estimated": false },
+        { "tier": 3, "avgQuantity": 0.65, "estimated": false },
+        { "tier": 2, "avgQuantity": 4.0, "estimated": false },
+        { "tier": 1, "avgQuantity": 6.38, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 2000, "estimated": false }
+      ] },
+      { "sol3Phase": 6, "drops": [
+        { "tier": 4, "avgQuantity": 0.1, "estimated": false },
+        { "tier": 3, "avgQuantity": 1.08, "estimated": false },
+        { "tier": 2, "avgQuantity": 5.41, "estimated": false },
+        { "tier": 1, "avgQuantity": 6.36, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 2800, "estimated": false }
+      ] },
+      { "sol3Phase": 7, "drops": [
+        { "tier": 4, "avgQuantity": 0.21, "estimated": false },
+        { "tier": 3, "avgQuantity": 1.68, "estimated": false },
+        { "tier": 2, "avgQuantity": 8.0, "estimated": false },
+        { "tier": 1, "avgQuantity": 6.4, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 4000, "estimated": false }
+      ] },
+      { "sol3Phase": 8, "drops": [
+        { "tier": 4, "avgQuantity": 0.21, "estimated": true },
+        { "tier": 3, "avgQuantity": 1.68, "estimated": true },
+        { "tier": 2, "avgQuantity": 8.0, "estimated": true },
+        { "tier": 1, "avgQuantity": 6.4, "estimated": true },
+        { "materialId": "shell-credit", "avgQuantity": 4000, "estimated": true }
+      ] }
+    ]
+  },
+  {
+    "id": "tacet-suppression",
+    "phases": [
+      { "sol3Phase": 1, "drops": [
+        { "materialId": "medium-tuner", "avgQuantity": 20, "estimated": false },
+        { "materialId": "advanced-sealed-tube", "avgQuantity": 4.04, "estimated": false },
+        { "materialId": "medium-sealed-tube", "avgQuantity": 3.48, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 2500, "estimated": false }
+      ] },
+      { "sol3Phase": 2, "drops": [
+        { "materialId": "medium-tuner", "avgQuantity": 20, "estimated": false },
+        { "materialId": "advanced-sealed-tube", "avgQuantity": 4.0, "estimated": false },
+        { "materialId": "medium-sealed-tube", "avgQuantity": 3.53, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 2500, "estimated": false }
+      ] },
+      { "sol3Phase": 3, "drops": [
+        { "materialId": "advanced-tuner", "avgQuantity": 10, "estimated": false },
+        { "materialId": "medium-tuner", "avgQuantity": 10, "estimated": false },
+        { "materialId": "advanced-sealed-tube", "avgQuantity": 6.03, "estimated": false },
+        { "materialId": "medium-sealed-tube", "avgQuantity": 4.01, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 3500, "estimated": false }
+      ] },
+      { "sol3Phase": 4, "drops": [
+        { "materialId": "premium-tuner", "avgQuantity": 10, "estimated": false },
+        { "materialId": "advanced-tuner", "avgQuantity": 10, "estimated": false },
+        { "materialId": "premium-sealed-tube", "avgQuantity": 1.24, "estimated": false },
+        { "materialId": "advanced-sealed-tube", "avgQuantity": 7.26, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 4500, "estimated": false }
+      ] },
+      { "sol3Phase": 5, "drops": [
+        { "materialId": "premium-tuner", "avgQuantity": 15, "estimated": false },
+        { "materialId": "premium-sealed-tube", "avgQuantity": 2.21, "estimated": false },
+        { "materialId": "advanced-sealed-tube", "avgQuantity": 5.45, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 4750, "estimated": false }
+      ] },
+      { "sol3Phase": 6, "drops": [
+        { "materialId": "premium-tuner", "avgQuantity": 20, "estimated": false },
+        { "materialId": "premium-sealed-tube", "avgQuantity": 3.21, "estimated": false },
+        { "materialId": "advanced-sealed-tube", "avgQuantity": 3.44, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 5000, "estimated": false }
+      ] },
+      { "sol3Phase": 7, "drops": [
+        { "materialId": "premium-tuner", "avgQuantity": 20, "estimated": false },
+        { "materialId": "premium-sealed-tube", "avgQuantity": 3.21, "estimated": false },
+        { "materialId": "advanced-sealed-tube", "avgQuantity": 3.69, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 5125, "estimated": false }
+      ] },
+      { "sol3Phase": 8, "drops": [
+        { "materialId": "premium-tuner", "avgQuantity": 20, "estimated": false },
+        { "materialId": "premium-sealed-tube", "avgQuantity": 3.23, "estimated": false },
+        { "materialId": "advanced-sealed-tube", "avgQuantity": 4.0, "estimated": false },
+        { "materialId": "shell-credit", "avgQuantity": 5250, "estimated": false }
+      ] }
+    ]
+  },
+  {
+    "id": "overworld-enemies",
+    "phases": [
+      { "sol3Phase": 1, "drops": [
+        { "tier": 1, "avgQuantity": 5, "estimated": true },
+        { "tier": 2, "avgQuantity": 2, "estimated": true }
+      ] },
+      { "sol3Phase": 2, "drops": [
+        { "tier": 1, "avgQuantity": 5, "estimated": true },
+        { "tier": 2, "avgQuantity": 2, "estimated": true }
+      ] },
+      { "sol3Phase": 3, "drops": [
+        { "tier": 1, "avgQuantity": 5, "estimated": true },
+        { "tier": 2, "avgQuantity": 2, "estimated": true }
+      ] },
+      { "sol3Phase": 4, "drops": [
+        { "tier": 1, "avgQuantity": 5, "estimated": true },
+        { "tier": 2, "avgQuantity": 2, "estimated": true }
+      ] },
+      { "sol3Phase": 5, "drops": [
+        { "tier": 1, "avgQuantity": 5, "estimated": true },
+        { "tier": 2, "avgQuantity": 2, "estimated": true }
+      ] },
+      { "sol3Phase": 6, "drops": [
+        { "tier": 1, "avgQuantity": 5, "estimated": true },
+        { "tier": 2, "avgQuantity": 2, "estimated": true }
+      ] },
+      { "sol3Phase": 7, "drops": [
+        { "tier": 1, "avgQuantity": 5, "estimated": true },
+        { "tier": 2, "avgQuantity": 2, "estimated": true }
+      ] },
+      { "sol3Phase": 8, "drops": [
+        { "tier": 1, "avgQuantity": 5, "estimated": true },
+        { "tier": 2, "avgQuantity": 2, "estimated": true }
+      ] }
+    ]
+  },
+  {
+    "id": "overworld-collection",
+    "phases": [
+      { "sol3Phase": 1, "drops": [
+        { "unique": true, "avgQuantity": 6, "estimated": true }
+      ] },
+      { "sol3Phase": 2, "drops": [
+        { "unique": true, "avgQuantity": 6, "estimated": true }
+      ] },
+      { "sol3Phase": 3, "drops": [
+        { "unique": true, "avgQuantity": 6, "estimated": true }
+      ] },
+      { "sol3Phase": 4, "drops": [
+        { "unique": true, "avgQuantity": 6, "estimated": true }
+      ] },
+      { "sol3Phase": 5, "drops": [
+        { "unique": true, "avgQuantity": 6, "estimated": true }
+      ] },
+      { "sol3Phase": 6, "drops": [
+        { "unique": true, "avgQuantity": 6, "estimated": true }
+      ] },
+      { "sol3Phase": 7, "drops": [
+        { "unique": true, "avgQuantity": 6, "estimated": true }
+      ] },
+      { "sol3Phase": 8, "drops": [
+        { "unique": true, "avgQuantity": 6, "estimated": true }
+      ] }
+    ]
+  }
+]

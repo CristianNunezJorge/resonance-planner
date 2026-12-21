@@ -5,12 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 
 /** A character of the catalog (D17), with its icon and the illustration behind its card (D142). */
 @Entity
@@ -54,11 +49,6 @@ public class GameCharacter {
 
     @Column(name = "banner_focus_y")
     private Integer bannerFocusY;
-
-    // Read-only side: the costs are written through AscensionCostRepository
-    @OneToMany(mappedBy = "character")
-    @OrderBy("toRank, id")
-    private List<AscensionCost> ascensionCosts = new ArrayList<>();
 
     protected GameCharacter() {
         // for JPA
@@ -122,9 +112,5 @@ public class GameCharacter {
 
     public Integer getBannerFocusY() {
         return bannerFocusY;
-    }
-
-    public List<AscensionCost> getAscensionCosts() {
-        return Collections.unmodifiableList(ascensionCosts);
     }
 }

@@ -10,4 +10,7 @@ public interface FarmingSourceRepository extends JpaRepository<FarmingSource, St
     // One query for sources, drops and materials, instead of one query per source
     @EntityGraph(attributePaths = {"drops", "drops.material"})
     List<FarmingSource> findAllByOrderByTypeAscNameAsc();
+
+    // Only the sources: the drops of every phase are many, and names or a calculation do not need them (D145)
+    List<FarmingSource> findAllByOrderByIdAsc();
 }
