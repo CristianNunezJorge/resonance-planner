@@ -15,6 +15,10 @@ public class Material {
     @Id
     private String id;
 
+    // The game of the row (D145): written when the row is created, it never changes
+    @Column(name = "game_id", nullable = false, updatable = false)
+    private String gameId;
+
     @Column(nullable = false)
     private String name;
 
@@ -31,8 +35,9 @@ public class Material {
         // for JPA
     }
 
-    public Material(String id) {
+    public Material(String id, String gameId) {
         this.id = id;
+        this.gameId = gameId;
     }
 
     /** Copies the values of the JSON file: used both for new and for existing materials (D39). */

@@ -1,5 +1,6 @@
 package com.resonanceplanner.event;
 
+import com.resonanceplanner.catalog.Games;
 import com.resonanceplanner.common.error.NotFoundException;
 import com.resonanceplanner.event.dto.AdminEventResponse;
 import com.resonanceplanner.event.dto.EventRequest;
@@ -43,7 +44,8 @@ public class AdminEventService {
     public AdminEventResponse create(Long adminId, EventRequest request) {
         userService.requireAdmin(adminId);
         rules.requireValid(request);
-        GameEvent event = GameEvent.custom(request.name(), request.type(), request.description());
+        // Wuthering Waves is the only game for now (D145): the request will say the game when there is a second one
+        GameEvent event = GameEvent.custom(Games.WUTHERING_WAVES, request.name(), request.type(), request.description());
         apply(event, request);
         AdminEventResponse created = AdminEventResponse.from(gameEventRepository.saveAndFlush(event));
         publisher.publishEvent(new EventsChanged());

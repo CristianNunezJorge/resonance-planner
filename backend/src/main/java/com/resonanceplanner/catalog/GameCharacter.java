@@ -20,6 +20,10 @@ public class GameCharacter {
     @Id
     private String id;
 
+    // The game of the row (D145): written when the row is created, it never changes
+    @Column(name = "game_id", nullable = false, updatable = false)
+    private String gameId;
+
     @Column(nullable = false)
     private String name;
 
@@ -60,8 +64,9 @@ public class GameCharacter {
         // for JPA
     }
 
-    public GameCharacter(String id) {
+    public GameCharacter(String id, String gameId) {
         this.id = id;
+        this.gameId = gameId;
     }
 
     public void update(String name, Element element, WeaponType weaponType, Integer rarity, String role, String icon) {

@@ -65,6 +65,13 @@ public interface UserRepository extends JpaRepository<User, Long> {
     int claimOnboarding(@Param("id") Long id);
 
     /**
+     * The highest ascension rank in the roster of the user, 0 with an empty roster (D145). The goal is never lower than
+     * the present, so the highest goal is the answer.
+     */
+    @Query("select coalesce(max(o.targetRank), 0) from OwnedCharacter o where o.userId = :userId")
+    int findHighestRankInRoster(@Param("userId") Long userId);
+
+    /**
      * Locks the row of the user until the end of the transaction and returns its id, or nothing if the user does not
      * exist (D118): the operations of one user that must not overlap, such as completing two tasks against the same
      * daily limit, wait for each other. FOR NO KEY UPDATE does not block the foreign key checks, so the other writes

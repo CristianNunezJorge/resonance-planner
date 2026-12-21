@@ -1,5 +1,6 @@
 package com.resonanceplanner.seed;
 
+import com.resonanceplanner.catalog.Games;
 import com.resonanceplanner.event.EventEffect;
 import com.resonanceplanner.event.GameEvent;
 import com.resonanceplanner.event.GameEventRepository;
@@ -40,7 +41,7 @@ public class DemoEventSeeder {
 
     private static GameEvent toEvent(EventData item) {
         ScheduleData schedule = item.schedule();
-        GameEvent event = GameEvent.recurring(item.id(), item.name(), item.type(), item.description(),
+        GameEvent event = GameEvent.recurring(Games.WUTHERING_WAVES, item.id(), item.name(), item.type(), item.description(),
                 schedule.startOffsetDays(), schedule.durationDays(), schedule.repeatEveryDays());
         if (schedule.activeWeekdays() != null) {
             event.setActiveWeekdays(Set.copyOf(schedule.activeWeekdays()));

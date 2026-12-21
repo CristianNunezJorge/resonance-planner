@@ -1,6 +1,8 @@
 package com.resonanceplanner.user;
 
+import com.resonanceplanner.catalog.GameRules;
 import com.resonanceplanner.common.error.ConflictException;
+import com.resonanceplanner.common.error.FieldValidationException;
 import com.resonanceplanner.common.error.ForbiddenException;
 import com.resonanceplanner.common.error.UniqueViolation;
 import com.resonanceplanner.common.error.UnauthorizedException;
@@ -22,10 +24,12 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final PlayTimeRules playTimeRules;
+    private final GameRules gameRules;
 
-    public UserService(UserRepository userRepository, PlayTimeRules playTimeRules) {
+    public UserService(UserRepository userRepository, PlayTimeRules playTimeRules, GameRules gameRules) {
         this.userRepository = userRepository;
         this.playTimeRules = playTimeRules;
+        this.gameRules = gameRules;
     }
 
     public UserResponse getProfile(Long userId) {
@@ -35,6 +39,11 @@ public class UserService {
     /** Changes only what the request contains; if any value is not valid, nothing is changed. */
     @Transactional
     public UserResponse update(Long userId, UpdateProfileRequest request) {
+        Integer unionLevel = request.unionLevel();
+        if (unionLevel != null) {
+            // The roster writes lock the same row (D118): the ranks checked below cannot change until the end
+            userRepository.lockById(userId).orElseThrow(UnauthorizedException::new);
+        }
         User user = requireUser(userId);
         Integer playTime = request.playTimeMinutes();
         boolean renaming = request.username() != null && !request.username().equals(user.getUsername());
@@ -43,6 +52,9 @@ public class UserService {
         // for the query of the check, which would write the changes already made to the entity.
         if (playTime != null) {
             playTimeRules.requireValid(playTime);
+        }
+        if (unionLevel != null) {
+            requireValidUnionLevel(userId, unionLevel);
         }
         if (renaming) {
             requireUsernameAvailable(request.username());
@@ -53,6 +65,9 @@ public class UserService {
         }
         if (playTime != null) {
             user.changePlayTimeMinutes(playTime);
+        }
+        if (unionLevel != null) {
+            user.changeUnionLevel(unionLevel);
         }
         try {
             // Writes now, to answer here if someone took the username a moment after the check
@@ -88,6 +103,20 @@ public class UserService {
     public void requireAdmin(Long userId) {
         if (requireUser(userId).getRole() != Role.ADMIN) {
             throw new ForbiddenException();
+        }
+    }
+
+    // Between 1 and the maximum of the game, and high enough for every rank already in the roster (D145)
+    private void requireValidUnionLevel(Long userId, int unionLevel) {
+        if (unionLevel < 1 || unionLevel > gameRules.maxUnionLevel()) {
+            throw new FieldValidationException("unionLevel",
+                    "Il livello Union va da 1 a " + gameRules.maxUnionLevel() + ".");
+        }
+        int highestRank = userRepository.findHighestRankInRoster(userId);
+        int needed = gameRules.minUnionLevel(highestRank);
+        if (unionLevel < needed) {
+            throw new FieldValidationException("unionLevel", "Nel tuo roster c'è il grado " + highestRank
+                    + " (attuale o come obiettivo), che chiede almeno il livello Union " + needed + ".");
         }
     }
 

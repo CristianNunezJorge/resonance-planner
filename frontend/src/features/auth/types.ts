@@ -8,6 +8,8 @@ export interface User {
   role: Role
   playTimeMinutes: number | null
   onboardingCompleted: boolean
+  // The level of the account in the game, written in the profile; it limits the ascension ranks (D145)
+  unionLevel: number | null
 }
 
 export interface AuthResponse {

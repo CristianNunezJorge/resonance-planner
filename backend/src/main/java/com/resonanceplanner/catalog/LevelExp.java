@@ -13,6 +13,10 @@ public class LevelExp {
     @Id
     private Integer level;
 
+    // The game of the row (D145): written when the row is created, it never changes
+    @Column(name = "game_id", nullable = false, updatable = false)
+    private String gameId;
+
     @Column(nullable = false)
     private Integer expToNext;
 
@@ -20,8 +24,9 @@ public class LevelExp {
         // for JPA
     }
 
-    public LevelExp(Integer level) {
+    public LevelExp(Integer level, String gameId) {
         this.level = level;
+        this.gameId = gameId;
     }
 
     public void update(Integer expToNext) {

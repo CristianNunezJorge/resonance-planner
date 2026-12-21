@@ -20,6 +20,10 @@ public class FarmingSource {
     @Id
     private String id;
 
+    // The game of the row (D145): written when the row is created, it never changes
+    @Column(name = "game_id", nullable = false, updatable = false)
+    private String gameId;
+
     @Column(nullable = false)
     private String name;
 
@@ -43,8 +47,9 @@ public class FarmingSource {
         // for JPA
     }
 
-    public FarmingSource(String id) {
+    public FarmingSource(String id, String gameId) {
         this.id = id;
+        this.gameId = gameId;
     }
 
     public void update(String name, FarmingSourceType type, Integer waveplateCost, Integer minutesPerRun) {

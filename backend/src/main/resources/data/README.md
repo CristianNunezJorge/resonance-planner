@@ -10,6 +10,7 @@ Fonte principale: [Wuthering Waves Wiki](https://wutheringwaves.fandom.com) su F
 |---|---|---|---|
 | `game-rules.json` | Ricarica e massimi di Waveplate e Waveplate Crystals | Waveplate | — |
 | `game-rules.json` | 0,35 Shell Credit per ogni punto EXP | Resonator/Leveling | — |
+| `game-rules.json` | Livello Union minimo di ogni grado (1, 10 e 20 per i gradi 0, 1 e 2) e livello Union massimo (80), letti il 21/12/2026 (D145) | Resonator/Leveling (tabella "EXP Per Ascension") e Union EXP | Le stesse soglie nella tabella delle fasi SOL3 della pagina Union Level |
 | `level-exp.json` | EXP necessaria per ogni livello, 1-39 | Resonator/Leveling | Totali 1→20 (33.300) e 1→40 (208.800) ricalcolati dai valori per livello |
 | `materials.json` | EXP delle Resonance Potion (1.000, 3.000, 8.000, 20.000) | Pagine delle singole pozioni | Totale EXP medio della Simulation Training ricalcolato |
 | `characters.json` | Elemento, arma, rarità, ruolo, costi delle ascensioni 0→1 e 1→2 | Pagine `<Personaggio>` e `<Personaggio>/Combat` | Materiali e totali di Aalto e Danjin confermati da [SI](https://videogames.si.com/guides/wuthering-waves-aalto) e [Sportskeeda](https://www.sportskeeda.com/esports/wuthering-waves-danjin-ascension-materials) |

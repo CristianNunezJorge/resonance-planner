@@ -65,10 +65,11 @@ public class OnboardingService {
      */
     @Transactional
     public UserResponse complete(Long userId, OnboardingRequest request) {
-        if (!userRepository.existsById(userId)) {
-            throw new UnauthorizedException();
-        }
-        Map<String, String> problems = problemsOf(request);
+        // The Union Level limits the ranks of the characters (D145). The row of the user stays locked until the end
+        // (D118), so the profile cannot change it meanwhile; the user is read again after the claim below
+        userRepository.lockById(userId).orElseThrow(UnauthorizedException::new);
+        Integer unionLevel = userRepository.findById(userId).orElseThrow(UnauthorizedException::new).getUnionLevel();
+        Map<String, String> problems = problemsOf(request, unionLevel);
         if (!problems.isEmpty()) {
             throw new FieldValidationException(problems);
         }
@@ -106,7 +107,7 @@ public class OnboardingService {
     }
 
     // Every wrong field, in the order of the three steps: characters, then Waveplate, then play time
-    private Map<String, String> problemsOf(OnboardingRequest request) {
+    private Map<String, String> problemsOf(OnboardingRequest request, Integer unionLevel) {
         Map<String, String> problems = new LinkedHashMap<>();
         List<AddCharacterRequest> characters = request.characters();
         Set<String> inCatalog = gameCharacterRepository
@@ -123,7 +124,7 @@ public class OnboardingService {
             } else if (!alreadyChosen.add(character.characterId())) {
                 problems.put(prefix + "characterId", "Hai scelto due volte questo personaggio.");
             }
-            rosterRules.problems(character.progress()).forEach((field, message) -> problems.put(prefix + field, message));
+            rosterRules.problems(character.progress(), unionLevel).forEach((field, message) -> problems.put(prefix + field, message));
         }
 
         waveplateRules.problems(request.waveplate().value(), request.waveplate().crystalsOrZero())
