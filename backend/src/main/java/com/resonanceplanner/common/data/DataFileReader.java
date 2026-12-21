@@ -19,14 +19,12 @@ public class DataFileReader {
 
     private static final String DATA_FOLDER = "data/";
 
-    private final JsonMapper jsonMapper;
-
-    public DataFileReader(JsonMapper jsonMapper) {
-        // Copy of Spring's mapper: Spring ignores unknown keys, our own files must not have any
-        this.jsonMapper = jsonMapper.rebuild()
-                .enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
-                .build();
-    }
+    // Not Spring's mapper: its limits on the size of a document protect the API from huge requests (D110), while our
+    // own files are bigger (all the weapons are about 180 KB). Unknown keys and 12.5 for a whole number are errors
+    private final JsonMapper jsonMapper = JsonMapper.builder()
+            .enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+            .disable(DeserializationFeature.ACCEPT_FLOAT_AS_INT)
+            .build();
 
     public <T> T read(String fileName, TypeReference<T> type) {
         String path = DATA_FOLDER + fileName;

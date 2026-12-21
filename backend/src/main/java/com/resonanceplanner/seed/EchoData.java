@@ -12,8 +12,8 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * An echo of echoes.json (D145): the ids of its sonata sets, and the text of its skill for each rarity from minRarity to
- * maxRarity, in order.
+ * An echo of echoes.json (D145): the ids of its sonata sets, and the text of its skill for the rarities from minRarity
+ * to maxRarity, in order. A rarity is missing when the wiki does not have its text yet: nothing is invented (D147).
  */
 public record EchoData(String id, String name, Integer cost, EchoClass echoClass, Integer minRarity, Integer maxRarity,
         List<String> sonatas, List<SkillData> skills, String icon) {
@@ -41,17 +41,14 @@ public record EchoData(String id, String name, Integer cost, EchoClass echoClass
         if (sonatas.isEmpty() || new HashSet<>(sonatas).size() != sonatas.size()) {
             throw new IllegalStateException(owner + " needs at least one sonata, each at most once");
         }
-        if (skills.size() != maxRarity - minRarity + 1) {
-            throw new IllegalStateException(owner + " needs the text of its skill for every rarity from " + minRarity
-                    + " to " + maxRarity);
-        }
-        for (int index = 0; index < skills.size(); index++) {
-            SkillData skill = skills.get(index);
-            if (skill.rarity() == null || skill.rarity() != minRarity + index) {
-                throw new IllegalStateException(owner + " needs the skills in order of rarity, from " + minRarity
-                        + " to " + maxRarity);
+        int previousRarity = minRarity - 1;
+        for (SkillData skill : skills) {
+            if (skill.rarity() == null || skill.rarity() <= previousRarity || skill.rarity() > maxRarity) {
+                throw new IllegalStateException(owner + " needs the skills in order of rarity, each at most once, from "
+                        + minRarity + " to " + maxRarity);
             }
-            requireText(skill.description(), owner, "a description for every rarity");
+            requireText(skill.description(), owner, "a description for every skill");
+            previousRarity = skill.rarity();
         }
     }
 

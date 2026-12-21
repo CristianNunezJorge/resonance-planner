@@ -142,5 +142,1861 @@
       { "refinement": 4, "description": "Increases ATK by 7%." },
       { "refinement": 5, "description": "Increases ATK by 8%." }
     ]
+  },
+  {
+    "id": "azure-oath",
+    "name": "Azure Oath",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Unbending",
+    "materials": { "enemySeries": "mech-core", "forgerySeries": "polarizer" },
+    "refinements": [
+      { "refinement": 1, "description": "Grants 12% All-Attribute DMG Bonus. After inflicting Havoc Bane, the wielder gains 36% Heavy Attack DMG Amplification and their Heavy Attack DMG ignores 12% of the target's DEF, lasting for 8s." },
+      { "refinement": 2, "description": "Grants 15% All-Attribute DMG Bonus. After inflicting Havoc Bane, the wielder gains 45% Heavy Attack DMG Amplification and their Heavy Attack DMG ignores 15% of the target's DEF, lasting for 8s." },
+      { "refinement": 3, "description": "Grants 18% All-Attribute DMG Bonus. After inflicting Havoc Bane, the wielder gains 54% Heavy Attack DMG Amplification and their Heavy Attack DMG ignores 18% of the target's DEF, lasting for 8s." },
+      { "refinement": 4, "description": "Grants 21% All-Attribute DMG Bonus. After inflicting Havoc Bane, the wielder gains 63% Heavy Attack DMG Amplification and their Heavy Attack DMG ignores 21% of the target's DEF, lasting for 8s." },
+      { "refinement": 5, "description": "Grants 24% All-Attribute DMG Bonus. After inflicting Havoc Bane, the wielder gains 72% Heavy Attack DMG Amplification and their Heavy Attack DMG ignores 24% of the target's DEF, lasting for 8s." }
+    ]
+  },
+  {
+    "id": "blazing-justice",
+    "name": "Blazing Justice",
+    "weaponType": "GAUNTLETS",
+    "rarity": 5,
+    "secondaryStat": "Crit. DMG",
+    "effectName": "Darkness Breaker",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "cadence" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 12%. Casting Basic Attack grants the following effects: Dealing damage ignores 8% of the target's DEF and Amplifies Spectro Frazzle DMG dealt by 50% for 6s. Retriggering the effect resets its duration." },
+      { "refinement": 2, "description": "Increases ATK by 15%. Casting Basic Attack grants the following effects: Dealing damage ignores 10% of the target's DEF and Amplifies Spectro Frazzle DMG dealt by 62.5% for 6s. Retriggering the effect resets its duration." },
+      { "refinement": 3, "description": "Increases ATK by 18%. Casting Basic Attack grants the following effects: Dealing damage ignores 12% of the target's DEF and Amplifies Spectro Frazzle DMG dealt by 75% for 6s. Retriggering the effect resets its duration." },
+      { "refinement": 4, "description": "Increases ATK by 21%. Casting Basic Attack grants the following effects: Dealing damage ignores 14% of the target's DEF and Amplifies Spectro Frazzle DMG dealt by 87.5% for 6s. Retriggering the effect resets its duration." },
+      { "refinement": 5, "description": "Increases ATK by 24%. Casting Basic Attack grants the following effects: Dealing damage ignores 16% of the target's DEF and Amplifies Spectro Frazzle DMG dealt by 100% for 6s. Retriggering the effect resets its duration." }
+    ]
+  },
+  {
+    "id": "bloodpacts-pledge",
+    "name": "Bloodpact's Pledge",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "secondaryStat": "Energy Regen",
+    "effectName": "Harmonious Vibrancy",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "metallic-drip" },
+    "refinements": [
+      { "refinement": 1, "description": "Providing Healing increases Resonance Skill DMG by 10% for 6s. When Rover: Aero casts Resonance Skill Unbound Flow, Aero DMG dealt by nearby Resonators on the field is Amplified by 10% for 30s." },
+      { "refinement": 2, "description": "Providing Healing increases Resonance Skill DMG by 14% for 6s. When Rover: Aero casts Resonance Skill Unbound Flow, Aero DMG dealt by nearby Resonators on the field is Amplified by 14% for 30s." },
+      { "refinement": 3, "description": "Providing Healing increases Resonance Skill DMG by 18% for 6s. When Rover: Aero casts Resonance Skill Unbound Flow, Aero DMG dealt by nearby Resonators on the field is Amplified by 18% for 30s." },
+      { "refinement": 4, "description": "Providing Healing increases Resonance Skill DMG by 22% for 6s. When Rover: Aero casts Resonance Skill Unbound Flow, Aero DMG dealt by nearby Resonators on the field is Amplified by 22% for 30s." },
+      { "refinement": 5, "description": "Providing Healing increases Resonance Skill DMG by 26% for 6s. When Rover: Aero casts Resonance Skill Unbound Flow, Aero DMG dealt by nearby Resonators on the field is Amplified by 26% for 30s." }
+    ]
+  },
+  {
+    "id": "blooming-jadehaven",
+    "name": "Blooming Jadehaven",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Hundredfold Artifice",
+    "materials": { "enemySeries": "exoswarm-core", "forgerySeries": "string" },
+    "refinements": [
+      { "refinement": 1, "description": "Grants 12% All-Attribute DMG Bonus. After the wielder inflicts Electro Flare or triggers Unison Response, Resonance Skill DMG is Amplified by 36% and ignores 10% of the target's Electro RES. While the wielder is the active Resonator, Electro Flare DMG taken by targets within a certain range is Amplified by 30% for 30s, triggered 1 time every 0.1s. Only the strongest effect of the same name applies." },
+      { "refinement": 2, "description": "Grants 15% All-Attribute DMG Bonus. After the wielder inflicts Electro Flare or triggers Unison Response, Resonance Skill DMG is Amplified by 45% and ignores 13.5% of the target's Electro RES. While the wielder is the active Resonator, Electro Flare DMG taken by targets within a certain range is Amplified by 37.5% for 30s, triggered 1 time every 0.1s. Only the strongest effect of the same name applies." },
+      { "refinement": 3, "description": "Grants 18% All-Attribute DMG Bonus. After the wielder inflicts Electro Flare or triggers Unison Response, Resonance Skill DMG is Amplified by 54% and ignores 17% of the target's Electro RES. While the wielder is the active Resonator, Electro Flare DMG taken by targets within a certain range is Amplified by 45% for 30s, triggered 1 time every 0.1s. Only the strongest effect of the same name applies." },
+      { "refinement": 4, "description": "Grants 21% All-Attribute DMG Bonus. After the wielder inflicts Electro Flare or triggers Unison Response, Resonance Skill DMG is Amplified by 63% and ignores 20.5% of the target's Electro RES. While the wielder is the active Resonator, Electro Flare DMG taken by targets within a certain range is Amplified by 52.5% for 30s, triggered 1 time every 0.1s. Only the strongest effect of the same name applies." },
+      { "refinement": 5, "description": "Grants 24% All-Attribute DMG Bonus. After the wielder inflicts Electro Flare or triggers Unison Response, Resonance Skill DMG is Amplified by 72% and ignores 24% of the target's Electro RES. While the wielder is the active Resonator, Electro Flare DMG taken by targets within a certain range is Amplified by 60% for 30s, triggered 1 time every 0.1s. Only the strongest effect of the same name applies." }
+    ]
+  },
+  {
+    "id": "boson-astrolabe",
+    "name": "Boson Astrolabe",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "secondaryStat": "Energy Regen",
+    "effectName": "Path Observer",
+    "materials": { "enemySeries": "exoswarm-core", "forgerySeries": "string" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 12%.\nWhen a Resonator in the team casts a Tune Break skill, it grants a 12% ATK increase and 12% Basic Attack DMG Bonus to the wielder for 14s." },
+      { "refinement": 2, "description": "Increases ATK by 15%.\nWhen a Resonator in the team casts a Tune Break skill, it grants a 13.5% ATK increase and 13.5% Basic Attack DMG Bonus to the wielder for 14s." },
+      { "refinement": 3, "description": "Increases ATK by 18%.\nWhen a Resonator in the team casts a Tune Break skill, it grants a 15% ATK increase and 15% Basic Attack DMG Bonus to the wielder for 14s." },
+      { "refinement": 4, "description": "Increases ATK by 21%.\nWhen a Resonator in the team casts a Tune Break skill, it grants a 16.5% ATK increase and 16.5% Basic Attack DMG Bonus to the wielder for 14s." },
+      { "refinement": 5, "description": "Increases ATK by 24%.\nWhen a Resonator in the team casts a Tune Break skill, it grants a 18% ATK increase and 18% Basic Attack DMG Bonus to the wielder for 14s." }
+    ]
+  },
+  {
+    "id": "cosmic-ripples",
+    "name": "Cosmic Ripples",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "secondaryStat": "ATK",
+    "effectName": "Stormy Resolution",
+    "materials": { "enemySeries": "ring", "forgerySeries": "helix" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases Energy Regen by 12.8%. When dealing Basic Attack DMG, increases Basic Attack DMG Bonus by 3.2%, stacking up to 5 time(s). This effect lasts for 8s and can be triggered 1 time(s) every 0.5s." },
+      { "refinement": 2, "description": "Increases Energy Regen by 16%. When dealing Basic Attack DMG, increases Basic Attack DMG Bonus by 4%, stacking up to 5 time(s). This effect lasts for 8s and can be triggered 1 time(s) every 0.5s." },
+      { "refinement": 3, "description": "Increases Energy Regen by 19.2%. When dealing Basic Attack DMG, increases Basic Attack DMG Bonus by 4.8%, stacking up to 5 time(s). This effect lasts for 8s and can be triggered 1 time(s) every 0.5s." },
+      { "refinement": 4, "description": "Increases Energy Regen by 22.4%. When dealing Basic Attack DMG, increases Basic Attack DMG Bonus by 5.6%, stacking up to 5 time(s). This effect lasts for 8s and can be triggered 1 time(s) every 0.5s." },
+      { "refinement": 5, "description": "Increases Energy Regen by 25.6%. When dealing Basic Attack DMG, increases Basic Attack DMG Bonus by 6.4%, stacking up to 5 time(s). This effect lasts for 8s and can be triggered 1 time(s) every 0.5s." }
+    ]
+  },
+  {
+    "id": "daybreakers-spine",
+    "name": "Daybreaker's Spine",
+    "weaponType": "GAUNTLETS",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Suturing Dayline",
+    "materials": { "enemySeries": "mech-core", "forgerySeries": "waveworn-shard" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 12%. After dealing Basic Attack DMG, the wielder gains 20% Spectro DMG Bonus for 4s. Each time after the wielder inflicts Tune Strain - Shifting on the target, they gain 20% Basic Attack DMG Amplification and their Basic Attack DMG ignores 10% of the target's DEF for 6s." },
+      { "refinement": 2, "description": "Increases ATK by 15%. After dealing Basic Attack DMG, the wielder gains 25% Spectro DMG Bonus for 4s. Each time after the wielder inflicts Tune Strain - Shifting on the target, they gain 25% Basic Attack DMG Amplification and their Basic Attack DMG ignores 12.5% of the target's DEF for 6s." },
+      { "refinement": 3, "description": "Increases ATK by 18%. After dealing Basic Attack DMG, the wielder gains 30% Spectro DMG Bonus for 4s. Each time after the wielder inflicts Tune Strain - Shifting on the target, they gain 30% Basic Attack DMG Amplification and their Basic Attack DMG ignores 15% of the target's DEF for 6s." },
+      { "refinement": 4, "description": "Increases ATK by 21%. After dealing Basic Attack DMG, the wielder gains 35% Spectro DMG Bonus for 4s. Each time after the wielder inflicts Tune Strain - Shifting on the target, they gain 35% Basic Attack DMG Amplification and their Basic Attack DMG ignores 17.5% of the target's DEF for 6s." },
+      { "refinement": 5, "description": "Increases ATK by 24%. After dealing Basic Attack DMG, the wielder gains 40% Spectro DMG Bonus for 4s. Each time after the wielder inflicts Tune Strain - Shifting on the target, they gain 40% Basic Attack DMG Amplification and their Basic Attack DMG ignores 20% of the target's DEF for 6s." }
+    ]
+  },
+  {
+    "id": "defiers-thorn",
+    "name": "Defier's Thorn",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "secondaryStat": "HP",
+    "effectName": "A Free Knight's Tarantella",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "metallic-drip" },
+    "refinements": [
+      { "refinement": 1, "description": "Max HP is increased by 12%. 15s after casting Intro Skill or Basic Attacks, ignores 8% of the target's DEF when dealing damage. If the target has at least 1 stack of Aero Erosion, the DMG taken by the target is Amplified by 20%." },
+      { "refinement": 2, "description": "Max HP is increased by 15%. 15s after casting Intro Skill or Basic Attacks, ignores 10% of the target's DEF when dealing damage. If the target has at least 1 stack of Aero Erosion, the DMG taken by the target is Amplified by 25%." },
+      { "refinement": 3, "description": "Max HP is increased by 18%. 15s after casting Intro Skill or Basic Attacks, ignores 12% of the target's DEF when dealing damage. If the target has at least 1 stack of Aero Erosion, the DMG taken by the target is Amplified by 30%." },
+      { "refinement": 4, "description": "Max HP is increased by 21%. 15s after casting Intro Skill or Basic Attacks, ignores 14% of the target's DEF when dealing damage. If the target has at least 1 stack of Aero Erosion, the DMG taken by the target is Amplified by 35%." },
+      { "refinement": 5, "description": "Max HP is increased by 24%. 15s after casting Intro Skill or Basic Attacks, ignores 16% of the target's DEF when dealing damage. If the target has at least 1 stack of Aero Erosion, the DMG taken by the target is Amplified by 40%." }
+    ]
+  },
+  {
+    "id": "emerald-of-genesis",
+    "name": "Emerald of Genesis",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Stormy Resolution",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "metallic-drip" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases Energy Regen by 12.8%. When Resonance Skill is cast, increases ATK by 6%, stacking up to 2 time(s). This effect lasts for 10s." },
+      { "refinement": 2, "description": "Increases Energy Regen by 16%. When Resonance Skill is cast, increases ATK by 7.5%, stacking up to 2 time(s). This effect lasts for 10s." },
+      { "refinement": 3, "description": "Increases Energy Regen by 19.2%. When Resonance Skill is cast, increases ATK by 9%, stacking up to 2 time(s). This effect lasts for 10s." },
+      { "refinement": 4, "description": "Increases Energy Regen by 22.4%. When Resonance Skill is cast, increases ATK by 10.5%, stacking up to 2 time(s). This effect lasts for 10s." },
+      { "refinement": 5, "description": "Increases Energy Regen by 25.6%. When Resonance Skill is cast, increases ATK by 12%, stacking up to 2 time(s). This effect lasts for 10s." }
+    ]
+  },
+  {
+    "id": "emerald-sentence",
+    "name": "Emerald Sentence",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "When A Heart Settles",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "metallic-drip" },
+    "refinements": [
+      { "refinement": 1, "description": "ATK is increased by 12%. Casting Echo Skill within 10s after casting Intro Skill or Basic Attack grants 1 stack of Bamboo Cleaver, which grants 30% Heavy Attack DMG Bonus to the wielder. This effect can be triggered by Echoes of the same name once only, stacking up to 2 times, lasting for 12s. Casting Echo Skill at max stacks does not reset the duration. This effect can be triggered once every 10s and ends early if the wielder is switched off the field.\nCasting Intro Skill grants 20% Echo Skill DMG Bonus to all Resonators in the team for 30s. Effects of the same name cannot be stacked." },
+      { "refinement": 2, "description": "ATK is increased by 15%. Casting Echo Skill within 10s after casting Intro Skill or Basic Attack grants 1 stack of Bamboo Cleaver, which grants 37.5% Heavy Attack DMG Bonus to the wielder. This effect can be triggered by Echoes of the same name once only, stacking up to 2 times, lasting for 12s. Casting Echo Skill at max stacks does not reset the duration. This effect can be triggered once every 10s and ends early if the wielder is switched off the field.\nCasting Intro Skill grants 25% Echo Skill DMG Bonus to all Resonators in the team for 30s. Effects of the same name cannot be stacked." },
+      { "refinement": 3, "description": "ATK is increased by 18%. Casting Echo Skill within 10s after casting Intro Skill or Basic Attack grants 1 stack of Bamboo Cleaver, which grants 45% Heavy Attack DMG Bonus to the wielder. This effect can be triggered by Echoes of the same name once only, stacking up to 2 times, lasting for 12s. Casting Echo Skill at max stacks does not reset the duration. This effect can be triggered once every 10s and ends early if the wielder is switched off the field.\nCasting Intro Skill grants 30% Echo Skill DMG Bonus to all Resonators in the team for 30s. Effects of the same name cannot be stacked." },
+      { "refinement": 4, "description": "ATK is increased by 21%. Casting Echo Skill within 10s after casting Intro Skill or Basic Attack grants 1 stack of Bamboo Cleaver, which grants 52.5% Heavy Attack DMG Bonus to the wielder. This effect can be triggered by Echoes of the same name once only, stacking up to 2 times, lasting for 12s. Casting Echo Skill at max stacks does not reset the duration. This effect can be triggered once every 10s and ends early if the wielder is switched off the field.\nCasting Intro Skill grants 35% Echo Skill DMG Bonus to all Resonators in the team for 30s. Effects of the same name cannot be stacked." },
+      { "refinement": 5, "description": "ATK is increased by 24%. Casting Echo Skill within 10s after casting Intro Skill or Basic Attack grants 1 stack of Bamboo Cleaver, which grants 60% Heavy Attack DMG Bonus to the wielder. This effect can be triggered by Echoes of the same name once only, stacking up to 2 times, lasting for 12s. Casting Echo Skill at max stacks does not reset the duration. This effect can be triggered once every 10s and ends early if the wielder is switched off the field.\nCasting Intro Skill grants 40% Echo Skill DMG Bonus to all Resonators in the team for 30s. Effects of the same name cannot be stacked." }
+    ]
+  },
+  {
+    "id": "everbright-polestar",
+    "name": "Everbright Polestar",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Starchaser",
+    "materials": { "enemySeries": "mech-core", "forgerySeries": "polarizer" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases All-Attribute DMG Bonus by 12%. When inflicting Tune Rupture - Shifting or Fusion Burst, the wielder's Resonance Liberation DMG ignores 32% DEF and 10% Fusion RES on targets for 8s." },
+      { "refinement": 2, "description": "Increases All-Attribute DMG Bonus by 15%. When inflicting Tune Rupture - Shifting or Fusion Burst, the wielder's Resonance Liberation DMG ignores 40% DEF and 15% Fusion RES on targets for 8s." },
+      { "refinement": 3, "description": "Increases All-Attribute DMG Bonus by 18%. When inflicting Tune Rupture - Shifting or Fusion Burst, the wielder's Resonance Liberation DMG ignores 48% DEF and 20% Fusion RES on targets for 8s." },
+      { "refinement": 4, "description": "Increases All-Attribute DMG Bonus by 21%. When inflicting Tune Rupture - Shifting or Fusion Burst, the wielder's Resonance Liberation DMG ignores 56% DEF and 25% Fusion RES on targets for 8s." },
+      { "refinement": 5, "description": "Increases All-Attribute DMG Bonus by 24%. When inflicting Tune Rupture - Shifting or Fusion Burst, the wielder's Resonance Liberation DMG ignores 64% DEF and 30% Fusion RES on targets for 8s." }
+    ]
+  },
+  {
+    "id": "firstlights-herald",
+    "name": "Firstlight's Herald",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "secondaryStat": "Energy Regen",
+    "effectName": "Spring Wreath",
+    "materials": { "enemySeries": "exoswarm-core", "forgerySeries": "string" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases Max HP by 12%. Casting Resonance Liberation restores 8 points of Concerto Energy, triggered once every 20s. Inflicting Glacio Chafe grants Snow Taint for 6s. Applying healing grants Ripples for 6s. If the wielder has done both while on the field, the next Outro Skill grants both effects for 6s. When the wielder has both Snow Taint and Ripples, the ATK of all nearby Resonators in the team is increased by 20%. Effects of the same name do not stack." },
+      { "refinement": 2, "description": "Increases Max HP by 15%. Casting Resonance Liberation restores 10 points of Concerto Energy, triggered once every 20s. Inflicting Glacio Chafe grants Snow Taint for 6s. Applying healing grants Ripples for 6s. If the wielder has done both while on the field, the next Outro Skill grants both effects for 6s. When the wielder has both Snow Taint and Ripples, the ATK of all nearby Resonators in the team is increased by 25%. Effects of the same name do not stack." },
+      { "refinement": 3, "description": "Increases Max HP by 18%. Casting Resonance Liberation restores 12 points of Concerto Energy, triggered once every 20s. Inflicting Glacio Chafe grants Snow Taint for 6s. Applying healing grants Ripples for 6s. If the wielder has done both while on the field, the next Outro Skill grants both effects for 6s. When the wielder has both Snow Taint and Ripples, the ATK of all nearby Resonators in the team is increased by 30%. Effects of the same name do not stack." },
+      { "refinement": 4, "description": "Increases Max HP by 21%. Casting Resonance Liberation restores 14 points of Concerto Energy, triggered once every 20s. Inflicting Glacio Chafe grants Snow Taint for 6s. Applying healing grants Ripples for 6s. If the wielder has done both while on the field, the next Outro Skill grants both effects for 6s. When the wielder has both Snow Taint and Ripples, the ATK of all nearby Resonators in the team is increased by 35%. Effects of the same name do not stack." },
+      { "refinement": 5, "description": "Increases Max HP by 24%. Casting Resonance Liberation restores 16 points of Concerto Energy, triggered once every 20s. Inflicting Glacio Chafe grants Snow Taint for 6s. Applying healing grants Ripples for 6s. If the wielder has done both while on the field, the next Outro Skill grants both effects for 6s. When the wielder has both Snow Taint and Ripples, the ATK of all nearby Resonators in the team is increased by 40%. Effects of the same name do not stack." }
+    ]
+  },
+  {
+    "id": "forged-dwarf-star",
+    "name": "Forged Dwarf Star",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Dissolution",
+    "materials": { "enemySeries": "exoswarm-core", "forgerySeries": "string" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 12%. After the wielder inflicts Fusion Burst or Tune Strain - Shifting on the target, their Resonance Liberation DMG Bonus is increased by 36% for 5s. While this effect lasts, after Resonators in the team inflict Fusion Burst or Tune Strain - Shifting, their ATK is increased by 24% for 15s. Effects of the same name cannot be stacked." },
+      { "refinement": 2, "description": "Increases ATK by 15%. After the wielder inflicts Fusion Burst or Tune Strain - Shifting on the target, their Resonance Liberation DMG Bonus is increased by 45% for 5s. While this effect lasts, after Resonators in the team inflict Fusion Burst or Tune Strain - Shifting, their ATK is increased by 30% for 15s. Effects of the same name cannot be stacked." },
+      { "refinement": 3, "description": "Increases ATK by 18%. After the wielder inflicts Fusion Burst or Tune Strain - Shifting on the target, their Resonance Liberation DMG Bonus is increased by 54% for 5s. While this effect lasts, after Resonators in the team inflict Fusion Burst or Tune Strain - Shifting, their ATK is increased by 36% for 15s. Effects of the same name cannot be stacked." },
+      { "refinement": 4, "description": "Increases ATK by 21%. After the wielder inflicts Fusion Burst or Tune Strain - Shifting on the target, their Resonance Liberation DMG Bonus is increased by 63% for 5s. While this effect lasts, after Resonators in the team inflict Fusion Burst or Tune Strain - Shifting, their ATK is increased by 42% for 15s. Effects of the same name cannot be stacked." },
+      { "refinement": 5, "description": "Increases ATK by 24%. After the wielder inflicts Fusion Burst or Tune Strain - Shifting on the target, their Resonance Liberation DMG Bonus is increased by 72% for 5s. While this effect lasts, after Resonators in the team inflict Fusion Burst or Tune Strain - Shifting, their ATK is increased by 48% for 15s. Effects of the same name cannot be stacked." }
+    ]
+  },
+  {
+    "id": "freeze-frame",
+    "name": "Freeze Frame",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Light's Offering",
+    "materials": { "enemySeries": "exoswarm-core", "forgerySeries": "string" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 12%. After inflicting Glacio Chafe on the target, the wielder gains 30% Glacio DMG Bonus for 12s, and all Resonators in the team gain 24% ATK increase for 30s. Effects of the same name cannot be stacked." },
+      { "refinement": 2, "description": "Increases ATK by 15%. After inflicting Glacio Chafe on the target, the wielder gains 37.5% Glacio DMG Bonus for 12s, and all Resonators in the team gain 30% ATK increase for 30s. Effects of the same name cannot be stacked." },
+      { "refinement": 3, "description": "Increases ATK by 18%. After inflicting Glacio Chafe on the target, the wielder gains 45% Glacio DMG Bonus for 12s, and all Resonators in the team gain 36% ATK increase for 30s. Effects of the same name cannot be stacked." },
+      { "refinement": 4, "description": "Increases ATK by 21%. After inflicting Glacio Chafe on the target, the wielder gains 52.5% Glacio DMG Bonus for 12s, and all Resonators in the team gain 42% ATK increase for 30s. Effects of the same name cannot be stacked." },
+      { "refinement": 5, "description": "Increases ATK by 24%. After inflicting Glacio Chafe on the target, the wielder gains 60% Glacio DMG Bonus for 12s, and all Resonators in the team gain 48% ATK increase for 30s. Effects of the same name cannot be stacked." }
+    ]
+  },
+  {
+    "id": "frostburn",
+    "name": "Frostburn",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Self No More",
+    "materials": { "enemySeries": "mech-core", "forgerySeries": "polarizer" },
+    "refinements": [
+      { "refinement": 1, "description": "ATK is increased by 12%. When the wielder applies Glacio Chafe, Glacio DMG is Amplified by 28%, and Resonance Liberation DMG ignores 10% of the target's DEF. If the wielder is the active Resonator in the team, Glacio Chafe DMG dealt to all targets within a certain range is Amplified by 20% for 6s. This effect can be triggered up to 1 time every 0.1s. Only the strongest effect of the same name applies." },
+      { "refinement": 2, "description": "ATK is increased by 15%. When the wielder applies Glacio Chafe, Glacio DMG is Amplified by 35%, and Resonance Liberation DMG ignores 12.5% of the target's DEF. If the wielder is the active Resonator in the team, Glacio Chafe DMG dealt to all targets within a certain range is Amplified by 25% for 6s. This effect can be triggered up to 1 time every 0.1s. Only the strongest effect of the same name applies." },
+      { "refinement": 3, "description": "ATK is increased by 18%. When the wielder applies Glacio Chafe, Glacio DMG is Amplified by 42%, and Resonance Liberation DMG ignores 15% of the target's DEF. If the wielder is the active Resonator in the team, Glacio Chafe DMG dealt to all targets within a certain range is Amplified by 30% for 6s. This effect can be triggered up to 1 time every 0.1s. Only the strongest effect of the same name applies." },
+      { "refinement": 4, "description": "ATK is increased by 21%. When the wielder applies Glacio Chafe, Glacio DMG is Amplified by 49%, and Resonance Liberation DMG ignores 17.5% of the target's DEF. If the wielder is the active Resonator in the team, Glacio Chafe DMG dealt to all targets within a certain range is Amplified by 35% for 6s. This effect can be triggered up to 1 time every 0.1s. Only the strongest effect of the same name applies." },
+      { "refinement": 5, "description": "ATK is increased by 24%. When the wielder applies Glacio Chafe, Glacio DMG is Amplified by 56%, and Resonance Liberation DMG ignores 20% of the target's DEF. If the wielder is the active Resonator in the team, Glacio Chafe DMG dealt to all targets within a certain range is Amplified by 40% for 6s. This effect can be triggered up to 1 time every 0.1s. Only the strongest effect of the same name applies." }
+    ]
+  },
+  {
+    "id": "glint-of-clouds",
+    "name": "Glint of Clouds",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Evil's Scourge",
+    "materials": { "enemySeries": "mech-core", "forgerySeries": "polarizer" },
+    "refinements": [
+      { "refinement": 1, "description": "ATK is increased by 12%. Inflicting Tune Strain - Shifting, grants 11.2% Aero DMG Bonus for 2s, stacking up to 5 times. This effect can be triggered once every 0.5s. Upon reaching the max stack limit, gain the following effects:\n- This Aero DMG Bonus effect's duration is extended to 30s.\n- Aero DMG ignores 10% of the target's DEF during this effect." },
+      { "refinement": 2, "description": "ATK is increased by 15%. Inflicting Tune Strain - Shifting, grants 14% Aero DMG Bonus for 2s, stacking up to 5 times. This effect can be triggered once every 0.5s. Upon reaching the max stack limit, gain the following effects:\n- This Aero DMG Bonus effect's duration is extended to 30s.\n- Aero DMG ignores 12.5% of the target's DEF during this effect." },
+      { "refinement": 3, "description": "ATK is increased by 18%. Inflicting Tune Strain - Shifting, grants 16.8% Aero DMG Bonus for 2s, stacking up to 5 times. This effect can be triggered once every 0.5s. Upon reaching the max stack limit, gain the following effects:\n- This Aero DMG Bonus effect's duration is extended to 30s.\n- Aero DMG ignores 15% of the target's DEF during this effect." },
+      { "refinement": 4, "description": "ATK is increased by 21%. Inflicting Tune Strain - Shifting, grants 19.6% Aero DMG Bonus for 2s, stacking up to 5 times. This effect can be triggered once every 0.5s. Upon reaching the max stack limit, gain the following effects:\n- This Aero DMG Bonus effect's duration is extended to 30s.\n- Aero DMG ignores 17.5% of the target's DEF during this effect." },
+      { "refinement": 5, "description": "ATK is increased by 24%. Inflicting Tune Strain - Shifting, grants 22.4% Aero DMG Bonus for 2s, stacking up to 5 times. This effect can be triggered once every 0.5s. Upon reaching the max stack limit, gain the following effects:\n- This Aero DMG Bonus effect's duration is extended to 30s.\n- Aero DMG ignores 20% of the target's DEF during this effect." }
+    ]
+  },
+  {
+    "id": "kumokiri",
+    "name": "Kumokiri",
+    "weaponType": "BROADBLADE",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Thread of Fate",
+    "materials": { "enemySeries": "whisperin-core", "forgerySeries": "waveworn-residue" },
+    "refinements": [
+      { "refinement": 1, "description": "ATK is increased by 12%. When the wielder casts Intro Skill or inflicts Negative Status, they gain 8% Resonance Liberation DMG Bonus, stacking up to 3 times for 15s.\nAt max stacks, when Resonators in the team inflict Negative Status, grants 24% All-Attribute DMG Bonus for 15s. Effects of the same name cannot be stacked." },
+      { "refinement": 2, "description": "ATK is increased by 15%. When the wielder casts Intro Skill or inflicts Negative Status, they gain 10% Resonance Liberation DMG Bonus, stacking up to 3 times for 15s.\nAt max stacks, when Resonators in the team inflict Negative Status, grants 30% All-Attribute DMG Bonus for 15s. Effects of the same name cannot be stacked." },
+      { "refinement": 3, "description": "ATK is increased by 18%. When the wielder casts Intro Skill or inflicts Negative Status, they gain 12% Resonance Liberation DMG Bonus, stacking up to 3 times for 15s.\nAt max stacks, when Resonators in the team inflict Negative Status, grants 36% All-Attribute DMG Bonus for 15s. Effects of the same name cannot be stacked." },
+      { "refinement": 4, "description": "ATK is increased by 21%. When the wielder casts Intro Skill or inflicts Negative Status, they gain 14% Resonance Liberation DMG Bonus, stacking up to 3 times for 15s.\nAt max stacks, when Resonators in the team inflict Negative Status, grants 42% All-Attribute DMG Bonus for 15s. Effects of the same name cannot be stacked." },
+      { "refinement": 5, "description": "ATK is increased by 24%. When the wielder casts Intro Skill or inflicts Negative Status, they gain 16% Resonance Liberation DMG Bonus, stacking up to 3 times for 15s.\nAt max stacks, when Resonators in the team inflict Negative Status, grants 48% All-Attribute DMG Bonus for 15s. Effects of the same name cannot be stacked." }
+    ]
+  },
+  {
+    "id": "laser-shearer",
+    "name": "Laser Shearer",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "secondaryStat": "Energy Regen",
+    "effectName": "Signal Catcher",
+    "materials": { "enemySeries": "mech-core", "forgerySeries": "polarizer" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 12%.\nDealing damage to targets under Tune Strain - Interfered grants 24% Resonance Skill Bonus for 3s. Retriggering the effect resets its duration." },
+      { "refinement": 2, "description": "Increases ATK by 15%.\nDealing damage to targets under Tune Strain - Interfered grants 27% Resonance Skill Bonus for 3s. Retriggering the effect resets its duration." },
+      { "refinement": 3, "description": "Increases ATK by 18%.\nDealing damage to targets under Tune Strain - Interfered grants 30% Resonance Skill Bonus for 3s. Retriggering the effect resets its duration." },
+      { "refinement": 4, "description": "Increases ATK by 21%.\nDealing damage to targets under Tune Strain - Interfered grants 33% Resonance Skill Bonus for 3s. Retriggering the effect resets its duration." },
+      { "refinement": 5, "description": "Increases ATK by 24%.\nDealing damage to targets under Tune Strain - Interfered grants 36% Resonance Skill Bonus for 3s. Retriggering the effect resets its duration." }
+    ]
+  },
+  {
+    "id": "lethean-elegy",
+    "name": "Lethean Elegy",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Underworld Requiem",
+    "materials": { "enemySeries": "ring", "forgerySeries": "helix" },
+    "refinements": [
+      { "refinement": 1, "description": "ATK is increased by 12%. Within 12s after dealing Echo Skill DMG, gain 32% Resonance Skill DMG Bonus and 32% Echo Skill DMG Amplification, and ignore 8% of the target's DEF when dealing damage." },
+      { "refinement": 2, "description": "ATK is increased by 15%. Within 12s after dealing Echo Skill DMG, gain 40% Resonance Skill DMG Bonus and 40% Echo Skill DMG Amplification, and ignore 10% of the target's DEF when dealing damage." },
+      { "refinement": 3, "description": "ATK is increased by 18%. Within 12s after dealing Echo Skill DMG, gain 48% Resonance Skill DMG Bonus and 48% Echo Skill DMG Amplification, and ignore 12% of the target's DEF when dealing damage." },
+      { "refinement": 4, "description": "ATK is increased by 21%. Within 12s after dealing Echo Skill DMG, gain 56% Resonance Skill DMG Bonus and 56% Echo Skill DMG Amplification, and ignore 14% of the target's DEF when dealing damage." },
+      { "refinement": 5, "description": "ATK is increased by 24%. Within 12s after dealing Echo Skill DMG, gain 64% Resonance Skill DMG Bonus and 64% Echo Skill DMG Amplification, and ignore 16% of the target's DEF when dealing damage." }
+    ]
+  },
+  {
+    "id": "lullaby",
+    "name": "Lullaby",
+    "weaponType": "PISTOLS",
+    "rarity": 5,
+    "secondaryStat": "Energy Regen",
+    "effectName": "Dreamland Solace",
+    "materials": { "enemySeries": "exoswarm-pendant", "forgerySeries": "combustor" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases Max HP by 12%. Casting Resonance Liberation restores 8 points of Concerto Energy, triggered once every 20s. All Resonators in the team gain Soothed Soul for 30s when the wielder performs healing with Heavy Attack. When Soothed Soul is active, if a Resonator in the team gains Unison or triggers Unison Response, that Resonator gains 16% ATK increase for 30s. This effect is removed when Soothed Soul ends. When the wielder provides healing with Heavy Attack, the active Resonator also gains 24% Echo Skill DMG Bonus for 30s. Effects of the same name do not stack." },
+      { "refinement": 2, "description": "Increases Max HP by 15%. Casting Resonance Liberation restores 10 points of Concerto Energy, triggered once every 20s. All Resonators in the team gain Soothed Soul for 30s when the wielder performs healing with Heavy Attack. When Soothed Soul is active, if a Resonator in the team gains Unison or triggers Unison Response, that Resonator gains 20% ATK increase for 30s. This effect is removed when Soothed Soul ends. When the wielder provides healing with Heavy Attack, the active Resonator also gains 30% Echo Skill DMG Bonus for 30s. Effects of the same name do not stack." },
+      { "refinement": 3, "description": "Increases Max HP by 18%. Casting Resonance Liberation restores 12 points of Concerto Energy, triggered once every 20s. All Resonators in the team gain Soothed Soul for 30s when the wielder performs healing with Heavy Attack. When Soothed Soul is active, if a Resonator in the team gains Unison or triggers Unison Response, that Resonator gains 24% ATK increase for 30s. This effect is removed when Soothed Soul ends. When the wielder provides healing with Heavy Attack, the active Resonator also gains 36% Echo Skill DMG Bonus for 30s. Effects of the same name do not stack." },
+      { "refinement": 4, "description": "Increases Max HP by 21%. Casting Resonance Liberation restores 14 points of Concerto Energy, triggered once every 20s. All Resonators in the team gain Soothed Soul for 30s when the wielder performs healing with Heavy Attack. When Soothed Soul is active, if a Resonator in the team gains Unison or triggers Unison Response, that Resonator gains 28% ATK increase for 30s. This effect is removed when Soothed Soul ends. When the wielder provides healing with Heavy Attack, the active Resonator also gains 42% Echo Skill DMG Bonus for 30s. Effects of the same name do not stack." },
+      { "refinement": 5, "description": "Increases Max HP by 24%. Casting Resonance Liberation restores 16 points of Concerto Energy, triggered once every 20s. All Resonators in the team gain Soothed Soul for 30s when the wielder performs healing with Heavy Attack. When Soothed Soul is active, if a Resonator in the team gains Unison or triggers Unison Response, that Resonator gains 32% ATK increase for 30s. This effect is removed when Soothed Soul ends. When the wielder provides healing with Heavy Attack, the active Resonator also gains 48% Echo Skill DMG Bonus for 30s. Effects of the same name do not stack." }
+    ]
+  },
+  {
+    "id": "luminous-hymn",
+    "name": "Luminous Hymn",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Homebuilder's Anthem",
+    "materials": { "enemySeries": "ring", "forgerySeries": "helix" },
+    "refinements": [
+      { "refinement": 1, "description": "Increase ATK by 12%. Dealing DMG to enemies with Spectro Frazzle gives 14% Basic Attack and 14% Heavy Attack DMG Bonus respectively, stacking up to 3 times for 6s. Casting Outro Skill Amplifies the DMG from Spectro Frazzle on enemies around the active Resonator by 30% for 30s. Effects of the same name cannot be stacked." },
+      { "refinement": 2, "description": "Increase ATK by 15%. Dealing DMG to enemies with Spectro Frazzle gives 17.5% Basic Attack and 17.5% Heavy Attack DMG Bonus respectively, stacking up to 3 times for 6s. Casting Outro Skill Amplifies the DMG from Spectro Frazzle on enemies around the active Resonator by 37.5% for 30s. Effects of the same name cannot be stacked." },
+      { "refinement": 3, "description": "Increase ATK by 18%. Dealing DMG to enemies with Spectro Frazzle gives 21% Basic Attack and 21% Heavy Attack DMG Bonus respectively, stacking up to 3 times for 6s. Casting Outro Skill Amplifies the DMG from Spectro Frazzle on enemies around the active Resonator by 45% for 30s. Effects of the same name cannot be stacked." },
+      { "refinement": 4, "description": "Increase ATK by 21%. Dealing DMG to enemies with Spectro Frazzle gives 24.5% Basic Attack and 24.5% Heavy Attack DMG Bonus respectively, stacking up to 3 times for 6s. Casting Outro Skill Amplifies the DMG from Spectro Frazzle on enemies around the active Resonator by 52.5% for 30s. Effects of the same name cannot be stacked." },
+      { "refinement": 5, "description": "Increase ATK by 24%. Dealing DMG to enemies with Spectro Frazzle gives 28% Basic Attack and 28% Heavy Attack DMG Bonus respectively, stacking up to 3 times for 6s. Casting Outro Skill Amplifies the DMG from Spectro Frazzle on enemies around the active Resonator by 60% for 30s. Effects of the same name cannot be stacked." }
+    ]
+  },
+  {
+    "id": "lustrous-razor",
+    "name": "Lustrous Razor",
+    "weaponType": "BROADBLADE",
+    "rarity": 5,
+    "secondaryStat": "ATK",
+    "effectName": "Stormy Resolution",
+    "materials": { "enemySeries": "whisperin-core", "forgerySeries": "waveworn-residue" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases Energy Regen by 12.8%. When Resonance Skill is cast, Resonance Liberation DMG Bonus is increased by 7%, stacking up to 3 times. This effect lasts for 12s." },
+      { "refinement": 2, "description": "Increases Energy Regen by 16%. When Resonance Skill is cast, Resonance Liberation DMG Bonus is increased by 8.75%, stacking up to 3 times. This effect lasts for 12s." },
+      { "refinement": 3, "description": "Increases Energy Regen by 19.2%. When Resonance Skill is cast, Resonance Liberation DMG Bonus is increased by 10.5%, stacking up to 3 times. This effect lasts for 12s." },
+      { "refinement": 4, "description": "Increases Energy Regen by 22.4%. When Resonance Skill is cast, Resonance Liberation DMG Bonus is increased by 12.25%, stacking up to 3 times. This effect lasts for 12s." },
+      { "refinement": 5, "description": "Increases Energy Regen by 25.6%. When Resonance Skill is cast, Resonance Liberation DMG Bonus is increased by 14%, stacking up to 3 times. This effect lasts for 12s." }
+    ]
+  },
+  {
+    "id": "lux-umbra",
+    "name": "Lux & Umbra",
+    "weaponType": "PISTOLS",
+    "rarity": 5,
+    "secondaryStat": "Crit. DMG",
+    "effectName": "To Fire She Returns",
+    "materials": { "enemySeries": "ring", "forgerySeries": "phlogiston" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 12%. Upon dealing Echo Skill DMG, gain 24% Heavy Attack DMG Amplification for 6s. Upon dealing Heavy Attack DMG, gain 24% Echo Skill DMG Amplification for 6s. DMG Amplification on each attack is capped at 24%. While both effects are active, dealing damage ignores 8% of the target's DEF." },
+      { "refinement": 2, "description": "Increases ATK by 15%. Upon dealing Echo Skill DMG, gain 30% Heavy Attack DMG Amplification for 6s. Upon dealing Heavy Attack DMG, gain 30% Echo Skill DMG Amplification for 6s. DMG Amplification on each attack is capped at 30%. While both effects are active, dealing damage ignores 10% of the target's DEF." },
+      { "refinement": 3, "description": "Increases ATK by 18%. Upon dealing Echo Skill DMG, gain 36% Heavy Attack DMG Amplification for 6s. Upon dealing Heavy Attack DMG, gain 36% Echo Skill DMG Amplification for 6s. DMG Amplification on each attack is capped at 36%. While both effects are active, dealing damage ignores 12% of the target's DEF." },
+      { "refinement": 4, "description": "Increases ATK by 21%. Upon dealing Echo Skill DMG, gain 42% Heavy Attack DMG Amplification for 6s. Upon dealing Heavy Attack DMG, gain 42% Echo Skill DMG Amplification for 6s. DMG Amplification on each attack is capped at 42%. While both effects are active, dealing damage ignores 14% of the target's DEF." },
+      { "refinement": 5, "description": "Increases ATK by 24%. Upon dealing Echo Skill DMG, gain 48% Heavy Attack DMG Amplification for 6s. Upon dealing Heavy Attack DMG, gain 48% Echo Skill DMG Amplification for 6s. DMG Amplification on each attack is capped at 48%. While both effects are active, dealing damage ignores 16% of the target's DEF." }
+    ]
+  },
+  {
+    "id": "moongazers-sigil",
+    "name": "Moongazer's Sigil",
+    "weaponType": "GAUNTLETS",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Plenilune Radiance",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "cadence" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 12%. Casting Intro Skill or Resonance Liberation increases Resonance Liberation DMG by 20% for 15s. Obtaining Shield allows Resonance Liberation DMG to ignore 7.2% of the target's DEF for 7s, stacking up to 5 times. This effect is triggered once every 0.5s. Upon casting Intro Skill, this effect reaches max stacks immediately, lasting for 3s." },
+      { "refinement": 2, "description": "Increases ATK by 15%. Casting Intro Skill or Resonance Liberation increases Resonance Liberation DMG by 25% for 15s. Obtaining Shield allows Resonance Liberation DMG to ignore 8.4% of the target's DEF for 7s, stacking up to 5 times. This effect is triggered once every 0.5s. Upon casting Intro Skill, this effect reaches max stacks immediately, lasting for 3s." },
+      { "refinement": 3, "description": "Increases ATK by 18%. Casting Intro Skill or Resonance Liberation increases Resonance Liberation DMG by 30% for 15s. Obtaining Shield allows Resonance Liberation DMG to ignore 9.6% of the target's DEF for 7s, stacking up to 5 times. This effect is triggered once every 0.5s. Upon casting Intro Skill, this effect reaches max stacks immediately, lasting for 3s." },
+      { "refinement": 4, "description": "Increases ATK by 21%. Casting Intro Skill or Resonance Liberation increases Resonance Liberation DMG by 35% for 15s. Obtaining Shield allows Resonance Liberation DMG to ignore 10.8% of the target's DEF for 7s, stacking up to 5 times. This effect is triggered once every 0.5s. Upon casting Intro Skill, this effect reaches max stacks immediately, lasting for 3s." },
+      { "refinement": 5, "description": "Increases ATK by 24%. Casting Intro Skill or Resonance Liberation increases Resonance Liberation DMG by 40% for 15s. Obtaining Shield allows Resonance Liberation DMG to ignore 12% of the target's DEF for 7s, stacking up to 5 times. This effect is triggered once every 0.5s. Upon casting Intro Skill, this effect reaches max stacks immediately, lasting for 3s." }
+    ]
+  },
+  {
+    "id": "phasic-homogenizer",
+    "name": "Phasic Homogenizer",
+    "weaponType": "PISTOLS",
+    "rarity": 5,
+    "secondaryStat": "Crit. DMG",
+    "effectName": "Insight Bearer",
+    "materials": { "enemySeries": "exoswarm-pendant", "forgerySeries": "combustor" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 12%.\nAfter a Resonator in the team casts a Tune Break skill, it grants 20% All-Attribute DMG Bonus to the wielder for 14s." },
+      { "refinement": 2, "description": "Increases ATK by 15%.\nAfter a Resonator in the team casts a Tune Break skill, it grants 22.5% All-Attribute DMG Bonus to the wielder for 14s." },
+      { "refinement": 3, "description": "Increases ATK by 18%.\nAfter a Resonator in the team casts a Tune Break skill, it grants 25% All-Attribute DMG Bonus to the wielder for 14s." },
+      { "refinement": 4, "description": "Increases ATK by 21%.\nAfter a Resonator in the team casts a Tune Break skill, it grants 27.5% All-Attribute DMG Bonus to the wielder for 14s." },
+      { "refinement": 5, "description": "Increases ATK by 24%.\nAfter a Resonator in the team casts a Tune Break skill, it grants 30% All-Attribute DMG Bonus to the wielder for 14s." }
+    ]
+  },
+  {
+    "id": "pulsation-bracer",
+    "name": "Pulsation Bracer",
+    "weaponType": "GAUNTLETS",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Barrier Breacher",
+    "materials": { "enemySeries": "mech-core", "forgerySeries": "waveworn-shard" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 12%.\nDealing damage to targets under Tune Strain - Interfered grants 6% Basic Attack DMG Bonus for 3s, stacking up to 4 times. This effect can be triggered once every 0.5s. Retriggering the effect resets its duration." },
+      { "refinement": 2, "description": "Increases ATK by 15%.\nDealing damage to targets under Tune Strain - Interfered grants 6.7% Basic Attack DMG Bonus for 3s, stacking up to 4 times. This effect can be triggered once every 0.5s. Retriggering the effect resets its duration." },
+      { "refinement": 3, "description": "Increases ATK by 18%.\nDealing damage to targets under Tune Strain - Interfered grants 7.5% Basic Attack DMG Bonus for 3s, stacking up to 4 times. This effect can be triggered once every 0.5s. Retriggering the effect resets its duration." },
+      { "refinement": 4, "description": "Increases ATK by 21%.\nDealing damage to targets under Tune Strain - Interfered grants 8.2% Basic Attack DMG Bonus for 3s, stacking up to 4 times. This effect can be triggered once every 0.5s. Retriggering the effect resets its duration." },
+      { "refinement": 5, "description": "Increases ATK by 24%.\nDealing damage to targets under Tune Strain - Interfered grants 9% Basic Attack DMG Bonus for 3s, stacking up to 4 times. This effect can be triggered once every 0.5s. Retriggering the effect resets its duration." }
+    ]
+  },
+  {
+    "id": "radiance-cleaver",
+    "name": "Radiance Cleaver",
+    "weaponType": "BROADBLADE",
+    "rarity": 5,
+    "secondaryStat": "Crit. DMG",
+    "effectName": "Edge Breaker",
+    "materials": { "enemySeries": "exoswarm-pendant", "forgerySeries": "carved-crystal" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 12%. Dealing damage to targets under Tune Strain - Interfered grants 24% Resonance Liberation Bonus for 3s. Retriggering the effect resets its duration." },
+      { "refinement": 2, "description": "Increases ATK by 15%. Dealing damage to targets under Tune Strain - Interfered grants 27% Resonance Liberation Bonus for 3s. Retriggering the effect resets its duration." },
+      { "refinement": 3, "description": "Increases ATK by 18%. Dealing damage to targets under Tune Strain - Interfered grants 30% Resonance Liberation Bonus for 3s. Retriggering the effect resets its duration." },
+      { "refinement": 4, "description": "Increases ATK by 21%. Dealing damage to targets under Tune Strain - Interfered grants 33% Resonance Liberation Bonus for 3s. Retriggering the effect resets its duration." },
+      { "refinement": 5, "description": "Increases ATK by 24%. Dealing damage to targets under Tune Strain - Interfered grants 36% Resonance Liberation Bonus for 3s. Retriggering the effect resets its duration." }
+    ]
+  },
+  {
+    "id": "red-spring",
+    "name": "Red Spring",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Beyond the Cycle",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "metallic-drip" },
+    "refinements": [
+      { "refinement": 1, "description": "Increase ATK by 12%. When dealing Basic Attack DMG, the wielder gains 10% Basic Attack DMG Bonus for 14s. This effect can be triggered once per second, stacking up to 3 times.\nWhen the wielder's Concerto Energy is consumed, gain 40% Basic DMG Bonus for 10s. This effect can be triggered once per second and ends when the wielder is switched off the field." },
+      { "refinement": 2, "description": "Increase ATK by 15%. When dealing Basic Attack DMG, the wielder gains 12.5% Basic Attack DMG Bonus for 14s. This effect can be triggered once per second, stacking up to 3 times.\nWhen the wielder's Concerto Energy is consumed, gain 50% Basic DMG Bonus for 10s. This effect can be triggered once per second and ends when the wielder is switched off the field." },
+      { "refinement": 3, "description": "Increase ATK by 18%. When dealing Basic Attack DMG, the wielder gains 15% Basic Attack DMG Bonus for 14s. This effect can be triggered once per second, stacking up to 3 times.\nWhen the wielder's Concerto Energy is consumed, gain 60% Basic DMG Bonus for 10s. This effect can be triggered once per second and ends when the wielder is switched off the field." },
+      { "refinement": 4, "description": "Increase ATK by 21%. When dealing Basic Attack DMG, the wielder gains 17.5% Basic Attack DMG Bonus for 14s. This effect can be triggered once per second, stacking up to 3 times.\nWhen the wielder's Concerto Energy is consumed, gain 70% Basic DMG Bonus for 10s. This effect can be triggered once per second and ends when the wielder is switched off the field." },
+      { "refinement": 5, "description": "Increase ATK by 24%. When dealing Basic Attack DMG, the wielder gains 20% Basic Attack DMG Bonus for 14s. This effect can be triggered once per second, stacking up to 3 times.\nWhen the wielder's Concerto Energy is consumed, gain 80% Basic DMG Bonus for 10s. This effect can be triggered once per second and ends when the wielder is switched off the field." }
+    ]
+  },
+  {
+    "id": "rime-draped-sprouts",
+    "name": "Rime-Draped Sprouts",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "secondaryStat": "Crit. DMG",
+    "effectName": "Panorama",
+    "materials": { "enemySeries": "ring", "forgerySeries": "helix" },
+    "refinements": [
+      { "refinement": 1, "description": "Increase ATK by 12%. While the wielder is on the field, using Resonance Skill grants 12% Basic Attack DMG Bonus, stacking up to 3 times for 6s. At 3 stacks or above, casting Outro Skill consumes all stacks of this effect and grants the wielder 52% Basic Attack DMG Bonus for 27s, effective when the wielder is off the field." },
+      { "refinement": 2, "description": "Increase ATK by 15%. While the wielder is on the field, using Resonance Skill grants 15% Basic Attack DMG Bonus, stacking up to 3 times for 6s. At 3 stacks or above, casting Outro Skill consumes all stacks of this effect and grants the wielder 65% Basic Attack DMG Bonus for 27s, effective when the wielder is off the field." },
+      { "refinement": 3, "description": "Increase ATK by 18%. While the wielder is on the field, using Resonance Skill grants 18% Basic Attack DMG Bonus, stacking up to 3 times for 6s. At 3 stacks or above, casting Outro Skill consumes all stacks of this effect and grants the wielder 78% Basic Attack DMG Bonus for 27s, effective when the wielder is off the field." },
+      { "refinement": 4, "description": "Increase ATK by 21%. While the wielder is on the field, using Resonance Skill grants 21% Basic Attack DMG Bonus, stacking up to 3 times for 6s. At 3 stacks or above, casting Outro Skill consumes all stacks of this effect and grants the wielder 91% Basic Attack DMG Bonus for 27s, effective when the wielder is off the field." },
+      { "refinement": 5, "description": "Increase ATK by 24%. While the wielder is on the field, using Resonance Skill grants 24% Basic Attack DMG Bonus, stacking up to 3 times for 6s. At 3 stacks or above, casting Outro Skill consumes all stacks of this effect and grants the wielder 104% Basic Attack DMG Bonus for 27s, effective when the wielder is off the field." }
+    ]
+  },
+  {
+    "id": "skull-thrasher",
+    "name": "Skull Thrasher",
+    "weaponType": "PISTOLS",
+    "rarity": 5,
+    "secondaryStat": "Crit. DMG",
+    "effectName": "Wakeful Loner",
+    "materials": { "enemySeries": "exoswarm-pendant", "forgerySeries": "combustor" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 12%. Casting Intro Skill grants 24% Basic Attack DMG Bonus to the wielder for 14s. Inflicting Hack - Shifting grants 12% Basic Attack DMG Bonus to the wielder for 14s, and increases the ATK of Resonators in the team by 24% for 30s. Effects of the same name do not stack" },
+      { "refinement": 2, "description": "Increases ATK by 15%. Casting Intro Skill grants 30% Basic Attack DMG Bonus to the wielder for 14s. Inflicting Hack - Shifting grants 15% Basic Attack DMG Bonus to the wielder for 14s, and increases the ATK of Resonators in the team by 30% for 30s. Effects of the same name do not stack" },
+      { "refinement": 3, "description": "Increases ATK by 18%. Casting Intro Skill grants 36% Basic Attack DMG Bonus to the wielder for 14s. Inflicting Hack - Shifting grants 18% Basic Attack DMG Bonus to the wielder for 14s, and increases the ATK of Resonators in the team by 36% for 30s. Effects of the same name do not stack" },
+      { "refinement": 4, "description": "Increases ATK by 21%. Casting Intro Skill grants 42% Basic Attack DMG Bonus to the wielder for 14s. Inflicting Hack - Shifting grants 21% Basic Attack DMG Bonus to the wielder for 14s, and increases the ATK of Resonators in the team by 42% for 30s. Effects of the same name do not stack" },
+      { "refinement": 5, "description": "Increases ATK by 24%. Casting Intro Skill grants 48% Basic Attack DMG Bonus to the wielder for 14s. Inflicting Hack - Shifting grants 24% Basic Attack DMG Bonus to the wielder for 14s, and increases the ATK of Resonators in the team by 48% for 30s. Effects of the same name do not stack" }
+    ]
+  },
+  {
+    "id": "solsworn-ciphers",
+    "name": "Solsworn Ciphers",
+    "weaponType": "GAUNTLETS",
+    "rarity": 5,
+    "secondaryStat": "Crit. DMG",
+    "effectName": "Sunward",
+    "materials": { "enemySeries": "mech-core", "forgerySeries": "waveworn-shard" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 12%. Casting Intro Skill or Echo Skill grants 32% Echo Skill DMG Amplification for 15s. When dealing Echo Skill DMG, Aero DMG ignores 10% of the target's DEF for 6s." },
+      { "refinement": 2, "description": "Increases ATK by 15%. Casting Intro Skill or Echo Skill grants 40% Echo Skill DMG Amplification for 15s. When dealing Echo Skill DMG, Aero DMG ignores 12.5% of the target's DEF for 6s." },
+      { "refinement": 3, "description": "Increases ATK by 18%. Casting Intro Skill or Echo Skill grants 48% Echo Skill DMG Amplification for 15s. When dealing Echo Skill DMG, Aero DMG ignores 15% of the target's DEF for 6s." },
+      { "refinement": 4, "description": "Increases ATK by 21%. Casting Intro Skill or Echo Skill grants 56% Echo Skill DMG Amplification for 15s. When dealing Echo Skill DMG, Aero DMG ignores 17.5% of the target's DEF for 6s." },
+      { "refinement": 5, "description": "Increases ATK by 24%. Casting Intro Skill or Echo Skill grants 64% Echo Skill DMG Amplification for 15s. When dealing Echo Skill DMG, Aero DMG ignores 20% of the target's DEF for 6s." }
+    ]
+  },
+  {
+    "id": "spectral-trigger",
+    "name": "Spectral Trigger",
+    "weaponType": "PISTOLS",
+    "rarity": 5,
+    "secondaryStat": "Crit. DMG",
+    "effectName": "Sunken Dream",
+    "materials": { "enemySeries": "exoswarm-pendant", "forgerySeries": "combustor" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 12%. Casting Resonance Skill grants 20% Spectro DMG Bonus to the wielder for 14s, stacking up to 2 times. Inflicting Hack - Shifting grants 30% Heavy Attack DMG Amplification to the wielder for 14s, during which Heavy Attack DMG ignores 10% of the target's DEF." },
+      { "refinement": 2, "description": "Increases ATK by 15%. Casting Resonance Skill grants 25% Spectro DMG Bonus to the wielder for 14s, stacking up to 2 times. Inflicting Hack - Shifting grants 37.5% Heavy Attack DMG Amplification to the wielder for 14s, during which Heavy Attack DMG ignores 12.5% of the target's DEF." },
+      { "refinement": 3, "description": "Increases ATK by 18%. Casting Resonance Skill grants 30% Spectro DMG Bonus to the wielder for 14s, stacking up to 2 times. Inflicting Hack - Shifting grants 45% Heavy Attack DMG Amplification to the wielder for 14s, during which Heavy Attack DMG ignores 15% of the target's DEF." },
+      { "refinement": 4, "description": "Increases ATK by 21%. Casting Resonance Skill grants 35% Spectro DMG Bonus to the wielder for 14s, stacking up to 2 times. Inflicting Hack - Shifting grants 52.5% Heavy Attack DMG Amplification to the wielder for 14s, during which Heavy Attack DMG ignores 17.5% of the target's DEF." },
+      { "refinement": 5, "description": "Increases ATK by 24%. Casting Resonance Skill grants 40% Spectro DMG Bonus to the wielder for 14s, stacking up to 2 times. Inflicting Hack - Shifting grants 60% Heavy Attack DMG Amplification to the wielder for 14s, during which Heavy Attack DMG ignores 20% of the target's DEF." }
+    ]
+  },
+  {
+    "id": "spectrum-blaster",
+    "name": "Spectrum Blaster",
+    "weaponType": "PISTOLS",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Attendance Exemption Protocol",
+    "materials": { "enemySeries": "exoswarm-pendant", "forgerySeries": "combustor" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 12%.\nCasting Intro Skill or dealing Basic Attack to targets increases the wielder's Basic Attack DMG Bonus by 36% for 4s. Each time the wielder inflicts Tune Rupture - Shifting or Tune Strain - Shifting during Basic Attacks, all DMG dealt by Resonators in the team is increased by 8% for 30s, up to 3 stacks. Effects of the same name cannot be stacked." },
+      { "refinement": 2, "description": "Increases ATK by 15%.\nCasting Intro Skill or dealing Basic Attack to targets increases the wielder's Basic Attack DMG Bonus by 45% for 4s. Each time the wielder inflicts Tune Rupture - Shifting or Tune Strain - Shifting during Basic Attacks, all DMG dealt by Resonators in the team is increased by 10% for 30s, up to 3 stacks. Effects of the same name cannot be stacked." },
+      { "refinement": 3, "description": "Increases ATK by 18%.\nCasting Intro Skill or dealing Basic Attack to targets increases the wielder's Basic Attack DMG Bonus by 54% for 4s. Each time the wielder inflicts Tune Rupture - Shifting or Tune Strain - Shifting during Basic Attacks, all DMG dealt by Resonators in the team is increased by 12% for 30s, up to 3 stacks. Effects of the same name cannot be stacked." },
+      { "refinement": 4, "description": "Increases ATK by 21%.\nCasting Intro Skill or dealing Basic Attack to targets increases the wielder's Basic Attack DMG Bonus by 63% for 4s. Each time the wielder inflicts Tune Rupture - Shifting or Tune Strain - Shifting during Basic Attacks, all DMG dealt by Resonators in the team is increased by 14% for 30s, up to 3 stacks. Effects of the same name cannot be stacked." },
+      { "refinement": 5, "description": "Increases ATK by 24%.\nCasting Intro Skill or dealing Basic Attack to targets increases the wielder's Basic Attack DMG Bonus by 72% for 4s. Each time the wielder inflicts Tune Rupture - Shifting or Tune Strain - Shifting during Basic Attacks, all DMG dealt by Resonators in the team is increased by 16% for 30s, up to 3 stacks. Effects of the same name cannot be stacked." }
+    ]
+  },
+  {
+    "id": "starfield-calibrator",
+    "name": "Starfield Calibrator",
+    "weaponType": "BROADBLADE",
+    "rarity": 5,
+    "secondaryStat": "Energy Regen",
+    "effectName": "Definite Solution",
+    "materials": { "enemySeries": "exoswarm-pendant", "forgerySeries": "carved-crystal" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases DEF by 16%. Casting Resonance Liberation restores 8 points of Concerto Energy. This effect can be triggered once every 20s. When the wielder heals Resonators, increases Crit. DMG of all nearby Resonators in the team by 20% for 4s. Effects of the same name cannot be stacked." },
+      { "refinement": 2, "description": "Increases DEF by 20%. Casting Resonance Liberation restores 10 points of Concerto Energy. This effect can be triggered once every 20s. When the wielder heals Resonators, increases Crit. DMG of all nearby Resonators in the team by 25% for 4s. Effects of the same name cannot be stacked." },
+      { "refinement": 3, "description": "Increases DEF by 24%. Casting Resonance Liberation restores 12 points of Concerto Energy. This effect can be triggered once every 20s. When the wielder heals Resonators, increases Crit. DMG of all nearby Resonators in the team by 30% for 4s. Effects of the same name cannot be stacked." },
+      { "refinement": 4, "description": "Increases DEF by 28%. Casting Resonance Liberation restores 14 points of Concerto Energy. This effect can be triggered once every 20s. When the wielder heals Resonators, increases Crit. DMG of all nearby Resonators in the team by 35% for 4s. Effects of the same name cannot be stacked." },
+      { "refinement": 5, "description": "Increases DEF by 32%. Casting Resonance Liberation restores 16 points of Concerto Energy. This effect can be triggered once every 20s. When the wielder heals Resonators, increases Crit. DMG of all nearby Resonators in the team by 40% for 4s. Effects of the same name cannot be stacked." }
+    ]
+  },
+  {
+    "id": "stellar-symphony",
+    "name": "Stellar Symphony",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "secondaryStat": "Energy Regen",
+    "effectName": "Astral Evolvement",
+    "materials": { "enemySeries": "ring", "forgerySeries": "helix" },
+    "refinements": [
+      { "refinement": 1, "description": "Increase HP by 12%. Restore 8 Concerto Energy when casting Resonance Liberation. This effect can be triggered 1 time(s) every 20s. When casting Resonance Skill that heals, increase nearby party member's ATK by 14% for 30s. Effects of the same name cannot be stacked." },
+      { "refinement": 2, "description": "Increase HP by 15%. Restore 10 Concerto Energy when casting Resonance Liberation. This effect can be triggered 1 time(s) every 20s. When casting Resonance Skill that heals, increase nearby party member's ATK by 17.5% for 30s. Effects of the same name cannot be stacked." },
+      { "refinement": 3, "description": "Increase HP by 18%. Restore 12 Concerto Energy when casting Resonance Liberation. This effect can be triggered 1 time(s) every 20s. When casting Resonance Skill that heals, increase nearby party member's ATK by 21% for 30s. Effects of the same name cannot be stacked." },
+      { "refinement": 4, "description": "Increase HP by 21%. Restore 14 Concerto Energy when casting Resonance Liberation. This effect can be triggered 1 time(s) every 20s. When casting Resonance Skill that heals, increase nearby party member's ATK by 24.5% for 30s. Effects of the same name cannot be stacked." },
+      { "refinement": 5, "description": "Increase HP by 24%. Restore 16 Concerto Energy when casting Resonance Liberation. This effect can be triggered 1 time(s) every 20s. When casting Resonance Skill that heals, increase nearby party member's ATK by 28% for 30s. Effects of the same name cannot be stacked." }
+    ]
+  },
+  {
+    "id": "the-last-dance",
+    "name": "The Last Dance",
+    "weaponType": "PISTOLS",
+    "rarity": 5,
+    "secondaryStat": "Crit. DMG",
+    "effectName": "Silent Eulogy",
+    "materials": { "enemySeries": "ring", "forgerySeries": "phlogiston" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 12%. Every time Intro Skill or Resonance Liberation is cast, Resonance Skill DMG Bonus increases by 48% for 5s." },
+      { "refinement": 2, "description": "Increases ATK by 15%. Every time Intro Skill or Resonance Liberation is cast, Resonance Skill DMG Bonus increases by 60% for 5s." },
+      { "refinement": 3, "description": "Increases ATK by 18%. Every time Intro Skill or Resonance Liberation is cast, Resonance Skill DMG Bonus increases by 72% for 5s." },
+      { "refinement": 4, "description": "Increases ATK by 21%. Every time Intro Skill or Resonance Liberation is cast, Resonance Skill DMG Bonus increases by 84% for 5s." },
+      { "refinement": 5, "description": "Increases ATK by 24%. Every time Intro Skill or Resonance Liberation is cast, Resonance Skill DMG Bonus increases by 96% for 5s." }
+    ]
+  },
+  {
+    "id": "thousandfold-deliverance",
+    "name": "Thousandfold Deliverance",
+    "weaponType": "BROADBLADE",
+    "rarity": 5,
+    "secondaryStat": "HP",
+    "effectName": "Hark, Spirits and Stars",
+    "materials": { "enemySeries": "exoswarm-pendant", "forgerySeries": "carved-crystal" },
+    "refinements": [
+      { "refinement": 1, "description": "Grants 12% All-Attribute DMG Bonus. Casting Intro Skill or gaining a Shield as the active Resonator grants 1 stack of Nature's Order and 1 stack of Cradle of Life. This effect can be triggered via gaining a Shield once every 0.5s, stacking up to 6 times, lasting for 7s. Switching to another Resonator ends both Nature's Order and Cradle of Life immediately.\nNature's Order: Crit. DMG is increased by 4%, up to 24%. When Nature's Order reaches 6 stacks, the Crit. Rate of Heavy Attack DMG is increased by 12%. Cradle of Life: Casting Heavy Attack consumes up to 2 stacks of Cradle of Life. For every 1 stack of Cradle of Life consumed, Heavy Attack DMG ignores 15% of the target's DEF, up to 30%. The effect lasts for 2s." },
+      { "refinement": 2, "description": "Grants 15% All-Attribute DMG Bonus. Casting Intro Skill or gaining a Shield as the active Resonator grants 1 stack of Nature's Order and 1 stack of Cradle of Life. This effect can be triggered via gaining a Shield once every 0.5s, stacking up to 6 times, lasting for 7s. Switching to another Resonator ends both Nature's Order and Cradle of Life immediately.\nNature's Order: Crit. DMG is increased by 5%, up to 30%. When Nature's Order reaches 6 stacks, the Crit. Rate of Heavy Attack DMG is increased by 15%. Cradle of Life: Casting Heavy Attack consumes up to 2 stacks of Cradle of Life. For every 1 stack of Cradle of Life consumed, Heavy Attack DMG ignores 17.5% of the target's DEF, up to 35%. The effect lasts for 2s." },
+      { "refinement": 3, "description": "Grants 18% All-Attribute DMG Bonus. Casting Intro Skill or gaining a Shield as the active Resonator grants 1 stack of Nature's Order and 1 stack of Cradle of Life. This effect can be triggered via gaining a Shield once every 0.5s, stacking up to 6 times, lasting for 7s. Switching to another Resonator ends both Nature's Order and Cradle of Life immediately.\nNature's Order: Crit. DMG is increased by 6%, up to 36%. When Nature's Order reaches 6 stacks, the Crit. Rate of Heavy Attack DMG is increased by 18%. Cradle of Life: Casting Heavy Attack consumes up to 2 stacks of Cradle of Life. For every 1 stack of Cradle of Life consumed, Heavy Attack DMG ignores 20% of the target's DEF, up to 40%. The effect lasts for 2s." },
+      { "refinement": 4, "description": "Grants 21% All-Attribute DMG Bonus. Casting Intro Skill or gaining a Shield as the active Resonator grants 1 stack of Nature's Order and 1 stack of Cradle of Life. This effect can be triggered via gaining a Shield once every 0.5s, stacking up to 6 times, lasting for 7s. Switching to another Resonator ends both Nature's Order and Cradle of Life immediately.\nNature's Order: Crit. DMG is increased by 7%, up to 42%. When Nature's Order reaches 6 stacks, the Crit. Rate of Heavy Attack DMG is increased by 21%. Cradle of Life: Casting Heavy Attack consumes up to 2 stacks of Cradle of Life. For every 1 stack of Cradle of Life consumed, Heavy Attack DMG ignores 22.5% of the target's DEF, up to 45%. The effect lasts for 2s." },
+      { "refinement": 5, "description": "Grants 24% All-Attribute DMG Bonus. Casting Intro Skill or gaining a Shield as the active Resonator grants 1 stack of Nature's Order and 1 stack of Cradle of Life. This effect can be triggered via gaining a Shield once every 0.5s, stacking up to 6 times, lasting for 7s. Switching to another Resonator ends both Nature's Order and Cradle of Life immediately.\nNature's Order: Crit. DMG is increased by 8%, up to 48%. When Nature's Order reaches 6 stacks, the Crit. Rate of Heavy Attack DMG is increased by 24%. Cradle of Life: Casting Heavy Attack consumes up to 2 stacks of Cradle of Life. For every 1 stack of Cradle of Life consumed, Heavy Attack DMG ignores 25% of the target's DEF, up to 50%. The effect lasts for 2s." }
+    ]
+  },
+  {
+    "id": "thunderflare-dominion",
+    "name": "Thunderflare Dominion",
+    "weaponType": "BROADBLADE",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Thunderblaze Eminence",
+    "materials": { "enemySeries": "whisperin-core", "forgerySeries": "waveworn-residue" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 12%. Casting Intro Skill or Resonance Skill increases Heavy Attack DMG by 20% for 15s. Obtaining Shield allows Heavy Attack DMG to ignore 7.2% of the target's DEF for 7s, stacking up to 5 times. This effect triggers once every 0.5s." },
+      { "refinement": 2, "description": "Increases ATK by 15%. Casting Intro Skill or Resonance Skill increases Heavy Attack DMG by 25% for 15s. Obtaining Shield allows Heavy Attack DMG to ignore 8.4% of the target's DEF for 7s, stacking up to 5 times. This effect triggers once every 0.5s." },
+      { "refinement": 3, "description": "Increases ATK by 18%. Casting Intro Skill or Resonance Skill increases Heavy Attack DMG by 30% for 15s. Obtaining Shield allows Heavy Attack DMG to ignore 9.6% of the target's DEF for 7s, stacking up to 5 times. This effect triggers once every 0.5s." },
+      { "refinement": 4, "description": "Increases ATK by 21%. Casting Intro Skill or Resonance Skill increases Heavy Attack DMG by 35% for 15s. Obtaining Shield allows Heavy Attack DMG to ignore 10.8% of the target's DEF for 7s, stacking up to 5 times. This effect triggers once every 0.5s." },
+      { "refinement": 5, "description": "Increases ATK by 24%. Casting Intro Skill or Resonance Skill increases Heavy Attack DMG by 40% for 15s. Obtaining Shield allows Heavy Attack DMG to ignore 12% of the target's DEF for 7s, stacking up to 5 times. This effect triggers once every 0.5s." }
+    ]
+  },
+  {
+    "id": "tragicomedy",
+    "name": "Tragicomedy",
+    "weaponType": "GAUNTLETS",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Fool's Warble",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "cadence" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 12%. Every time Basic Attack or Intro Skill is cast, Heavy Attack DMG Bonus increases by 48% for 3s." },
+      { "refinement": 2, "description": "Increases ATK by 15%. Every time Basic Attack or Intro Skill is cast, Heavy Attack DMG Bonus increases by 60% for 3s." },
+      { "refinement": 3, "description": "Increases ATK by 18%. Every time Basic Attack or Intro Skill is cast, Heavy Attack DMG Bonus increases by 72% for 3s." },
+      { "refinement": 4, "description": "Increases ATK by 21%. Every time Basic Attack or Intro Skill is cast, Heavy Attack DMG Bonus increases by 84% for 3s." },
+      { "refinement": 5, "description": "Increases ATK by 24%. Every time Basic Attack or Intro Skill is cast, Heavy Attack DMG Bonus increases by 96% for 3s." }
+    ]
+  },
+  {
+    "id": "unflickering-valor",
+    "name": "Unflickering Valor",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "secondaryStat": "Energy Regen",
+    "effectName": "Laughter Prevails",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "metallic-drip" },
+    "refinements": [
+      { "refinement": 1, "description": "Increase Crit. Rate by 8%. Casting Resonance Liberation gives 24% Basic Attack DMG Bonus for 10s. Dealing Basic Attack DMG gives 24% Basic Attack DMG Bonus for 4s." },
+      { "refinement": 2, "description": "Increase Crit. Rate by 10%. Casting Resonance Liberation gives 30% Basic Attack DMG Bonus for 10s. Dealing Basic Attack DMG gives 30% Basic Attack DMG Bonus for 4s." },
+      { "refinement": 3, "description": "Increase Crit. Rate by 12%. Casting Resonance Liberation gives 36% Basic Attack DMG Bonus for 10s. Dealing Basic Attack DMG gives 36% Basic Attack DMG Bonus for 4s." },
+      { "refinement": 4, "description": "Increase Crit. Rate by 14%. Casting Resonance Liberation gives 42% Basic Attack DMG Bonus for 10s. Dealing Basic Attack DMG gives 42% Basic Attack DMG Bonus for 4s." },
+      { "refinement": 5, "description": "Increase Crit. Rate by 16%. Casting Resonance Liberation gives 48% Basic Attack DMG Bonus for 10s. Dealing Basic Attack DMG gives 48% Basic Attack DMG Bonus for 4s." }
+    ]
+  },
+  {
+    "id": "unspoken-rue",
+    "name": "Unspoken Rue",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Locked Thunder, Trapped Rain",
+    "materials": { "enemySeries": "mech-core", "forgerySeries": "polarizer" },
+    "refinements": [
+      { "refinement": 1, "description": "ATK is increased by 12%. Upon gaining Unison, the wielder gains 30% Electro DMG Bonus for 30s. Upon gaining Unison, the wielder removes Yearning Mind and grants all Resonators in the team the Binding Mind effect: gain 24% Electro DMG Bonus for 30s. Effects of the same name cannot stack. When the wielder consumes Concerto Energy, they remove Binding Mind from all Resonators in the team and gain the Yearning Mind effect: the wielder additionally gains 40% Electro DMG Bonus for 14s. Switching to another Resonator ends this effect early." },
+      { "refinement": 2, "description": "ATK is increased by 15%. Upon gaining Unison, the wielder gains 37.5% Electro DMG Bonus for 30s. Upon gaining Unison, the wielder removes Yearning Mind and grants all Resonators in the team the Binding Mind effect: gain 30% Electro DMG Bonus for 30s. Effects of the same name cannot stack. When the wielder consumes Concerto Energy, they remove Binding Mind from all Resonators in the team and gain the Yearning Mind effect: the wielder additionally gains 50% Electro DMG Bonus for 14s. Switching to another Resonator ends this effect early." },
+      { "refinement": 3, "description": "ATK is increased by 18%. Upon gaining Unison, the wielder gains 45% Electro DMG Bonus for 30s. Upon gaining Unison, the wielder removes Yearning Mind and grants all Resonators in the team the Binding Mind effect: gain 36% Electro DMG Bonus for 30s. Effects of the same name cannot stack. When the wielder consumes Concerto Energy, they remove Binding Mind from all Resonators in the team and gain the Yearning Mind effect: the wielder additionally gains 60% Electro DMG Bonus for 14s. Switching to another Resonator ends this effect early." },
+      { "refinement": 4, "description": "ATK is increased by 21%. Upon gaining Unison, the wielder gains 52.5% Electro DMG Bonus for 30s. Upon gaining Unison, the wielder removes Yearning Mind and grants all Resonators in the team the Binding Mind effect: gain 42% Electro DMG Bonus for 30s. Effects of the same name cannot stack. When the wielder consumes Concerto Energy, they remove Binding Mind from all Resonators in the team and gain the Yearning Mind effect: the wielder additionally gains 70% Electro DMG Bonus for 14s. Switching to another Resonator ends this effect early." },
+      { "refinement": 5, "description": "ATK is increased by 24%. Upon gaining Unison, the wielder gains 60% Electro DMG Bonus for 30s. Upon gaining Unison, the wielder removes Yearning Mind and grants all Resonators in the team the Binding Mind effect: gain 48% Electro DMG Bonus for 30s. Effects of the same name cannot stack. When the wielder consumes Concerto Energy, they remove Binding Mind from all Resonators in the team and gain the Yearning Mind effect: the wielder additionally gains 80% Electro DMG Bonus for 14s. Switching to another Resonator ends this effect early." }
+    ]
+  },
+  {
+    "id": "verdant-summit",
+    "name": "Verdant Summit",
+    "weaponType": "BROADBLADE",
+    "rarity": 5,
+    "secondaryStat": "Crit. DMG",
+    "effectName": "Swordsworn",
+    "materials": { "enemySeries": "whisperin-core", "forgerySeries": "waveworn-residue" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases Attribute DMG Bonus by 12%. Every time Intro Skill or Resonance Liberation is cast, increases Heavy Attack DMG Bonus by 24%, stacking up to 2 time(s). This effect lasts for 14s." },
+      { "refinement": 2, "description": "Increases Attribute DMG Bonus by 15%. Every time Intro Skill or Resonance Liberation is cast, increases Heavy Attack DMG Bonus by 30%, stacking up to 2 time(s). This effect lasts for 14s." },
+      { "refinement": 3, "description": "Increases Attribute DMG Bonus by 18%. Every time Intro Skill or Resonance Liberation is cast, increases Heavy Attack DMG Bonus by 36%, stacking up to 2 time(s). This effect lasts for 14s." },
+      { "refinement": 4, "description": "Increases Attribute DMG Bonus by 21%. Every time Intro Skill or Resonance Liberation is cast, increases Heavy Attack DMG Bonus by 42%, stacking up to 2 time(s). This effect lasts for 14s." },
+      { "refinement": 5, "description": "Increases Attribute DMG Bonus by 24%. Every time Intro Skill or Resonance Liberation is cast, increases Heavy Attack DMG Bonus by 48%, stacking up to 2 time(s). This effect lasts for 14s." }
+    ]
+  },
+  {
+    "id": "veritys-handle",
+    "name": "Verity's Handle",
+    "weaponType": "GAUNTLETS",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Ad Veritatem",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "cadence" },
+    "refinements": [
+      { "refinement": 1, "description": "Gain 12% Attribute DMG Bonus. When using Resonance Liberation, the wielder gains 48% Resonance Liberation DMG Bonus for 8s. This effect can be extended by 5s each time Resonance Skills are cast, up to 3 times." },
+      { "refinement": 2, "description": "Gain 15% Attribute DMG Bonus. When using Resonance Liberation, the wielder gains 60% Resonance Liberation DMG Bonus for 8s. This effect can be extended by 5s each time Resonance Skills are cast, up to 3 times." },
+      { "refinement": 3, "description": "Gain 18% Attribute DMG Bonus. When using Resonance Liberation, the wielder gains 72% Resonance Liberation DMG Bonus for 8s. This effect can be extended by 5s each time Resonance Skills are cast, up to 3 times." },
+      { "refinement": 4, "description": "Gain 21% Attribute DMG Bonus. When using Resonance Liberation, the wielder gains 84% Resonance Liberation DMG Bonus for 8s. This effect can be extended by 5s each time Resonance Skills are cast, up to 3 times." },
+      { "refinement": 5, "description": "Gain 24% Attribute DMG Bonus. When using Resonance Liberation, the wielder gains 96% Resonance Liberation DMG Bonus for 8s. This effect can be extended by 5s each time Resonance Skills are cast, up to 3 times." }
+    ]
+  },
+  {
+    "id": "whispers-of-sirens",
+    "name": "Whispers of Sirens",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "secondaryStat": "Crit. DMG",
+    "effectName": "From the Deep",
+    "materials": { "enemySeries": "ring", "forgerySeries": "helix" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 12%. Casting Echo Skill within 10s after casting Intro Skill or Basic Attacks grants 1 stacks of Gentle Dream. Echoes with the same name can only trigger this effect once, stacking up to 2 times, lasting for 10s. When reaching 2 stacks, casting Echo Skill no longer resets the duration of this effect. This effect activates up to once per 10s. Switching to another Resonator ends this effect early. With 1 stack: Grants 40% Basic Attack DMG Bonus. With 2 stack: Ignores 12% of the target's Havoc RES." },
+      { "refinement": 2, "description": "Increases ATK by 15%. Casting Echo Skill within 10s after casting Intro Skill or Basic Attacks grants 1 stacks of Gentle Dream. Echoes with the same name can only trigger this effect once, stacking up to 2 times, lasting for 10s. When reaching 2 stacks, casting Echo Skill no longer resets the duration of this effect. This effect activates up to once per 10s. Switching to another Resonator ends this effect early. With 1 stack: Grants 50% Basic Attack DMG Bonus. With 2 stack: Ignores 15% of the target's Havoc RES." },
+      { "refinement": 3, "description": "Increases ATK by 18%. Casting Echo Skill within 10s after casting Intro Skill or Basic Attacks grants 1 stacks of Gentle Dream. Echoes with the same name can only trigger this effect once, stacking up to 2 times, lasting for 10s. When reaching 2 stacks, casting Echo Skill no longer resets the duration of this effect. This effect activates up to once per 10s. Switching to another Resonator ends this effect early. With 1 stack: Grants 60% Basic Attack DMG Bonus. With 2 stack: Ignores 18% of the target's Havoc RES." },
+      { "refinement": 4, "description": "Increases ATK by 21%. Casting Echo Skill within 10s after casting Intro Skill or Basic Attacks grants 1 stacks of Gentle Dream. Echoes with the same name can only trigger this effect once, stacking up to 2 times, lasting for 10s. When reaching 2 stacks, casting Echo Skill no longer resets the duration of this effect. This effect activates up to once per 10s. Switching to another Resonator ends this effect early. With 1 stack: Grants 70% Basic Attack DMG Bonus. With 2 stack: Ignores 21% of the target's Havoc RES." },
+      { "refinement": 5, "description": "Increases ATK by 24%. Casting Echo Skill within 10s after casting Intro Skill or Basic Attacks grants 1 stacks of Gentle Dream. Echoes with the same name can only trigger this effect once, stacking up to 2 times, lasting for 10s. When reaching 2 stacks, casting Echo Skill no longer resets the duration of this effect. This effect activates up to once per 10s. Switching to another Resonator ends this effect early. With 1 stack: Grants 80% Basic Attack DMG Bonus. With 2 stack: Ignores 24% of the target's Havoc RES." }
+    ]
+  },
+  {
+    "id": "wildfire-mark",
+    "name": "Wildfire Mark",
+    "weaponType": "BROADBLADE",
+    "rarity": 5,
+    "secondaryStat": "Crit. DMG",
+    "effectName": "Blazing Starfire",
+    "materials": { "enemySeries": "whisperin-core", "forgerySeries": "waveworn-residue" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 12%. Performing Intro Skill or Resonance Liberation increases Resonance Liberation DMG by 24% for 6s. Dealing Heavy Attack DMG extends this effect by 4s, up to 1 time. Each successful extension gives 24% Fusion DMG Bonus to all Resonators in the team for 30s. Effects of the same name cannot be stacked." },
+      { "refinement": 2, "description": "Increases ATK by 15%. Performing Intro Skill or Resonance Liberation increases Resonance Liberation DMG by 30% for 6s. Dealing Heavy Attack DMG extends this effect by 4s, up to 1 time. Each successful extension gives 30% Fusion DMG Bonus to all Resonators in the team for 30s. Effects of the same name cannot be stacked." },
+      { "refinement": 3, "description": "Increases ATK by 18%. Performing Intro Skill or Resonance Liberation increases Resonance Liberation DMG by 36% for 6s. Dealing Heavy Attack DMG extends this effect by 4s, up to 1 time. Each successful extension gives 36% Fusion DMG Bonus to all Resonators in the team for 30s. Effects of the same name cannot be stacked." },
+      { "refinement": 4, "description": "Increases ATK by 21%. Performing Intro Skill or Resonance Liberation increases Resonance Liberation DMG by 42% for 6s. Dealing Heavy Attack DMG extends this effect by 4s, up to 1 time. Each successful extension gives 42% Fusion DMG Bonus to all Resonators in the team for 30s. Effects of the same name cannot be stacked." },
+      { "refinement": 5, "description": "Increases ATK by 24%. Performing Intro Skill or Resonance Liberation increases Resonance Liberation DMG by 48% for 6s. Dealing Heavy Attack DMG extends this effect by 4s, up to 1 time. Each successful extension gives 48% Fusion DMG Bonus to all Resonators in the team for 30s. Effects of the same name cannot be stacked." }
+    ]
+  },
+  {
+    "id": "woodland-aria",
+    "name": "Woodland Aria",
+    "weaponType": "PISTOLS",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Lingering Summer Tune",
+    "materials": { "enemySeries": "ring", "forgerySeries": "phlogiston" },
+    "refinements": [
+      { "refinement": 1, "description": "ATK is increased by 12%. Inflicting Aero Erosion on the target gives 24% Aero DMG Bonus for 10s. Hitting targets with Aero Erosion reduces their Aero RES by 10% for 20s. Effects of the same name cannot be stacked." },
+      { "refinement": 2, "description": "ATK is increased by 15%. Inflicting Aero Erosion on the target gives 30% Aero DMG Bonus for 10s. Hitting targets with Aero Erosion reduces their Aero RES by 11.5% for 20s. Effects of the same name cannot be stacked." },
+      { "refinement": 3, "description": "ATK is increased by 18%. Inflicting Aero Erosion on the target gives 36% Aero DMG Bonus for 10s. Hitting targets with Aero Erosion reduces their Aero RES by 13% for 20s. Effects of the same name cannot be stacked." },
+      { "refinement": 4, "description": "ATK is increased by 21%. Inflicting Aero Erosion on the target gives 42% Aero DMG Bonus for 10s. Hitting targets with Aero Erosion reduces their Aero RES by 14.5% for 20s. Effects of the same name cannot be stacked." },
+      { "refinement": 5, "description": "ATK is increased by 24%. Inflicting Aero Erosion on the target gives 48% Aero DMG Bonus for 10s. Hitting targets with Aero Erosion reduces their Aero RES by 16% for 20s. Effects of the same name cannot be stacked." }
+    ]
+  },
+  {
+    "id": "aether-strike",
+    "name": "Aether Strike",
+    "weaponType": "GAUNTLETS",
+    "rarity": 4,
+    "secondaryStat": "Crit. DMG",
+    "effectName": "Oath of Tide Hunters",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "cadence" },
+    "refinements": [
+      { "refinement": 1, "description": "Casting Resonance Liberation increases ATK by 7.2% and grants 10.8% Resonance Liberation DMG Bonus for 15s." },
+      { "refinement": 2, "description": "Casting Resonance Liberation increases ATK by 11.1% and grants 16.7% Resonance Liberation DMG Bonus for 15s." },
+      { "refinement": 3, "description": "Casting Resonance Liberation increases ATK by 15.1% and grants 22.6% Resonance Liberation DMG Bonus for 15s." },
+      { "refinement": 4, "description": "Casting Resonance Liberation increases ATK by 19% and grants 28.6% Resonance Liberation DMG Bonus for 15s." },
+      { "refinement": 5, "description": "Casting Resonance Liberation increases ATK by 23% and grants 34.5% Resonance Liberation DMG Bonus for 15s." }
+    ]
+  },
+  {
+    "id": "amity-accord",
+    "name": "Amity Accord",
+    "weaponType": "GAUNTLETS",
+    "rarity": 4,
+    "secondaryStat": "DEF",
+    "effectName": "Camaraderie",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "cadence" },
+    "refinements": [
+      { "refinement": 1, "description": "When Intro Skill is cast, increases Resonance Liberation DMG Bonus by 20%, lasting for 15s." },
+      { "refinement": 2, "description": "When Intro Skill is cast, increases Resonance Liberation DMG Bonus by 25%, lasting for 15s." },
+      { "refinement": 3, "description": "When Intro Skill is cast, increases Resonance Liberation DMG Bonus by 30%, lasting for 15s." },
+      { "refinement": 4, "description": "When Intro Skill is cast, increases Resonance Liberation DMG Bonus by 35%, lasting for 15s." },
+      { "refinement": 5, "description": "When Intro Skill is cast, increases Resonance Liberation DMG Bonus by 40%, lasting for 15s." }
+    ]
+  },
+  {
+    "id": "augment",
+    "name": "Augment",
+    "weaponType": "RECTIFIER",
+    "rarity": 4,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Forgiving Resilience",
+    "materials": { "enemySeries": "ring", "forgerySeries": "helix" },
+    "refinements": [
+      { "refinement": 1, "description": "Casting Resonance Liberation increases the wielder's ATK by 15%, lasting for 15s." },
+      { "refinement": 2, "description": "Casting Resonance Liberation increases the wielder's ATK by 23.25%, lasting for 15s." },
+      { "refinement": 3, "description": "Casting Resonance Liberation increases the wielder's ATK by 31.5%, lasting for 15s." },
+      { "refinement": 4, "description": "Casting Resonance Liberation increases the wielder's ATK by 39.75%, lasting for 15s." },
+      { "refinement": 5, "description": "Casting Resonance Liberation increases the wielder's ATK by 48%, lasting for 15s." }
+    ]
+  },
+  {
+    "id": "aureate-zenith",
+    "name": "Aureate Zenith",
+    "weaponType": "BROADBLADE",
+    "rarity": 4,
+    "secondaryStat": "Crit. DMG",
+    "effectName": "Oath of Tide Hunters",
+    "materials": { "enemySeries": "whisperin-core", "forgerySeries": "waveworn-residue" },
+    "refinements": [
+      { "refinement": 1, "description": "Casting Resonance Liberation increases ATK by 7.2% and grants 10.8% Heavy Attack DMG Bonus for 15s." },
+      { "refinement": 2, "description": "Casting Resonance Liberation increases ATK by 11.1% and grants 16.7% Heavy Attack DMG Bonus for 15s." },
+      { "refinement": 3, "description": "Casting Resonance Liberation increases ATK by 15.1% and grants 22.6% Heavy Attack DMG Bonus for 15s." },
+      { "refinement": 4, "description": "Casting Resonance Liberation increases ATK by 19% and grants 28.6% Heavy Attack DMG Bonus for 15s." },
+      { "refinement": 5, "description": "Casting Resonance Liberation increases ATK by 23% and grants 34.5% Heavy Attack DMG Bonus for 15s." }
+    ]
+  },
+  {
+    "id": "broadblade-41",
+    "name": "Broadblade#41",
+    "weaponType": "BROADBLADE",
+    "rarity": 4,
+    "secondaryStat": "Energy Regen",
+    "effectName": "Veteran",
+    "materials": { "enemySeries": "whisperin-core", "forgerySeries": "waveworn-residue" },
+    "refinements": [
+      { "refinement": 1, "description": "When the Resonator's HP is above 80%, increases ATK by 12%. When the Resonator's HP is below 40%, gives 5% healing when dealing Basic Attack DMG or Heavy Attack DMG. This effect can be triggered 1 time(s) every 8s." },
+      { "refinement": 2, "description": "When the Resonator's HP is above 80%, increases ATK by 15%. When the Resonator's HP is below 50%, gives 6.25% healing when dealing Basic Attack DMG or Heavy Attack DMG. This effect can be triggered 1 time(s) every 8s." },
+      { "refinement": 3, "description": "When the Resonator's HP is above 80%, increases ATK by 18%. When the Resonator's HP is below 60%, gives 7.5% healing when dealing Basic Attack DMG or Heavy Attack DMG. This effect can be triggered 1 time(s) every 8s." },
+      { "refinement": 4, "description": "When the Resonator's HP is above 80%, increases ATK by 21%. When the Resonator's HP is below 70%, gives 8.75% healing when dealing Basic Attack DMG or Heavy Attack DMG. This effect can be triggered 1 time(s) every 8s." },
+      { "refinement": 5, "description": "When the Resonator's HP is above 80%, increases ATK by 24%. When the Resonator's HP is below 80%, gives 10% healing when dealing Basic Attack DMG or Heavy Attack DMG. This effect can be triggered 1 time(s) every 8s." }
+    ]
+  },
+  {
+    "id": "cadenza",
+    "name": "Cadenza",
+    "weaponType": "PISTOLS",
+    "rarity": 4,
+    "secondaryStat": "Energy Regen",
+    "effectName": "Ceaseless Aria",
+    "materials": { "enemySeries": "ring", "forgerySeries": "phlogiston" },
+    "refinements": [
+      { "refinement": 1, "description": "When Resonance Skill is cast, restores 8 Concerto Energy. This effect can be triggered 1 times every 20s." },
+      { "refinement": 2, "description": "When Resonance Skill is cast, restores 10 Concerto Energy. This effect can be triggered 1 times every 20s." },
+      { "refinement": 3, "description": "When Resonance Skill is cast, restores 12 Concerto Energy. This effect can be triggered 1 times every 20s." },
+      { "refinement": 4, "description": "When Resonance Skill is cast, restores 14 Concerto Energy. This effect can be triggered 1 times every 20s." },
+      { "refinement": 5, "description": "When Resonance Skill is cast, restores 16 Concerto Energy. This effect can be triggered 1 times every 20s." }
+    ]
+  },
+  {
+    "id": "call-of-the-abyss",
+    "name": "Call of the Abyss",
+    "weaponType": "RECTIFIER",
+    "rarity": 4,
+    "secondaryStat": "Energy Regen",
+    "effectName": "Pole of the Celestial Dome",
+    "materials": { "enemySeries": "ring", "forgerySeries": "helix" },
+    "refinements": [
+      { "refinement": 1, "description": "Casting Resonance Liberation increases the Resonator's Healing Bonus by 16% for 15s." },
+      { "refinement": 2, "description": "Casting Resonance Liberation increases the Resonator's Healing Bonus by 20% for 15s." },
+      { "refinement": 3, "description": "Casting Resonance Liberation increases the Resonator's Healing Bonus by 24% for 15s." },
+      { "refinement": 4, "description": "Casting Resonance Liberation increases the Resonator's Healing Bonus by 28% for 15s." },
+      { "refinement": 5, "description": "Casting Resonance Liberation increases the Resonator's Healing Bonus by 32% for 15s." }
+    ]
+  },
+  {
+    "id": "celestial-spiral",
+    "name": "Celestial Spiral",
+    "weaponType": "GAUNTLETS",
+    "rarity": 4,
+    "secondaryStat": "ATK",
+    "effectName": "Intergalactic Gaze",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "cadence" },
+    "refinements": [
+      { "refinement": 1, "description": "Casting the Resonance Skill grants 6 Resonance Energy and increases ATK by 10%, lasting for 16s. This effect can be triggered once every 20s." },
+      { "refinement": 2, "description": "Casting the Resonance Skill grants 7 Resonance Energy and increases ATK by 12.5%, lasting for 16s. This effect can be triggered once every 20s." },
+      { "refinement": 3, "description": "Casting the Resonance Skill grants 8 Resonance Energy and increases ATK by 15%, lasting for 16s. This effect can be triggered once every 20s." },
+      { "refinement": 4, "description": "Casting the Resonance Skill grants 9 Resonance Energy and increases ATK by 17.5%, lasting for 16s. This effect can be triggered once every 20s." },
+      { "refinement": 5, "description": "Casting the Resonance Skill grants 10 Resonance Energy and increases ATK by 20%, lasting for 16s. This effect can be triggered once every 20s." }
+    ]
+  },
+  {
+    "id": "comet-flare",
+    "name": "Comet Flare",
+    "weaponType": "RECTIFIER",
+    "rarity": 4,
+    "secondaryStat": "HP",
+    "effectName": "Luminous Protection",
+    "materials": { "enemySeries": "ring", "forgerySeries": "helix" },
+    "refinements": [
+      { "refinement": 1, "description": "When dealing Basic Attack DMG or Heavy Attack DMG, increases Healing Bonus by 3%, stacking up to 3 time(s). This effect lasts for 8s and can be triggered 1 time(s) every 0.6s." },
+      { "refinement": 2, "description": "When dealing Basic Attack DMG or Heavy Attack DMG, increases Healing Bonus by 3.5%, stacking up to 3 time(s). This effect lasts for 8s and can be triggered 1 time(s) every 0.6s." },
+      { "refinement": 3, "description": "When dealing Basic Attack DMG or Heavy Attack DMG, increases Healing Bonus by 4%, stacking up to 3 time(s). This effect lasts for 8s and can be triggered 1 time(s) every 0.6s." },
+      { "refinement": 4, "description": "When dealing Basic Attack DMG or Heavy Attack DMG, increases Healing Bonus by 4.5%, stacking up to 3 time(s). This effect lasts for 8s and can be triggered 1 time(s) every 0.6s." },
+      { "refinement": 5, "description": "When dealing Basic Attack DMG or Heavy Attack DMG, increases Healing Bonus by 5%, stacking up to 3 time(s). This effect lasts for 8s and can be triggered 1 time(s) every 0.6s." }
+    ]
+  },
+  {
+    "id": "commando-of-conviction",
+    "name": "Commando of Conviction",
+    "weaponType": "SWORD",
+    "rarity": 4,
+    "secondaryStat": "ATK",
+    "effectName": "Unyielding",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "metallic-drip" },
+    "refinements": [
+      { "refinement": 1, "description": "When Intro Skill is cast, increases ATK by 15%, lasting for 15s." },
+      { "refinement": 2, "description": "When Intro Skill is cast, increases ATK by 18.75%, lasting for 15s." },
+      { "refinement": 3, "description": "When Intro Skill is cast, increases ATK by 22.5%, lasting for 15s." },
+      { "refinement": 4, "description": "When Intro Skill is cast, increases ATK by 26.25%, lasting for 15s." },
+      { "refinement": 5, "description": "When Intro Skill is cast, increases ATK by 30%, lasting for 15s." }
+    ]
+  },
+  {
+    "id": "dauntless-evernight",
+    "name": "Dauntless Evernight",
+    "weaponType": "BROADBLADE",
+    "rarity": 4,
+    "secondaryStat": "DEF",
+    "effectName": "Battlebound",
+    "materials": { "enemySeries": "whisperin-core", "forgerySeries": "waveworn-residue" },
+    "refinements": [
+      { "refinement": 1, "description": "When Intro Skill is cast, increases ATK by 8% and DEF by 15%, lasting for 15s." },
+      { "refinement": 2, "description": "When Intro Skill is cast, increases ATK by 10% and DEF by 18.75%, lasting for 15s." },
+      { "refinement": 3, "description": "When Intro Skill is cast, increases ATK by 12% and DEF by 22.5%, lasting for 15s." },
+      { "refinement": 4, "description": "When Intro Skill is cast, increases ATK by 14% and DEF by 26.25%, lasting for 15s." },
+      { "refinement": 5, "description": "When Intro Skill is cast, increases ATK by 16% and DEF by 30%, lasting for 15s." }
+    ]
+  },
+  {
+    "id": "discord",
+    "name": "Discord",
+    "weaponType": "BROADBLADE",
+    "rarity": 4,
+    "secondaryStat": "Energy Regen",
+    "effectName": "Ceaseless Aria",
+    "materials": { "enemySeries": "whisperin-core", "forgerySeries": "waveworn-residue" },
+    "refinements": [
+      { "refinement": 1, "description": "When Resonance Skill is cast, restores 8 Concerto Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 2, "description": "When Resonance Skill is cast, restores 10 Concerto Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 3, "description": "When Resonance Skill is cast, restores 12 Concerto Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 4, "description": "When Resonance Skill is cast, restores 14 Concerto Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 5, "description": "When Resonance Skill is cast, restores 16 Concerto Energy. This effect can be triggered 1 time(s) every 20s." }
+    ]
+  },
+  {
+    "id": "endless-collapse",
+    "name": "Endless Collapse",
+    "weaponType": "SWORD",
+    "rarity": 4,
+    "secondaryStat": "ATK",
+    "effectName": "Intergalactic Gaze",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "metallic-drip" },
+    "refinements": [
+      { "refinement": 1, "description": "Casting the Resonance Skill grants 6 Resonance Energy and increases ATK by 10%, lasting for 16s. This effect can be triggered once every 20s." },
+      { "refinement": 2, "description": "Casting the Resonance Skill grants 7 Resonance Energy and increases ATK by 12.5%, lasting for 16s. This effect can be triggered once every 20s." },
+      { "refinement": 3, "description": "Casting the Resonance Skill grants 8 Resonance Energy and increases ATK by 15%, lasting for 16s. This effect can be triggered once every 20s." },
+      { "refinement": 4, "description": "Casting the Resonance Skill grants 9 Resonance Energy and increases ATK by 17.5%, lasting for 16s. This effect can be triggered once every 20s." },
+      { "refinement": 5, "description": "Casting the Resonance Skill grants 10 Resonance Energy and increases ATK by 20%, lasting for 16s. This effect can be triggered once every 20s." }
+    ]
+  },
+  {
+    "id": "fables-of-wisdom",
+    "name": "Fables of Wisdom",
+    "weaponType": "SWORD",
+    "rarity": 4,
+    "secondaryStat": "ATK",
+    "effectName": "Rhetoric",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "metallic-drip" },
+    "refinements": [
+      { "refinement": 1, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 4% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." },
+      { "refinement": 2, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 5% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." },
+      { "refinement": 3, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 6% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." },
+      { "refinement": 4, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 7% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." },
+      { "refinement": 5, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 8% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." }
+    ]
+  },
+  {
+    "id": "feather-edge",
+    "name": "Feather Edge",
+    "weaponType": "SWORD",
+    "rarity": 4,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Oath of Tide Hunters",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "metallic-drip" },
+    "refinements": [
+      { "refinement": 1, "description": "Casting Resonance Liberation increases ATK by 7.2% and grants 10.8% Resonance Liberation DMG Bonus for 15s." },
+      { "refinement": 2, "description": "Casting Resonance Liberation increases ATK by 11.1% and grants 16.7% Resonance Liberation DMG Bonus for 15s." },
+      { "refinement": 3, "description": "Casting Resonance Liberation increases ATK by 15.1% and grants 22.6% Resonance Liberation DMG Bonus for 15s." },
+      { "refinement": 4, "description": "Casting Resonance Liberation increases ATK by 19% and grants 28.6% Resonance Liberation DMG Bonus for 15s." },
+      { "refinement": 5, "description": "Casting Resonance Liberation increases ATK by 23% and grants 34.5% Resonance Liberation DMG Bonus for 15s." }
+    ]
+  },
+  {
+    "id": "fusion-accretion",
+    "name": "Fusion Accretion",
+    "weaponType": "RECTIFIER",
+    "rarity": 4,
+    "secondaryStat": "ATK",
+    "effectName": "Intergalactic Gaze",
+    "materials": { "enemySeries": "ring", "forgerySeries": "helix" },
+    "refinements": [
+      { "refinement": 1, "description": "Casting the Resonance Skill grants 6 Resonance Energy and increases ATK by 10%, lasting for 16s. This effect can be triggered once every 20s." },
+      { "refinement": 2, "description": "Casting the Resonance Skill grants 7 Resonance Energy and increases ATK by 12.5%, lasting for 16s. This effect can be triggered once every 20s." },
+      { "refinement": 3, "description": "Casting the Resonance Skill grants 8 Resonance Energy and increases ATK by 15%, lasting for 16s. This effect can be triggered once every 20s." },
+      { "refinement": 4, "description": "Casting the Resonance Skill grants 9 Resonance Energy and increases ATK by 17.5%, lasting for 16s. This effect can be triggered once every 20s." },
+      { "refinement": 5, "description": "Casting the Resonance Skill grants 10 Resonance Energy and increases ATK by 20%, lasting for 16s. This effect can be triggered once every 20s." }
+    ]
+  },
+  {
+    "id": "gauntlets-21d",
+    "name": "Gauntlets#21D",
+    "weaponType": "GAUNTLETS",
+    "rarity": 4,
+    "secondaryStat": "Energy Regen",
+    "effectName": "Mastermind",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "cadence" },
+    "refinements": [
+      { "refinement": 1, "description": "When the Resonator dashes or dodges, increases ATK by 8%. Increases Dodge Counter DMG by 50%, lasting for 8s. When Dodge Counter is performed, heals 5% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 6s." },
+      { "refinement": 2, "description": "When the Resonator dashes or dodges, increases ATK by 10%. Increases Dodge Counter DMG by 62.5%, lasting for 8s. When Dodge Counter is performed, heals 6.25% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 6s." },
+      { "refinement": 3, "description": "When the Resonator dashes or dodges, increases ATK by 12%. Increases Dodge Counter DMG by 75%, lasting for 8s. When Dodge Counter is performed, heals 7.5% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 6s." },
+      { "refinement": 4, "description": "When the Resonator dashes or dodges, increases ATK by 14%. Increases Dodge Counter DMG by 87.5%, lasting for 8s. When Dodge Counter is performed, heals 8.75% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 6s." },
+      { "refinement": 5, "description": "When the Resonator dashes or dodges, increases ATK by 16%. Increases Dodge Counter DMG by 100%, lasting for 8s. When Dodge Counter is performed, heals 10% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 6s." }
+    ]
+  },
+  {
+    "id": "helios-cleaver",
+    "name": "Helios Cleaver",
+    "weaponType": "BROADBLADE",
+    "rarity": 4,
+    "secondaryStat": "ATK",
+    "effectName": "Plasma Recoiler",
+    "materials": { "enemySeries": "whisperin-core", "forgerySeries": "waveworn-residue" },
+    "refinements": [
+      { "refinement": 1, "description": "Within 12s after Resonance Skill is cast, increases ATK by 3% every 2s, stacking up to 4 time(s). This effect can be triggered 1 time(s) every 12s. When the number of stacks reaches 4, all stacks will be reset within 6s." },
+      { "refinement": 2, "description": "Within 12s after Resonance Skill is cast, increases ATK by 3.75% every 2s, stacking up to 4 time(s). This effect can be triggered 1 time(s) every 12s. When the number of stacks reaches 4, all stacks will be reset within 6s." },
+      { "refinement": 3, "description": "Within 12s after Resonance Skill is cast, increases ATK by 4.5% every 2s, stacking up to 4 time(s). This effect can be triggered 1 time(s) every 12s. When the number of stacks reaches 4, all stacks will be reset within 6s." },
+      { "refinement": 4, "description": "Within 12s after Resonance Skill is cast, increases ATK by 5.25% every 2s, stacking up to 4 time(s). This effect can be triggered 1 time(s) every 12s. When the number of stacks reaches 4, all stacks will be reset within 6s." },
+      { "refinement": 5, "description": "Within 12s after Resonance Skill is cast, increases ATK by 6% every 2s, stacking up to 4 time(s). This effect can be triggered 1 time(s) every 12s. When the number of stacks reaches 4, all stacks will be reset within 6s." }
+    ]
+  },
+  {
+    "id": "hollow-mirage",
+    "name": "Hollow Mirage",
+    "weaponType": "GAUNTLETS",
+    "rarity": 4,
+    "secondaryStat": "ATK",
+    "effectName": "Celestial Blessing",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "cadence" },
+    "refinements": [
+      { "refinement": 1, "description": "When Resonance Liberation is cast, grants 3 stack(s) of Iron Armor. Each stack increases ATK and DEF by 3%, stacking up to 3 time(s). When the Resonator takes damage, reduces the number of stacks by 1." },
+      { "refinement": 2, "description": "When Resonance Liberation is cast, grants 3 stack(s) of Iron Armor. Each stack increases ATK and DEF by 3.5%, stacking up to 3 time(s). When the Resonator takes damage, reduces the number of stacks by 1." },
+      { "refinement": 3, "description": "When Resonance Liberation is cast, grants 3 stack(s) of Iron Armor. Each stack increases ATK and DEF by 4%, stacking up to 3 time(s). When the Resonator takes damage, reduces the number of stacks by 1." },
+      { "refinement": 4, "description": "When Resonance Liberation is cast, grants 3 stack(s) of Iron Armor. Each stack increases ATK and DEF by 4.5%, stacking up to 3 time(s). When the Resonator takes damage, reduces the number of stacks by 1." },
+      { "refinement": 5, "description": "When Resonance Liberation is cast, grants 3 stack(s) of Iron Armor. Each stack increases ATK and DEF by 5%, stacking up to 3 time(s). When the Resonator takes damage, reduces the number of stacks by 1." }
+    ]
+  },
+  {
+    "id": "jinzhou-keeper",
+    "name": "Jinzhou Keeper",
+    "weaponType": "RECTIFIER",
+    "rarity": 4,
+    "secondaryStat": "ATK",
+    "effectName": "Guardian",
+    "materials": { "enemySeries": "ring", "forgerySeries": "helix" },
+    "refinements": [
+      { "refinement": 1, "description": "Casting Intro Skill increases the wielder's ATK by 8% and HP by 10%, lasting for 15s." },
+      { "refinement": 2, "description": "Casting Intro Skill increases the wielder's ATK by 10% and HP by 12.5%, lasting for 15s." },
+      { "refinement": 3, "description": "Casting Intro Skill increases the wielder's ATK by 12% and HP by 15%, lasting for 15s." },
+      { "refinement": 4, "description": "Casting Intro Skill increases the wielder's ATK by 14% and HP by 17.5%, lasting for 15s." },
+      { "refinement": 5, "description": "Casting Intro Skill increases the wielder's ATK by 16% and HP by 20%, lasting for 15s." }
+    ]
+  },
+  {
+    "id": "legend-of-drunken-hero",
+    "name": "Legend of Drunken Hero",
+    "weaponType": "GAUNTLETS",
+    "rarity": 4,
+    "secondaryStat": "ATK",
+    "effectName": "Rhetoric",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "cadence" },
+    "refinements": [
+      { "refinement": 1, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 4% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." },
+      { "refinement": 2, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 5% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." },
+      { "refinement": 3, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 6% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." },
+      { "refinement": 4, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 7% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." },
+      { "refinement": 5, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 8% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." }
+    ]
+  },
+  {
+    "id": "lumingloss",
+    "name": "Lumingloss",
+    "weaponType": "SWORD",
+    "rarity": 4,
+    "secondaryStat": "ATK",
+    "effectName": "Pale Gale",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "metallic-drip" },
+    "refinements": [
+      { "refinement": 1, "description": "When Resonance Skill is cast, increases Basic Attack DMG Bonus and Heavy Attack DMG Bonus by 20%, stacking up to 1 time(s). This effect lasts for 10s and can be triggered 1 time(s) every 1s." },
+      { "refinement": 2, "description": "When Resonance Skill is cast, increases Basic Attack DMG Bonus and Heavy Attack DMG Bonus by 31%, stacking up to 1 time(s). This effect lasts for 10s and can be triggered 1 time(s) every 1s." },
+      { "refinement": 3, "description": "When Resonance Skill is cast, increases Basic Attack DMG Bonus and Heavy Attack DMG Bonus by 42%, stacking up to 1 time(s). This effect lasts for 10s and can be triggered 1 time(s) every 1s." },
+      { "refinement": 4, "description": "When Resonance Skill is cast, increases Basic Attack DMG Bonus and Heavy Attack DMG Bonus by 53%, stacking up to 1 time(s). This effect lasts for 10s and can be triggered 1 time(s) every 1s." },
+      { "refinement": 5, "description": "When Resonance Skill is cast, increases Basic Attack DMG Bonus and Heavy Attack DMG Bonus by 64%, stacking up to 1 time(s). This effect lasts for 10s and can be triggered 1 time(s) every 1s." }
+    ]
+  },
+  {
+    "id": "lunar-cutter",
+    "name": "Lunar Cutter",
+    "weaponType": "SWORD",
+    "rarity": 4,
+    "secondaryStat": "ATK",
+    "effectName": "Preordained",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "metallic-drip" },
+    "refinements": [
+      { "refinement": 1, "description": "Equipped Resonator gains 6 stack(s) of Oath upon entering the battlefield. Each stack increases ATK by 2%, up to 6 stacks. This effect can be triggered 1 time(s) every 12s. The equipped Resonator loses 1 stack(s) of Oath every 2s, and gains 6 stack(s) upon defeating an enemy." },
+      { "refinement": 2, "description": "Equipped Resonator gains 6 stack(s) of Oath upon entering the battlefield. Each stack increases ATK by 2.5%, up to 6 stacks. This effect can be triggered 1 time(s) every 12s. The equipped Resonator loses 1 stack(s) of Oath every 2s, and gains 6 stack(s) upon defeating an enemy." },
+      { "refinement": 3, "description": "Equipped Resonator gains 6 stack(s) of Oath upon entering the battlefield. Each stack increases ATK by 3%, up to 6 stacks. This effect can be triggered 1 time(s) every 12s. The equipped Resonator loses 1 stack(s) of Oath every 2s, and gains 6 stack(s) upon defeating an enemy." },
+      { "refinement": 4, "description": "Equipped Resonator gains 6 stack(s) of Oath upon entering the battlefield. Each stack increases ATK by 3.5%, up to 6 stacks. This effect can be triggered 1 time(s) every 12s. The equipped Resonator loses 1 stack(s) of Oath every 2s, and gains 6 stack(s) upon defeating an enemy." },
+      { "refinement": 5, "description": "Equipped Resonator gains 6 stack(s) of Oath upon entering the battlefield. Each stack increases ATK by 4%, up to 6 stacks. This effect can be triggered 1 time(s) every 12s. The equipped Resonator loses 1 stack(s) of Oath every 2s, and gains 6 stack(s) upon defeating an enemy." }
+    ]
+  },
+  {
+    "id": "marcato",
+    "name": "Marcato",
+    "weaponType": "GAUNTLETS",
+    "rarity": 4,
+    "secondaryStat": "Energy Regen",
+    "effectName": "Ceaseless Aria",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "cadence" },
+    "refinements": [
+      { "refinement": 1, "description": "When Resonance Skill is cast, restores 8 Concerto Energy. This effect can be triggered 1 times every 20s." },
+      { "refinement": 2, "description": "When Resonance Skill is cast, restores 10 Concerto Energy. This effect can be triggered 1 times every 20s." },
+      { "refinement": 3, "description": "When Resonance Skill is cast, restores 12 Concerto Energy. This effect can be triggered 1 times every 20s." },
+      { "refinement": 4, "description": "When Resonance Skill is cast, restores 14 Concerto Energy. This effect can be triggered 1 times every 20s." },
+      { "refinement": 5, "description": "When Resonance Skill is cast, restores 16 Concerto Energy. This effect can be triggered 1 times every 20s." }
+    ]
+  },
+  {
+    "id": "meditations-on-mercy",
+    "name": "Meditations on Mercy",
+    "weaponType": "BROADBLADE",
+    "rarity": 4,
+    "secondaryStat": "ATK",
+    "effectName": "Rhetoric",
+    "materials": { "enemySeries": "whisperin-core", "forgerySeries": "waveworn-residue" },
+    "refinements": [
+      { "refinement": 1, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 4% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." },
+      { "refinement": 2, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 5% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." },
+      { "refinement": 3, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 6% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." },
+      { "refinement": 4, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 7% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." },
+      { "refinement": 5, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 8% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." }
+    ]
+  },
+  {
+    "id": "novaburst",
+    "name": "Novaburst",
+    "weaponType": "PISTOLS",
+    "rarity": 4,
+    "secondaryStat": "ATK",
+    "effectName": "Ever-changing",
+    "materials": { "enemySeries": "ring", "forgerySeries": "phlogiston" },
+    "refinements": [
+      { "refinement": 1, "description": "When the Resonator dashes or dodges, increases ATK by 4%, stacking up to 3 time(s). This effect lasts for 8s." },
+      { "refinement": 2, "description": "When the Resonator dashes or dodges, increases ATK by 5%, stacking up to 3 time(s). This effect lasts for 8s." },
+      { "refinement": 3, "description": "When the Resonator dashes or dodges, increases ATK by 6%, stacking up to 3 time(s). This effect lasts for 8s." },
+      { "refinement": 4, "description": "When the Resonator dashes or dodges, increases ATK by 7%, stacking up to 3 time(s). This effect lasts for 8s." },
+      { "refinement": 5, "description": "When the Resonator dashes or dodges, increases ATK by 8%, stacking up to 3 time(s). This effect lasts for 8s." }
+    ]
+  },
+  {
+    "id": "oceans-gift",
+    "name": "Ocean's Gift",
+    "weaponType": "RECTIFIER",
+    "rarity": 4,
+    "secondaryStat": "ATK",
+    "effectName": "Fish Catch",
+    "materials": { "enemySeries": "ring", "forgerySeries": "helix" },
+    "refinements": [
+      { "refinement": 1, "description": "Dealing DMG to enemies with Spectro Frazzle increases the wielder's Spectro DMG by 6%, gaining 1 stack per second for 6s, stacking up to 4 stacks." },
+      { "refinement": 2, "description": "Dealing DMG to enemies with Spectro Frazzle increases the wielder's Spectro DMG by 7%, gaining 1 stack per second for 6s, stacking up to 4 stacks." },
+      { "refinement": 3, "description": "Dealing DMG to enemies with Spectro Frazzle increases the wielder's Spectro DMG by 8%, gaining 1 stack per second for 6s, stacking up to 4 stacks." },
+      { "refinement": 4, "description": "Dealing DMG to enemies with Spectro Frazzle increases the wielder's Spectro DMG by 9%, gaining 1 stack per second for 6s, stacking up to 4 stacks." },
+      { "refinement": 5, "description": "Dealing DMG to enemies with Spectro Frazzle increases the wielder's Spectro DMG by 10%, gaining 1 stack per second for 6s, stacking up to 4 stacks." }
+    ]
+  },
+  {
+    "id": "overture",
+    "name": "Overture",
+    "weaponType": "SWORD",
+    "rarity": 4,
+    "secondaryStat": "Energy Regen",
+    "effectName": "Ceaseless Aria",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "metallic-drip" },
+    "refinements": [
+      { "refinement": 1, "description": "When Resonance Skill is cast, restores 8 Concerto Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 2, "description": "When Resonance Skill is cast, restores 10 Concerto Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 3, "description": "When Resonance Skill is cast, restores 12 Concerto Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 4, "description": "When Resonance Skill is cast, restores 14 Concerto Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 5, "description": "When Resonance Skill is cast, restores 16 Concerto Energy. This effect can be triggered 1 time(s) every 20s." }
+    ]
+  },
+  {
+    "id": "pistols-26",
+    "name": "Pistols#26",
+    "weaponType": "PISTOLS",
+    "rarity": 4,
+    "secondaryStat": "ATK",
+    "effectName": "Omniscient",
+    "materials": { "enemySeries": "ring", "forgerySeries": "phlogiston" },
+    "refinements": [
+      { "refinement": 1, "description": "When the Resonator takes no damage, increases ATK by 6% every 5s, stacking up to 2 time(s). This effect lasts for 8s. When the Resonator takes damage, loses 1 stacks and heals 5% of their Max HP." },
+      { "refinement": 2, "description": "When the Resonator takes no damage, increases ATK by 7.5% every 5s, stacking up to 2 time(s). This effect lasts for 8s. When the Resonator takes damage, loses 1 stacks and heals 6.25% of their Max HP." },
+      { "refinement": 3, "description": "When the Resonator takes no damage, increases ATK by 9% every 5s, stacking up to 2 time(s). This effect lasts for 8s. When the Resonator takes damage, loses 1 stacks and heals 7.5% of their Max HP." },
+      { "refinement": 4, "description": "When the Resonator takes no damage, increases ATK by 10.5% every 5s, stacking up to 2 time(s). This effect lasts for 8s. When the Resonator takes damage, loses 1 stacks and heals 8.75% of their Max HP." },
+      { "refinement": 5, "description": "When the Resonator takes no damage, increases ATK by 12% every 5s, stacking up to 2 time(s). This effect lasts for 8s. When the Resonator takes damage, loses 1 stacks and heals 10% of their Max HP." }
+    ]
+  },
+  {
+    "id": "radiant-dawn",
+    "name": "Radiant Dawn",
+    "weaponType": "RECTIFIER",
+    "rarity": 4,
+    "secondaryStat": "Crit. DMG",
+    "effectName": "Oath of Tide Hunters",
+    "materials": { "enemySeries": "ring", "forgerySeries": "helix" },
+    "refinements": [
+      { "refinement": 1, "description": "Casting Resonance Skill increases ATK by 9% and grants 9% Basic Attack DMG Bonus for 10s." },
+      { "refinement": 2, "description": "Casting Resonance Skill increases ATK by 13.9% and grants 13.9% Basic Attack DMG Bonus for 10s." },
+      { "refinement": 3, "description": "Casting Resonance Skill increases ATK by 18.9% and grants 18.9% Basic Attack DMG Bonus for 10s." },
+      { "refinement": 4, "description": "Casting Resonance Skill increases ATK by 23.8% and grants 23.8% Basic Attack DMG Bonus for 10s." },
+      { "refinement": 5, "description": "Casting Resonance Skill increases ATK by 28.8% and grants 28.8% Basic Attack DMG Bonus for 10s." }
+    ]
+  },
+  {
+    "id": "rectifier-25",
+    "name": "Rectifier#25",
+    "weaponType": "RECTIFIER",
+    "rarity": 4,
+    "secondaryStat": "Energy Regen",
+    "effectName": "Dawnbringer",
+    "materials": { "enemySeries": "ring", "forgerySeries": "helix" },
+    "refinements": [
+      { "refinement": 1, "description": "When Resonance Skill is released, if the Resonator's HP is below 60%, heals 5% of their Max HP. This effect can be triggered 1 time(s) every 8s. If the Resonator's HP is above 60%, increases ATK by 12%, lasting for 10s." },
+      { "refinement": 2, "description": "When Resonance Skill is released, if the Resonator's HP is below 60%, heals 6.25% of their Max HP. This effect can be triggered 1 time(s) every 8s. If the Resonator's HP is above 60%, increases ATK by 15%, lasting for 10s." },
+      { "refinement": 3, "description": "When Resonance Skill is released, if the Resonator's HP is below 60%, heals 7.5% of their Max HP. This effect can be triggered 1 time(s) every 8s. If the Resonator's HP is above 60%, increases ATK by 18%, lasting for 10s." },
+      { "refinement": 4, "description": "When Resonance Skill is released, if the Resonator's HP is below 60%, heals 8.75% of their Max HP. This effect can be triggered 1 time(s) every 8s. If the Resonator's HP is above 60%, increases ATK by 21%, lasting for 10s." },
+      { "refinement": 5, "description": "When Resonance Skill is released, if the Resonator's HP is below 60%, heals 10% of their Max HP. This effect can be triggered 1 time(s) every 8s. If the Resonator's HP is above 60%, increases ATK by 24%, lasting for 10s." }
+    ]
+  },
+  {
+    "id": "relativistic-jet",
+    "name": "Relativistic Jet",
+    "weaponType": "PISTOLS",
+    "rarity": 4,
+    "secondaryStat": "ATK",
+    "effectName": "Intergalactic Gaze",
+    "materials": { "enemySeries": "ring", "forgerySeries": "phlogiston" },
+    "refinements": [
+      { "refinement": 1, "description": "Casting the Resonance Skill grants 6 Resonance Energy and increases ATK by 10%, lasting for 16s. This effect can be triggered once every 20s." },
+      { "refinement": 2, "description": "Casting the Resonance Skill grants 7 Resonance Energy and increases ATK by 12.5%, lasting for 16s. This effect can be triggered once every 20s." },
+      { "refinement": 3, "description": "Casting the Resonance Skill grants 8 Resonance Energy and increases ATK by 15%, lasting for 16s. This effect can be triggered once every 20s." },
+      { "refinement": 4, "description": "Casting the Resonance Skill grants 9 Resonance Energy and increases ATK by 17.5%, lasting for 16s. This effect can be triggered once every 20s." },
+      { "refinement": 5, "description": "Casting the Resonance Skill grants 10 Resonance Energy and increases ATK by 20%, lasting for 16s. This effect can be triggered once every 20s." }
+    ]
+  },
+  {
+    "id": "romance-in-farewell",
+    "name": "Romance in Farewell",
+    "weaponType": "PISTOLS",
+    "rarity": 4,
+    "secondaryStat": "ATK",
+    "effectName": "Rhetoric",
+    "materials": { "enemySeries": "ring", "forgerySeries": "phlogiston" },
+    "refinements": [
+      { "refinement": 1, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 4% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." },
+      { "refinement": 2, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 5% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." },
+      { "refinement": 3, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 6% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." },
+      { "refinement": 4, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 7% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." },
+      { "refinement": 5, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 8% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." }
+    ]
+  },
+  {
+    "id": "solar-flame",
+    "name": "Solar Flame",
+    "weaponType": "PISTOLS",
+    "rarity": 4,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Oath of Tide Hunters",
+    "materials": { "enemySeries": "ring", "forgerySeries": "phlogiston" },
+    "refinements": [
+      { "refinement": 1, "description": "Dealing Basic Attack or Heavy Attack DMG increases ATK by 2.2% and grants 2.2% Heavy Attack DMG Bonus for 7s, stacking up to 4 times. This effect can be triggered 1 time every 1s." },
+      { "refinement": 2, "description": "Dealing Basic Attack or Heavy Attack DMG increases ATK by 3.4% and grants 3.4% Heavy Attack DMG Bonus for 7s, stacking up to 4 times. This effect can be triggered 1 time every 1s." },
+      { "refinement": 3, "description": "Dealing Basic Attack or Heavy Attack DMG increases ATK by 4.7% and grants 4.7% Heavy Attack DMG Bonus for 7s, stacking up to 4 times. This effect can be triggered 1 time every 1s." },
+      { "refinement": 4, "description": "Dealing Basic Attack or Heavy Attack DMG increases ATK by 5.9% and grants 5.9% Heavy Attack DMG Bonus for 7s, stacking up to 4 times. This effect can be triggered 1 time every 1s." },
+      { "refinement": 5, "description": "Dealing Basic Attack or Heavy Attack DMG increases ATK by 7.2% and grants 7.2% Heavy Attack DMG Bonus for 7s, stacking up to 4 times. This effect can be triggered 1 time every 1s." }
+    ]
+  },
+  {
+    "id": "somnoire-anchor",
+    "name": "Somnoire Anchor",
+    "weaponType": "SWORD",
+    "rarity": 4,
+    "secondaryStat": "ATK",
+    "effectName": "Meow!",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "metallic-drip" },
+    "refinements": [
+      { "refinement": 1, "description": "Gain 1 stack of Hiss when dealing damage to the target, with 1 stack generated every 1s.\nHiss: each stack increases the wielder's ATK by 2% for 3s, stacking up to 10 times. Switching off the wielder clears all stacks. Gaining 10 stacks increases the wielder's Crit. Rate by 6%." },
+      { "refinement": 2, "description": "Gain 1 stack of Hiss when dealing damage to the target, with 1 stack generated every 1s.\nHiss: each stack increases the wielder's ATK by 2.5% for 3s, stacking up to 10 times. Switching off the wielder clears all stacks. Gaining 10 stacks increases the wielder's Crit. Rate by 7.5%." },
+      { "refinement": 3, "description": "Gain 1 stack of Hiss when dealing damage to the target, with 1 stack generated every 1s.\nHiss: each stack increases the wielder's ATK by 3% for 3s, stacking up to 10 times. Switching off the wielder clears all stacks. Gaining 10 stacks increases the wielder's Crit. Rate by 9%." },
+      { "refinement": 4, "description": "Gain 1 stack of Hiss when dealing damage to the target, with 1 stack generated every 1s.\nHiss: each stack increases the wielder's ATK by 3.5% for 3s, stacking up to 10 times. Switching off the wielder clears all stacks. Gaining 10 stacks increases the wielder's Crit. Rate by 10.5%." },
+      { "refinement": 5, "description": "Gain 1 stack of Hiss when dealing damage to the target, with 1 stack generated every 1s.\nHiss: each stack increases the wielder's ATK by 4% for 3s, stacking up to 10 times. Switching off the wielder clears all stacks. Gaining 10 stacks increases the wielder's Crit. Rate by 12%." }
+    ]
+  },
+  {
+    "id": "stonard",
+    "name": "Stonard",
+    "weaponType": "GAUNTLETS",
+    "rarity": 4,
+    "secondaryStat": "Crit. Rate",
+    "effectName": "Wallbreaker",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "cadence" },
+    "refinements": [
+      { "refinement": 1, "description": "Casting Resonance Skill increases the wielder's Resonance Liberation DMG Bonus by 18%, lasting for 15s." },
+      { "refinement": 2, "description": "Casting Resonance Skill increases the wielder's Resonance Liberation DMG Bonus by 27%, lasting for 15s." },
+      { "refinement": 3, "description": "Casting Resonance Skill increases the wielder's Resonance Liberation DMG Bonus by 36%, lasting for 15s." },
+      { "refinement": 4, "description": "Casting Resonance Skill increases the wielder's Resonance Liberation DMG Bonus by 45%, lasting for 15s." },
+      { "refinement": 5, "description": "Casting Resonance Skill increases the wielder's Resonance Liberation DMG Bonus by 54%, lasting for 15s." }
+    ]
+  },
+  {
+    "id": "sword-18",
+    "name": "Sword#18",
+    "weaponType": "SWORD",
+    "rarity": 4,
+    "secondaryStat": "ATK",
+    "effectName": "Daybreak",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "metallic-drip" },
+    "refinements": [
+      { "refinement": 1, "description": "When the Resonator's HP drops below 40%, increases Heavy Attack DMG Bonus by 18% and gives 5% healing when dealing Heavy Attack DMG. This effect can be triggered 1 time(s) every 8s." },
+      { "refinement": 2, "description": "When the Resonator's HP drops below 50%, increases Heavy Attack DMG Bonus by 22.5% and gives 6.25% healing when dealing Heavy Attack DMG. This effect can be triggered 1 time(s) every 8s." },
+      { "refinement": 3, "description": "When the Resonator's HP drops below 60%, increases Heavy Attack DMG Bonus by 27% and gives 7.5% healing when dealing Heavy Attack DMG. This effect can be triggered 1 time(s) every 8s." },
+      { "refinement": 4, "description": "When the Resonator's HP drops below 70%, increases Heavy Attack DMG Bonus by 31.5% and gives 8.75% healing when dealing Heavy Attack DMG. This effect can be triggered 1 time(s) every 8s." },
+      { "refinement": 5, "description": "When the Resonator's HP drops below 80%, increases Heavy Attack DMG Bonus by 36% and gives 10% healing when dealing Heavy Attack DMG. This effect can be triggered 1 time(s) every 8s." }
+    ]
+  },
+  {
+    "id": "thunderbolt",
+    "name": "Thunderbolt",
+    "weaponType": "PISTOLS",
+    "rarity": 4,
+    "secondaryStat": "ATK",
+    "effectName": "Unstoppable",
+    "materials": { "enemySeries": "ring", "forgerySeries": "phlogiston" },
+    "refinements": [
+      { "refinement": 1, "description": "When hitting a target with Basic Attacks or Heavy Attacks, increases Resonance Skill DMG Bonus by 7%, stacking up to 3 time(s). This effect lasts for 10s and can be triggered 1 time(s) every 1s." },
+      { "refinement": 2, "description": "When hitting a target with Basic Attacks or Heavy Attacks, increases Resonance Skill DMG Bonus by 11%, stacking up to 3 time(s). This effect lasts for 10s and can be triggered 1 time(s) every 1s." },
+      { "refinement": 3, "description": "When hitting a target with Basic Attacks or Heavy Attacks, increases Resonance Skill DMG Bonus by 15%, stacking up to 3 time(s). This effect lasts for 10s and can be triggered 1 time(s) every 1s." },
+      { "refinement": 4, "description": "When hitting a target with Basic Attacks or Heavy Attacks, increases Resonance Skill DMG Bonus by 19%, stacking up to 3 time(s). This effect lasts for 10s and can be triggered 1 time(s) every 1s." },
+      { "refinement": 5, "description": "When hitting a target with Basic Attacks or Heavy Attacks, increases Resonance Skill DMG Bonus by 23%, stacking up to 3 time(s). This effect lasts for 10s and can be triggered 1 time(s) every 1s." }
+    ]
+  },
+  {
+    "id": "undying-flame",
+    "name": "Undying Flame",
+    "weaponType": "PISTOLS",
+    "rarity": 4,
+    "secondaryStat": "ATK",
+    "effectName": "Loyalty",
+    "materials": { "enemySeries": "ring", "forgerySeries": "phlogiston" },
+    "refinements": [
+      { "refinement": 1, "description": "When Intro Skill is cast, increases Resonance Skill DMG Bonus by 20% for 15s." },
+      { "refinement": 2, "description": "When Intro Skill is cast, increases Resonance Skill DMG Bonus by 25% for 15s." },
+      { "refinement": 3, "description": "When Intro Skill is cast, increases Resonance Skill DMG Bonus by 30% for 15s." },
+      { "refinement": 4, "description": "When Intro Skill is cast, increases Resonance Skill DMG Bonus by 35% for 15s." },
+      { "refinement": 5, "description": "When Intro Skill is cast, increases Resonance Skill DMG Bonus by 40% for 15s." }
+    ]
+  },
+  {
+    "id": "variation",
+    "name": "Variation",
+    "weaponType": "RECTIFIER",
+    "rarity": 4,
+    "secondaryStat": "Energy Regen",
+    "effectName": "Ceaseless Aria",
+    "materials": { "enemySeries": "ring", "forgerySeries": "helix" },
+    "refinements": [
+      { "refinement": 1, "description": "When Resonance Skill is cast, restores 8 Concerto Energy. This effect can be triggered 1 times every 20s." },
+      { "refinement": 2, "description": "When Resonance Skill is cast, restores 10 Concerto Energy. This effect can be triggered 1 times every 20s." },
+      { "refinement": 3, "description": "When Resonance Skill is cast, restores 12 Concerto Energy. This effect can be triggered 1 times every 20s." },
+      { "refinement": 4, "description": "When Resonance Skill is cast, restores 14 Concerto Energy. This effect can be triggered 1 times every 20s." },
+      { "refinement": 5, "description": "When Resonance Skill is cast, restores 16 Concerto Energy. This effect can be triggered 1 times every 20s." }
+    ]
+  },
+  {
+    "id": "waltz-in-masquerade",
+    "name": "Waltz in Masquerade",
+    "weaponType": "RECTIFIER",
+    "rarity": 4,
+    "secondaryStat": "ATK",
+    "effectName": "Rhetoric",
+    "materials": { "enemySeries": "ring", "forgerySeries": "helix" },
+    "refinements": [
+      { "refinement": 1, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 4% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." },
+      { "refinement": 2, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 5% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." },
+      { "refinement": 3, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 6% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." },
+      { "refinement": 4, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 7% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." },
+      { "refinement": 5, "description": "Dealing DMG to enemies with Negative Statuses increases the wielder's ATK by 8% for 10s. This effect can be triggered 1 time per second, stackable up to 4 times." }
+    ]
+  },
+  {
+    "id": "waning-redshift",
+    "name": "Waning Redshift",
+    "weaponType": "BROADBLADE",
+    "rarity": 4,
+    "secondaryStat": "ATK",
+    "effectName": "Intergalactic Gaze",
+    "materials": { "enemySeries": "whisperin-core", "forgerySeries": "waveworn-residue" },
+    "refinements": [
+      { "refinement": 1, "description": "Casting the Resonance Skill grants 6 Resonance Energy and increases ATK by 10%, lasting for 16s. This effect can be triggered once every 20s." },
+      { "refinement": 2, "description": "Casting the Resonance Skill grants 7 Resonance Energy and increases ATK by 12.5%, lasting for 16s. This effect can be triggered once every 20s." },
+      { "refinement": 3, "description": "Casting the Resonance Skill grants 8 Resonance Energy and increases ATK by 15%, lasting for 16s. This effect can be triggered once every 20s." },
+      { "refinement": 4, "description": "Casting the Resonance Skill grants 9 Resonance Energy and increases ATK by 17.5%, lasting for 16s. This effect can be triggered once every 20s." },
+      { "refinement": 5, "description": "Casting the Resonance Skill grants 10 Resonance Energy and increases ATK by 20%, lasting for 16s. This effect can be triggered once every 20s." }
+    ]
+  },
+  {
+    "id": "beguiling-melody",
+    "name": "Beguiling Melody",
+    "weaponType": "BROADBLADE",
+    "rarity": 3,
+    "secondaryStat": "ATK",
+    "effectName": "Graceful Touch",
+    "materials": { "enemySeries": "whisperin-core", "forgerySeries": "waveworn-residue" },
+    "refinements": [
+      { "refinement": 1, "description": "When Intro Skill is cast, restores 4 Concerto Energy. When Outro Skill is cast, restores 4 Resonance Energy." },
+      { "refinement": 2, "description": "When Intro Skill is cast, restores 5 Concerto Energy. When Outro Skill is cast, restores 5 Resonance Energy." },
+      { "refinement": 3, "description": "When Intro Skill is cast, restores 6 Concerto Energy. When Outro Skill is cast, restores 6 Resonance Energy." },
+      { "refinement": 4, "description": "When Intro Skill is cast, restores 7 Concerto Energy. When Outro Skill is cast, restores 7 Resonance Energy." },
+      { "refinement": 5, "description": "When Intro Skill is cast, restores 8 Concerto Energy. When Outro Skill is cast, restores 8 Resonance Energy." }
+    ]
+  },
+  {
+    "id": "broadblade-of-voyager",
+    "name": "Broadblade of Voyager",
+    "weaponType": "BROADBLADE",
+    "rarity": 3,
+    "secondaryStat": "Energy Regen",
+    "effectName": "Long Journey",
+    "materials": { "enemySeries": "whisperin-core", "forgerySeries": "waveworn-residue" },
+    "refinements": [
+      { "refinement": 1, "description": "When Resonance Skill is cast, restores 8 Resonance Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 2, "description": "When Resonance Skill is cast, restores 9 Resonance Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 3, "description": "When Resonance Skill is cast, restores 10 Resonance Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 4, "description": "When Resonance Skill is cast, restores 11 Resonance Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 5, "description": "When Resonance Skill is cast, restores 12 Resonance Energy. This effect can be triggered 1 time(s) every 20s." }
+    ]
+  },
+  {
+    "id": "gauntlets-of-night",
+    "name": "Gauntlets of Night",
+    "weaponType": "GAUNTLETS",
+    "rarity": 3,
+    "secondaryStat": "ATK",
+    "effectName": "Valiance",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "cadence" },
+    "refinements": [
+      { "refinement": 1, "description": "When Intro Skill is cast, increases ATK by 8%, lasting for 10s." },
+      { "refinement": 2, "description": "When Intro Skill is cast, increases ATK by 10%, lasting for 10s." },
+      { "refinement": 3, "description": "When Intro Skill is cast, increases ATK by 12%, lasting for 10s." },
+      { "refinement": 4, "description": "When Intro Skill is cast, increases ATK by 14%, lasting for 10s." },
+      { "refinement": 5, "description": "When Intro Skill is cast, increases ATK by 16%, lasting for 10s." }
+    ]
+  },
+  {
+    "id": "gauntlets-of-voyager",
+    "name": "Gauntlets of Voyager",
+    "weaponType": "GAUNTLETS",
+    "rarity": 3,
+    "secondaryStat": "DEF",
+    "effectName": "Crusade",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "cadence" },
+    "refinements": [
+      { "refinement": 1, "description": "When Resonance Skill is cast, restores 8 Resonance Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 2, "description": "When Resonance Skill is cast, restores 9 Resonance Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 3, "description": "When Resonance Skill is cast, restores 10 Resonance Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 4, "description": "When Resonance Skill is cast, restores 11 Resonance Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 5, "description": "When Resonance Skill is cast, restores 12 Resonance Energy. This effect can be triggered 1 time(s) every 20s." }
+    ]
+  },
+  {
+    "id": "guardian-broadblade",
+    "name": "Guardian Broadblade",
+    "weaponType": "BROADBLADE",
+    "rarity": 3,
+    "secondaryStat": "ATK",
+    "effectName": "Consensus",
+    "materials": { "enemySeries": "whisperin-core", "forgerySeries": "waveworn-residue" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases Basic Attack DMG Bonus and Heavy Attack DMG Bonus by 12%." },
+      { "refinement": 2, "description": "Increases Basic Attack DMG Bonus and Heavy Attack DMG Bonus by 15%." },
+      { "refinement": 3, "description": "Increases Basic Attack DMG Bonus and Heavy Attack DMG Bonus by 18%." },
+      { "refinement": 4, "description": "Increases Basic Attack DMG Bonus and Heavy Attack DMG Bonus by 21%." },
+      { "refinement": 5, "description": "Increases Basic Attack DMG Bonus and Heavy Attack DMG Bonus by 24%." }
+    ]
+  },
+  {
+    "id": "guardian-gauntlets",
+    "name": "Guardian Gauntlets",
+    "weaponType": "GAUNTLETS",
+    "rarity": 3,
+    "secondaryStat": "DEF",
+    "effectName": "Collective Strength",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "cadence" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases Resonance Liberation DMG Bonus by 12%." },
+      { "refinement": 2, "description": "Increases Resonance Liberation DMG Bonus by 15%." },
+      { "refinement": 3, "description": "Increases Resonance Liberation DMG Bonus by 18%." },
+      { "refinement": 4, "description": "Increases Resonance Liberation DMG Bonus by 21%." },
+      { "refinement": 5, "description": "Increases Resonance Liberation DMG Bonus by 24%." }
+    ]
+  },
+  {
+    "id": "guardian-pistols",
+    "name": "Guardian Pistols",
+    "weaponType": "PISTOLS",
+    "rarity": 3,
+    "secondaryStat": "ATK",
+    "effectName": "Unity",
+    "materials": { "enemySeries": "ring", "forgerySeries": "phlogiston" },
+    "refinements": [
+      { "refinement": 1, "description": "Resonance Skill DMG Bonus is increased by 12%." },
+      { "refinement": 2, "description": "Resonance Skill DMG Bonus is increased by 15%." },
+      { "refinement": 3, "description": "Resonance Skill DMG Bonus is increased by 18%." },
+      { "refinement": 4, "description": "Resonance Skill DMG Bonus is increased by 21%." },
+      { "refinement": 5, "description": "Resonance Skill DMG Bonus is increased by 24%." }
+    ]
+  },
+  {
+    "id": "guardian-rectifier",
+    "name": "Guardian Rectifier",
+    "weaponType": "RECTIFIER",
+    "rarity": 3,
+    "secondaryStat": "ATK",
+    "effectName": "Companionship",
+    "materials": { "enemySeries": "ring", "forgerySeries": "helix" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases Basic Attack and Heavy Attack DMG Bonus by 12%." },
+      { "refinement": 2, "description": "Increases Basic Attack and Heavy Attack DMG Bonus by 15%." },
+      { "refinement": 3, "description": "Increases Basic Attack and Heavy Attack DMG Bonus by 18%." },
+      { "refinement": 4, "description": "Increases Basic Attack and Heavy Attack DMG Bonus by 21%." },
+      { "refinement": 5, "description": "Increases Basic Attack and Heavy Attack DMG Bonus by 24%." }
+    ]
+  },
+  {
+    "id": "guardian-sword",
+    "name": "Guardian Sword",
+    "weaponType": "SWORD",
+    "rarity": 3,
+    "secondaryStat": "HP",
+    "effectName": "Unified",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "metallic-drip" },
+    "refinements": [
+      { "refinement": 1, "description": "Resonance Skill DMG Bonus is increased by 12%." },
+      { "refinement": 2, "description": "Resonance Skill DMG Bonus is increased by 15%." },
+      { "refinement": 3, "description": "Resonance Skill DMG Bonus is increased by 18%." },
+      { "refinement": 4, "description": "Resonance Skill DMG Bonus is increased by 21%." },
+      { "refinement": 5, "description": "Resonance Skill DMG Bonus is increased by 24%." }
+    ]
+  },
+  {
+    "id": "originite-type-i",
+    "name": "Originite: Type I",
+    "weaponType": "BROADBLADE",
+    "rarity": 3,
+    "secondaryStat": "DEF",
+    "effectName": "Temperance",
+    "materials": { "enemySeries": "whisperin-core", "forgerySeries": "waveworn-residue" },
+    "refinements": [
+      { "refinement": 1, "description": "When Resonance Skill is cast, heals 3% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 12s." },
+      { "refinement": 2, "description": "When Resonance Skill is cast, heals 3.75% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 12s." },
+      { "refinement": 3, "description": "When Resonance Skill is cast, heals 4.5% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 12s." },
+      { "refinement": 4, "description": "When Resonance Skill is cast, heals 5.25% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 12s." },
+      { "refinement": 5, "description": "When Resonance Skill is cast, heals 6% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 12s." }
+    ]
+  },
+  {
+    "id": "originite-type-ii",
+    "name": "Originite: Type II",
+    "weaponType": "SWORD",
+    "rarity": 3,
+    "secondaryStat": "ATK",
+    "effectName": "Vanquish",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "metallic-drip" },
+    "refinements": [
+      { "refinement": 1, "description": "When Resonance Liberation is cast, heals 5% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 2, "description": "When Resonance Liberation is cast, heals 6.25% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 3, "description": "When Resonance Liberation is cast, heals 7.5% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 4, "description": "When Resonance Liberation is cast, heals 8.75% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 5, "description": "When Resonance Liberation is cast, heals 10% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 20s." }
+    ]
+  },
+  {
+    "id": "originite-type-iii",
+    "name": "Originite: Type III",
+    "weaponType": "PISTOLS",
+    "rarity": 3,
+    "secondaryStat": "ATK",
+    "effectName": "Alarcrity",
+    "materials": { "enemySeries": "ring", "forgerySeries": "phlogiston" },
+    "refinements": [
+      { "refinement": 1, "description": "When Dodge Counter is cast, heals 1.6% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 6s." },
+      { "refinement": 2, "description": "When Dodge Counter is cast, heals 2% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 6s." },
+      { "refinement": 3, "description": "When Dodge Counter is cast, heals 2.4% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 6s." },
+      { "refinement": 4, "description": "When Dodge Counter is cast, heals 2.8% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 6s." },
+      { "refinement": 5, "description": "When Dodge Counter is cast, heals 3.2% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 6s." }
+    ]
+  },
+  {
+    "id": "originite-type-iv",
+    "name": "Originite: Type IV",
+    "weaponType": "GAUNTLETS",
+    "rarity": 3,
+    "secondaryStat": "Crit. DMG",
+    "effectName": "Rejuvinate",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "cadence" },
+    "refinements": [
+      { "refinement": 1, "description": "When dealing Basic Attack DMG, heals 0.5% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 3s." },
+      { "refinement": 2, "description": "When dealing Basic Attack DMG, heals 0.65% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 3s." },
+      { "refinement": 3, "description": "When dealing Basic Attack DMG, heals 0.8% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 3s." },
+      { "refinement": 4, "description": "When dealing Basic Attack DMG, heals 0.95% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 3s." },
+      { "refinement": 5, "description": "When dealing Basic Attack DMG, heals 1.1% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 3s." }
+    ]
+  },
+  {
+    "id": "originite-type-v",
+    "name": "Originite: Type V",
+    "weaponType": "RECTIFIER",
+    "rarity": 3,
+    "secondaryStat": "HP",
+    "effectName": "Augment",
+    "materials": { "enemySeries": "ring", "forgerySeries": "helix" },
+    "refinements": [
+      { "refinement": 1, "description": "When Intro Skill is cast, heals 5% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 2, "description": "When Intro Skill is cast, heals 6.25% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 3, "description": "When Intro Skill is cast, heals 7.5% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 4, "description": "When Intro Skill is cast, heals 8.75% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 5, "description": "When Intro Skill is cast, heals 10% of the Resonator's Max HP. This effect can be triggered 1 time(s) every 20s." }
+    ]
+  },
+  {
+    "id": "pistols-of-night",
+    "name": "Pistols of Night",
+    "weaponType": "PISTOLS",
+    "rarity": 3,
+    "secondaryStat": "ATK",
+    "effectName": "Valiance",
+    "materials": { "enemySeries": "ring", "forgerySeries": "phlogiston" },
+    "refinements": [
+      { "refinement": 1, "description": "When Intro Skill is cast, increases ATK by 8%, lasting for 10s." },
+      { "refinement": 2, "description": "When Intro Skill is cast, increases ATK by 10%, lasting for 10s." },
+      { "refinement": 3, "description": "When Intro Skill is cast, increases ATK by 12%, lasting for 10s." },
+      { "refinement": 4, "description": "When Intro Skill is cast, increases ATK by 14%, lasting for 10s." },
+      { "refinement": 5, "description": "When Intro Skill is cast, increases ATK by 16%, lasting for 10s." }
+    ]
+  },
+  {
+    "id": "pistols-of-voyager",
+    "name": "Pistols of Voyager",
+    "weaponType": "PISTOLS",
+    "rarity": 3,
+    "secondaryStat": "ATK",
+    "effectName": "Long Journey",
+    "materials": { "enemySeries": "ring", "forgerySeries": "phlogiston" },
+    "refinements": [
+      { "refinement": 1, "description": "When Resonance Skill is cast, restores 8 Resonance Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 2, "description": "When Resonance Skill is cast, restores 9 Resonance Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 3, "description": "When Resonance Skill is cast, restores 10 Resonance Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 4, "description": "When Resonance Skill is cast, restores 11 Resonance Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 5, "description": "When Resonance Skill is cast, restores 12 Resonance Energy. This effect can be triggered 1 time(s) every 20s." }
+    ]
+  },
+  {
+    "id": "rectifier-of-night",
+    "name": "Rectifier of Night",
+    "weaponType": "RECTIFIER",
+    "rarity": 3,
+    "secondaryStat": "ATK",
+    "effectName": "Valiance",
+    "materials": { "enemySeries": "ring", "forgerySeries": "helix" },
+    "refinements": [
+      { "refinement": 1, "description": "When Intro Skill is cast, increases ATK by 8%, lasting for 10s." },
+      { "refinement": 2, "description": "When Intro Skill is cast, increases ATK by 10%, lasting for 10s." },
+      { "refinement": 3, "description": "When Intro Skill is cast, increases ATK by 12%, lasting for 10s." },
+      { "refinement": 4, "description": "When Intro Skill is cast, increases ATK by 14%, lasting for 10s." },
+      { "refinement": 5, "description": "When Intro Skill is cast, increases ATK by 16%, lasting for 10s." }
+    ]
+  },
+  {
+    "id": "rectifier-of-voyager",
+    "name": "Rectifier of Voyager",
+    "weaponType": "RECTIFIER",
+    "rarity": 3,
+    "secondaryStat": "Energy Regen",
+    "effectName": "Crusade",
+    "materials": { "enemySeries": "ring", "forgerySeries": "helix" },
+    "refinements": [
+      { "refinement": 1, "description": "When Resonance Skill is cast, restores 8 Resonance Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 2, "description": "When Resonance Skill is cast, restores 9 Resonance Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 3, "description": "When Resonance Skill is cast, restores 10 Resonance Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 4, "description": "When Resonance Skill is cast, restores 11 Resonance Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 5, "description": "When Resonance Skill is cast, restores 12 Resonance Energy. This effect can be triggered 1 time(s) every 20s." }
+    ]
+  },
+  {
+    "id": "sword-of-night",
+    "name": "Sword of Night",
+    "weaponType": "SWORD",
+    "rarity": 3,
+    "secondaryStat": "ATK",
+    "effectName": "Valiance",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "metallic-drip" },
+    "refinements": [
+      { "refinement": 1, "description": "When Intro Skill is cast, increases ATK by 8%, lasting for 10s." },
+      { "refinement": 2, "description": "When Intro Skill is cast, increases ATK by 10%, lasting for 10s." },
+      { "refinement": 3, "description": "When Intro Skill is cast, increases ATK by 12%, lasting for 10s." },
+      { "refinement": 4, "description": "When Intro Skill is cast, increases ATK by 14%, lasting for 10s." },
+      { "refinement": 5, "description": "When Intro Skill is cast, increases ATK by 16%, lasting for 10s." }
+    ]
+  },
+  {
+    "id": "sword-of-voyager",
+    "name": "Sword of Voyager",
+    "weaponType": "SWORD",
+    "rarity": 3,
+    "secondaryStat": "Energy Regen",
+    "effectName": "Crusade",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "metallic-drip" },
+    "refinements": [
+      { "refinement": 1, "description": "When Resonance Skill is cast, restores 8 Resonance Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 2, "description": "When Resonance Skill is cast, restores 9 Resonance Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 3, "description": "When Resonance Skill is cast, restores 10 Resonance Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 4, "description": "When Resonance Skill is cast, restores 11 Resonance Energy. This effect can be triggered 1 time(s) every 20s." },
+      { "refinement": 5, "description": "When Resonance Skill is cast, restores 12 Resonance Energy. This effect can be triggered 1 time(s) every 20s." }
+    ]
+  },
+  {
+    "id": "tyro-gauntlets",
+    "name": "Tyro Gauntlets",
+    "weaponType": "GAUNTLETS",
+    "rarity": 2,
+    "secondaryStat": "ATK",
+    "effectName": "Prologue",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "cadence" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 5%." },
+      { "refinement": 2, "description": "Increases ATK by 6.25%." },
+      { "refinement": 3, "description": "Increases ATK by 7.5%." },
+      { "refinement": 4, "description": "Increases ATK by 8.75%." },
+      { "refinement": 5, "description": "Increases ATK by 10%." }
+    ]
+  },
+  {
+    "id": "tyro-pistols",
+    "name": "Tyro Pistols",
+    "weaponType": "PISTOLS",
+    "rarity": 2,
+    "secondaryStat": "ATK",
+    "effectName": "Prologue",
+    "materials": { "enemySeries": "ring", "forgerySeries": "phlogiston" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 5%." },
+      { "refinement": 2, "description": "Increases ATK by 6.25%." },
+      { "refinement": 3, "description": "Increases ATK by 7.5%." },
+      { "refinement": 4, "description": "Increases ATK by 8.75%." },
+      { "refinement": 5, "description": "Increases ATK by 10%." }
+    ]
+  },
+  {
+    "id": "tyro-rectifier",
+    "name": "Tyro Rectifier",
+    "weaponType": "RECTIFIER",
+    "rarity": 2,
+    "secondaryStat": "ATK",
+    "effectName": "Prologue",
+    "materials": { "enemySeries": "ring", "forgerySeries": "helix" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 5%." },
+      { "refinement": 2, "description": "Increases ATK by 6.25%." },
+      { "refinement": 3, "description": "Increases ATK by 7.5%." },
+      { "refinement": 4, "description": "Increases ATK by 8.75%." },
+      { "refinement": 5, "description": "Increases ATK by 10%." }
+    ]
+  },
+  {
+    "id": "tyro-sword",
+    "name": "Tyro Sword",
+    "weaponType": "SWORD",
+    "rarity": 2,
+    "secondaryStat": "ATK",
+    "effectName": "Prologue",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "metallic-drip" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 5%." },
+      { "refinement": 2, "description": "Increases ATK by 6.25%." },
+      { "refinement": 3, "description": "Increases ATK by 7.5%." },
+      { "refinement": 4, "description": "Increases ATK by 8.75%." },
+      { "refinement": 5, "description": "Increases ATK by 10%." }
+    ]
+  },
+  {
+    "id": "training-gauntlets",
+    "name": "Training Gauntlets",
+    "weaponType": "GAUNTLETS",
+    "rarity": 1,
+    "secondaryStat": "ATK",
+    "effectName": "Persevere",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "cadence" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 4%." },
+      { "refinement": 2, "description": "Increases ATK by 5%." },
+      { "refinement": 3, "description": "Increases ATK by 6%." },
+      { "refinement": 4, "description": "Increases ATK by 7%." },
+      { "refinement": 5, "description": "Increases ATK by 8%." }
+    ]
+  },
+  {
+    "id": "training-pistols",
+    "name": "Training Pistols",
+    "weaponType": "PISTOLS",
+    "rarity": 1,
+    "secondaryStat": "ATK",
+    "effectName": "Persevere",
+    "materials": { "enemySeries": "ring", "forgerySeries": "phlogiston" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 4%." },
+      { "refinement": 2, "description": "Increases ATK by 5%." },
+      { "refinement": 3, "description": "Increases ATK by 6%." },
+      { "refinement": 4, "description": "Increases ATK by 7%." },
+      { "refinement": 5, "description": "Increases ATK by 8%." }
+    ]
+  },
+  {
+    "id": "training-rectifier",
+    "name": "Training Rectifier",
+    "weaponType": "RECTIFIER",
+    "rarity": 1,
+    "secondaryStat": "ATK",
+    "effectName": "Persevere",
+    "materials": { "enemySeries": "ring", "forgerySeries": "helix" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 4%." },
+      { "refinement": 2, "description": "Increases ATK by 5%." },
+      { "refinement": 3, "description": "Increases ATK by 6%." },
+      { "refinement": 4, "description": "Increases ATK by 7%." },
+      { "refinement": 5, "description": "Increases ATK by 8%." }
+    ]
+  },
+  {
+    "id": "training-sword",
+    "name": "Training Sword",
+    "weaponType": "SWORD",
+    "rarity": 1,
+    "secondaryStat": "ATK",
+    "effectName": "Persevere",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "metallic-drip" },
+    "refinements": [
+      { "refinement": 1, "description": "Increases ATK by 4%." },
+      { "refinement": 2, "description": "Increases ATK by 5%." },
+      { "refinement": 3, "description": "Increases ATK by 6%." },
+      { "refinement": 4, "description": "Increases ATK by 7%." },
+      { "refinement": 5, "description": "Increases ATK by 8%." }
+    ]
   }
 ]
