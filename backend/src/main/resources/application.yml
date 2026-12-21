@@ -56,6 +56,10 @@ spring:
         jdbc:
           # Moments are stored in UTC (D41, D43)
           time_zone: UTC
+          # Many inserts or updates of the same table travel together (D147)
+          batch_size: 100
+        order_inserts: true
+        order_updates: true
         # The collections of many events (days, rewards, activities) load in one query each, not one per event
         default_batch_fetch_size: 16
 

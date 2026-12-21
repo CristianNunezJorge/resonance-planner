@@ -27,7 +27,7 @@ public class Sonata {
 
     private String icon;
 
-    // Read-only side: the effects are written through SonataEffectRepository
+    // Read-only side: the effects are written by the startup loader
     @OneToMany(mappedBy = "sonata")
     @OrderBy("pieces")
     private List<SonataEffect> effects = new ArrayList<>();

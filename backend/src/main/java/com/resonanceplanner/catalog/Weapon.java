@@ -45,7 +45,7 @@ public class Weapon {
 
     private String icon;
 
-    // Read-only side: the refinements are written through WeaponRefinementRepository
+    // Read-only side: the refinements are written by the startup loader
     @OneToMany(mappedBy = "weapon")
     @OrderBy("refinement")
     private List<WeaponRefinement> refinements = new ArrayList<>();

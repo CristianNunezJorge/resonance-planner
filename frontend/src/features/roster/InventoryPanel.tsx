@@ -24,6 +24,7 @@ const GROUPS: { category: MaterialCategory; title: string }[] = [
 // The same limit of the server (D108)
 const MAX_QUANTITY = 999_999_999
 const WHOLE_NUMBER = /^\d+$/
+const SEARCH_ID = 'inventory-search'
 const INVALID_QUANTITY = `Inserisci un numero intero da 0 a ${formatNumber(MAX_QUANTITY)}.`
 
 // The tab "Inventario" of P5: every material of the catalog with the quantity the user owns (0 if never saved)
@@ -33,6 +34,7 @@ function InventoryPanel() {
   const inventory = useAppSelector((state) => state.roster.inventory)
   // One live region for the whole table: "Salvato" is announced once, with the name of the material
   const [announcement, setAnnouncement] = useState('')
+  const [search, setSearch] = useState('')
 
   if (materialsStatus === 'failed') {
     return <ErrorState message={materialsError ?? ''} onRetry={() => void dispatch(fetchMaterials())} />
@@ -40,6 +42,9 @@ function InventoryPanel() {
   if (materialsStatus !== 'succeeded') {
     return <LoadingState />
   }
+
+  const query = search.trim().toLowerCase()
+  const isFound = (material: MaterialSummary) => material.name.toLowerCase().includes(query)
 
   return (
     <div>
@@ -50,13 +55,29 @@ function InventoryPanel() {
       <p role="status" className="visually-hidden">
         {announcement}
       </p>
+      <div className="mb-4">
+        <label htmlFor={SEARCH_ID} className="form-label">
+          Cerca un materiale
+        </label>
+        <input
+          id={SEARCH_ID}
+          type="search"
+          className="form-control"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+        />
+        <p role="status" className="text-body-secondary mt-2 mb-0">
+          {query !== '' && !materials.some(isFound) ? 'Nessun materiale con questo nome.' : ''}
+        </p>
+      </div>
       {GROUPS.map(({ category, title }) => {
         const rows = materials.filter((material) => material.category === category)
         if (rows.length === 0) {
           return null
         }
+        // Hidden and not removed: a row keeps what was typed and saved while the search changes
         return (
-          <table key={category} className="table align-middle mb-4">
+          <table key={category} className="table align-middle mb-4" hidden={!rows.some(isFound)}>
             <caption className="caption-top fw-semibold text-body">{title}</caption>
             <thead>
               <tr>
@@ -71,6 +92,7 @@ function InventoryPanel() {
                 <InventoryRow
                   key={material.id}
                   material={material}
+                  hidden={!isFound(material)}
                   saved={Object.hasOwn(inventory, material.id) ? inventory[material.id] : 0}
                   onSaved={(quantity) => setAnnouncement(`${material.name}: ${formatNumber(quantity)} salvato.`)}
                 />
@@ -85,6 +107,7 @@ function InventoryPanel() {
 
 interface InventoryRowProps {
   material: MaterialSummary
+  hidden: boolean
   saved: number
   onSaved: (quantity: number) => void
 }
@@ -95,7 +118,7 @@ type RowStatus = 'idle' | 'saving' | 'saved'
 // While it is saved the field is read-only, so two saves of the same field never overlap and nothing typed is lost.
 // The row keeps what it saved: the panel stays mounted when the tab changes, so a row is never drawn again with an
 // older quantity of the store (the page loads everything again when it opens, D115).
-function InventoryRow({ material, saved, onSaved }: InventoryRowProps) {
+function InventoryRow({ material, hidden, saved, onSaved }: InventoryRowProps) {
   const dispatch = useAppDispatch()
   const [value, setValue] = useState(String(saved))
   const [lastSaved, setLastSaved] = useState(saved)
@@ -137,7 +160,7 @@ function InventoryRow({ material, saved, onSaved }: InventoryRowProps) {
   const describedBy = [error ? errorId : null, statusId].filter(Boolean).join(' ')
 
   return (
-    <tr>
+    <tr hidden={hidden}>
       <th scope="row" className="fw-normal">
         <label htmlFor={inputId} className="mb-0">
           {material.name}

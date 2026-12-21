@@ -30,13 +30,7 @@ public class EchoSkill {
     private String description;
 
     protected EchoSkill() {
-        // for JPA
-    }
-
-    public EchoSkill(Echo echo, int rarity, String description) {
-        this.echo = echo;
-        this.rarity = rarity;
-        this.description = description;
+        // for JPA: the loader writes the rows directly (CatalogRows)
     }
 
     public Long getId() {

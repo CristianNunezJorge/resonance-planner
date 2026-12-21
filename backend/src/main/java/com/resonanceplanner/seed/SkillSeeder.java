@@ -4,8 +4,6 @@ import com.resonanceplanner.catalog.CharacterSkill;
 import com.resonanceplanner.catalog.CharacterSkillRepository;
 import com.resonanceplanner.catalog.GameCharacter;
 import com.resonanceplanner.catalog.GameRules;
-import com.resonanceplanner.catalog.ResonanceChainNode;
-import com.resonanceplanner.catalog.ResonanceChainNodeRepository;
 import com.resonanceplanner.catalog.SkillType;
 import com.resonanceplanner.seed.CharacterSkillsData.ChainNodeData;
 import com.resonanceplanner.seed.CharacterSkillsData.SkillData;
@@ -34,13 +32,12 @@ public class SkillSeeder {
     private static final Logger log = LoggerFactory.getLogger(SkillSeeder.class);
 
     private final CharacterSkillRepository skillRepository;
-    private final ResonanceChainNodeRepository chainNodeRepository;
+    private final CatalogRows catalogRows;
     private final GameRules gameRules;
 
-    public SkillSeeder(CharacterSkillRepository skillRepository, ResonanceChainNodeRepository chainNodeRepository,
-            GameRules gameRules) {
+    public SkillSeeder(CharacterSkillRepository skillRepository, CatalogRows catalogRows, GameRules gameRules) {
         this.skillRepository = skillRepository;
-        this.chainNodeRepository = chainNodeRepository;
+        this.catalogRows = catalogRows;
         this.gameRules = gameRules;
     }
 
@@ -48,11 +45,10 @@ public class SkillSeeder {
     @Transactional(propagation = Propagation.MANDATORY)
     public int seed(List<CharacterSkillsData> items, Map<String, GameCharacter> characters) {
         requireOneEntryPerCharacter(items, characters.keySet());
-        chainNodeRepository.deleteAllInBatch();
         Map<String, CharacterSkill> existing = skillRepository.findAll().stream()
                 .collect(Collectors.toMap(CharacterSkill::getId, Function.identity()));
         List<CharacterSkill> skills = new ArrayList<>();
-        List<ResonanceChainNode> chainNodes = new ArrayList<>();
+        List<Object[]> chainNodes = new ArrayList<>();
         for (CharacterSkillsData item : items) {
             GameCharacter character = characters.get(item.characterId());
             // The position of a skill is its place among the skills of the same type
@@ -66,12 +62,13 @@ public class SkillSeeder {
             }
             List<ChainNodeData> chain = item.resonanceChain();
             for (int index = 0; index < chain.size(); index++) {
-                chainNodes.add(new ResonanceChainNode(character, index + 1, chain.get(index).name(),
-                        chain.get(index).description()));
+                chainNodes.add(new Object[] {character.getId(), index + 1, chain.get(index).name(),
+                        chain.get(index).description()});
             }
         }
         skillRepository.saveAll(skills);
-        chainNodeRepository.saveAll(chainNodes);
+        catalogRows.replace("resonance_chain_node", List.of("character_id", "position", "name", "description"),
+                chainNodes);
         warnAboutSkillsNoLongerInTheFile(existing.keySet(), skills);
         return skills.size();
     }

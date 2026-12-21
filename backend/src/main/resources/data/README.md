@@ -18,7 +18,8 @@ Fonte principale: [Wuthering Waves Wiki](https://wutheringwaves.fandom.com) su F
 | `characters.json`, `weapons.json` | `materials`: quali materiali usa ogni personaggio e ogni arma, letti il 21/12/2026 (D145) | Pagine `<Personaggio>`, `<Personaggio>/Combat` e delle armi | — |
 | `characters.json` | Elemento, arma, rarità, ruolo | Pagine `<Personaggio>` e `<Personaggio>/Combat` | Materiali e totali di Aalto e Danjin confermati da [SI](https://videogames.si.com/guides/wuthering-waves-aalto) e [Sportskeeda](https://www.sportskeeda.com/esports/wuthering-waves-danjin-ascension-materials) |
 | `farming-rewards.json` | Ricompense medie di ogni tipo di fonte per le 8 fasi SOL3, letti il 21/12/2026 (D145) | Simulation Training (Resonance Potion, Energy Core, Shell Credit), Forgery Challenge, Bosses, Weekly Challenge, Tacet Suppression | Medie misurate dalla community; EXP totale per run ricalcolata dalle quantità |
-| `farming-sources.json` | Le fonti, con il materiale o la serie che danno | Bosses, Forgery Challenge, pagine dei materiali | — |
+| `farming-sources.json` | Le fonti, con il materiale o la serie che danno; tutte le altre lette il 21/12/2026 (D147) | Bosses, Forgery Challenge, pagine dei materiali | Boss di ogni materiale uguale al wiki (SHA-256) |
+| `materials.json` | Tutti i materiali di personaggi e armi usciti fino al 20/12/2026, tranne Mysterious Code di Rover, letti il 21/12/2026 (D147) | Moduli `Skill Upgrade/data`, `Resonator Ascensions and Stats/data` e `Weapon Ascensions and Stats/data` | Nomi e serie uguali al wiki (SHA-256) |
 | `game-rules.json` | Livello massimo di ogni tipo di abilità e 4 bonus alle statistiche per personaggio (D145) | Pagine `<Personaggio>/Combat` (sezione Forte) e modulo `Skill Upgrade` | — |
 | `character-skills.json` | Abilità e catena di risonanza dei sei personaggi, letti il 21/12/2026 | Categorie `<Personaggio> Skills` e `<Personaggio> Sequence Nodes` | File identico ai testi letti dal wiki (SHA-256) |
 | `sonatas.json` | I 37 set di eco con gli effetti, letti il 21/12/2026 | Pagine dei set (Sonata Effect) | Come sopra |
@@ -52,6 +53,8 @@ Fonte principale: [Wuthering Waves Wiki](https://wutheringwaves.fandom.com) su F
 
 - I testi di abilità, armi, eco e set sono copiati dal wiki come testo semplice (CC BY-SA), refusi compresi: si correggono alla fonte, non qui.
 - Armi ed eco sono un campione: l'elenco completo arriva con la fase 3 di D141.
+- Le sfide Forgery di regioni diverse danno la stessa serie: è indicata una sfida per serie.
+- I boss nuovi danno le ricompense medie della Boss Challenge o della Weekly Challenge: il wiki le misura per tipo di sfida, non per boss.
 - Il limite di 400 uccisioni al giorno per categoria di nemici comuni e la ricomparsa delle specialità locali non sono modellati: con le quantità della demo non vengono mai raggiunti.
 - Il numero di Tuner per accordare un eco non è sul wiki: ci sono i materiali e le fonti, ma il calcolo non li conta.
 - Gli stampi delle armi dati dai boss settimanali non sono modellati.

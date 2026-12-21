@@ -30,13 +30,7 @@ public class WeaponRefinement {
     private String description;
 
     protected WeaponRefinement() {
-        // for JPA
-    }
-
-    public WeaponRefinement(Weapon weapon, int refinement, String description) {
-        this.weapon = weapon;
-        this.refinement = refinement;
-        this.description = description;
+        // for JPA: the loader writes the rows directly (CatalogRows)
     }
 
     public Long getId() {

@@ -49,26 +49,7 @@ public class UpgradeCost {
     private Integer quantity;
 
     protected UpgradeCost() {
-        // for JPA
-    }
-
-    private UpgradeCost(GameCharacter character, Weapon weapon, UpgradeTrack track, int step, Material material,
-            int quantity) {
-        this.character = character;
-        this.weapon = weapon;
-        this.track = track;
-        this.step = step;
-        this.material = material;
-        this.quantity = quantity;
-    }
-
-    public static UpgradeCost ofCharacter(GameCharacter character, UpgradeTrack track, int step, Material material,
-            int quantity) {
-        return new UpgradeCost(character, null, track, step, material, quantity);
-    }
-
-    public static UpgradeCost ofWeapon(Weapon weapon, int step, Material material, int quantity) {
-        return new UpgradeCost(null, weapon, UpgradeTrack.WEAPON_ASCENSION, step, material, quantity);
+        // for JPA: the loader writes the rows directly (CatalogRows)
     }
 
     public Long getId() {
