@@ -23,8 +23,8 @@ Fonte principale: [Wuthering Waves Wiki](https://wutheringwaves.fandom.com) su F
 | `game-rules.json` | Livello massimo di ogni tipo di abilità e 4 bonus alle statistiche per personaggio (D145) | Pagine `<Personaggio>/Combat` (sezione Forte) e modulo `Skill Upgrade` | — |
 | `character-skills.json` | Abilità e catena di risonanza dei sei personaggi, letti il 21/12/2026 | Categorie `<Personaggio> Skills` e `<Personaggio> Sequence Nodes` | File identico ai testi letti dal wiki (SHA-256) |
 | `sonatas.json` | I 37 set di eco con gli effetti, letti il 21/12/2026 | Pagine dei set (Sonata Effect) | Come sopra |
-| `weapons.json` | Campione di 9 armi: tutti i tipi e le rarità da 1 a 5, con l'effetto per ogni affinamento, lette il 21/12/2026 | Pagine delle singole armi | Come sopra |
-| `echoes.json` | Campione di 12 eco: tutte le classi e i costi, con l'abilità per ogni rarità, letti il 21/12/2026 | Pagine `<Nemico>/Echo` | Come sopra |
+| `weapons.json` | Tutte le 125 armi uscite fino al 20/12/2026, con l'effetto per ogni affinamento, lette il 21 e 22/12/2026 (D147) | Pagine delle singole armi e modulo `Weapon Ascensions and Stats/data` | Testi trasferiti con impronta SHA-256; materiali e nomi degli effetti di tutte le armi confrontati con [wuthering.gg](https://wuthering.gg/weapons) |
+| `echoes.json` | Tutti i 187 eco usciti fino al 20/12/2026, con l'abilità per ogni rarità, letti il 21 e 22/12/2026 (D147) | Pagine `<Nemico>/Echo` | Come sopra; elenco, classe e costo di tutti gli eco e numeri della rarità 5 confrontati con [wuthering.gg](https://wuthering.gg/echos) |
 | `events.json` | Bountiful Crescendo | Bountiful Crescendo | — |
 | `events.json` | Lament Recon: Solaris Soldier | Lament Recon: Solaris Soldier | — |
 | `events.json` | By Moon's Grace | By Moon's Grace | — |
@@ -51,8 +51,14 @@ Fonte principale: [Wuthering Waves Wiki](https://wutheringwaves.fandom.com) su F
 
 ## Limiti noti
 
-- I testi di abilità, armi, eco e set sono copiati dal wiki come testo semplice (CC BY-SA), refusi compresi: si correggono alla fonte, non qui.
-- Armi ed eco sono un campione: l'elenco completo arriva con la fase 3 di D141.
+- I testi di abilità, armi, eco e set sono copiati dal wiki come testo semplice (CC BY-SA), refusi compresi. Si correggono qui solo gli errori dimostrati da una seconda fonte, elencati sotto.
+- **Correzioni al wiki** (22/12/2026, confermate su wuthering.gg):
+  - Daybreaker's Spine e Solsworn Ciphers: le due serie di materiali erano scambiate;
+  - Lullaby: materiali e nome dell'effetto; Unspoken Rue: nome dell'effetto (mancavano sul wiki; confermati anche da wuwabuild.com);
+  - Skull Thrasher: il nome dell'effetto era quello di un'altra arma;
+  - eco Sacerdos (il valore era sotto la rarità sbagliata), Bell-Borne Geochelone (valori spostati di una rarità), Calamity Effigy (stesso valore per tutte le rarità), Thundering Mephis alla rarità 3 e Nightmare: Gulpuff (refusi). I valori delle rarità da 2 a 4 seguono la crescita comune a tutti gli eco.
+- **Eco senza testo dell'abilità**, perché sul wiki manca: Kronablight, La Guardia, Nightmare: Impermanence Heron, Nightmare: Lampylumen Myriad, Nightmare: Tempest Mephis, Nightmare: Thundering Mephis, Reminiscence: Kronaclaw, Sagittario, Shadow Stepper. Sacerdos e Nightmare: Feilian Beringal hanno solo la rarità 5.
+- **Differenze rimaste tra le due fonti**, lasciate come sul wiki: il danno di Nightmare: Crownless e Violet-Feathered Heron, il set Midnight Veil di Impermanence Heron e qualche bonus non citato (Forbidden Bastion, Thousand-Puppet Pavilion, Twin Nova).
 - Le sfide Forgery di regioni diverse danno la stessa serie: è indicata una sfida per serie.
 - I boss nuovi danno le ricompense medie della Boss Challenge o della Weekly Challenge: il wiki le misura per tipo di sfida, non per boss.
 - Il limite di 400 uccisioni al giorno per categoria di nemici comuni e la ricomparsa delle specialità locali non sono modellati: con le quantità della demo non vengono mai raggiunti.
