@@ -25,9 +25,9 @@ public record FarmingPlan(
     }
 
     /**
-     * How much of the need is already owned, from 0 to 100 (D112, point 7): the owned part of every material (at most
-     * all of it, rounded down), then their average, rounded down. Every material counts the same; 100 if nothing is
-     * needed, and 100 only when nothing is missing.
+     * How much of the need is already owned, from 0 to 100 (D112, point 7): the covered part of every material (by
+     * itself or by the lower tiers of its series, rounded down), then their average, rounded down. Every material
+     * counts the same; 100 if nothing is needed, and 100 only when nothing is missing.
      */
     public int completionPercent() {
         if (materials.isEmpty()) {
@@ -35,13 +35,16 @@ public record FarmingPlan(
         }
         long sum = 0;
         for (MaterialLine line : materials) {
-            long owned = Math.min(line.owned(), line.required());
-            sum = Math.addExact(sum, Math.multiplyExact(owned, FULL_PERCENT) / line.required());
+            long covered = line.required() - line.missing();
+            sum = Math.addExact(sum, Math.multiplyExact(covered, FULL_PERCENT) / line.required());
         }
         return (int) (sum / materials.size());
     }
 
-    /** A needed material; the EXP is one line, in points (D112, point 2). */
+    /**
+     * A needed material; the EXP is one line, in points (D112, point 2). {@code missing} can be lower than required
+     * less owned: what is left of the lower tiers covers this one, 3 to 1 (D145).
+     */
     public record MaterialLine(String materialId, String name, MaterialCategory category, long required, long owned,
             long missing) {}
 

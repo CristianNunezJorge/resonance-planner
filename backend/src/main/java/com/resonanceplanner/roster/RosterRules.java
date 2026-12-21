@@ -9,8 +9,8 @@ import org.springframework.stereotype.Component;
 
 /**
  * Which pairs of level and ascension rank exist in the game (D34, D104), with no database. Rank r allows the levels
- * from the cap of the previous rank (1 for rank 0) to the cap of its own: with caps 20 and 40, rank 0 is levels 1-20,
- * rank 1 is 20-40 and rank 2 is only 40. The goal cannot be lower than the present. When the user has written a Union
+ * from the cap of the previous rank (1 for rank 0) to the cap of its own: rank 0 is levels 1-20, rank 1 is 20-40
+ * and the last one, rank 6, is 80-90. The goal cannot be lower than the present. When the user has written a Union
  * Level, no rank, present or goal, can ask for a higher one (D145). Caps and Union Levels come from game-rules.json.
  */
 @Component

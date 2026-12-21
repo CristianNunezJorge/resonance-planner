@@ -30,6 +30,13 @@ public class CatalogService {
     private static final Comparator<CharacterSkill> SKILL_ORDER =
             Comparator.comparing(CharacterSkill::getType).thenComparing(CharacterSkill::getPosition);
 
+    // By category; inside it a series from the lowest tier, the EXP materials from the smallest one, then the name
+    private static final Comparator<Material> MATERIAL_ORDER = Comparator.comparing(Material::getCategory)
+            .thenComparing(Material::getSeries, Comparator.nullsLast(Comparator.naturalOrder()))
+            .thenComparing(Material::getTier, Comparator.nullsLast(Comparator.naturalOrder()))
+            .thenComparing(Material::getExp, Comparator.nullsLast(Comparator.naturalOrder()))
+            .thenComparing(Material::getName);
+
     private final GameCharacterRepository gameCharacterRepository;
     private final CharacterSkillRepository characterSkillRepository;
     private final ResonanceChainNodeRepository resonanceChainNodeRepository;
@@ -38,13 +45,15 @@ public class CatalogService {
     private final WeaponRepository weaponRepository;
     private final SonataRepository sonataRepository;
     private final EchoRepository echoRepository;
+    private final UpgradeCostRepository upgradeCostRepository;
     private final GameRules gameRules;
 
     public CatalogService(GameCharacterRepository gameCharacterRepository,
             CharacterSkillRepository characterSkillRepository,
             ResonanceChainNodeRepository resonanceChainNodeRepository, MaterialRepository materialRepository,
             FarmingSourceRepository farmingSourceRepository, WeaponRepository weaponRepository,
-            SonataRepository sonataRepository, EchoRepository echoRepository, GameRules gameRules) {
+            SonataRepository sonataRepository, EchoRepository echoRepository, UpgradeCostRepository upgradeCostRepository,
+            GameRules gameRules) {
         this.gameCharacterRepository = gameCharacterRepository;
         this.characterSkillRepository = characterSkillRepository;
         this.resonanceChainNodeRepository = resonanceChainNodeRepository;
@@ -53,6 +62,7 @@ public class CatalogService {
         this.weaponRepository = weaponRepository;
         this.sonataRepository = sonataRepository;
         this.echoRepository = echoRepository;
+        this.upgradeCostRepository = upgradeCostRepository;
         this.gameRules = gameRules;
     }
 
@@ -61,12 +71,12 @@ public class CatalogService {
     }
 
     public CharacterDetailResponse getCharacter(String id) {
-        GameCharacter character = gameCharacterRepository.findWithAscensionCostsById(id)
+        GameCharacter character = gameCharacterRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Personaggio non trovato."));
         List<CharacterSkill> skills = characterSkillRepository.findByCharacterId(id).stream()
                 .sorted(SKILL_ORDER)
                 .toList();
-        return CharacterDetailResponse.from(character, skills,
+        return CharacterDetailResponse.from(character, upgradeCostRepository.findAllByCharacterIdOrderByIdAsc(id), skills,
                 resonanceChainNodeRepository.findByCharacterIdOrderByPositionAsc(id), gameRules);
     }
 
@@ -76,7 +86,8 @@ public class CatalogService {
 
     public WeaponDetailResponse getWeapon(String id) {
         return weaponRepository.findWithRefinementsById(id)
-                .map(WeaponDetailResponse::from)
+                .map(weapon -> WeaponDetailResponse.from(weapon,
+                        upgradeCostRepository.findAllByWeaponIdOrderByIdAsc(id), gameRules))
                 .orElseThrow(() -> new NotFoundException("Arma non trovata."));
     }
 
@@ -95,7 +106,7 @@ public class CatalogService {
     }
 
     public List<MaterialResponse> listMaterials() {
-        return materialRepository.findAllByOrderByCategoryAscNameAsc().stream().map(MaterialResponse::from).toList();
+        return materialRepository.findAll().stream().sorted(MATERIAL_ORDER).map(MaterialResponse::from).toList();
     }
 
     public List<FarmingSourceResponse> listFarmingSources() {
@@ -114,7 +125,7 @@ public class CatalogService {
 
     /** Id → name of every farming source, without loading the drops (D133). */
     public Map<String, String> farmingSourceNames() {
-        return farmingSourceRepository.findAllByOrderByTypeAscNameAsc().stream()
+        return farmingSourceRepository.findAllByOrderByIdAsc().stream()
                 .collect(Collectors.toUnmodifiableMap(FarmingSource::getId, FarmingSource::getName));
     }
 }

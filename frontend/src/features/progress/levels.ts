@@ -1,7 +1,7 @@
 import type { GameRules } from '../catalog/types'
 import type { LevelDraft } from './types'
 
-// Level and ascension rank (D34, D104). The caps (20 and 40) come from the game rules: rank 0 is the levels up to the
+// Level and ascension rank (D34, D104). The caps (20, 40, 50...) come from the game rules: rank 0 is the levels up to the
 // first cap, rank 1 up to the second, and so on; the cap itself exists both before and after its ascension.
 
 /** True at the levels where an ascension is needed: only there the user is asked whether it is done. */
@@ -26,6 +26,16 @@ export function isLowerThan(target: LevelDraft, current: LevelDraft, rules: Game
   const targetRank = rankOf(target, rules)
   const currentRank = rankOf(current, rules)
   return targetRank < currentRank || (targetRank === currentRank && target.level < current.level)
+}
+
+/**
+ * The usual goal of a new character: the maximum level (D111), or the cap that the Union Level allows, because a higher
+ * rank would be refused (D145). Without a Union Level there is no limit.
+ */
+export function usualGoalOf(unionLevel: number | null, rules: GameRules): LevelDraft {
+  const allowed = unionLevel === null ? [] : rules.minUnionLevelByRank.filter((minimum) => minimum <= unionLevel)
+  const cap = unionLevel === null ? undefined : rules.ascensionLevels[allowed.length - 1]
+  return cap === undefined ? { level: rules.maxLevel, ascended: true } : { level: cap, ascended: false }
 }
 
 /** Every level of the game, from 1 to the maximum. */

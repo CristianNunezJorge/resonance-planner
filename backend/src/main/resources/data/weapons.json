@@ -6,6 +6,7 @@
     "rarity": 5,
     "secondaryStat": "Crit. Rate",
     "effectName": "Divine Blessing",
+    "materials": { "enemySeries": "whisperin-core", "forgerySeries": "waveworn-residue" },
     "refinements": [
       { "refinement": 1, "description": "Grants 12% Attribute DMG Bonus.\nCasting Intro Skill gives the equipper Ageless Marking, which grants 24% Resonance Skill DMG Bonus for 12s.\nCasting Resonance Skill gives the equipper Ethereal Endowment, which grants 24% Resonance Skill DMG Bonus for 12s." },
       { "refinement": 2, "description": "Grants 15% Attribute DMG Bonus.\nCasting Intro Skill gives the equipper Ageless Marking, which grants 30% Resonance Skill DMG Bonus for 12s.\nCasting Resonance Skill gives the equipper Ethereal Endowment, which grants 30% Resonance Skill DMG Bonus for 12s." },
@@ -21,6 +22,7 @@
     "rarity": 5,
     "secondaryStat": "Crit. DMG",
     "effectName": "Crimson Phoenix",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "metallic-drip" },
     "refinements": [
       { "refinement": 1, "description": "ATK increased by 12%. The wielder gains 1 stack of Searing Feather upon dealing damage, which can be triggered once every 0.5s, and gains 5 stacks of the same effect upon casting Resonance Skill. Each stack of Searing Feather gives 4% additional Resonance Skill DMG Bonus for up to 14 stacks. After reaching the max stacks, all stacks will be removed in 12s." },
       { "refinement": 2, "description": "ATK increased by 15%. The wielder gains 1 stack of Searing Feather upon dealing damage, which can be triggered once every 0.5s, and gains 5 stacks of the same effect upon casting Resonance Skill. Each stack of Searing Feather gives 5% additional Resonance Skill DMG Bonus for up to 14 stacks. After reaching the max stacks, all stacks will be removed in 12s." },
@@ -36,6 +38,7 @@
     "rarity": 5,
     "secondaryStat": "Crit. Rate",
     "effectName": "Electric Amplification",
+    "materials": { "enemySeries": "ring", "forgerySeries": "helix" },
     "refinements": [
       { "refinement": 1, "description": "Grants 12% Attribute DMG Bonus. When dealing Resonance Skill DMG, increases ATK by 12%, stacking up to 2 times. This effect lasts for 5s. When the wielder is not on the field, increases their ATK by an additional 12%." },
       { "refinement": 2, "description": "Grants 15% Attribute DMG Bonus. When dealing Resonance Skill DMG, increases ATK by 15%, stacking up to 2 times. This effect lasts for 5s. When the wielder is not on the field, increases their ATK by an additional 15%." },
@@ -51,6 +54,7 @@
     "rarity": 5,
     "secondaryStat": "ATK",
     "effectName": "Stormy Resolution",
+    "materials": { "enemySeries": "howler-core", "forgerySeries": "cadence" },
     "refinements": [
       { "refinement": 1, "description": "Increases Energy Regen by 12.8%. When hitting a target with Resonance Skill, increases Basic Attack DMG Bonus by 10%, lasting for 8s. When hitting a target with Basic Attacks, increases Resonance Skill DMG Bonus by 10%, lasting for 8s." },
       { "refinement": 2, "description": "Increases Energy Regen by 16%. When hitting a target with Resonance Skill, increases Basic Attack DMG Bonus by 12.5%, lasting for 8s. When hitting a target with Basic Attacks, increases Resonance Skill DMG Bonus by 12.5%, lasting for 8s." },
@@ -66,6 +70,7 @@
     "rarity": 5,
     "secondaryStat": "Crit. Rate",
     "effectName": "Stormy Resolution",
+    "materials": { "enemySeries": "ring", "forgerySeries": "phlogiston" },
     "refinements": [
       { "refinement": 1, "description": "Increases Energy Regen by 12.8%. Incoming Resonator's ATK is increased by 10% for 14s, stackable for up to 1 times after the wielder casts Outro Skill." },
       { "refinement": 2, "description": "Increases Energy Regen by 16%. Incoming Resonator's ATK is increased by 12.5% for 14s, stackable for up to 1 times after the wielder casts Outro Skill." },
@@ -81,6 +86,7 @@
     "rarity": 4,
     "secondaryStat": "Crit. Rate",
     "effectName": "Edge Direction",
+    "materials": { "enemySeries": "whisperin-core", "forgerySeries": "waveworn-residue" },
     "refinements": [
       { "refinement": 1, "description": "Increases ATK by 4% upon dealing Basic Attack DMG or Heavy Attack DMG, stacking up to 5 time(s). This effect lasts for 7s and can be triggered 1 time(s) every 1s." },
       { "refinement": 2, "description": "Increases ATK by 6.2% upon dealing Basic Attack DMG or Heavy Attack DMG, stacking up to 5 time(s). This effect lasts for 7s and can be triggered 1 time(s) every 1s." },
@@ -96,6 +102,7 @@
     "rarity": 3,
     "secondaryStat": "ATK",
     "effectName": "Valiance",
+    "materials": { "enemySeries": "whisperin-core", "forgerySeries": "waveworn-residue" },
     "refinements": [
       { "refinement": 1, "description": "When Intro Skill is cast, increases ATK by 8%, lasting for 10s." },
       { "refinement": 2, "description": "When Intro Skill is cast, increases ATK by 10%, lasting for 10s." },
@@ -111,6 +118,7 @@
     "rarity": 2,
     "secondaryStat": "ATK",
     "effectName": "Prologue",
+    "materials": { "enemySeries": "whisperin-core", "forgerySeries": "waveworn-residue" },
     "refinements": [
       { "refinement": 1, "description": "Increases ATK by 5%." },
       { "refinement": 2, "description": "Increases ATK by 6.25%." },
@@ -126,6 +134,7 @@
     "rarity": 1,
     "secondaryStat": "ATK",
     "effectName": "Persevere",
+    "materials": { "enemySeries": "whisperin-core", "forgerySeries": "waveworn-residue" },
     "refinements": [
       { "refinement": 1, "description": "Increases ATK by 4%." },
       { "refinement": 2, "description": "Increases ATK by 5%." },

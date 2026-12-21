@@ -1,12 +1,15 @@
 package com.resonanceplanner.catalog.dto;
 
+import com.resonanceplanner.catalog.ExpTrack;
+import com.resonanceplanner.catalog.GameRules;
+import com.resonanceplanner.catalog.UpgradeCost;
 import com.resonanceplanner.catalog.Weapon;
 import com.resonanceplanner.catalog.WeaponRefinement;
 import com.resonanceplanner.catalog.WeaponType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.List;
 
-/** A weapon with the text of its effect for each refinement (D145). */
+/** A weapon with the text of its effect for each refinement and the costs of its ascensions (D145). */
 public record WeaponDetailResponse(
         @Schema(example = "ages-of-harvest") String id,
         @Schema(example = "Ages of Harvest") String name,
@@ -16,7 +19,9 @@ public record WeaponDetailResponse(
                 example = "Crit. Rate") String secondaryStat,
         @Schema(description = "null se l'arma non ha un'icona", nullable = true, example = "null") String icon,
         @Schema(description = "Il nome dell'effetto", example = "Divine Blessing") String effectName,
-        List<RefinementResponse> refinements) {
+        List<RefinementResponse> refinements,
+        @Schema(description = "70 per le armi da 1 e 2 stelle, 90 per le altre", example = "90") int maxLevel,
+        List<AscensionResponse> ascensions) {
 
     public record RefinementResponse(
             @Schema(description = "Da 1 a 5", example = "1") Integer refinement,
@@ -27,9 +32,11 @@ public record WeaponDetailResponse(
         }
     }
 
-    public static WeaponDetailResponse from(Weapon weapon) {
+    public static WeaponDetailResponse from(Weapon weapon, List<UpgradeCost> costs, GameRules gameRules) {
         return new WeaponDetailResponse(weapon.getId(), weapon.getName(), weapon.getWeaponType(), weapon.getRarity(),
                 weapon.getSecondaryStat(), weapon.getIcon(), weapon.getEffectName(),
-                weapon.getRefinements().stream().map(RefinementResponse::from).toList());
+                weapon.getRefinements().stream().map(RefinementResponse::from).toList(),
+                gameRules.maxLevel(ExpTrack.WEAPON, weapon.getRarity()),
+                AscensionResponse.listOf(costs, gameRules.ascensionLevels()));
     }
 }

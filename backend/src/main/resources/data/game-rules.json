@@ -1,17 +1,27 @@
 {
   "waveplate": { "max": 240, "regenMinutes": 6 },
   "waveplateCrystals": { "max": 480, "regenMinutes": 12 },
-  "ascensionLevels": [20, 40],
-  "maxLevel": 40,
-  "shellCreditPerExp": 0.35,
-  "sol3Phase": 4,
+  "ascensionLevels": [20, 40, 50, 60, 70, 80],
+  "maxLevel": 90,
+  "weaponMaxLevels": { "1": 70, "2": 70, "3": 90, "4": 90, "5": 90 },
+  "echoMaxLevels": { "2": 10, "3": 15, "4": 20, "5": 25 },
+  "shellCreditPerExp": { "CHARACTER": 0.35, "WEAPON": 0.4, "ECHO": 0.1 },
+  "shellCreditPerTuning": 2000,
+  "weeklyBossClaims": 3,
+  "minUnionLevelBySol3Phase": [1, 10, 20, 30, 40, 50, 60, 70],
+  "defaultSol3Phase": 4,
   "demoEventsAnchorDate": "2026-10-01",
   "playTimeOptionsMinutes": [30, 60, 120],
   "maxUnionLevel": 80,
-  "minUnionLevelByRank": [1, 10, 20],
+  "minUnionLevelByRank": [1, 10, 20, 30, 40, 50, 60],
   "skillMaxLevels": {
     "NORMAL_ATTACK": 10, "RESONANCE_SKILL": 10, "FORTE_CIRCUIT": 10, "RESONANCE_LIBERATION": 10, "INTRO_SKILL": 10,
     "INHERENT_SKILL": 1, "STAT_BONUS": 2
+  },
+  "skillMinRanks": {
+    "MAIN_SKILL": [2, 2, 3, 4, 4, 5, 5, 6, 6],
+    "INHERENT_SKILL": [2, 4],
+    "STAT_BONUS": [3, 4]
   },
   "statBonusesPerCharacter": 4
 }

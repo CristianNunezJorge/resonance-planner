@@ -1,5 +1,6 @@
 package com.resonanceplanner.planning;
 
+import com.resonanceplanner.catalog.FarmingDropRepository;
 import com.resonanceplanner.catalog.FarmingSource;
 import com.resonanceplanner.catalog.GameRules;
 import com.resonanceplanner.common.error.ConflictException;
@@ -17,6 +18,7 @@ import com.resonanceplanner.inventory.dto.InventoryItemResponse;
 import com.resonanceplanner.planning.dto.CompletionResponse;
 import com.resonanceplanner.planning.dto.TaskRequest;
 import com.resonanceplanner.planning.dto.TaskResponse;
+import com.resonanceplanner.user.User;
 import com.resonanceplanner.user.UserRepository;
 import java.math.BigDecimal;
 import java.time.Clock;
@@ -47,15 +49,18 @@ public class TaskService {
     private final InventoryItemRepository inventoryItemRepository;
     private final UserRepository userRepository;
     private final EventService eventService;
+    private final FarmingDropRepository farmingDropRepository;
     private final GameRules gameRules;
     private final Clock clock;
 
     public TaskService(PlannedTaskRepository taskRepository, InventoryItemRepository inventoryItemRepository,
-            UserRepository userRepository, EventService eventService, GameRules gameRules, Clock clock) {
+            UserRepository userRepository, EventService eventService, FarmingDropRepository farmingDropRepository,
+            GameRules gameRules, Clock clock) {
         this.taskRepository = taskRepository;
         this.inventoryItemRepository = inventoryItemRepository;
         this.userRepository = userRepository;
         this.eventService = eventService;
+        this.farmingDropRepository = farmingDropRepository;
         this.gameRules = gameRules;
         this.clock = clock;
     }
@@ -125,7 +130,7 @@ public class TaskService {
             boostedRuns = CompletionRewards.boostedRuns(runs, effect.get().dailyLimit(), runsAlreadyDone);
             multiplier = effect.get().multiplier();
         }
-        Map<String, Long> gained = CompletionRewards.gained(dropsOf(source), runs, boostedRuns, multiplier);
+        Map<String, Long> gained = CompletionRewards.gained(dropsOf(userId, source), runs, boostedRuns, multiplier);
         List<InventoryItemResponse> added = new ArrayList<>();
         gained.forEach((materialId, quantity) -> {
             int capped = (int) Math.min(quantity, InventoryItem.MAX_QUANTITY);
@@ -143,9 +148,11 @@ public class TaskService {
                 .toList();
     }
 
-    // The drops of the SOL3 phase of the rules, the same ones the calculation uses (D145)
-    private List<Drop> dropsOf(FarmingSource source) {
-        return source.getDropsAt(gameRules.sol3Phase()).stream()
+    // The drops of the SOL3 phase of the user, the same ones the calculation uses (D145)
+    private List<Drop> dropsOf(Long userId, FarmingSource source) {
+        Integer unionLevel = userRepository.findById(userId).map(User::getUnionLevel).orElse(null);
+        return farmingDropRepository.findAllByFarmingSourceIdAndSol3PhaseOrderByIdAsc(source.getId(),
+                        gameRules.sol3PhaseOf(unionLevel)).stream()
                 .map(drop -> new Drop(drop.getMaterial().getId(), drop.getAvgQuantity(), drop.isEstimated()))
                 .toList();
     }

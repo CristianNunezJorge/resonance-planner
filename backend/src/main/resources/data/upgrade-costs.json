@@ -1,0 +1,283 @@
+[
+  {
+    "track": "CHARACTER_ASCENSION",
+    "steps": [
+      { "step": 1, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 5000 },
+        { "slot": "ENEMY", "tier": 1, "quantity": 4 }
+      ] },
+      { "step": 2, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 10000 },
+        { "slot": "BOSS", "quantity": 3 },
+        { "slot": "LOCAL_SPECIALTY", "quantity": 4 },
+        { "slot": "ENEMY", "tier": 2, "quantity": 4 }
+      ] },
+      { "step": 3, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 15000 },
+        { "slot": "BOSS", "quantity": 6 },
+        { "slot": "LOCAL_SPECIALTY", "quantity": 8 },
+        { "slot": "ENEMY", "tier": 2, "quantity": 8 }
+      ] },
+      { "step": 4, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 20000 },
+        { "slot": "BOSS", "quantity": 9 },
+        { "slot": "LOCAL_SPECIALTY", "quantity": 12 },
+        { "slot": "ENEMY", "tier": 3, "quantity": 4 }
+      ] },
+      { "step": 5, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 40000 },
+        { "slot": "BOSS", "quantity": 12 },
+        { "slot": "LOCAL_SPECIALTY", "quantity": 16 },
+        { "slot": "ENEMY", "tier": 3, "quantity": 8 }
+      ] },
+      { "step": 6, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 80000 },
+        { "slot": "BOSS", "quantity": 16 },
+        { "slot": "LOCAL_SPECIALTY", "quantity": 20 },
+        { "slot": "ENEMY", "tier": 4, "quantity": 4 }
+      ] }
+    ]
+  },
+  {
+    "track": "MAIN_SKILL",
+    "steps": [
+      { "step": 2, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 1500 },
+        { "slot": "FORGERY", "tier": 1, "quantity": 2 },
+        { "slot": "ENEMY", "tier": 1, "quantity": 2 }
+      ] },
+      { "step": 3, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 2000 },
+        { "slot": "FORGERY", "tier": 1, "quantity": 3 },
+        { "slot": "ENEMY", "tier": 1, "quantity": 3 }
+      ] },
+      { "step": 4, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 4500 },
+        { "slot": "FORGERY", "tier": 2, "quantity": 2 },
+        { "slot": "ENEMY", "tier": 2, "quantity": 2 }
+      ] },
+      { "step": 5, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 6000 },
+        { "slot": "FORGERY", "tier": 2, "quantity": 3 },
+        { "slot": "ENEMY", "tier": 2, "quantity": 3 }
+      ] },
+      { "step": 6, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 16000 },
+        { "slot": "FORGERY", "tier": 3, "quantity": 3 },
+        { "slot": "ENEMY", "tier": 3, "quantity": 2 }
+      ] },
+      { "step": 7, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 30000 },
+        { "slot": "FORGERY", "tier": 3, "quantity": 5 },
+        { "slot": "ENEMY", "tier": 3, "quantity": 3 },
+        { "slot": "WEEKLY_BOSS", "quantity": 1 }
+      ] },
+      { "step": 8, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 50000 },
+        { "slot": "FORGERY", "tier": 4, "quantity": 2 },
+        { "slot": "ENEMY", "tier": 4, "quantity": 2 },
+        { "slot": "WEEKLY_BOSS", "quantity": 1 }
+      ] },
+      { "step": 9, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 70000 },
+        { "slot": "FORGERY", "tier": 4, "quantity": 3 },
+        { "slot": "ENEMY", "tier": 4, "quantity": 3 },
+        { "slot": "WEEKLY_BOSS", "quantity": 1 }
+      ] },
+      { "step": 10, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 100000 },
+        { "slot": "FORGERY", "tier": 4, "quantity": 6 },
+        { "slot": "ENEMY", "tier": 4, "quantity": 4 },
+        { "slot": "WEEKLY_BOSS", "quantity": 1 }
+      ] }
+    ]
+  },
+  {
+    "track": "INHERENT_SKILL",
+    "steps": [
+      { "step": 1, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 10000 },
+        { "slot": "FORGERY", "tier": 1, "quantity": 3 },
+        { "slot": "ENEMY", "tier": 1, "quantity": 3 },
+        { "slot": "WEEKLY_BOSS", "quantity": 1 }
+      ] },
+      { "step": 2, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 20000 },
+        { "slot": "FORGERY", "tier": 2, "quantity": 3 },
+        { "slot": "ENEMY", "tier": 2, "quantity": 3 },
+        { "slot": "WEEKLY_BOSS", "quantity": 1 }
+      ] }
+    ]
+  },
+  {
+    "track": "STAT_BONUS",
+    "steps": [
+      { "step": 1, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 50000 },
+        { "slot": "FORGERY", "tier": 3, "quantity": 3 },
+        { "slot": "ENEMY", "tier": 3, "quantity": 3 }
+      ] },
+      { "step": 2, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 100000 },
+        { "slot": "FORGERY", "tier": 4, "quantity": 3 },
+        { "slot": "ENEMY", "tier": 4, "quantity": 3 },
+        { "slot": "WEEKLY_BOSS", "quantity": 1 }
+      ] }
+    ]
+  },
+  {
+    "track": "WEAPON_ASCENSION",
+    "rarity": 5,
+    "steps": [
+      { "step": 1, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 10000 },
+        { "slot": "ENEMY", "tier": 1, "quantity": 6 }
+      ] },
+      { "step": 2, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 20000 },
+        { "slot": "FORGERY", "tier": 1, "quantity": 6 },
+        { "slot": "ENEMY", "tier": 2, "quantity": 6 }
+      ] },
+      { "step": 3, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 40000 },
+        { "slot": "FORGERY", "tier": 2, "quantity": 8 },
+        { "slot": "ENEMY", "tier": 3, "quantity": 4 }
+      ] },
+      { "step": 4, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 60000 },
+        { "slot": "FORGERY", "tier": 3, "quantity": 6 },
+        { "slot": "ENEMY", "tier": 3, "quantity": 6 }
+      ] },
+      { "step": 5, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 80000 },
+        { "slot": "FORGERY", "tier": 4, "quantity": 8 },
+        { "slot": "ENEMY", "tier": 4, "quantity": 4 }
+      ] },
+      { "step": 6, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 120000 },
+        { "slot": "FORGERY", "tier": 4, "quantity": 12 },
+        { "slot": "ENEMY", "tier": 4, "quantity": 8 }
+      ] }
+    ]
+  },
+  {
+    "track": "WEAPON_ASCENSION",
+    "rarity": 4,
+    "steps": [
+      { "step": 1, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 8000 },
+        { "slot": "ENEMY", "tier": 1, "quantity": 5 }
+      ] },
+      { "step": 2, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 16000 },
+        { "slot": "FORGERY", "tier": 1, "quantity": 5 },
+        { "slot": "ENEMY", "tier": 2, "quantity": 5 }
+      ] },
+      { "step": 3, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 32000 },
+        { "slot": "FORGERY", "tier": 2, "quantity": 7 },
+        { "slot": "ENEMY", "tier": 3, "quantity": 4 }
+      ] },
+      { "step": 4, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 48000 },
+        { "slot": "FORGERY", "tier": 3, "quantity": 5 },
+        { "slot": "ENEMY", "tier": 3, "quantity": 5 }
+      ] },
+      { "step": 5, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 64000 },
+        { "slot": "FORGERY", "tier": 4, "quantity": 7 },
+        { "slot": "ENEMY", "tier": 4, "quantity": 4 }
+      ] },
+      { "step": 6, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 96000 },
+        { "slot": "FORGERY", "tier": 4, "quantity": 10 },
+        { "slot": "ENEMY", "tier": 4, "quantity": 7 }
+      ] }
+    ]
+  },
+  {
+    "track": "WEAPON_ASCENSION",
+    "rarity": 3,
+    "steps": [
+      { "step": 1, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 6000 },
+        { "slot": "ENEMY", "tier": 1, "quantity": 4 }
+      ] },
+      { "step": 2, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 12000 },
+        { "slot": "FORGERY", "tier": 1, "quantity": 4 },
+        { "slot": "ENEMY", "tier": 2, "quantity": 4 }
+      ] },
+      { "step": 3, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 24000 },
+        { "slot": "FORGERY", "tier": 2, "quantity": 5 },
+        { "slot": "ENEMY", "tier": 3, "quantity": 3 }
+      ] },
+      { "step": 4, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 36000 },
+        { "slot": "FORGERY", "tier": 3, "quantity": 4 },
+        { "slot": "ENEMY", "tier": 3, "quantity": 4 }
+      ] },
+      { "step": 5, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 48000 },
+        { "slot": "FORGERY", "tier": 4, "quantity": 5 },
+        { "slot": "ENEMY", "tier": 4, "quantity": 3 }
+      ] },
+      { "step": 6, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 72000 },
+        { "slot": "FORGERY", "tier": 4, "quantity": 8 },
+        { "slot": "ENEMY", "tier": 4, "quantity": 5 }
+      ] }
+    ]
+  },
+  {
+    "track": "WEAPON_ASCENSION",
+    "rarity": 2,
+    "steps": [
+      { "step": 1, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 4000 },
+        { "slot": "ENEMY", "tier": 1, "quantity": 3 }
+      ] },
+      { "step": 2, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 8000 },
+        { "slot": "FORGERY", "tier": 1, "quantity": 3 },
+        { "slot": "ENEMY", "tier": 2, "quantity": 3 }
+      ] },
+      { "step": 3, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 16000 },
+        { "slot": "FORGERY", "tier": 2, "quantity": 4 },
+        { "slot": "ENEMY", "tier": 3, "quantity": 2 }
+      ] },
+      { "step": 4, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 24000 },
+        { "slot": "FORGERY", "tier": 3, "quantity": 3 },
+        { "slot": "ENEMY", "tier": 3, "quantity": 3 }
+      ] }
+    ]
+  },
+  {
+    "track": "WEAPON_ASCENSION",
+    "rarity": 1,
+    "steps": [
+      { "step": 1, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 2000 },
+        { "slot": "ENEMY", "tier": 1, "quantity": 2 }
+      ] },
+      { "step": 2, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 4000 },
+        { "slot": "FORGERY", "tier": 1, "quantity": 2 },
+        { "slot": "ENEMY", "tier": 2, "quantity": 2 }
+      ] },
+      { "step": 3, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 8000 },
+        { "slot": "FORGERY", "tier": 2, "quantity": 2 },
+        { "slot": "ENEMY", "tier": 3, "quantity": 1 }
+      ] },
+      { "step": 4, "cost": [
+        { "slot": "SHELL_CREDIT", "quantity": 12000 },
+        { "slot": "FORGERY", "tier": 3, "quantity": 2 },
+        { "slot": "ENEMY", "tier": 3, "quantity": 2 }
+      ] }
+    ]
+  }
+]

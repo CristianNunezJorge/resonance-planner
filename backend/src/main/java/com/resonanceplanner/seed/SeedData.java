@@ -7,6 +7,7 @@ import com.resonanceplanner.catalog.WeaponType;
 import com.resonanceplanner.event.ActivityFrequency;
 import com.resonanceplanner.event.EffectType;
 import com.resonanceplanner.event.EventType;
+import com.resonanceplanner.seed.UpgradeCostData.UpgradeMaterialsData;
 import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.util.List;
@@ -18,7 +19,9 @@ import java.util.List;
 public record SeedData(
         List<MaterialData> materials,
         List<FarmingSourceData> farmingSources,
+        List<FarmingRewardData> farmingRewards,
         List<LevelExpData> levels,
+        List<UpgradeCostData> upgradeCosts,
         List<CharacterData> characters,
         List<EventData> events,
         List<CharacterSkillsData> characterSkills,
@@ -29,7 +32,9 @@ public record SeedData(
     public SeedData {
         materials = readOnly(materials);
         farmingSources = readOnly(farmingSources);
+        farmingRewards = readOnly(farmingRewards);
         levels = readOnly(levels);
+        upgradeCosts = readOnly(upgradeCosts);
         characters = readOnly(characters);
         events = readOnly(events);
         characterSkills = readOnly(characterSkills);
@@ -52,34 +57,13 @@ public record SeedData(
 
     private static final int MAX_TIER = 4;
 
-    public record FarmingSourceData(String id, String name, FarmingSourceType type, Integer waveplateCost,
-            Integer minutesPerRun, List<DropData> drops) {
-
-        public FarmingSourceData {
-            drops = readOnly(drops);
-        }
-    }
-
-    // sol3Phase: the phase of the Union Level these quantities belong to, from 1 to 8 (D92, D145)
-    public record DropData(String materialId, BigDecimal avgQuantity, boolean estimated, Integer sol3Phase) {
-
-        public DropData {
-            if (sol3Phase == null || sol3Phase < 1 || sol3Phase > MAX_SOL3_PHASE) {
-                throw new IllegalStateException("The drop of '" + materialId + "' needs a sol3Phase from 1 to "
-                        + MAX_SOL3_PHASE + ", found " + sol3Phase);
-            }
-        }
-    }
-
-    private static final int MAX_SOL3_PHASE = 8;
-
-    public record LevelExpData(Integer level, Integer expToNext) {}
-
     public record CharacterData(String id, String name, Element element, WeaponType weaponType, Integer rarity,
-            String role, String icon, String banner, BannerFocusData bannerFocus, List<AscensionData> ascensions) {
+            String role, String icon, String banner, BannerFocusData bannerFocus, UpgradeMaterialsData materials) {
 
         public CharacterData {
-            ascensions = readOnly(ascensions);
+            if (materials == null) {
+                throw new IllegalStateException("Character '" + id + "' needs the materials of its upgrades");
+            }
             // The illustration and its point in view come together (D142): one without the other is a mistake in the file
             if ((banner == null) != (bannerFocus == null)) {
                 throw new IllegalStateException("Character '" + id + "' needs both banner and bannerFocus, or neither");
@@ -102,16 +86,6 @@ public record SeedData(
             return value != null && value >= 0 && value <= 100;
         }
     }
-
-    // atLevel documents the file; the levels used by the calculations are GameRules.ascensionLevels
-    public record AscensionData(Integer toRank, Integer atLevel, List<CostData> cost) {
-
-        public AscensionData {
-            cost = readOnly(cost);
-        }
-    }
-
-    public record CostData(String materialId, Integer quantity) {}
 
     // "id" is the code that identifies a demo event in the database
     public record EventData(String id, String name, EventType type, String description, ScheduleData schedule,

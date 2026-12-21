@@ -10,6 +10,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Game rules read from game-rules.json at startup (D33): a few constants that never change
@@ -20,14 +21,23 @@ public record GameRules(
         @Valid @NotNull Regeneration waveplateCrystals,
         @NotEmpty List<Integer> ascensionLevels,
         @Positive int maxLevel,
-        @NotNull @Positive BigDecimal shellCreditPerExp,
-        @Positive int sol3Phase,
+        @NotEmpty Map<Integer, @NotNull @Positive Integer> weaponMaxLevels,
+        @NotEmpty Map<Integer, @NotNull @Positive Integer> echoMaxLevels,
+        @NotEmpty Map<ExpTrack, @NotNull @Positive BigDecimal> shellCreditPerExp,
+        @Positive int shellCreditPerTuning,
+        @Positive int weeklyBossClaims,
+        @NotEmpty List<Integer> minUnionLevelBySol3Phase,
+        @Positive int defaultSol3Phase,
         @NotNull LocalDate demoEventsAnchorDate,
         @NotEmpty List<Integer> playTimeOptionsMinutes,
         @Positive int maxUnionLevel,
         @NotEmpty List<Integer> minUnionLevelByRank,
         @NotEmpty Map<SkillType, @NotNull @Positive Integer> skillMaxLevels,
+        @NotEmpty Map<UpgradeTrack, @NotEmpty List<Integer>> skillMinRanks,
         @Positive int statBonusesPerCharacter) {
+
+    // Every character has two inherent skills, each unlocked once
+    private static final int INHERENT_SKILLS = 2;
 
     // Read-only copies; a missing list stays null so that the validation can report it
     public GameRules {
@@ -35,11 +45,56 @@ public record GameRules(
         playTimeOptionsMinutes = playTimeOptionsMinutes == null ? null : List.copyOf(playTimeOptionsMinutes);
         minUnionLevelByRank = minUnionLevelByRank == null ? null : List.copyOf(minUnionLevelByRank);
         skillMaxLevels = skillMaxLevels == null ? null : Map.copyOf(skillMaxLevels);
+        weaponMaxLevels = weaponMaxLevels == null ? null : Map.copyOf(weaponMaxLevels);
+        echoMaxLevels = echoMaxLevels == null ? null : Map.copyOf(echoMaxLevels);
+        shellCreditPerExp = shellCreditPerExp == null ? null : Map.copyOf(shellCreditPerExp);
+        minUnionLevelBySol3Phase = minUnionLevelBySol3Phase == null ? null : List.copyOf(minUnionLevelBySol3Phase);
+        skillMinRanks = skillMinRanks == null ? null : Map.copyOf(skillMinRanks);
     }
 
     /** The highest level of a skill of this type (D145), or null when the type has no levels, like the outro skill. */
     public Integer maxSkillLevel(SkillType type) {
         return skillMaxLevels.get(type);
+    }
+
+    /**
+     * The SOL3 phase of a Union Level, which decides the drops (D145); a user who never wrote it (null) gets the default
+     * phase. Some phases also ask for a quest in the game: the app cannot know it, so it trusts the level.
+     */
+    public int sol3PhaseOf(Integer unionLevel) {
+        if (unionLevel == null) {
+            return defaultSol3Phase;
+        }
+        return (int) minUnionLevelBySol3Phase.stream().filter(level -> level <= unionLevel).count();
+    }
+
+    /** The highest level of a character, or of a weapon or an echo of this rarity (D145). */
+    public int maxLevel(ExpTrack track, Integer rarity) {
+        if (track == ExpTrack.CHARACTER) {
+            return maxLevel;
+        }
+        Integer max = (track == ExpTrack.WEAPON ? weaponMaxLevels : echoMaxLevels).get(rarity);
+        if (max == null) {
+            throw new IllegalStateException("game-rules.json has no maximum level for " + track + " of rarity " + rarity);
+        }
+        return max;
+    }
+
+    /** How many steps a cost has (D145): a weapon has an ascension for every cap below its maximum level. */
+    public int stepsOf(UpgradeTrack track, Integer rarity) {
+        return switch (track) {
+            case CHARACTER_ASCENSION -> ascensionLevels.size();
+            case WEAPON_ASCENSION -> {
+                int max = maxLevel(ExpTrack.WEAPON, rarity);
+                yield (int) ascensionLevels.stream().filter(level -> level < max).count();
+            }
+            case MAIN_SKILL, INHERENT_SKILL, STAT_BONUS -> skillMinRanks.get(track).size();
+        };
+    }
+
+    /** The ascension rank a character needs for a step of a skill (D145), or null for the ascensions. */
+    public Integer minRankOf(UpgradeTrack track, int step) {
+        return track.isSkill() ? skillMinRanks.get(track).get(step - track.firstStep()) : null;
     }
 
     /** The lowest Union Level that allows an ascension rank (D145): rank 0 is the first value. The rank must exist. */
@@ -75,6 +130,41 @@ public record GameRules(
             }
         }
         return minUnionLevelByRank.getLast() <= maxUnionLevel;
+    }
+
+    /**
+     * The first phase starts from Union Level 1, the others never before the previous one, and the default one exists.
+     * Only for the validation, never read from the file.
+     */
+    @JsonIgnore
+    @AssertTrue(message = "deve avere le fasi SOL3 in ordine, dalla prima che parte da 1, e una fase predefinita tra queste")
+    public boolean isSol3PhasesConsistent() {
+        return minUnionLevelBySol3Phase == null || minUnionLevelBySol3Phase.isEmpty()
+                || (minUnionLevelBySol3Phase.getFirst() == 1
+                && minUnionLevelBySol3Phase.stream().sorted().toList().equals(minUnionLevelBySol3Phase)
+                && defaultSol3Phase <= minUnionLevelBySol3Phase.size());
+    }
+
+    /**
+     * The credits for the EXP of every track, and the minimum rank of every skill step: as many as the levels to gain,
+     * and never above the last rank. Only for the validation, never read from the file.
+     */
+    @JsonIgnore
+    @AssertTrue(message = "deve avere shellCreditPerExp per ogni percorso e skillMinRanks per ogni livello delle abilità")
+    public boolean isProgressionComplete() {
+        if (shellCreditPerExp == null || skillMinRanks == null || skillMaxLevels == null || ascensionLevels == null) {
+            return true; // @NotEmpty reports the missing one
+        }
+        return shellCreditPerExp.keySet().equals(Set.of(ExpTrack.values()))
+                && hasMinRanks(UpgradeTrack.MAIN_SKILL, skillMaxLevels.getOrDefault(SkillType.NORMAL_ATTACK, 0) - 1)
+                && hasMinRanks(UpgradeTrack.INHERENT_SKILL, INHERENT_SKILLS)
+                && hasMinRanks(UpgradeTrack.STAT_BONUS, skillMaxLevels.getOrDefault(SkillType.STAT_BONUS, 0));
+    }
+
+    private boolean hasMinRanks(UpgradeTrack track, int steps) {
+        List<Integer> ranks = skillMinRanks.get(track);
+        return ranks != null && ranks.size() == steps
+                && ranks.stream().allMatch(rank -> rank >= 0 && rank <= ascensionLevels.size());
     }
 
     /** Maximum and regeneration time of Waveplate or Waveplate Crystals (D28). */

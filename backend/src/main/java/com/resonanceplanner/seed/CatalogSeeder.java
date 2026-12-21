@@ -1,21 +1,13 @@
 package com.resonanceplanner.seed;
 
-import com.resonanceplanner.catalog.AscensionCost;
-import com.resonanceplanner.catalog.AscensionCostRepository;
-import com.resonanceplanner.catalog.FarmingDrop;
-import com.resonanceplanner.catalog.FarmingDropRepository;
 import com.resonanceplanner.catalog.FarmingSource;
 import com.resonanceplanner.catalog.FarmingSourceRepository;
 import com.resonanceplanner.catalog.GameCharacter;
 import com.resonanceplanner.catalog.GameCharacterRepository;
 import com.resonanceplanner.catalog.Games;
-import com.resonanceplanner.catalog.LevelExp;
-import com.resonanceplanner.catalog.LevelExpRepository;
 import com.resonanceplanner.catalog.Material;
 import com.resonanceplanner.catalog.MaterialRepository;
 import com.resonanceplanner.seed.SeedData.CharacterData;
-import com.resonanceplanner.seed.SeedData.FarmingSourceData;
-import com.resonanceplanner.seed.SeedData.LevelExpData;
 import com.resonanceplanner.seed.SeedData.MaterialData;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -31,8 +23,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Brings the catalog in line with the JSON files at every startup (D39).
- * Materials, sources, levels and characters are updated by id, so the rows that user data points to
- * never change identity. Drops and ascension costs are deleted and inserted again: no other table uses them.
+ * Materials, sources and characters are updated by id, so the rows that user data points to never change identity.
+ * Drops, EXP tables and upgrade costs are deleted and inserted again: no other table uses them.
  * Entries removed from the JSON files stay in the database, because user data may still refer to them:
  * a warning in the log lists them.
  */
@@ -46,39 +38,37 @@ public class CatalogSeeder {
 
     private final MaterialRepository materialRepository;
     private final FarmingSourceRepository farmingSourceRepository;
-    private final FarmingDropRepository farmingDropRepository;
-    private final LevelExpRepository levelExpRepository;
     private final GameCharacterRepository gameCharacterRepository;
-    private final AscensionCostRepository ascensionCostRepository;
+    private final FarmingSourceSeeder farmingSourceSeeder;
     private final SkillSeeder skillSeeder;
     private final EquipmentSeeder equipmentSeeder;
+    private final ProgressionSeeder progressionSeeder;
 
     public CatalogSeeder(MaterialRepository materialRepository, FarmingSourceRepository farmingSourceRepository,
-            FarmingDropRepository farmingDropRepository, LevelExpRepository levelExpRepository,
-            GameCharacterRepository gameCharacterRepository, AscensionCostRepository ascensionCostRepository,
-            SkillSeeder skillSeeder, EquipmentSeeder equipmentSeeder) {
+            GameCharacterRepository gameCharacterRepository, FarmingSourceSeeder farmingSourceSeeder,
+            SkillSeeder skillSeeder, EquipmentSeeder equipmentSeeder, ProgressionSeeder progressionSeeder) {
         this.materialRepository = materialRepository;
         this.farmingSourceRepository = farmingSourceRepository;
-        this.farmingDropRepository = farmingDropRepository;
-        this.levelExpRepository = levelExpRepository;
         this.gameCharacterRepository = gameCharacterRepository;
-        this.ascensionCostRepository = ascensionCostRepository;
+        this.farmingSourceSeeder = farmingSourceSeeder;
         this.skillSeeder = skillSeeder;
         this.equipmentSeeder = equipmentSeeder;
+        this.progressionSeeder = progressionSeeder;
     }
 
     /** All or nothing: if a file is wrong, the catalog stays as it was and the application stops. */
     @Transactional
     public void seed(SeedData data) {
-        Map<String, Material> materials = seedMaterials(data.materials());
-        seedFarmingSources(data.farmingSources(), materials);
-        seedLevels(data.levels());
-        Map<String, GameCharacter> characters = seedCharacters(data.characters(), materials);
+        MaterialIndex materials = seedMaterials(data.materials());
+        farmingSourceSeeder.seed(data.farmingSources(), data.farmingRewards(), materials);
+        Map<String, GameCharacter> characters = seedCharacters(data.characters());
         int skills = skillSeeder.seed(data.characterSkills(), characters);
         equipmentSeeder.seed(data.weapons(), data.sonatas(), data.echoes());
+        int levels = progressionSeeder.seedLevels(data.levels());
+        progressionSeeder.seedCosts(data.upgradeCosts(), data.characters(), data.weapons(), materials);
         warnAboutEntriesNoLongerInTheFiles(data);
         log.info("Catalog loaded: {} materials, {} farming sources, {} levels, {} characters, {} skills, {} weapons,"
-                + " {} sonatas, {} echoes", materials.size(), data.farmingSources().size(), data.levels().size(),
+                + " {} sonatas, {} echoes", materials.size(), data.farmingSources().size(), levels,
                 characters.size(), skills, data.weapons().size(), data.sonatas().size(), data.echoes().size());
     }
 
@@ -100,65 +90,26 @@ public class CatalogSeeder {
         }
     }
 
-    private Map<String, Material> seedMaterials(List<MaterialData> items) {
-        Map<String, Material> materialsById = new HashMap<>();
+    private MaterialIndex seedMaterials(List<MaterialData> items) {
+        List<Material> materials = new ArrayList<>();
         for (MaterialData item : items) {
             Material material = materialRepository.findById(item.id()).orElseGet(() -> new Material(item.id(), GAME));
             material.update(item.name(), item.category(), item.exp(), item.series(), item.tier(), item.icon());
-            materialsById.put(item.id(), materialRepository.save(material));
+            materials.add(materialRepository.save(material));
         }
-        return materialsById;
+        return new MaterialIndex(materials);
     }
 
-    private void seedFarmingSources(List<FarmingSourceData> items, Map<String, Material> materials) {
-        farmingDropRepository.deleteAllInBatch();
-        List<FarmingDrop> drops = new ArrayList<>();
-        for (FarmingSourceData item : items) {
-            FarmingSource source = farmingSourceRepository.findById(item.id()).orElseGet(() -> new FarmingSource(item.id(), GAME));
-            source.update(item.name(), item.type(), item.waveplateCost(), item.minutesPerRun());
-            FarmingSource saved = farmingSourceRepository.save(source);
-            item.drops().forEach(drop -> drops.add(new FarmingDrop(saved,
-                    requireMaterial(materials, drop.materialId(), "farming source " + item.id()),
-                    drop.avgQuantity(), drop.estimated(), drop.sol3Phase())));
-        }
-        farmingDropRepository.saveAll(drops);
-    }
-
-    private void seedLevels(List<LevelExpData> items) {
-        for (LevelExpData item : items) {
-            LevelExp level = levelExpRepository.findById(item.level()).orElseGet(() -> new LevelExp(item.level(), GAME));
-            level.update(item.expToNext());
-            levelExpRepository.save(level);
-        }
-    }
-
-    private Map<String, GameCharacter> seedCharacters(List<CharacterData> items, Map<String, Material> materials) {
-        ascensionCostRepository.deleteAllInBatch();
+    private Map<String, GameCharacter> seedCharacters(List<CharacterData> items) {
         Map<String, GameCharacter> charactersById = new HashMap<>();
-        List<AscensionCost> costs = new ArrayList<>();
         for (CharacterData item : items) {
             GameCharacter character = gameCharacterRepository.findById(item.id()).orElseGet(() -> new GameCharacter(item.id(), GAME));
             character.update(item.name(), item.element(), item.weaponType(), item.rarity(), item.role(), item.icon());
             character.updateBanner(item.banner(),
                     item.bannerFocus() == null ? null : item.bannerFocus().x(),
                     item.bannerFocus() == null ? null : item.bannerFocus().y());
-            GameCharacter saved = gameCharacterRepository.save(character);
-            charactersById.put(item.id(), saved);
-            item.ascensions().forEach(ascension -> ascension.cost().forEach(cost -> costs.add(new AscensionCost(saved,
-                    ascension.toRank(),
-                    requireMaterial(materials, cost.materialId(), "character " + item.id()),
-                    cost.quantity()))));
+            charactersById.put(item.id(), gameCharacterRepository.save(character));
         }
-        ascensionCostRepository.saveAll(costs);
         return charactersById;
-    }
-
-    private static Material requireMaterial(Map<String, Material> materials, String materialId, String usedBy) {
-        Material material = materials.get(materialId);
-        if (material == null) {
-            throw new IllegalStateException(
-                    "Unknown material '" + materialId + "' in " + usedBy + ": check materials.json and the files that use it");
-        }
-        return material;
     }
 }

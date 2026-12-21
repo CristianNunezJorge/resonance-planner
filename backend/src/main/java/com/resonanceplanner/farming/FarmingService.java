@@ -42,7 +42,7 @@ public class FarmingService {
     /** The whole roster together: the needs are summed and the inventory is counted once (D112, point 7). */
     public FarmingPlanResponse planFor(Long userId) {
         User user = requireUser(userId);
-        FarmingCatalog catalog = catalogLoader.load();
+        FarmingCatalog catalog = catalogLoader.load(user.getUnionLevel());
         NeedCalculator needs = new NeedCalculator(catalog);
         Need need = Need.NONE;
         for (OwnedCharacter owned : ownedCharacterRepository.findAllByUserIdOrderByIdAsc(userId)) {
@@ -57,7 +57,7 @@ public class FarmingService {
         User user = requireUser(userId);
         OwnedCharacter owned = ownedCharacterRepository.findByUserIdAndCharacterId(userId, characterId)
                 .orElseThrow(() -> new NotFoundException(NOT_IN_ROSTER));
-        FarmingCatalog catalog = catalogLoader.load();
+        FarmingCatalog catalog = catalogLoader.load(user.getUnionLevel());
         Need need = new NeedCalculator(catalog).needOf(owned.getCharacterId(), owned.getProgress());
         FarmingPlan plan = new FarmingCalculator(catalog).plan(need, inventoryOf(userId), user.getPlayTimeMinutes());
         return CharacterRequirementsResponse.from(owned.getCharacterId(), plan);

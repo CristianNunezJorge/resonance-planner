@@ -1,20 +1,19 @@
 package com.resonanceplanner.catalog.dto;
 
-import com.resonanceplanner.catalog.AscensionCost;
 import com.resonanceplanner.catalog.CharacterSkill;
 import com.resonanceplanner.catalog.Element;
 import com.resonanceplanner.catalog.GameCharacter;
 import com.resonanceplanner.catalog.GameRules;
 import com.resonanceplanner.catalog.ResonanceChainNode;
 import com.resonanceplanner.catalog.SkillType;
+import com.resonanceplanner.catalog.UpgradeCost;
+import com.resonanceplanner.catalog.UpgradeTrack;
 import com.resonanceplanner.catalog.WeaponType;
 import io.swagger.v3.oas.annotations.media.Schema;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
+import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
 
-/** A character with the materials of each ascension (D34), the skills and the resonance chain (D145). */
+/** A character with the materials of each ascension (D34) and skill level, the skills and the resonance chain (D145). */
 public record CharacterDetailResponse(
         @Schema(example = "jinhsi") String id,
         @Schema(example = "Jinhsi") String name,
@@ -27,22 +26,28 @@ public record CharacterDetailResponse(
                 example = "characters/banners/jinhsi.webp", nullable = true) String banner,
         @Schema(nullable = true, types = {"object", "null"}) BannerFocusResponse bannerFocus,
         List<AscensionResponse> ascensions,
+        @Schema(description = "I costi delle abilità, per tipo e per livello") List<SkillCostResponse> skillCosts,
         @Schema(description = "Nell'ordine del gioco, i bonus alle statistiche alla fine") List<SkillResponse> skills,
         @Schema(description = "I sei nodi, dal primo all'ultimo") List<ChainNodeResponse> resonanceChain) {
 
-    // atLevel: the level at which this ascension is done, from the game rules (D27)
-    public record AscensionResponse(
-            @Schema(description = "Il grado che si raggiunge", example = "2") int toRank,
-            @Schema(description = "Il livello in cui si fa l'ascensione", example = "40") Integer atLevel,
-            List<CostResponse> costs) {}
+    /**
+     * The cost of a step of the skill tree (D145). MAIN_SKILL is the cost of one skill, the same for the five with ten
+     * levels; STAT_BONUS the cost of one bonus, the same for the four.
+     */
+    public record SkillCostResponse(
+            @Schema(example = "MAIN_SKILL") UpgradeTrack track,
+            @Schema(description = "Il livello che si raggiunge; per INHERENT_SKILL il numero dell'abilità",
+                    example = "7") int step,
+            @Schema(description = "Il grado di ascensione che serve", example = "5") int minRank,
+            List<CostResponse> costs) {
 
-    public record CostResponse(
-            @Schema(example = "elegy-tacet-core") String materialId,
-            @Schema(example = "Elegy Tacet Core") String materialName,
-            @Schema(example = "3") int quantity) {
-
-        static CostResponse from(AscensionCost cost) {
-            return new CostResponse(cost.getMaterial().getId(), cost.getMaterial().getName(), cost.getQuantity());
+        static List<SkillCostResponse> listOf(List<UpgradeCost> costs, GameRules gameRules) {
+            return Arrays.stream(UpgradeTrack.values())
+                    .filter(UpgradeTrack::isSkill)
+                    .flatMap(track -> AscensionResponse.byStep(ofTrack(costs, track)).entrySet().stream()
+                            .map(entry -> new SkillCostResponse(track, entry.getKey(),
+                                    gameRules.minRankOf(track, entry.getKey()), entry.getValue())))
+                    .toList();
         }
     }
 
@@ -74,26 +79,18 @@ public record CharacterDetailResponse(
     }
 
     /** The skills and the nodes must already be in the order to show. */
-    public static CharacterDetailResponse from(GameCharacter character, List<CharacterSkill> skills,
-            List<ResonanceChainNode> resonanceChain, GameRules gameRules) {
-        // The costs arrive ordered by rank: group them, keeping the order
-        Map<Integer, List<CostResponse>> costsByRank = new LinkedHashMap<>();
-        for (AscensionCost cost : character.getAscensionCosts()) {
-            costsByRank.computeIfAbsent(cost.getToRank(), rank -> new ArrayList<>()).add(CostResponse.from(cost));
-        }
-        List<AscensionResponse> ascensions = costsByRank.entrySet().stream()
-                .map(entry -> new AscensionResponse(entry.getKey(), levelOf(entry.getKey(), gameRules.ascensionLevels()),
-                        List.copyOf(entry.getValue())))
-                .toList();
+    public static CharacterDetailResponse from(GameCharacter character, List<UpgradeCost> costs,
+            List<CharacterSkill> skills, List<ResonanceChainNode> resonanceChain, GameRules gameRules) {
         return new CharacterDetailResponse(character.getId(), character.getName(), character.getElement(),
                 character.getWeaponType(), character.getRarity(), character.getRole(), character.getIcon(),
-                character.getBanner(), BannerFocusResponse.from(character), ascensions,
+                character.getBanner(), BannerFocusResponse.from(character),
+                AscensionResponse.listOf(ofTrack(costs, UpgradeTrack.CHARACTER_ASCENSION), gameRules.ascensionLevels()),
+                SkillCostResponse.listOf(costs, gameRules),
                 skills.stream().map(skill -> SkillResponse.from(skill, gameRules)).toList(),
                 resonanceChain.stream().map(ChainNodeResponse::from).toList());
     }
 
-    // The ascension to rank 1 happens at the first ascension level, and so on
-    private static Integer levelOf(int toRank, List<Integer> ascensionLevels) {
-        return toRank >= 1 && toRank <= ascensionLevels.size() ? ascensionLevels.get(toRank - 1) : null;
+    private static List<UpgradeCost> ofTrack(List<UpgradeCost> costs, UpgradeTrack track) {
+        return costs.stream().filter(cost -> cost.getTrack() == track).toList();
     }
 }
