@@ -23,14 +23,17 @@ public class DemoEventSeeder {
 
     private static final Logger log = LoggerFactory.getLogger(DemoEventSeeder.class);
 
+    private final SeedLock seedLock;
     private final GameEventRepository gameEventRepository;
 
-    public DemoEventSeeder(GameEventRepository gameEventRepository) {
+    public DemoEventSeeder(SeedLock seedLock, GameEventRepository gameEventRepository) {
+        this.seedLock = seedLock;
         this.gameEventRepository = gameEventRepository;
     }
 
     @Transactional
     public void seed(List<EventData> items) {
+        seedLock.acquire();
         List<GameEvent> missing = items.stream()
                 .filter(item -> !gameEventRepository.existsByCode(item.id()))
                 .map(DemoEventSeeder::toEvent)
