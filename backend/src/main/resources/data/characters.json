@@ -7,6 +7,8 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/jinhsi.webp",
+    "banner": "characters/banners/jinhsi.webp",
+    "bannerFocus": { "x": 50, "y": 11 },
     "ascensions": [
       {
         "toRank": 1,
@@ -36,6 +38,8 @@
     "rarity": 5,
     "role": "Concerto Efficiency",
     "icon": "characters/yinlin.webp",
+    "banner": "characters/banners/yinlin.webp",
+    "bannerFocus": { "x": 45, "y": 13 },
     "ascensions": [
       {
         "toRank": 1,
@@ -65,6 +69,8 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/changli.webp",
+    "banner": "characters/banners/changli.webp",
+    "bannerFocus": { "x": 47, "y": 18 },
     "ascensions": [
       {
         "toRank": 1,
@@ -94,6 +100,8 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/lingyang.webp",
+    "banner": "characters/banners/lingyang.webp",
+    "bannerFocus": { "x": 51, "y": 17 },
     "ascensions": [
       {
         "toRank": 1,
@@ -123,6 +131,8 @@
     "rarity": 4,
     "role": "Concerto Efficiency",
     "icon": "characters/danjin.webp",
+    "banner": "characters/banners/danjin.webp",
+    "bannerFocus": { "x": 35, "y": 15 },
     "ascensions": [
       {
         "toRank": 1,
@@ -152,6 +162,8 @@
     "rarity": 4,
     "role": "Concerto Efficiency",
     "icon": "characters/aalto.webp",
+    "banner": "characters/banners/aalto.webp",
+    "bannerFocus": { "x": 52, "y": 13 },
     "ascensions": [
       {
         "toRank": 1,

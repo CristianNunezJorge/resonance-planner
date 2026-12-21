@@ -126,6 +126,9 @@ public class CatalogSeeder {
         for (CharacterData item : items) {
             GameCharacter character = gameCharacterRepository.findById(item.id()).orElseGet(() -> new GameCharacter(item.id()));
             character.update(item.name(), item.element(), item.weaponType(), item.rarity(), item.role(), item.icon());
+            character.updateBanner(item.banner(),
+                    item.bannerFocus() == null ? null : item.bannerFocus().x(),
+                    item.bannerFocus() == null ? null : item.bannerFocus().y());
             GameCharacter saved = gameCharacterRepository.save(character);
             item.ascensions().forEach(ascension -> ascension.cost().forEach(cost -> costs.add(new AscensionCost(saved,
                     ascension.toRank(),

@@ -86,7 +86,7 @@ function RosterPage() {
     <section>
       <h1>Roster e inventario</h1>
       {failureMessage !== null && <ErrorState message={failureMessage} onRetry={retry} />}
-      {failureMessage === null && !isReady && <LoadingState />}
+      {failureMessage === null && !isReady && <LoadingState size="page" />}
       {failureMessage === null && isReady && rules && (
         <>
           {rosterError && (

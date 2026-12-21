@@ -60,20 +60,20 @@ $element-colors: (
   }
 }
 
-// The avatar of a character (D30): the official icon, or its initials on the colour of the element, in a square frame
-// like the panels of the terminal (D139)
+// The avatar of a character (D30): the official icon, or its initials on the colour of the element, in a rounded
+// frame. It stands in front of the card of a character (D142, _showcase.scss); 6.5rem is AVATAR_PIXELS (104)
 .character-avatar {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 4rem;
-  height: 4rem;
+  width: 6.5rem;
+  height: 6.5rem;
   border: 1px solid $border-tech;
-  border-radius: $border-radius;
+  border-radius: $border-radius-lg;
   object-fit: cover;
   font-weight: 700;
-  font-size: 1.25rem;
+  font-size: 2rem;
 }
 
 // The column of the quantities in the inventory: wide enough for 999.999.999
@@ -82,23 +82,62 @@ $element-colors: (
 }
 
 // A character to choose in step 1: the whole card is the label of a real checkbox in its corner. The tick says
-// "chosen"; the cyan border only adds to it (D70)
+// "chosen"; the cyan border only adds to it (D70). The card itself is in _showcase.scss
 .character-choice {
   position: relative;
+  display: block;
+  height: 100%;
   cursor: pointer;
 
-  &:has(.character-choice-check:checked) {
-    border-color: var(--bs-primary);
-    box-shadow: 0 0 0 1px var(--bs-primary);
+  &:has(.character-choice-check:checked) .showcase-card {
+    border-color: $neon-cyan;
+    box-shadow:
+      0 0 0 1px $neon-cyan,
+      0 0 26px rgba($neon-cyan, 0.3),
+      0 14px 32px rgba(0, 0, 0, 0.5);
+  }
+
+  // The checkbox is the control: when it has the keyboard focus, the whole card shows it. The ring is on .showcase,
+  // which does not tilt, so it stays straight and easy to see
+  &:has(.character-choice-check:focus-visible) .showcase {
+    outline: 3px solid $neon-cyan-light;
+    outline-offset: 3px;
   }
 }
 
+// In the top right corner of the card (.showcase-corner)
 .character-choice-check {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  z-index: 1;
   width: 1.5rem;
   height: 1.5rem;
   margin: 0;
+}
+
+// Nothing jumps while a page loads (layout shift, CLS; measured with Lighthouse on 21/12):
+// - the scrollbar has its place even when the page is short, so the content does not move sideways when it appears;
+// - while a whole page waits for its data the footer is hidden: it appears once, where the page puts it, instead of
+//   being pushed down by a long page (or pulled up by a short one); an element that appears is not a shift;
+// - the panels keep the height of their values while they load (the Waveplate panel is above the calendar on a phone).
+html {
+  scrollbar-gutter: stable;
+}
+
+// Every page removes its .loading-full-page when the loading ends, with the data or with an error: one left on the
+// page would keep the footer hidden
+body:has(.loading-full-page) .terminal-footer {
+  display: none;
+}
+
+// The values of the panel are 6rem of text and button plus the big number, one and a half lines of .fs-3, whose size
+// Bootstrap makes fluid below 1200 px (RFS); measured on 21/12, to measure again if the values of the panel change
+.waveplate-loading {
+  min-height: calc(6rem + 1.5 * (1.3rem + 0.6vw));
+
+  @include media-breakpoint-up(xl) {
+    min-height: calc(6rem + 1.5 * #{$h3-font-size});
+  }
+}
+
+// The choices of the play time in the profile: a legend and three radio buttons
+.play-time-loading {
+  min-height: 6.875rem;
 }

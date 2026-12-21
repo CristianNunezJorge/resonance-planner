@@ -15,20 +15,26 @@ $neon-cyan-light: #8ff9ff;
 $neon-orange: #ff9f43;
 $status-green: #2ed573;
 
-// Courier New is on almost every computer: no web font, so the Content-Security-Policy stays the same (D103)
+// Courier New is on almost every computer: no web font, so the Content-Security-Policy stays the same (D103).
+// Since D142 it is only for the logo, the menu, the labels, the buttons and the numbers: titles and text use the
+// sans-serif of the system, which Bootstrap already gives to the body
 $font-terminal: 'Courier New', Courier, monospace;
 
 $primary: $neon-cyan;
 
-// Almost square corners, like the panels of Vaelithar
-$border-radius: 2px;
-$border-radius-sm: 1px;
-$border-radius-lg: 3px;
-$border-radius-xl: 4px;
-$border-radius-xxl: 6px;
-$border-radius-pill: 2px;
+// Rounded corners (D142): about 16 px on cards and windows, less on buttons and fields
+$border-radius: 0.5rem;
+$border-radius-sm: 0.375rem;
+$border-radius-lg: 1rem;
+$border-radius-xl: 1.25rem;
+$border-radius-xxl: 1.5rem;
+$card-border-radius: $border-radius-lg;
+$modal-content-border-radius: $border-radius-lg;
 
-$headings-font-family: $font-terminal;
+// A faint cyan border on every panel (D142, point 2); the halo and the shadows are in _terminal.scss
+$card-border-color: rgba($neon-cyan, 0.16);
+$modal-content-border-color: rgba($neon-cyan, 0.22);
+
 $headings-font-weight: 700;
 $btn-font-family: $font-terminal;
 $btn-font-weight: 700;

@@ -110,3 +110,20 @@
     background-color: var(--rp-event-points-shop);
   }
 }
+
+// The line that says "Aggiornamento del calendario…" keeps its height when it is empty
+.calendar-status {
+  min-height: 1.5em;
+}
+
+// The first load of the calendar: the loading state covers the empty calendar instead of pushing it down
+.calendar-frame {
+  position: relative;
+}
+
+.calendar-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-color: rgba($terminal-black, 0.6);
+}

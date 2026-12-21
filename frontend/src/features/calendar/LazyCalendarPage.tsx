@@ -11,7 +11,7 @@ function LazyCalendarPage() {
   usePageTitle('Calendario')
 
   return (
-    <Suspense fallback={<LoadingState />}>
+    <Suspense fallback={<LoadingState size="page" />}>
       <CalendarPage />
     </Suspense>
   )

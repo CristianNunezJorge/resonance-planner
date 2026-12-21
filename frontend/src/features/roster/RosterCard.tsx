@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import { toastShown } from '../../app/toastSlice'
-import CharacterAvatar from '../../components/CharacterAvatar'
+import CharacterShowcase from '../../components/CharacterShowcase'
 import ConfirmModal from '../../components/ConfirmModal'
 import { formatGameTerm } from '../catalog/format'
 import type { CharacterSummary, GameRules } from '../catalog/types'
@@ -76,19 +76,27 @@ function RosterCard({ entry, character, rules, onRemoved }: RosterCardProps) {
   return (
     <article className="card mb-3" aria-labelledby={titleId}>
       <div className="card-body">
-        <div className="d-flex gap-3 align-items-start">
-          {character && <CharacterAvatar character={character} />}
-          <div className="flex-grow-1">
-            <h3 id={titleId} className="h5 mb-1">
-              {name}
-            </h3>
-            {character && (
-              <p className="mb-1">
-                <span className={`badge element-${character.element.toLowerCase()}`}>
-                  {formatGameTerm(character.element)}
-                </span>{' '}
-                <span className="small text-body-secondary">{formatGameTerm(character.weaponType)}</span>
-              </p>
+        <div className="row g-3 g-lg-4">
+          {character && (
+            <div className="col-sm-5 col-md-4 col-xl-3">
+              <CharacterShowcase character={character}>
+                <h3 id={titleId} className="h5 mb-2">
+                  {name}
+                </h3>
+                <p className="mb-0">
+                  <span className={`badge element-${character.element.toLowerCase()}`}>
+                    {formatGameTerm(character.element)}
+                  </span>{' '}
+                  <span className="small text-body-secondary">{formatGameTerm(character.weaponType)}</span>
+                </p>
+              </CharacterShowcase>
+            </div>
+          )}
+          <div className="col">
+            {!character && (
+              <h3 id={titleId} className="h5 mb-1">
+                {name}
+              </h3>
             )}
             <p className="mb-2">{describeGoal(entry, rules)}</p>
             {requirements && (
@@ -122,42 +130,42 @@ function RosterCard({ entry, character, rules, onRemoved }: RosterCardProps) {
                 )}
               </>
             )}
+            {isEditing ? (
+              <div className="mt-3">
+                <ProgressForm
+                  idPrefix={`edit-${entry.characterId}`}
+                  rules={rules}
+                  characterId={entry.characterId}
+                  current={draftOf(entry.currentLevel, entry.currentRank, rules)}
+                  target={draftOf(entry.targetLevel, entry.targetRank, rules)}
+                  submitLabel="Salva"
+                  onSubmit={save}
+                  onCancel={closeForm}
+                />
+              </div>
+            ) : (
+              <div className="d-flex justify-content-end gap-2 mt-3">
+                <button
+                  ref={editButtonRef}
+                  type="button"
+                  className="btn btn-outline-light btn-sm"
+                  onClick={() => setIsEditing(true)}
+                  aria-label={`Modifica ${name}`}
+                >
+                  Modifica
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-outline-danger btn-sm"
+                  onClick={() => setIsConfirming(true)}
+                  aria-label={`Rimuovi ${name}`}
+                >
+                  Rimuovi
+                </button>
+              </div>
+            )}
           </div>
         </div>
-        {isEditing ? (
-          <div className="mt-3">
-            <ProgressForm
-              idPrefix={`edit-${entry.characterId}`}
-              rules={rules}
-              characterId={entry.characterId}
-              current={draftOf(entry.currentLevel, entry.currentRank, rules)}
-              target={draftOf(entry.targetLevel, entry.targetRank, rules)}
-              submitLabel="Salva"
-              onSubmit={save}
-              onCancel={closeForm}
-            />
-          </div>
-        ) : (
-          <div className="d-flex justify-content-end gap-2 mt-3">
-            <button
-              ref={editButtonRef}
-              type="button"
-              className="btn btn-outline-light btn-sm"
-              onClick={() => setIsEditing(true)}
-              aria-label={`Modifica ${name}`}
-            >
-              Modifica
-            </button>
-            <button
-              type="button"
-              className="btn btn-outline-danger btn-sm"
-              onClick={() => setIsConfirming(true)}
-              aria-label={`Rimuovi ${name}`}
-            >
-              Rimuovi
-            </button>
-          </div>
-        )}
       </div>
       <ConfirmModal
         open={isConfirming}

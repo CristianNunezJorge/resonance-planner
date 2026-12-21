@@ -268,6 +268,9 @@ function CalendarPage() {
   const chat = <ChatPanel key={userId} onBasicPlan={makeBasicPlan} isPlanning={planning} />
 
   const firstLoadFailed = status === 'failed' || rulesStatus === 'failed'
+  // Before the first answer ('idle' only until the calendar says which days it shows); a failure ends it, so the
+  // error is shown with the footer
+  const isFirstLoad = (status === 'idle' || status === 'loading') && !firstLoadFailed
   const failureMessage = status === 'failed' ? error : rulesError
 
   const renderDialog = () => {
@@ -388,25 +391,37 @@ function CalendarPage() {
           {status === 'succeeded' && error && (
             <ErrorState message={`Il calendario non è aggiornato. ${error}`} onRetry={retry} />
           )}
-          <p role="status" className="small text-body-secondary mb-2">
+          {/* One line even when empty, so the calendar does not move when the text comes and goes */}
+          <p role="status" className="small text-body-secondary mb-2 calendar-status">
             {refreshing ? 'Aggiornamento del calendario…' : ''}
           </p>
-          {status === 'loading' && <LoadingState />}
-          {/* Always on the page: it tells which days are on the screen, and so what to load */}
-          <CalendarView
-            controller={controller}
-            view={view}
-            items={items}
-            onRangeChange={handleRangeChange}
-            onItemClick={handleItemClick}
-          />
+          {/* During the first load the loading state is on top of the calendar, not above it, and the footer stays
+              hidden (loading-full-page): nothing moves when the data arrive (layout shift, CLS) */}
+          <div className={isFirstLoad ? 'calendar-frame loading-full-page' : 'calendar-frame'}>
+            {/* Always on the page: it tells which days are on the screen, and so what to load. Under the loading
+                state it cannot be reached with the keyboard either, as it cannot with the mouse (inert) */}
+            <div inert={isFirstLoad}>
+              <CalendarView
+                controller={controller}
+                view={view}
+                items={items}
+                onRangeChange={handleRangeChange}
+                onItemClick={handleItemClick}
+              />
+            </div>
+            {isFirstLoad && (
+              <div className="calendar-loading">
+                <LoadingState />
+              </div>
+            )}
+          </div>
           {status === 'succeeded' && !refreshing && tasks.length === 0 && !pendingProposal && (
             <EmptyState message="Non hai ancora un piano in questo periodo. Chiedi all’agente di organizzarti la settimana, crealo dai tuoi obiettivi con «Genera piano base» oppure aggiungi un’attività con «+ Attività»." />
           )}
         </div>
         <aside className="col-lg-3 order-1 order-lg-2" aria-label="Riepilogo">
           {/* A new user (a login in another tab) gets a new panel, without the values of the one before */}
-          {rules && <WaveplatePanel key={userId} rules={rules} />}
+          <WaveplatePanel key={userId} rules={rules} />
           {!isNarrow && chat}
         </aside>
       </div>
