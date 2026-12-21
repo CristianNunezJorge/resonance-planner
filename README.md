@@ -120,9 +120,9 @@ flowchart LR
 |---|---|---|
 | Frontend | React + TypeScript con Vite, Redux Toolkit, React Router, Bootstrap + SASS, FullCalendar | Node 24 (almeno 24.15), React 19.3, Vite 8.3, TypeScript 6.0, Redux Toolkit 2.13, React Router 8.4, Bootstrap 5.3, FullCalendar 7.1 |
 | Backend | Java, Spring Boot, Maven, Spring Data JPA, Spring Security + JWT, springdoc, Apache POI per l'export Excel, WebSocket di Spring (senza STOMP) | Java 21, Spring Boot 4.1.1, Maven 3.10 (wrapper incluso), springdoc 3.1.1, Apache POI 5.5.1 |
-| Database | PostgreSQL, schema gestito con Flyway | PostgreSQL 16 |
-| IA | OpenRouter con un modello gratuito (`nvidia/nemotron-3-ultra-550b-a55b:free`), chiamato con `RestClient` di Spring; ciclo con gli strumenti scritto da noi (D126, D132) | — |
-| Deploy | Render (sito statico, backend Docker, database) | — |
+| Database | PostgreSQL, schema gestito con Flyway | PostgreSQL 18 |
+| IA | OpenRouter con un modello gratuito (`z-ai/glm-5.3:free`), chiamato con `RestClient` di Spring; ciclo con gli strumenti scritto da noi (D126, D144) | — |
+| Deploy | Render (sito statico e backend Docker), database su Neon | — |
 
 ## Struttura del repository
 
@@ -201,7 +201,7 @@ In PowerShell: `Copy-Item .env.example .env`. Poi si completano i valori come ne
 docker compose up -d
 ```
 
-PostgreSQL 16 parte sulla porta **5433**, per non scontrarsi con un PostgreSQL già installato, con il database `resonance_planner`.
+PostgreSQL 18 parte sulla porta **5433**, per non scontrarsi con un PostgreSQL già installato, con il database `resonance_planner`.
 
 **4. Avviare il backend** (dalla cartella `backend/`)
 
