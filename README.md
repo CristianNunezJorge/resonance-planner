@@ -49,7 +49,7 @@ Il backend usa il piano gratuito di Render: dopo 15 minuti senza richieste si sp
 - **Prova la demo:** un clic crea un account ospite, senza email né password. L'ospite fa la stessa configurazione guidata e usa tutta l'app, con limiti più stretti per l'agente; dopo 24 ore l'account e i suoi dati si cancellano da soli.
 - **Notifiche in tempo reale:** con la pagina aperta arrivano avvisi quando le Waveplate stanno per riempirsi, quando un evento finisce oggi o domani, e quando l'admin cambia gli eventi (il calendario si aggiorna da solo).
 
-È una demo con un dataset curato: sei personaggi e tre eventi reali del gioco, calcolo dei materiali fino al livello 90, con la sintesi 3 a 1 e le ricompense della fase del giocatore.
+Il catalogo ha tutti i 61 personaggi, le 125 armi e i 187 eco usciti fino al 20/12/2026, più tre eventi reali del gioco; calcolo dei materiali fino al livello 90, con la sintesi 3 a 1 e le ricompense della fase del giocatore.
 
 | Pagina di presentazione | Roster e inventario |
 |---|---|
@@ -253,7 +253,7 @@ Le prove sul sito online sono nelle checklist di rilascio, [`docs/rilascio-v1.md
 - **Render gratuito:** il backend si sveglia in circa tre minuti, e il database gratuito scade dopo 30 giorni e va ricreato.
 - **Fuso orario:** "oggi" è sempre in ora italiana, per tutti gli utenti (D41).
 - **Token:** dopo "Esci" il token resta tecnicamente valido fino alla scadenza, 24 ore; se l'account viene eliminato, il server rifiuta comunque le sue richieste (D45, D102).
-- **Dataset curato:** sei personaggi, tre eventi. Il calcolo copre personaggi, abilità, armi ed eco; abilità, armi ed eco si salvano per ora solo dall'API, le pagine arrivano dopo. Alcune quantità medie sono stime, e l'applicazione lo segnala.
+- **Eventi:** solo tre, che si ripetono. Il calcolo copre personaggi, abilità, armi ed eco; abilità, armi ed eco si salvano per ora solo dall'API, le pagine arrivano dopo. Alcune quantità medie sono stime, e l'applicazione lo segnala.
 - **Pianificatore:** sceglie giorno per giorno la soluzione migliore, senza risparmiare Waveplate in vista di eventi futuri (D57).
 - **Ricompense doppie:** nel calendario si vede il limite giornaliero di un evento, ma non ancora quante ricompense doppie restano quel giorno.
 - **Agente gratuito:**

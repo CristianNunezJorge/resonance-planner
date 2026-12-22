@@ -6,7 +6,7 @@ interface CharacterCardProps {
   character: CharacterSummary
 }
 
-// Card of a demo character on the presentation page P1, in style C (D142)
+// Card of a character on the presentation page P1, in style C (D142)
 function CharacterCard({ character }: CharacterCardProps) {
   const stars = '★'.repeat(character.rarity)
 

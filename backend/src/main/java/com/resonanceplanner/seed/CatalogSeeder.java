@@ -118,6 +118,7 @@ public class CatalogSeeder {
         for (CharacterData item : items) {
             GameCharacter character = gameCharacterRepository.findById(item.id()).orElseGet(() -> new GameCharacter(item.id(), GAME));
             character.update(item.name(), item.element(), item.weaponType(), item.rarity(), item.role(), item.icon());
+            character.changeLevelGroup(item.levelGroup());
             character.updateBanner(item.banner(),
                     item.bannerFocus() == null ? null : item.bannerFocus().x(),
                     item.bannerFocus() == null ? null : item.bannerFocus().y());

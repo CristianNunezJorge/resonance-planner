@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import { toastShown } from '../../app/toastSlice'
 import EmptyState from '../../components/EmptyState'
+import { idsSharingLevels } from '../catalog/levelGroup'
 import type { CharacterSummary, GameRules } from '../catalog/types'
-import { usualGoalOf } from '../progress/levels'
+import { draftOf, usualGoalOf } from '../progress/levels'
 import FarmingSummary from './FarmingSummary'
 import ProgressForm from './ProgressForm'
 import RosterCard from './RosterCard'
@@ -29,6 +30,24 @@ function CharactersPanel({ characters, rules }: CharactersPanelProps) {
   const inRoster = new Set(entries.map((entry) => entry.characterId))
   const choices = characters.filter((character) => !inRoster.has(character.id))
   const byId = new Map(characters.map((character) => [character.id, character]))
+
+  const sharedLevelsOf = (characterId: string) => {
+    const character = byId.get(characterId)
+    const ids = character ? idsSharingLevels(characters, character) : []
+    const entry = entries.find((candidate) => ids.includes(candidate.characterId))
+    return entry
+      ? {
+          current: draftOf(entry.currentLevel, entry.currentRank, rules),
+          target: draftOf(entry.targetLevel, entry.targetRank, rules),
+        }
+      : null
+  }
+
+  const changesOthers = (entry: RosterEntry) => {
+    const character = byId.get(entry.characterId)
+    const ids = character ? idsSharingLevels(characters, character) : []
+    return entries.some((other) => other.characterId !== entry.characterId && ids.includes(other.characterId))
+  }
 
   // The form is gone: the focus goes back to "Aggiungi", or to the title when every character is in the roster
   useEffect(() => {
@@ -75,6 +94,7 @@ function CharactersPanel({ characters, rules }: CharactersPanelProps) {
           rules={rules}
           choices={choices}
           characterId=""
+          sharedLevelsOf={sharedLevelsOf}
           // The usual goal, as in the guided setup: from level 1 to the maximum, or as far as the Union Level allows
           current={{ level: 1, ascended: false }}
           target={usualGoalOf(unionLevel, rules)}
@@ -88,6 +108,7 @@ function CharactersPanel({ characters, rules }: CharactersPanelProps) {
         <RosterCard
           key={entry.characterId}
           entry={entry}
+          changesOthers={changesOthers(entry)}
           character={byId.get(entry.characterId)}
           rules={rules}
           // The card and its buttons are gone: the focus goes to the title of the list (WCAG 2.4.3)

@@ -49,7 +49,9 @@ public class FarmingService {
         List<RosterGoal> goals = goalReader.goalsOf(userId);
         FarmingCatalog catalog = catalogLoader.load(user.getUnionLevel(), goals);
         NeedCalculator needs = new NeedCalculator(catalog);
-        Need need = goals.stream().map(needs::needOf).reduce(Need.NONE, Need::plus);
+        Need need = RosterGoal.withSharedLevelsOnce(goals).stream()
+                .map(needs::needOf)
+                .reduce(Need.NONE, Need::plus);
         FarmingPlan plan = new FarmingCalculator(catalog).plan(need, inventoryOf(userId), user.getPlayTimeMinutes());
         return FarmingPlanResponse.from(plan);
     }
@@ -68,6 +70,22 @@ public class FarmingService {
         Need need = new NeedCalculator(catalog).needOf(goal);
         FarmingPlan plan = new FarmingCalculator(catalog).plan(need, inventoryOf(userId), user.getPlayTimeMinutes());
         return CharacterRequirementsResponse.from(characterId, plan);
+    }
+
+    /** The same for every character of the roster, in its order, with one reading of the data (D147). */
+    public List<CharacterRequirementsResponse> requirementsForAll(Long userId) {
+        User user = requireUser(userId);
+        List<RosterGoal> goals = goalReader.goalsOf(userId).stream()
+                .filter(goal -> goal.characterId() != null)
+                .toList();
+        FarmingCatalog catalog = catalogLoader.load(user.getUnionLevel(), goals);
+        NeedCalculator needs = new NeedCalculator(catalog);
+        FarmingCalculator calculator = new FarmingCalculator(catalog);
+        Map<String, Long> inventory = inventoryOf(userId);
+        return goals.stream()
+                .map(goal -> CharacterRequirementsResponse.from(goal.characterId(),
+                        calculator.plan(needs.needOf(goal), inventory, user.getPlayTimeMinutes())))
+                .toList();
     }
 
     private Map<String, Long> inventoryOf(Long userId) {

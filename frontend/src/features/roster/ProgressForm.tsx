@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { RequestFailure } from '../../api/client'
 import SelectField from '../../components/SelectField'
+import CharacterFilter from '../catalog/CharacterFilter'
+import { filterCharacters, NO_FILTER } from '../catalog/filter'
 import type { CharacterSummary, GameRules } from '../catalog/types'
 import LevelPicker from '../progress/LevelPicker'
 import { isLowerThan, rankOf } from '../progress/levels'
@@ -14,6 +16,10 @@ interface ProgressFormProps {
   // Only when a character is added: the characters that are not in the roster yet
   choices?: CharacterSummary[]
   characterId: string
+  // The levels already in the roster for a character that shares them with another one (D147), or null
+  sharedLevelsOf?: (characterId: string) => { current: LevelDraft; target: LevelDraft } | null
+  // For a character already in the roster: its new levels are written on others too (D147)
+  changesOthers?: boolean
   current: LevelDraft
   target: LevelDraft
   submitLabel: string
@@ -28,6 +34,8 @@ interface FormErrors {
   target?: string
 }
 
+const SHARED_LEVELS =
+  'Nel gioco questo personaggio condivide il livello con altri: livello e obiettivo cambiano per tutti quelli nel roster.'
 const CHOOSE_CHARACTER = 'Scegli un personaggio.'
 const LOWER_GOAL = "L'obiettivo non può essere più basso della situazione attuale."
 
@@ -48,6 +56,8 @@ function ProgressForm({
   rules,
   choices,
   characterId: initialCharacterId,
+  sharedLevelsOf,
+  changesOthers,
   current: initialCurrent,
   target: initialTarget,
   submitLabel,
@@ -61,6 +71,7 @@ function ProgressForm({
   const [generalError, setGeneralError] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [failedAttempts, setFailedAttempts] = useState(0)
+  const [filter, setFilter] = useState(NO_FILTER)
   const formRef = useRef<HTMLFormElement>(null)
 
   // After a failed attempt the focus goes to the first wrong field, or to the alert (WCAG 3.3.1)
@@ -112,9 +123,15 @@ function ProgressForm({
     }
   }
 
+  const found = filterCharacters(choices ?? [], filter)
+  const sharesLevels = characterId !== '' && Boolean(sharedLevelsOf?.(characterId))
+
+  // The chosen character stays in the list even when the filter leaves it out
   const characterOptions = [
     { value: '', label: 'Scegli un personaggio' },
-    ...(choices ?? []).map((character) => ({ value: character.id, label: character.name })),
+    ...(choices ?? [])
+      .filter((character) => character.id === characterId || found.includes(character))
+      .map((character) => ({ value: character.id, label: character.name })),
   ]
 
   return (
@@ -124,6 +141,7 @@ function ProgressForm({
           {generalError}
         </div>
       )}
+      {choices && <CharacterFilter idPrefix={idPrefix} value={filter} onChange={setFilter} found={found.length} />}
       {choices && (
         <SelectField
           id={`${idPrefix}-character`}
@@ -131,12 +149,23 @@ function ProgressForm({
           value={characterId}
           onChange={(value) => {
             setCharacterId(value)
+            const shared = sharedLevelsOf?.(value)
+            if (shared) {
+              setCurrent(shared.current)
+              setTarget(shared.target)
+            } else if (sharesLevels) {
+              // The levels copied from the roster belong to the character left, not to the new one
+              setCurrent(initialCurrent)
+              setTarget(initialTarget)
+            }
             setErrors((previous) => ({ ...previous, characterId: undefined }))
           }}
           options={characterOptions}
+          hint={sharesLevels ? SHARED_LEVELS : undefined}
           error={errors.characterId}
         />
       )}
+      {changesOthers && <p className="small">{SHARED_LEVELS}</p>}
       <div className="row g-3">
         <div className="col-md-6">
           <LevelPicker

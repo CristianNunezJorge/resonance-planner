@@ -45,14 +45,14 @@ public class RosterController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Aggiungi un personaggio", description = "Il personaggio deve essere nel catalogo e non essere già nel tuo roster (409). Livello e grado devono esistere nel gioco (ogni grado ha i suoi livelli, vedi `/api/game/rules`) e l'obiettivo non può essere più basso della situazione attuale: altrimenti 400, con tutti i campi sbagliati.")
+    @Operation(summary = "Aggiungi un personaggio", description = "Il personaggio deve essere nel catalogo e non essere già nel tuo roster (409). Livello e grado devono esistere nel gioco (ogni grado ha i suoi livelli, vedi `/api/game/rules`) e l'obiettivo non può essere più basso della situazione attuale: altrimenti 400, con tutti i campi sbagliati. I personaggi con lo stesso `levelGroup` del catalogo (i Rover) condividono livello e obiettivo: i valori mandati valgono anche per quelli già nel roster.")
     public ApiResponse<RosterEntryResponse> add(@AuthenticationPrincipal AuthenticatedUser user,
             @Valid @RequestBody AddCharacterRequest request) {
         return ApiResponse.success(rosterService.add(user.id(), request));
     }
 
     @PutMapping("/{characterId}")
-    @Operation(summary = "Modifica livelli e obiettivo", description = "Stesse regole dell'aggiunta. 404 se il personaggio non è nel tuo roster. Se un valore non è valido non si salva niente.")
+    @Operation(summary = "Modifica livelli e obiettivo", description = "Stesse regole dell'aggiunta, anche per i personaggi che condividono il livello. 404 se il personaggio non è nel tuo roster. Se un valore non è valido non si salva niente.")
     public ApiResponse<RosterEntryResponse> update(@AuthenticationPrincipal AuthenticatedUser user,
             @Parameter(description = "Identificativo del personaggio", example = "jinhsi")
             @PathVariable String characterId,

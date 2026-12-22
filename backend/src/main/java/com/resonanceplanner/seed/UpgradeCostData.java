@@ -57,7 +57,30 @@ public record UpgradeCostData(UpgradeTrack track, Integer rarity, List<StepData>
         }
     }
 
-    /** Which materials a character or a weapon uses; a weapon has only the two series. */
+    /**
+     * Which materials a character or a weapon uses; a weapon has only the two series. The last two are exceptions of
+     * the Rovers (D147), null for everyone else.
+     *
+     * @param skillEnemySeries the enemy series of the skills, when it is not the one of the ascensions
+     * @param bossQuantity how many boss materials every ascension that uses them takes, instead of the common template
+     */
     public record UpgradeMaterialsData(String boss, String localSpecialty, String weeklyBoss, String enemySeries,
-            String forgerySeries) {}
+            String forgerySeries, String skillEnemySeries, Integer bossQuantity) {
+
+        public UpgradeMaterialsData {
+            if (bossQuantity != null && bossQuantity < 1) {
+                throw new IllegalStateException("bossQuantity must be at least 1, found " + bossQuantity);
+            }
+        }
+
+        /** The enemy series of a track: only the skills can have their own. */
+        String enemySeriesOf(UpgradeTrack track) {
+            return track.isSkill() && skillEnemySeries != null ? skillEnemySeries : enemySeries;
+        }
+
+        /** The quantity of a cost line for this character or weapon. */
+        int quantityOf(LineData line) {
+            return line.slot() == Slot.BOSS && bossQuantity != null ? bossQuantity : line.quantity();
+        }
+    }
 }

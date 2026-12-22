@@ -9,6 +9,7 @@ import com.resonanceplanner.common.error.UniqueViolation;
 import com.resonanceplanner.onboarding.dto.OnboardingRequest;
 import com.resonanceplanner.roster.OwnedCharacter;
 import com.resonanceplanner.roster.OwnedCharacterRepository;
+import com.resonanceplanner.roster.Progress;
 import com.resonanceplanner.roster.RosterRules;
 import com.resonanceplanner.roster.dto.AddCharacterRequest;
 import com.resonanceplanner.user.PlayTimeRules;
@@ -18,11 +19,13 @@ import com.resonanceplanner.user.WaveplateSnapshot;
 import com.resonanceplanner.user.dto.UserResponse;
 import com.resonanceplanner.waveplate.WaveplateRules;
 import java.time.Clock;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
@@ -110,19 +113,22 @@ public class OnboardingService {
     private Map<String, String> problemsOf(OnboardingRequest request, Integer unionLevel) {
         Map<String, String> problems = new LinkedHashMap<>();
         List<AddCharacterRequest> characters = request.characters();
-        Set<String> inCatalog = gameCharacterRepository
+        Map<String, GameCharacter> inCatalog = gameCharacterRepository
                 .findAllById(characters.stream().map(AddCharacterRequest::characterId).distinct().toList()).stream()
-                .map(GameCharacter::getId)
-                .collect(Collectors.toSet());
+                .collect(Collectors.toMap(GameCharacter::getId, Function.identity()));
         Set<String> alreadyChosen = new HashSet<>();
+        Map<String, Progress> sharedLevels = new HashMap<>();
 
         for (int i = 0; i < characters.size(); i++) {
             AddCharacterRequest character = characters.get(i);
             String prefix = "characters[" + i + "].";
-            if (!inCatalog.contains(character.characterId())) {
+            if (!inCatalog.containsKey(character.characterId())) {
                 problems.put(prefix + "characterId", "Questo personaggio non esiste.");
             } else if (!alreadyChosen.add(character.characterId())) {
                 problems.put(prefix + "characterId", "Hai scelto due volte questo personaggio.");
+            } else if (hasOtherLevels(inCatalog.get(character.characterId()), character.progress(), sharedLevels)) {
+                problems.put(prefix + "currentLevel",
+                        "Questo personaggio condivide livello e obiettivo con un altro scelto: usa gli stessi.");
             }
             rosterRules.problems(character.progress(), unionLevel).forEach((field, message) -> problems.put(prefix + field, message));
         }
@@ -131,5 +137,14 @@ public class OnboardingService {
                 .forEach((field, message) -> problems.put("waveplate." + field, message));
         playTimeRules.problem(request.playTimeMinutes()).ifPresent(message -> problems.put("playTimeMinutes", message));
         return problems;
+    }
+
+    // The characters of a group, like the Rovers, have one level in the game (D147): the first chosen gives it
+    private static boolean hasOtherLevels(GameCharacter character, Progress progress, Map<String, Progress> shared) {
+        if (character.getLevelGroup() == null) {
+            return false;
+        }
+        Progress first = shared.putIfAbsent(character.getLevelGroup(), progress);
+        return first != null && !first.equals(progress);
     }
 }

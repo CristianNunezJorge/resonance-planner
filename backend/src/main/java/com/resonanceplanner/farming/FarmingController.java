@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import java.util.List;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -32,6 +33,13 @@ public class FarmingController {
     @Operation(summary = "Il mio piano di farming", description = "Tutto il roster insieme, con abilità, eco e armi, anche quelle senza personaggio: i materiali che servono (l'EXP è nelle righe `character-exp`, `weapon-exp` ed `echo-exp`, in punti: pozioni, nuclei e tubi dell'inventario contano per la loro EXP), le run di ogni fonte nell'ordine del calcolo, le Waveplate, i minuti e i giorni stimati (`null` se il tempo di gioco non è ancora stato scelto). L'inventario si conta una volta sola. `containsEstimates` è vero se una fonte usata ha un drop stimato.")
     public ApiResponse<FarmingPlanResponse> plan(@AuthenticationPrincipal AuthenticatedUser user) {
         return ApiResponse.success(farmingService.planFor(user.id()));
+    }
+
+    @GetMapping("/roster/requirements")
+    @Operation(summary = "Cosa manca a ogni personaggio", description = "Il calcolo di `/api/me/roster/{characterId}/requirements` per tutti i personaggi del roster, nel loro ordine, in una richiesta sola. L'inventario intero conta per ognuno: i fabbisogni non si sommano, per il totale c'è `/api/me/farming-plan`.")
+    public ApiResponse<List<CharacterRequirementsResponse>> allRequirements(
+            @AuthenticationPrincipal AuthenticatedUser user) {
+        return ApiResponse.success(farmingService.requirementsForAll(user.id()));
     }
 
     @GetMapping("/roster/{characterId}/requirements")

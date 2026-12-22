@@ -24,10 +24,9 @@ export function removeFromRoster(token: string, characterId: string): Promise<vo
   return apiRequest<void>(`/api/me/roster/${encodeURIComponent(characterId)}`, { method: 'DELETE', token })
 }
 
-export function getRequirements(token: string, characterId: string): Promise<CharacterRequirements> {
-  return apiRequest<CharacterRequirements>(`/api/me/roster/${encodeURIComponent(characterId)}/requirements`, {
-    token,
-  })
+/** The requirements of every character of the roster, in one request (D147). */
+export function getAllRequirements(token: string): Promise<CharacterRequirements[]> {
+  return apiRequest<CharacterRequirements[]>('/api/me/roster/requirements', { token })
 }
 
 export function getFarmingPlan(token: string): Promise<FarmingPlan> {

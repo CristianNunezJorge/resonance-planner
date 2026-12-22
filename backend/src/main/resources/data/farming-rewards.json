@@ -412,5 +412,34 @@
         { "unique": true, "avgQuantity": 6, "estimated": true }
       ] }
     ]
+  },
+  {
+    "id": "casket-delivery",
+    "phases": [
+      { "sol3Phase": 1, "drops": [
+        { "materialId": "mysterious-code", "avgQuantity": 1, "estimated": true }
+      ] },
+      { "sol3Phase": 2, "drops": [
+        { "materialId": "mysterious-code", "avgQuantity": 1, "estimated": true }
+      ] },
+      { "sol3Phase": 3, "drops": [
+        { "materialId": "mysterious-code", "avgQuantity": 1, "estimated": true }
+      ] },
+      { "sol3Phase": 4, "drops": [
+        { "materialId": "mysterious-code", "avgQuantity": 1, "estimated": true }
+      ] },
+      { "sol3Phase": 5, "drops": [
+        { "materialId": "mysterious-code", "avgQuantity": 1, "estimated": true }
+      ] },
+      { "sol3Phase": 6, "drops": [
+        { "materialId": "mysterious-code", "avgQuantity": 1, "estimated": true }
+      ] },
+      { "sol3Phase": 7, "drops": [
+        { "materialId": "mysterious-code", "avgQuantity": 1, "estimated": true }
+      ] },
+      { "sol3Phase": 8, "drops": [
+        { "materialId": "mysterious-code", "avgQuantity": 1, "estimated": true }
+      ] }
+    ]
   }
 ]

@@ -25,7 +25,7 @@ class NeedPool {
         this.yields = yields;
         NeedCalculator needs = new NeedCalculator(yields.catalog());
         Map<String, Long> left = yields.ownedPoints(inventory);
-        for (RosterGoal goal : goals) {
+        for (RosterGoal goal : RosterGoal.withSharedLevelsOnce(goals)) {
             missing.add(new GoalNeed(goal.characterId(), missingOf(needs.needOf(goal).quantities(), left)));
         }
         missing.forEach(goal -> goal.materials().forEach((materialId, points) -> {

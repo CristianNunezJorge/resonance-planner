@@ -74,13 +74,17 @@ function VisitorButtons() {
   )
 }
 
-// Page P1: what the app does, how it works and the characters of the demo
+// A few cards are enough to present the catalog: the ones with the illustration (D142)
+const SHOWN_CHARACTERS = 6
+
+// Page P1: what the app does, how it works and some characters of the catalog
 function LandingPage() {
   usePageTitle('Presentazione')
   const dispatch = useAppDispatch()
   const { characters, charactersStatus, charactersError } = useAppSelector((state) => state.catalog)
   const callToAction = useCallToAction()
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const shown = characters.filter((character) => character.banner !== null).slice(0, SHOWN_CHARACTERS)
 
   useEffect(() => {
     void dispatch(fetchCharacters())
@@ -114,9 +118,9 @@ function LandingPage() {
 
       <HowItWorks />
 
-      <section className="mt-5" aria-labelledby="demo-characters-title">
-        <h2 id="demo-characters-title" ref={headingRef} tabIndex={-1} className="h4 mb-3 terminal-section-title">
-          Personaggi della demo
+      <section className="mt-5" aria-labelledby="characters-title">
+        <h2 id="characters-title" ref={headingRef} tabIndex={-1} className="h4 mb-3 terminal-section-title">
+          Personaggi
         </h2>
         {(charactersStatus === 'idle' || charactersStatus === 'loading') && <LoadingState />}
         {charactersStatus === 'failed' && (
@@ -126,13 +130,19 @@ function LandingPage() {
           <p className="text-body-secondary">Nessun personaggio disponibile.</p>
         )}
         {charactersStatus === 'succeeded' && characters.length > 0 && (
-          <div className="row row-cols-2 row-cols-md-3 row-cols-xl-6 g-3">
-            {characters.map((character) => (
-              <div className="col" key={character.id}>
-                <CharacterCard character={character} />
-              </div>
-            ))}
-          </div>
+          <>
+            <p className="text-body-secondary">
+              Nel catalogo ci sono {characters.length} personaggi, con abilità, catena di risonanza e materiali. Eccone
+              alcuni.
+            </p>
+            <div className="row row-cols-2 row-cols-md-3 row-cols-xl-6 g-3">
+              {shown.map((character) => (
+                <div className="col" key={character.id}>
+                  <CharacterCard character={character} />
+                </div>
+              ))}
+            </div>
+          </>
         )}
       </section>
     </>

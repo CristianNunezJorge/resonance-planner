@@ -7,4 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface GameCharacterRepository extends JpaRepository<GameCharacter, String> {
 
     List<GameCharacter> findAllByOrderByNameAsc();
+
+    /** The few characters that share their levels with others, like the Rovers (D147). */
+    List<GameCharacter> findAllByLevelGroupIsNotNull();
 }

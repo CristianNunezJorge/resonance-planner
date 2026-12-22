@@ -12,6 +12,8 @@ export interface CharacterSummary {
   weaponType: WeaponType
   rarity: number
   role: string
+  // The same for the characters that share level and goal, like the four Rovers; null for the others (D147)
+  levelGroup: string | null
   // Path inside public/, for example "characters/jinhsi.webp" (D30)
   icon: string | null
   // The illustration behind the card, for example "characters/banners/jinhsi.webp", and the point of it that stays
