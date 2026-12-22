@@ -18,6 +18,53 @@ export interface CharacterSummary {
   icon: string | null
 }
 
+export type SkillType =
+  | 'NORMAL_ATTACK'
+  | 'RESONANCE_SKILL'
+  | 'FORTE_CIRCUIT'
+  | 'RESONANCE_LIBERATION'
+  | 'INTRO_SKILL'
+  | 'OUTRO_SKILL'
+  | 'TUNE_BREAK'
+  | 'INHERENT_SKILL'
+  | 'STAT_BONUS'
+
+export interface CharacterSkill {
+  id: string
+  type: SkillType
+  // The number among the skills of the same type, from 1
+  position: number
+  // Null for the stat bonuses, which have no name in the sources (D145)
+  name: string | null
+  description: string | null
+  // Null for the skills without levels, like the Outro Skill
+  maxLevel: number | null
+}
+
+export type SkillTrack = 'MAIN_SKILL' | 'INHERENT_SKILL' | 'STAT_BONUS'
+
+// A step of the skill tree: the level it reaches (for INHERENT_SKILL, the number of the skill) and the rank it needs
+export interface SkillStep {
+  track: SkillTrack
+  step: number
+  minRank: number
+}
+
+export interface ResonanceChainNode {
+  position: number
+  name: string
+  description: string
+}
+
+// The parts of GET /api/game/characters/{id} that the app uses (D145)
+export interface CharacterDetail {
+  id: string
+  skillCosts: SkillStep[]
+  // In the order of the game, the stat bonuses at the end
+  skills: CharacterSkill[]
+  resonanceChain: ResonanceChainNode[]
+}
+
 export type MaterialCategory =
   | 'CREDIT'
   | 'CHARACTER_EXP'
@@ -60,4 +107,6 @@ export interface GameRules {
   maxUnionLevel: number
   // The lowest Union Level of each ascension rank, from rank 0, for example [1, 10, 20] (D145)
   minUnionLevelByRank: number[]
+  // The highest level of an echo of each rarity, for example { "5": 25 }; missing while the previous backend answers
+  echoMaxLevels?: Record<string, number>
 }

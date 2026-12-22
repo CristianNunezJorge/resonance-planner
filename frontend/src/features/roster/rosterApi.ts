@@ -1,5 +1,5 @@
 import { apiRequest } from '../../api/client'
-import type { CharacterRequirements, FarmingPlan, InventoryItem, Progress, RosterEntry } from './types'
+import type { CharacterBuild, CharacterRequirements, FarmingPlan, InventoryItem, Progress, RosterEntry } from './types'
 
 // The personal area of the roster page (D44): the user is always the one of the token. The identifiers go into the
 // path encoded, so a value can never change the address (T17-T27 reminder).
@@ -22,6 +22,19 @@ export function updateInRoster(token: string, characterId: string, progress: Pro
 
 export function removeFromRoster(token: string, characterId: string): Promise<void> {
   return apiRequest<void>(`/api/me/roster/${encodeURIComponent(characterId)}`, { method: 'DELETE', token })
+}
+
+export function getBuild(token: string, characterId: string, signal?: AbortSignal): Promise<CharacterBuild> {
+  return apiRequest<CharacterBuild>(`/api/me/roster/${encodeURIComponent(characterId)}/build`, { token, signal })
+}
+
+/** Replaces skills, echoes and chain of the character: what is not in the build is forgotten (D145). */
+export function putBuild(token: string, characterId: string, build: CharacterBuild): Promise<CharacterBuild> {
+  return apiRequest<CharacterBuild>(`/api/me/roster/${encodeURIComponent(characterId)}/build`, {
+    method: 'PUT',
+    body: build,
+    token,
+  })
 }
 
 /** The requirements of every character of the roster, in one request (D147). */

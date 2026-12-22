@@ -10,6 +10,7 @@ import LazyCalendarPage from '../features/calendar/LazyCalendarPage'
 import LandingPage from '../features/landing/LandingPage'
 import OnboardingPage from '../features/onboarding/OnboardingPage'
 import ProfilePage from '../features/profile/ProfilePage'
+import CharacterPage from '../features/roster/CharacterPage'
 import RosterPage from '../features/roster/RosterPage'
 import RootLayout from './RootLayout'
 
@@ -41,6 +42,7 @@ export const routes: RouteObject[] = [
         children: [
           { path: 'calendario', element: <LazyCalendarPage /> },
           { path: 'roster', element: <RosterPage /> },
+          { path: 'roster/:characterId', element: <CharacterPage /> },
         ],
       },
       {

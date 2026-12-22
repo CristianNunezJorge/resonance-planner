@@ -9,11 +9,12 @@ import {
   getFarmingPlan,
   getInventory,
   getRoster,
+  putBuild,
   putInventoryQuantity,
   removeFromRoster,
   updateInRoster,
 } from './rosterApi'
-import type { CharacterRequirements, FarmingPlan, InventoryItem, Progress, RosterEntry } from './types'
+import type { CharacterBuild, CharacterRequirements, FarmingPlan, InventoryItem, Progress, RosterEntry } from './types'
 
 // The data of the roster page (D115): roster, inventory, the plan of the whole roster and the requirements of every
 // character. Only loadRoster writes them; a change asks the server again, because the numbers are always computed
@@ -127,6 +128,15 @@ export const updateCharacter = createAsyncThunk<RosterEntry, { characterId: stri
   'roster/update',
   async ({ characterId, progress }, { getState, dispatch, rejectWithValue }) => {
     const outcome = await change(getState, dispatch, (token) => updateInRoster(token, characterId, progress))
+    return 'failure' in outcome ? rejectWithValue(outcome.failure) : outcome.result
+  },
+)
+
+/** Saves skills, echoes and chain of a character; the build stays in its page, only the numbers are in the store. */
+export const saveBuild = createAsyncThunk<CharacterBuild, { characterId: string; build: CharacterBuild }, ChangeConfig>(
+  'roster/saveBuild',
+  async ({ characterId, build }, { getState, dispatch, rejectWithValue }) => {
+    const outcome = await change(getState, dispatch, (token) => putBuild(token, characterId, build))
     return 'failure' in outcome ? rejectWithValue(outcome.failure) : outcome.result
   },
 )

@@ -25,7 +25,8 @@ interface ProgressFormProps {
   submitLabel: string
   // Answers null when the server saved, or the failure to show
   onSubmit: (entry: RosterEntry) => Promise<RequestFailure | null>
-  onCancel: () => void
+  // Only for a form that opens and closes: without it there is no "Annulla"
+  onCancel?: () => void
 }
 
 interface FormErrors {
@@ -108,6 +109,8 @@ function ProgressForm({
       return
     }
     setIsSubmitting(true)
+    setErrors({})
+    setGeneralError(null)
     const failure = await onSubmit({
       characterId,
       currentLevel: current.level,
@@ -115,8 +118,9 @@ function ProgressForm({
       targetLevel: target.level,
       targetRank: rankOf(target, rules),
     })
+    // Also after a save that worked: on the page of a character the form stays open
+    setIsSubmitting(false)
     if (failure) {
-      setIsSubmitting(false)
       const fieldErrors = errorsOf(failure)
       const aboutAField = Boolean(fieldErrors.characterId || fieldErrors.current || fieldErrors.target)
       fail(fieldErrors, aboutAField ? null : failure.message)
@@ -203,10 +207,12 @@ function ProgressForm({
         </div>
       </div>
       <div className="d-flex justify-content-end gap-2">
-        <button type="button" className="btn btn-outline-light" onClick={onCancel} disabled={isSubmitting}>
-          Annulla
-        </button>
-        <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
+        {onCancel && (
+          <button type="button" className="btn btn-outline-light" onClick={onCancel} disabled={isSubmitting}>
+            Annulla
+          </button>
+        )}
+        <button type="submit" className="btn btn-primary" aria-disabled={isSubmitting}>
           {isSubmitting ? 'Salvataggio in corso…' : submitLabel}
         </button>
       </div>

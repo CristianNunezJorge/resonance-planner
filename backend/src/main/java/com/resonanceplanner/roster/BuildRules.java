@@ -74,7 +74,7 @@ public class BuildRules {
         }
         int allowed = highestLevel(node.getType(), node.getPosition(), rank);
         if (level > allowed) {
-            problems.put(field, "Con il grado " + rank + " questa abilità arriva al livello " + allowed + ".");
+            problems.put(field, "Con le ascensioni del personaggio questa abilità arriva al livello " + allowed + ".");
             return false;
         }
         return true;
@@ -90,12 +90,12 @@ public class BuildRules {
         for (SkillGoal skill : skills) {
             String name = nameOf(nodes.get(skill.skillId()));
             if (skill.currentLevel() > highestLevel(skill.type(), skill.position(), progress.currentRank())) {
-                problems.putIfAbsent("currentRank", "Il grado " + progress.currentRank() + " è troppo basso per "
-                        + name + " al livello " + skill.currentLevel() + ": cambia prima l'abilità.");
+                problems.putIfAbsent("currentRank", "Con questa ascensione " + name + " non può essere al livello "
+                        + skill.currentLevel() + ": cambia prima l'abilità.");
             }
             if (skill.targetLevel() > highestLevel(skill.type(), skill.position(), progress.targetRank())) {
-                problems.putIfAbsent("targetRank", "Il grado " + progress.targetRank() + " è troppo basso per "
-                        + name + " con obiettivo " + skill.targetLevel() + ": cambia prima l'abilità.");
+                problems.putIfAbsent("targetRank", "Con questo obiettivo " + name + " non può arrivare al livello "
+                        + skill.targetLevel() + ": cambia prima l'abilità.");
             }
         }
         return problems;
