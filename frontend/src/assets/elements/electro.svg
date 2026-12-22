@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160" preserveAspectRatio="xMidYMid slice" fill="none">
+  <!-- Our own drawing (D148): broken sparks from the middle -->
+  <path d="M293.5 79.5L314.5 74.2L339.6 72.5L362.6 84L378.6 91.8L395.4 90.5L413.5 73.9L429.7 118.9L452.8 83.2L468.6 137.8L500.5 100L531.7 71.2" stroke="#a77bf3" stroke-width="2" stroke-opacity="0.65" stroke-linejoin="bevel"/>
+  <path d="M378.6 91.8L410.1 70.6L434 72.1" stroke="#a77bf3" stroke-width="1.3" stroke-opacity="0.38"/>
+  <path d="M282.6 105.2L301.7 109.2L306.8 135.8L325.6 142.5L350.3 151.3L377.9 152.1L388.4 167.3L401.8 192.6L411.4 213.5L441.8 210.2L443.2 252.3" stroke="#a77bf3" stroke-width="2" stroke-opacity="0.65" stroke-linejoin="bevel"/>
+  <path d="M325.6 142.5L363.5 139.8L384.4 151.7" stroke="#a77bf3" stroke-width="1.3" stroke-opacity="0.38"/>
+  <path d="M256.7 123.4L263 142.5L270.8 161.9L291.8 179.7L298.1 202.3L269 232.9L271.2 254.8L299 265.7L288.8 296.3L328.5 306.1L299.9 338.6" stroke="#a77bf3" stroke-width="2" stroke-opacity="0.65" stroke-linejoin="bevel"/>
+  <path d="M291.8 179.7L324.7 198.7L329.4 222.3" stroke="#a77bf3" stroke-width="1.3" stroke-opacity="0.38"/>
+  <path d="M219.8 122.1L209.5 149.4L213.6 177.3L184 194.1L163.4 217.3L177.2 245.2L191.4 275.9L175.9 295L179.3 314.2L166.9 338.6" stroke="#a77bf3" stroke-width="2" stroke-opacity="0.65" stroke-linejoin="bevel"/>
+  <path d="M184 194.1L197 229.8L188.8 252.4" stroke="#a77bf3" stroke-width="1.3" stroke-opacity="0.38"/>
+  <path d="M195.2 102.2L171.4 118.4L157.9 131.1L148 150.7L120.1 150.1L87.2 144.1L82.9 186.8L79.9 213.7L41.5 191.9L21.1 188.6L29.7 235.9L2.3 228.6" stroke="#a77bf3" stroke-width="2" stroke-opacity="0.65" stroke-linejoin="bevel"/>
+  <path d="M120.1 150.1L82.5 144.8L60.7 155" stroke="#a77bf3" stroke-width="1.3" stroke-opacity="0.38"/>
+  <path d="M186.1 75.8L160.5 77.2L135.7 73.5L119.1 65.3L92.2 64.9L65.8 90.1L47 110L23.1 117.6L4.5 110.3L-15 102.8L-26.6 133.5" stroke="#a77bf3" stroke-width="2" stroke-opacity="0.65" stroke-linejoin="bevel"/>
+  <path d="M119.1 65.3L92.7 92.6L68.8 94" stroke="#a77bf3" stroke-width="1.3" stroke-opacity="0.38"/>
+  <path d="M190.7 50L165.2 35.4L145 39.8L131.2 17.9L104.2 6.2L74.1 21L74.6 -33.8L34.9 -5.1L31.6 -41.1L-1.4 -33.6L-23.6 -47" stroke="#a77bf3" stroke-width="2" stroke-opacity="0.65" stroke-linejoin="bevel"/>
+  <path d="M131.2 17.9L95 29.7L74.9 16.6" stroke="#a77bf3" stroke-width="1.3" stroke-opacity="0.38"/>
+  <path d="M206.8 29.4L185.9 16.7L166.7 2.5L179 -36.4L153.7 -53.7L128.4 -59.1L136 -87.6L123.6 -107.5L80.1 -99.6L111.9 -156.5L84.3 -172.5" stroke="#a77bf3" stroke-width="2" stroke-opacity="0.65" stroke-linejoin="bevel"/>
+  <path d="M179 -36.4L181.6 -74.3L168.5 -94.4" stroke="#a77bf3" stroke-width="1.3" stroke-opacity="0.38"/>
+  <path d="M240 18L240.4 -1.2L226.1 -21.1L232.3 -38.3L247.9 -57.9L237.4 -87.5L268.8 -114.5L230.7 -145.9L219.7 -164.3L216.3 -182.8L275.2 -206.4" stroke="#a77bf3" stroke-width="2" stroke-opacity="0.65" stroke-linejoin="bevel"/>
+  <path d="M232.3 -38.3L206.9 -66.5L206.7 -90.5" stroke="#a77bf3" stroke-width="1.3" stroke-opacity="0.38"/>
+  <path d="M271.7 28.3L292.3 12.6L300.5 -3L322.2 -22.3L328.2 -51.2L352 -56L366.2 -71L363.6 -110.4L408.2 -101.9L374.3 -160L381.7 -176.3" stroke="#a77bf3" stroke-width="2" stroke-opacity="0.65" stroke-linejoin="bevel"/>
+  <path d="M322.2 -22.3L359.4 -30.2L375.5 -48" stroke="#a77bf3" stroke-width="1.3" stroke-opacity="0.38"/>
+  <path d="M289.3 50L308.5 49.6L334.9 35.2L352.8 23.8L358.2 -4L398.5 10.2L425.8 18L445.8 7.9L452.2 -46.6L472.5 -50.2L500.6 -35.7" stroke="#a77bf3" stroke-width="2" stroke-opacity="0.65" stroke-linejoin="bevel"/>
+  <path d="M352.8 23.8L389 35.6L411 26.1" stroke="#a77bf3" stroke-width="1.3" stroke-opacity="0.38"/>
+  <circle cx="240" cy="72" r="66" stroke="#a77bf3" stroke-opacity=".4" stroke-dasharray="3 9"/>
+</svg>

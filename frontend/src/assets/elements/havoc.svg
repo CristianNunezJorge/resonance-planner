@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160" preserveAspectRatio="xMidYMid slice" fill="none">
+  <!-- Our own drawing (D148): broken rings and splinters -->
+  <path d="M176.9 91.5A66 66 0 0 1 258.7 8.7" stroke="#d9558f" stroke-width="3.4" stroke-opacity="0.65"/>
+  <path d="M303.1 52.5A66 66 0 0 1 220.1 134.9" stroke="#d9558f" stroke-width="3.4" stroke-opacity="0.65"/>
+  <path d="M157.9 90A84 84 0 0 1 266.1 -7.8" stroke="#d9558f" stroke-width="1.4" stroke-opacity="0.4"/>
+  <path d="M322.1 54A84 84 0 0 1 241.8 156" stroke="#d9558f" stroke-width="1.4" stroke-opacity="0.4"/>
+  <path d="M282.3 169.2A106 106 0 0 1 134.8 58.7" stroke="#d9558f" stroke-width="3.4" stroke-opacity="0.65"/>
+  <path d="M197.7 -25.2A106 106 0 0 1 344.6 54.6" stroke="#d9558f" stroke-width="3.4" stroke-opacity="0.65"/>
+  <path d="M275.2 -55.2A132 132 0 0 1 363.1 119.6" stroke="#d9558f" stroke-width="1.4" stroke-opacity="0.4"/>
+  <path d="M204.8 199.2A132 132 0 0 1 108.9 56.6" stroke="#d9558f" stroke-width="1.4" stroke-opacity="0.4"/>
+  <path d="M376.4 159.4A162 162 0 0 1 79.9 96.7" stroke="#d9558f" stroke-width="3.4" stroke-opacity="0.65"/>
+  <path d="M103.6 -15.4A162 162 0 0 1 366.2 -29.5" stroke="#d9558f" stroke-width="3.4" stroke-opacity="0.65"/>
+  <path d="M429.3 123A196 196 0 0 1 51.6 126" stroke="#d9558f" stroke-width="1.4" stroke-opacity="0.4"/>
+  <path d="M50.7 21A196 196 0 0 1 395.7 -47" stroke="#d9558f" stroke-width="1.4" stroke-opacity="0.4"/>
+  <path d="M108.3 -119A232 232 0 0 1 471.8 81.5" stroke="#d9558f" stroke-width="3.4" stroke-opacity="0.65"/>
+  <path d="M371.7 263A232 232 0 0 1 102.2 258.6" stroke="#d9558f" stroke-width="3.4" stroke-opacity="0.65"/>
+  <path d="M409.6 88L397 90.2L396.6 83.6Z" fill="#d9558f" fill-opacity="0.35"/>
+  <path d="M379.6 -59.8L366.4 -38.1L355.9 -46.2Z" fill="#d9558f" fill-opacity="0.55"/>
+  <path d="M31 153.9L47.7 141.5L53.2 150.9Z" fill="#d9558f" fill-opacity="0.55"/>
+  <path d="M43.4 72.3L62.5 67L64.1 77.2Z" fill="#d9558f" fill-opacity="0.55"/>
+  <path d="M84.1 175.5L102.6 154.2L112.5 165.1Z" fill="#d9558f" fill-opacity="0.35"/>
+  <path d="M203.1 -64.1L211.1 -50.5L203.6 -47.1Z" fill="#d9558f" fill-opacity="0.55"/>
+  <path d="M413.3 104.8L399.6 105.9L399.9 98.8Z" fill="#d9558f" fill-opacity="0.35"/>
+  <path d="M332.9 -61.8L323.3 -34.8L309.9 -41.3Z" fill="#d9558f" fill-opacity="0.35"/>
+  <path d="M292.3 296L286.3 284.9L292.4 282.4Z" fill="#d9558f" fill-opacity="0.55"/>
+  <path d="M389.8 53.4L377.7 58.4L375.9 51.8Z" fill="#d9558f" fill-opacity="0.35"/>
+  <path d="M263.5 -57.9L264.7 -44.7L257.8 -44.8Z" fill="#d9558f" fill-opacity="0.55"/>
+  <path d="M405.1 87.8L377.5 92.6L376.6 78Z" fill="#d9558f" fill-opacity="0.35"/>
+  <path d="M242.4 178.2L238.8 166L245.3 164.8Z" fill="#d9558f" fill-opacity="0.55"/>
+  <path d="M319.4 234.6L306.5 219.8L314.9 214Z" fill="#d9558f" fill-opacity="0.35"/>
+  <path d="M451.1 52.4L433.2 59.2L430.8 49.5Z" fill="#d9558f" fill-opacity="0.55"/>
+  <path d="M356.5 176.6L342.6 169.7L347 162.9Z" fill="#d9558f" fill-opacity="0.55"/>
+  <path d="M401.6 -112.8L391.9 -92.9L382.1 -99.1Z" fill="#d9558f" fill-opacity="0.35"/>
+  <path d="M279.7 229.5L266.5 206.2L279.4 200.7Z" fill="#d9558f" fill-opacity="0.35"/>
+  <path d="M354.8 103.1L335.2 103.1L336.4 93Z" fill="#d9558f" fill-opacity="0.35"/>
+  <path d="M260.5 -70.6L262.6 -53.8L253.7 -53.7Z" fill="#d9558f" fill-opacity="0.35"/>
+</svg>

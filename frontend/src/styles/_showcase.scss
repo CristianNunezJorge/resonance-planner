@@ -5,10 +5,12 @@
 $showcase-radius: $border-radius-lg;
 $showcase-perspective: 900px;
 
-// The colour of each element, for the banner, the border and the halo of the card
+// The colour of each element, for the banner, the border and the halo of the card, and its drawing: our own SVG
+// files, one for each element (D148)
 @each $name, $color in $element-colors {
   .showcase--#{$name} {
     --element-color: #{$color};
+    --element-art: url('../assets/elements/#{$name}.svg');
   }
 }
 
@@ -53,10 +55,10 @@ $showcase-perspective: 900px;
   will-change: transform;
 }
 
-// Behind everything, the banner: the colour of the element with the grid, strongest in the middle, and on it the
-// illustration of the character when there is one (D142, point 9). It has a fixed height and is almost gone where the
-// text starts (below the icon, about 8.9rem from the top), so the text stays AA even on a tall card, such as one of
-// the roster stretched by the details next to it
+// Behind everything, the banner: the colour of the element, strongest in the middle, with the drawing of the element
+// and the grid. The drawing is made around the point (50%, 45%), where the icon stands. The banner has a fixed height
+// and is gone at 85% of it (8.5rem), before the text starts (8.85rem): the text stays AA on every card, also on one
+// of the roster stretched by the details next to it
 $showcase-banner-height: 10rem;
 
 .showcase-banner {
@@ -66,34 +68,11 @@ $showcase-banner-height: 10rem;
   height: $showcase-banner-height;
   border-radius: $showcase-radius $showcase-radius 0 0;
   background:
+    var(--element-art) center / cover no-repeat,
     radial-gradient(80% 75% at 50% 45%, color-mix(in srgb, var(--element-color) 50%, transparent), transparent 70%),
     linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 18px 18px,
     linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 18px 18px,
     linear-gradient(160deg, color-mix(in srgb, var(--element-color) 22%, #{$module-raised}), #{$module} 80%);
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent);
-  mask-image: linear-gradient(180deg, #000 50%, transparent);
-}
-
-// The illustration: always as tall, so every character is cropped alike (head and chest), with its point in view (the
-// face, --focus-x and --focus-y from bannerFocus) above the middle of the banner and a little to the right, clear of
-// the icon badge in the bottom left corner even on a narrow card. It stays at the back, so it moves less than the icon
-// and the text when the card tilts
-$showcase-art-height: 30rem;
-
-.showcase-art {
-  position: absolute;
-  top: 36%;
-  left: 56%;
-  width: auto;
-  max-width: none;
-  height: $showcase-art-height;
-  transform: translate(calc(-1 * var(--focus-x, 50%)), calc(-1 * var(--focus-y, 15%)));
-}
-
-// A light figure (white clothes, white hair) under the start of the name would bring it below AA: with the
-// illustration the banner is gone at 85% of its height (8.5rem), before the text starts (8.85rem)
-.showcase--art .showcase-banner {
   -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 85%);
   mask-image: linear-gradient(180deg, #000 45%, transparent 85%);
 }
@@ -110,7 +89,7 @@ $showcase-art-height: 30rem;
 }
 
 // In front of the banner, at different depths: the icon comes out the most, the text a little less. The portrait
-// keeps its height with or without the illustration, so the text starts at the same place on every card
+// has a fixed height, so the text starts at the same place on every card
 $showcase-portrait-height: 8.85rem;
 
 .showcase-portrait {
@@ -126,20 +105,6 @@ $showcase-portrait-height: 8.85rem;
       0 0 0 3px rgba($terminal-black, 0.6),
       0 10px 24px rgba(0, 0, 0, 0.55),
       0 0 22px color-mix(in srgb, var(--element-color) 45%, transparent);
-  }
-}
-
-// With the illustration the face is in the middle of the banner, so the icon becomes a small badge in the bottom left
-// corner, still in front: in the middle it would cover the face
-.showcase--art .showcase-portrait {
-  align-items: flex-end;
-  justify-content: flex-start;
-
-  .character-avatar {
-    width: 3.5rem;
-    height: 3.5rem;
-    border-radius: $border-radius;
-    font-size: 1.1rem;
   }
 }
 

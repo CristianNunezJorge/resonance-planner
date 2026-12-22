@@ -58,33 +58,12 @@ public record SeedData(
     private static final int MAX_TIER = 4;
 
     public record CharacterData(String id, String name, Element element, WeaponType weaponType, Integer rarity,
-            String role, String levelGroup, String icon, String banner, BannerFocusData bannerFocus,
-            UpgradeMaterialsData materials) {
+            String role, String levelGroup, String icon, UpgradeMaterialsData materials) {
 
         public CharacterData {
             if (materials == null) {
                 throw new IllegalStateException("Character '" + id + "' needs the materials of its upgrades");
             }
-            // The illustration and its point in view come together (D142): one without the other is a mistake in the file
-            if ((banner == null) != (bannerFocus == null)) {
-                throw new IllegalStateException("Character '" + id + "' needs both banner and bannerFocus, or neither");
-            }
-            // The same rule as characterImageUrl in the frontend: a path it refuses would leave the card without art
-            DataChecks.requireOptionalImagePath(banner, "Character '" + id + "'", "banner");
-        }
-    }
-
-    // The point of the illustration that stays in view, in percent of its width (x) and height (y)
-    public record BannerFocusData(Integer x, Integer y) {
-
-        public BannerFocusData {
-            if (!isPercent(x) || !isPercent(y)) {
-                throw new IllegalStateException("bannerFocus needs x and y from 0 to 100, found x=" + x + ", y=" + y);
-            }
-        }
-
-        private static boolean isPercent(Integer value) {
-            return value != null && value >= 0 && value <= 100;
         }
     }
 

@@ -15,14 +15,11 @@ public record CharacterSummaryResponse(
         @Schema(example = "Main Damage Dealer") String role,
         @Schema(description = "Uguale per i personaggi che condividono livello e ascensioni, come i quattro Rover;"
                 + " null per gli altri", example = "rover", nullable = true) String levelGroup,
-        @Schema(description = "Percorso dell'icona nel sito", example = "characters/jinhsi.webp") String icon,
-        @Schema(description = "Percorso dell'illustrazione dietro la card; null se il personaggio non ce l'ha",
-                example = "characters/banners/jinhsi.webp", nullable = true) String banner,
-        @Schema(nullable = true, types = {"object", "null"}) BannerFocusResponse bannerFocus) {
+        @Schema(description = "Percorso dell'icona nel sito", example = "characters/jinhsi.webp") String icon) {
 
     public static CharacterSummaryResponse from(GameCharacter character) {
         return new CharacterSummaryResponse(character.getId(), character.getName(), character.getElement(),
                 character.getWeaponType(), character.getRarity(), character.getRole(), character.getLevelGroup(),
-                character.getIcon(), character.getBanner(), BannerFocusResponse.from(character));
+                character.getIcon());
     }
 }

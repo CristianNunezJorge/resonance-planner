@@ -22,9 +22,6 @@ public record CharacterDetailResponse(
         @Schema(description = "Stelle: 4 o 5", example = "5") Integer rarity,
         @Schema(example = "Main Damage Dealer") String role,
         @Schema(description = "Percorso dell'icona nel sito", example = "characters/jinhsi.webp") String icon,
-        @Schema(description = "Percorso dell'illustrazione dietro la card; null se il personaggio non ce l'ha",
-                example = "characters/banners/jinhsi.webp", nullable = true) String banner,
-        @Schema(nullable = true, types = {"object", "null"}) BannerFocusResponse bannerFocus,
         List<AscensionResponse> ascensions,
         @Schema(description = "I costi delle abilità, per tipo e per livello") List<SkillCostResponse> skillCosts,
         @Schema(description = "Nell'ordine del gioco, i bonus alle statistiche alla fine") List<SkillResponse> skills,
@@ -83,7 +80,6 @@ public record CharacterDetailResponse(
             List<CharacterSkill> skills, List<ResonanceChainNode> resonanceChain, GameRules gameRules) {
         return new CharacterDetailResponse(character.getId(), character.getName(), character.getElement(),
                 character.getWeaponType(), character.getRarity(), character.getRole(), character.getIcon(),
-                character.getBanner(), BannerFocusResponse.from(character),
                 AscensionResponse.listOf(ofTrack(costs, UpgradeTrack.CHARACTER_ASCENSION), gameRules.ascensionLevels()),
                 SkillCostResponse.listOf(costs, gameRules),
                 skills.stream().map(skill -> SkillResponse.from(skill, gameRules)).toList(),
