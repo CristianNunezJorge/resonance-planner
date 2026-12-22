@@ -43,12 +43,6 @@ function CharactersPanel({ characters, rules }: CharactersPanelProps) {
       : null
   }
 
-  const changesOthers = (entry: RosterEntry) => {
-    const character = byId.get(entry.characterId)
-    const ids = character ? idsSharingLevels(characters, character) : []
-    return entries.some((other) => other.characterId !== entry.characterId && ids.includes(other.characterId))
-  }
-
   // The form is gone: the focus goes back to "Aggiungi", or to the title when every character is in the roster
   useEffect(() => {
     if (!isAdding && returnFocusRef.current) {
@@ -108,14 +102,13 @@ function CharactersPanel({ characters, rules }: CharactersPanelProps) {
         <RosterCard
           key={entry.characterId}
           entry={entry}
-          changesOthers={changesOthers(entry)}
           character={byId.get(entry.characterId)}
           rules={rules}
           // The card and its buttons are gone: the focus goes to the title of the list (WCAG 2.4.3)
           onRemoved={() => headingRef.current?.focus()}
         />
       ))}
-      {plan && entries.length > 0 && <FarmingSummary plan={plan} />}
+      {plan && entries.length > 0 && <FarmingSummary title="Totale stimato per tutto il roster" plan={plan} />}
     </div>
   )
 }

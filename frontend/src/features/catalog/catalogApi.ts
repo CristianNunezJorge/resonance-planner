@@ -1,9 +1,13 @@
 import { apiRequest } from '../../api/client'
-import type { CharacterSummary, GameRules, MaterialSummary } from './types'
+import type { CharacterDetail, CharacterSummary, GameRules, MaterialSummary } from './types'
 
 // Public catalog: no token needed (D49)
 export function getCharacters(signal?: AbortSignal): Promise<CharacterSummary[]> {
   return apiRequest<CharacterSummary[]>('/api/game/characters', { signal })
+}
+
+export function getCharacter(characterId: string, signal?: AbortSignal): Promise<CharacterDetail> {
+  return apiRequest<CharacterDetail>(`/api/game/characters/${encodeURIComponent(characterId)}`, { signal })
 }
 
 export function getMaterials(signal?: AbortSignal): Promise<MaterialSummary[]> {

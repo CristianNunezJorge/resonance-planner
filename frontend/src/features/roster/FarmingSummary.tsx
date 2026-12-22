@@ -3,12 +3,14 @@ import { formatDays, formatNumber } from './format'
 import type { FarmingPlan } from './types'
 
 interface FarmingSummaryProps {
+  title: string
   plan: FarmingPlan
 }
 
-// The estimate for the whole roster (D112): Waveplate, minutes and days, then the runs of every source. The plan of
-// the days, with the events, is the work of the planner (D57): here it is only an estimate, and it says so.
-function FarmingSummary({ plan }: FarmingSummaryProps) {
+// The estimate for the whole roster or for one character (D112): Waveplate, minutes and days, then the runs of
+// every source. The plan of the days, with the events, is the work of the planner (D57): here it is only an estimate,
+// and it says so.
+function FarmingSummary({ title, plan }: FarmingSummaryProps) {
   const { waveplates, minutes, estimatedDays } = plan.totals
   const nothingToFarm = plan.sources.length === 0
   const parts = [
@@ -21,7 +23,7 @@ function FarmingSummary({ plan }: FarmingSummaryProps) {
     <section className="card mt-4" aria-labelledby="farming-summary-title">
       <div className="card-body">
         <h2 id="farming-summary-title" className="h5">
-          Totale stimato per tutto il roster
+          {title}
         </h2>
         {nothingToFarm ? (
           <p className="mb-0">Hai già tutto quello che serve per i tuoi obiettivi.</p>

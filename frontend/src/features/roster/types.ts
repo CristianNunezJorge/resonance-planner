@@ -55,3 +55,25 @@ export interface InventoryItem {
   materialId: string
   quantity: number
 }
+
+// Skills, echoes and chain of a character of the roster, read and saved together (D145). A skill that is not in the
+// list is at its first level and is not followed
+export interface SkillProgress {
+  skillId: string
+  currentLevel: number
+  targetLevel: number
+}
+
+export interface EchoProgress {
+  // From 1 to 5
+  slot: number
+  rarity: number
+  currentLevel: number
+  targetLevel: number
+}
+
+export interface CharacterBuild {
+  chainNodes: number
+  skills: SkillProgress[]
+  echoes: EchoProgress[]
+}

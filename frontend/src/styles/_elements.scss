@@ -76,6 +76,11 @@ $element-colors: (
   font-size: 2rem;
 }
 
+// A text of the game that keeps its line breaks
+.text-pre-line {
+  white-space: pre-line;
+}
+
 // The column of the quantities in the inventory: wide enough for 999.999.999
 .inventory-quantity {
   width: 12rem;
