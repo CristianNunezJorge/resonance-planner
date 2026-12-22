@@ -225,7 +225,8 @@ $panel-depth:
   }
 }
 
-// The presentation opens on a panel with the artwork of the game under a dark veil (the credits are in the footer)
+// The presentation opens on a panel with our own drawing of waves under a veil (D148), darker
+// behind the text so that no line brings the grey label below AA
 .landing-hero {
   position: relative;
   padding: 3rem 2rem;
@@ -234,8 +235,8 @@ $panel-depth:
   box-shadow: $panel-depth;
   background-color: $module;
   background-image:
-    linear-gradient(135deg, rgba($module, 0.82) 0%, rgba($terminal-black, 0.94) 100%),
-    url('../assets/wuwa-artwork.jpg');
+    linear-gradient(90deg, rgba($module, 0.82) 28rem, rgba($module, 0.45)),
+    url('../assets/resonance-waves.svg');
   background-size: cover;
   background-position: center;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);

@@ -7,6 +7,7 @@ import { usePageTitle } from '../../components/usePageTitle'
 import { enterAsGuest } from '../auth/authSlice'
 import { CALENDAR_PATH, homePath } from '../auth/navigation'
 import { fetchCharacters } from '../catalog/catalogSlice'
+import type { CharacterSummary } from '../catalog/types'
 import CharacterCard from './CharacterCard'
 import HowItWorks from './HowItWorks'
 
@@ -74,8 +75,12 @@ function VisitorButtons() {
   )
 }
 
-// A few cards are enough to present the catalog: the ones with the illustration (D142)
-const SHOWN_CHARACTERS = 6
+// A few cards are enough to present the catalog: the first character of each element, one for each drawing (D148)
+function firstOfEachElement(characters: CharacterSummary[]): CharacterSummary[] {
+  return characters.filter(
+    (character, index) => characters.findIndex((other) => other.element === character.element) === index,
+  )
+}
 
 // Page P1: what the app does, how it works and some characters of the catalog
 function LandingPage() {
@@ -84,7 +89,7 @@ function LandingPage() {
   const { characters, charactersStatus, charactersError } = useAppSelector((state) => state.catalog)
   const callToAction = useCallToAction()
   const headingRef = useRef<HTMLHeadingElement>(null)
-  const shown = characters.filter((character) => character.banner !== null).slice(0, SHOWN_CHARACTERS)
+  const shown = firstOfEachElement(characters)
 
   useEffect(() => {
     void dispatch(fetchCharacters())
@@ -98,7 +103,7 @@ function LandingPage() {
 
   return (
     <>
-      {/* The panel with the artwork of the game, like the cards of Vaelithar (D139) */}
+      {/* The panel with our own drawing of waves (D148) */}
       <section className="landing-hero" aria-labelledby="landing-title">
         <p className="terminal-label mb-2" aria-hidden="true">
           [ Wuthering Waves // planner ]

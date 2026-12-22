@@ -15,7 +15,7 @@ final class DataChecks {
     // The length of the id columns of the catalog (V1, V7)
     private static final int MAX_ID_LENGTH = 60;
 
-    // A path of an image in the frontend's public/ folder, such as "characters/banners/jinhsi.webp" (D142)
+    // A path of an image in the frontend's public/ folder, such as "characters/jinhsi.webp" (D30)
     private static final Pattern IMAGE_PATH = Pattern.compile("(?:[a-z0-9-]+/)+[a-z0-9-]+\\.webp");
 
     // The length of the image columns (V1, V5, V7)

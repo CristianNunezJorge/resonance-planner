@@ -7,7 +7,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-/** A character of the catalog (D17), with its icon and the illustration behind its card (D142). */
+/** A character of the catalog (D17), with its icon. The banner columns of V5 are not used any more (D148). */
 @Entity
 @Table(name = "game_character")
 public class GameCharacter {
@@ -39,17 +39,6 @@ public class GameCharacter {
     // Path of the icon in the frontend, for example "characters/jinhsi.webp" (D30)
     private String icon;
 
-    // Path of the illustration behind the card, for example "characters/banners/jinhsi.webp", and the point of it
-    // (percent of width and height) that stays in view; all three null when the character has no illustration (D142)
-    private String banner;
-
-    // Named here: the default naming would write "banner_focusx", without the underscore before the last letter
-    @Column(name = "banner_focus_x")
-    private Integer bannerFocusX;
-
-    @Column(name = "banner_focus_y")
-    private Integer bannerFocusY;
-
     // The same for the characters that share level and ascensions, like the four Rovers; null for the others (D147)
     @Column(length = 60)
     private String levelGroup;
@@ -70,12 +59,6 @@ public class GameCharacter {
         this.rarity = rarity;
         this.role = role;
         this.icon = icon;
-    }
-
-    public void updateBanner(String banner, Integer bannerFocusX, Integer bannerFocusY) {
-        this.banner = banner;
-        this.bannerFocusX = bannerFocusX;
-        this.bannerFocusY = bannerFocusY;
     }
 
     public void changeLevelGroup(String levelGroup) {
@@ -114,15 +97,4 @@ public class GameCharacter {
         return icon;
     }
 
-    public String getBanner() {
-        return banner;
-    }
-
-    public Integer getBannerFocusX() {
-        return bannerFocusX;
-    }
-
-    public Integer getBannerFocusY() {
-        return bannerFocusY;
-    }
 }

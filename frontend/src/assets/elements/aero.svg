@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160" preserveAspectRatio="xMidYMid slice" fill="none">
+  <!-- Our own drawing (D148): streams of wind -->
+  <path d="M-10 12C80 -36 150 -54 240 -42S400 28 490 -20" stroke="#4cc79a" stroke-width="2.4" stroke-opacity="0.6" stroke-linecap="round"/>
+  <path d="M-10 25C80 -23 150 -34 240 -23S400 41 490 -7" stroke="#4cc79a" stroke-width="1.2" stroke-opacity="0.28" stroke-linecap="round"/>
+  <path d="M-10 38C80 -10 150 -14 240 -4S400 54 490 6" stroke="#4cc79a" stroke-width="1.2" stroke-opacity="0.28" stroke-linecap="round"/>
+  <path d="M-10 51C80 3 150 6 240 15S400 67 490 19" stroke="#4cc79a" stroke-width="2.4" stroke-opacity="0.6" stroke-linecap="round"/>
+  <path d="M-10 64C80 16 150 26 240 34S400 80 490 32" stroke="#4cc79a" stroke-width="1.2" stroke-opacity="0.28" stroke-linecap="round"/>
+  <path d="M-10 77C80 29 150 46 240 53S400 93 490 45" stroke="#4cc79a" stroke-width="1.2" stroke-opacity="0.28" stroke-linecap="round"/>
+  <path d="M-10 90C80 42 150 66 240 72S400 106 490 58" stroke="#4cc79a" stroke-width="2.4" stroke-opacity="0.6" stroke-linecap="round"/>
+  <path d="M-10 103C80 55 150 86 240 91S400 119 490 71" stroke="#4cc79a" stroke-width="1.2" stroke-opacity="0.28" stroke-linecap="round"/>
+  <path d="M-10 116C80 68 150 106 240 110S400 132 490 84" stroke="#4cc79a" stroke-width="1.2" stroke-opacity="0.28" stroke-linecap="round"/>
+  <path d="M-10 129C80 81 150 126 240 129S400 145 490 97" stroke="#4cc79a" stroke-width="2.4" stroke-opacity="0.6" stroke-linecap="round"/>
+  <path d="M-10 142C80 94 150 146 240 148S400 158 490 110" stroke="#4cc79a" stroke-width="1.2" stroke-opacity="0.28" stroke-linecap="round"/>
+  <path d="M-10 155C80 107 150 166 240 167S400 171 490 123" stroke="#4cc79a" stroke-width="1.2" stroke-opacity="0.28" stroke-linecap="round"/>
+  <path d="M-10 168C80 120 150 186 240 186S400 184 490 136" stroke="#4cc79a" stroke-width="2.4" stroke-opacity="0.6" stroke-linecap="round"/>
+  <path d="M66 53C81 53 111 53 111 38A15 15 0 1 0 87.0 44.0" stroke="#4cc79a" stroke-width="2" stroke-opacity="0.65" stroke-linecap="round"/>
+  <path d="M336 130C354 130 390 130 390 112A18 18 0 1 0 361.2 119.2" stroke="#4cc79a" stroke-width="2" stroke-opacity="0.65" stroke-linecap="round"/>
+  <path d="M378 40C388 40 408 40 408 30A10 10 0 1 0 392.0 34.0" stroke="#4cc79a" stroke-width="2" stroke-opacity="0.65" stroke-linecap="round"/>
+  <path d="M50 127C61 127 83 127 83 116A11 11 0 1 0 65.4 120.4" stroke="#4cc79a" stroke-width="2" stroke-opacity="0.65" stroke-linecap="round"/>
+</svg>
