@@ -13,6 +13,8 @@ import type { RosterEntry } from './types'
 
 interface RosterCardProps {
   entry: RosterEntry
+  // Another character of the roster has the same levels, like the Rovers (D147)
+  changesOthers: boolean
   // Missing only if the catalog changed: then the identifier stands for the name
   character: CharacterSummary | undefined
   rules: GameRules
@@ -21,7 +23,7 @@ interface RosterCardProps {
 
 // A character of the roster (P5): goal, how much of the materials is already owned and what is missing, with the
 // buttons to change the levels or to remove it after a confirmation (D69, D116)
-function RosterCard({ entry, character, rules, onRemoved }: RosterCardProps) {
+function RosterCard({ entry, changesOthers, character, rules, onRemoved }: RosterCardProps) {
   const dispatch = useAppDispatch()
   const requirements = useAppSelector((state) => requirementsOf(state, entry.characterId))
   const [isEditing, setIsEditing] = useState(false)
@@ -136,6 +138,7 @@ function RosterCard({ entry, character, rules, onRemoved }: RosterCardProps) {
                   idPrefix={`edit-${entry.characterId}`}
                   rules={rules}
                   characterId={entry.characterId}
+                  changesOthers={changesOthers}
                   current={draftOf(entry.currentLevel, entry.currentRank, rules)}
                   target={draftOf(entry.targetLevel, entry.targetRank, rules)}
                   submitLabel="Salva"

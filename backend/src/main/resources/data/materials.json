@@ -114,6 +114,7 @@
   { "id": "nightmare-flashdrive", "name": "Nightmare Flashdrive", "category": "BOSS_DROP" },
   { "id": "solidaritys-loneflame", "name": "Solidarity's Loneflame", "category": "BOSS_DROP" },
   { "id": "forged-empyreans-sigh", "name": "Forged Empyrean's Sigh", "category": "BOSS_DROP" },
+  { "id": "mysterious-code", "name": "Mysterious Code", "category": "BOSS_DROP" },
   { "id": "monument-bell", "name": "Monument Bell", "category": "WEEKLY_BOSS_DROP" },
   { "id": "sentinels-dagger", "name": "Sentinel's Dagger", "category": "WEEKLY_BOSS_DROP" },
   { "id": "dreamless-feather", "name": "Dreamless Feather", "category": "WEEKLY_BOSS_DROP" },

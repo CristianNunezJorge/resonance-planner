@@ -1,5 +1,6 @@
 package com.resonanceplanner.roster;
 
+import com.resonanceplanner.catalog.GameCharacter;
 import com.resonanceplanner.catalog.GameCharacterRepository;
 import com.resonanceplanner.common.error.ConflictException;
 import com.resonanceplanner.common.error.FieldValidationException;
@@ -51,7 +52,10 @@ public class RosterService {
                 .toList();
     }
 
-    /** Adds a character; if anything is wrong nothing is saved and every wrong field is named in the answer. */
+    /**
+     * Adds a character; if anything is wrong nothing is saved and every wrong field is named in the answer. Its levels
+     * become those of the characters that share them (D147).
+     */
     @Transactional
     public RosterEntryResponse add(Long userId, AddCharacterRequest request) {
         Integer unionLevel = requireUnionLevel(userId);
@@ -67,6 +71,7 @@ public class RosterService {
             throw new ConflictException(ALREADY_IN_ROSTER, "characterId");
         }
 
+        changeSharedLevels(userId, request.characterId(), request.progress());
         OwnedCharacter owned = new OwnedCharacter(userId, request.characterId(), request.progress());
         try {
             // Writes now, to answer here if the same character was added a moment after the check
@@ -80,13 +85,17 @@ public class RosterService {
         return RosterEntryResponse.from(owned);
     }
 
-    /** Changes the levels; ranks that the saved skills do not allow are refused, naming the skill (D145). */
+    /**
+     * Changes the levels, also of the characters that share them (D147); ranks that the saved skills do not allow are
+     * refused, naming the skill (D145).
+     */
     @Transactional
     public RosterEntryResponse update(Long userId, String characterId, UpdateCharacterRequest request) {
         Integer unionLevel = requireUnionLevel(userId);
         OwnedCharacter owned = requireOwned(userId, characterId);
         rules.requireValid(request.progress(), unionLevel);
         buildService.requireRanksFor(userId, owned, request.progress());
+        changeSharedLevels(userId, characterId, request.progress());
         owned.changeProgress(request.progress());
         return RosterEntryResponse.from(owned);
     }
@@ -99,6 +108,27 @@ public class RosterService {
         if (ownedCharacterRepository.deleteOne(userId, characterId) == 0) {
             throw new NotFoundException(NOT_IN_ROSTER);
         }
+    }
+
+    // The Rovers are one character of the game with one level (D147): their skills must allow the new ranks too
+    private void changeSharedLevels(Long userId, String characterId, Progress progress) {
+        List<OwnedCharacter> sharing = ownedCharacterRepository.findSharingLevels(userId, characterId);
+        sharing.forEach(other -> requireSharedRanks(userId, other, progress));
+        sharing.forEach(other -> other.changeProgress(progress));
+    }
+
+    // The message names the character: its skills are not on the form that the user is filling
+    private void requireSharedRanks(Long userId, OwnedCharacter other, Progress progress) {
+        Map<String, String> problems = buildService.rankProblemsOf(userId, other, progress);
+        if (problems.isEmpty()) {
+            return;
+        }
+        String name = gameCharacterRepository.findById(other.getCharacterId())
+                .map(GameCharacter::getName)
+                .orElse(other.getCharacterId());
+        Map<String, String> named = new LinkedHashMap<>();
+        problems.forEach((field, message) -> named.put(field, name + " condivide questo livello. " + message));
+        throw new FieldValidationException(named);
     }
 
     private OwnedCharacter requireOwned(Long userId, String characterId) {

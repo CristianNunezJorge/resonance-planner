@@ -106,5 +106,894 @@
       "enemySeries": "howler-core",
       "forgerySeries": "phlogiston"
     }
+  },
+  {
+    "id": "aemeath",
+    "name": "Aemeath",
+    "element": "FUSION",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "role": "Main Damage Dealer",
+    "icon": "characters/aemeath.webp",
+    "materials": {
+      "boss": "our-choice",
+      "localSpecialty": "moss-amber",
+      "weeklyBoss": "gold-in-memory",
+      "enemySeries": "exoswarm-core",
+      "forgerySeries": "polarizer"
+    }
+  },
+  {
+    "id": "augusta",
+    "name": "Augusta",
+    "element": "ELECTRO",
+    "weaponType": "BROADBLADE",
+    "rarity": 5,
+    "role": "Main Damage Dealer",
+    "icon": "characters/augusta.webp",
+    "materials": {
+      "boss": "blighted-crown-of-puppet-king",
+      "localSpecialty": "luminous-calendula",
+      "weeklyBoss": "when-irises-bloom",
+      "enemySeries": "tidal-residuum",
+      "forgerySeries": "waveworn-residue"
+    }
+  },
+  {
+    "id": "baizhi",
+    "name": "Baizhi",
+    "element": "GLACIO",
+    "weaponType": "RECTIFIER",
+    "rarity": 4,
+    "role": "Support and Healer",
+    "icon": "characters/baizhi.webp",
+    "materials": {
+      "boss": "sound-keeping-tacet-core",
+      "localSpecialty": "lanternberry",
+      "weeklyBoss": "monument-bell",
+      "enemySeries": "howler-core",
+      "forgerySeries": "helix"
+    }
+  },
+  {
+    "id": "brant",
+    "name": "Brant",
+    "element": "FUSION",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "role": "Support and Healer",
+    "icon": "characters/brant.webp",
+    "materials": {
+      "boss": "blazing-bone",
+      "localSpecialty": "golden-fleece",
+      "weeklyBoss": "the-netherworlds-stare",
+      "enemySeries": "tidal-residuum",
+      "forgerySeries": "metallic-drip"
+    }
+  },
+  {
+    "id": "buling",
+    "name": "Buling",
+    "element": "ELECTRO",
+    "weaponType": "RECTIFIER",
+    "rarity": 4,
+    "role": "Support and Healer",
+    "icon": "characters/buling.webp",
+    "materials": {
+      "boss": "blighted-crown-of-puppet-king",
+      "localSpecialty": "pecok-flower",
+      "weeklyBoss": "curse-of-the-abyss",
+      "enemySeries": "whisperin-core",
+      "forgerySeries": "helix"
+    }
+  },
+  {
+    "id": "calcharo",
+    "name": "Calcharo",
+    "element": "ELECTRO",
+    "weaponType": "BROADBLADE",
+    "rarity": 5,
+    "role": "Main Damage Dealer",
+    "icon": "characters/calcharo.webp",
+    "materials": {
+      "boss": "thundering-tacet-core",
+      "localSpecialty": "iris",
+      "weeklyBoss": "monument-bell",
+      "enemySeries": "ring",
+      "forgerySeries": "waveworn-residue"
+    }
+  },
+  {
+    "id": "camellya",
+    "name": "Camellya",
+    "element": "HAVOC",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "role": "Main Damage Dealer",
+    "icon": "characters/camellya.webp",
+    "materials": {
+      "boss": "topological-confinement",
+      "localSpecialty": "nova",
+      "weeklyBoss": "dreamless-feather",
+      "enemySeries": "whisperin-core",
+      "forgerySeries": "metallic-drip"
+    }
+  },
+  {
+    "id": "cantarella",
+    "name": "Cantarella",
+    "element": "HAVOC",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "role": "Support and Healer",
+    "icon": "characters/cantarella.webp",
+    "materials": {
+      "boss": "cleansing-conch",
+      "localSpecialty": "seaside-cendrelis",
+      "weeklyBoss": "when-irises-bloom",
+      "enemySeries": "polygon-core",
+      "forgerySeries": "helix"
+    }
+  },
+  {
+    "id": "carlotta",
+    "name": "Carlotta",
+    "element": "GLACIO",
+    "weaponType": "PISTOLS",
+    "rarity": 5,
+    "role": "Main Damage Dealer",
+    "icon": "characters/carlotta.webp",
+    "materials": {
+      "boss": "platinum-core",
+      "localSpecialty": "sword-acorus",
+      "weeklyBoss": "the-netherworlds-stare",
+      "enemySeries": "polygon-core",
+      "forgerySeries": "phlogiston"
+    }
+  },
+  {
+    "id": "cartethyia",
+    "name": "Cartethyia",
+    "element": "AERO",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "role": "Main Damage Dealer",
+    "icon": "characters/cartethyia.webp",
+    "materials": {
+      "boss": "unfading-glory",
+      "localSpecialty": "bamboo-iris",
+      "weeklyBoss": "when-irises-bloom",
+      "enemySeries": "tidal-residuum",
+      "forgerySeries": "metallic-drip"
+    }
+  },
+  {
+    "id": "chisa",
+    "name": "Chisa",
+    "element": "HAVOC",
+    "weaponType": "BROADBLADE",
+    "rarity": 5,
+    "role": "Support and Healer",
+    "icon": "characters/chisa.webp",
+    "materials": {
+      "boss": "abyssal-husk",
+      "localSpecialty": "summer-flower",
+      "weeklyBoss": "when-irises-bloom",
+      "enemySeries": "polygon-core",
+      "forgerySeries": "waveworn-residue"
+    }
+  },
+  {
+    "id": "chixia",
+    "name": "Chixia",
+    "element": "FUSION",
+    "weaponType": "PISTOLS",
+    "rarity": 4,
+    "role": "Main Damage Dealer",
+    "icon": "characters/chixia.webp",
+    "materials": {
+      "boss": "rage-tacet-core",
+      "localSpecialty": "belle-poppy",
+      "weeklyBoss": "monument-bell",
+      "enemySeries": "whisperin-core",
+      "forgerySeries": "phlogiston"
+    }
+  },
+  {
+    "id": "ciaccona",
+    "name": "Ciaccona",
+    "element": "AERO",
+    "weaponType": "PISTOLS",
+    "rarity": 5,
+    "role": "Concerto Efficiency",
+    "icon": "characters/ciaccona.webp",
+    "materials": {
+      "boss": "blazing-bone",
+      "localSpecialty": "golden-fleece",
+      "weeklyBoss": "when-irises-bloom",
+      "enemySeries": "tidal-residuum",
+      "forgerySeries": "phlogiston"
+    }
+  },
+  {
+    "id": "denia",
+    "name": "Denia",
+    "element": "FUSION",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "role": "Concerto Efficiency",
+    "icon": "characters/denia.webp",
+    "materials": {
+      "boss": "burning-judgment",
+      "localSpecialty": "dream-of-stars",
+      "weeklyBoss": "we-who-question",
+      "enemySeries": "mech-core",
+      "forgerySeries": "string"
+    }
+  },
+  {
+    "id": "encore",
+    "name": "Encore",
+    "element": "FUSION",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "role": "Main Damage Dealer",
+    "icon": "characters/encore.webp",
+    "materials": {
+      "boss": "rage-tacet-core",
+      "localSpecialty": "pecok-flower",
+      "weeklyBoss": "unending-destruction",
+      "enemySeries": "whisperin-core",
+      "forgerySeries": "helix"
+    }
+  },
+  {
+    "id": "galbrena",
+    "name": "Galbrena",
+    "element": "FUSION",
+    "weaponType": "PISTOLS",
+    "rarity": 5,
+    "role": "Main Damage Dealer",
+    "icon": "characters/galbrena.webp",
+    "materials": {
+      "boss": "blighted-crown-of-puppet-king",
+      "localSpecialty": "stone-rose",
+      "weeklyBoss": "curse-of-the-abyss",
+      "enemySeries": "tidal-residuum",
+      "forgerySeries": "phlogiston"
+    }
+  },
+  {
+    "id": "hiyuki",
+    "name": "Hiyuki",
+    "element": "GLACIO",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "role": "Main Damage Dealer",
+    "icon": "characters/hiyuki.webp",
+    "materials": {
+      "boss": "our-choice",
+      "localSpecialty": "redbell",
+      "weeklyBoss": "we-who-question",
+      "enemySeries": "exoswarm-core",
+      "forgerySeries": "polarizer"
+    }
+  },
+  {
+    "id": "hsin",
+    "name": "Hsin",
+    "element": "ELECTRO",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "role": "Main Damage Dealer",
+    "icon": "characters/hsin.webp",
+    "materials": {
+      "boss": "solidaritys-loneflame",
+      "localSpecialty": "bloom-of-hearkening",
+      "weeklyBoss": "remnant-of-the-wheel",
+      "enemySeries": "autopuppet-kernel",
+      "forgerySeries": "string"
+    }
+  },
+  {
+    "id": "iuno",
+    "name": "Iuno",
+    "element": "AERO",
+    "weaponType": "GAUNTLETS",
+    "rarity": 5,
+    "role": "Support and Healer",
+    "icon": "characters/iuno.webp",
+    "materials": {
+      "boss": "abyssal-husk",
+      "localSpecialty": "sliverglow-bloom",
+      "weeklyBoss": "the-netherworlds-stare",
+      "enemySeries": "polygon-core",
+      "forgerySeries": "cadence"
+    }
+  },
+  {
+    "id": "jianxin",
+    "name": "Jianxin",
+    "element": "AERO",
+    "weaponType": "GAUNTLETS",
+    "rarity": 5,
+    "role": "Support and Healer",
+    "icon": "characters/jianxin.webp",
+    "materials": {
+      "boss": "roaring-rock-fist",
+      "localSpecialty": "lanternberry",
+      "weeklyBoss": "unending-destruction",
+      "enemySeries": "whisperin-core",
+      "forgerySeries": "cadence"
+    }
+  },
+  {
+    "id": "jingran",
+    "name": "Jingran",
+    "element": "FUSION",
+    "weaponType": "BROADBLADE",
+    "rarity": 5,
+    "role": "Main Damage Dealer",
+    "icon": "characters/jingran.webp",
+    "materials": {
+      "boss": "forged-empyreans-sigh",
+      "localSpecialty": "cloudperch-seed",
+      "weeklyBoss": "skyward-glazed-heart",
+      "enemySeries": "whisperin-core",
+      "forgerySeries": "carved-crystal"
+    }
+  },
+  {
+    "id": "jiyan",
+    "name": "Jiyan",
+    "element": "AERO",
+    "weaponType": "BROADBLADE",
+    "rarity": 5,
+    "role": "Main Damage Dealer",
+    "icon": "characters/jiyan.webp",
+    "materials": {
+      "boss": "roaring-rock-fist",
+      "localSpecialty": "pecok-flower",
+      "weeklyBoss": "monument-bell",
+      "enemySeries": "howler-core",
+      "forgerySeries": "waveworn-residue"
+    }
+  },
+  {
+    "id": "lily",
+    "name": "Lily",
+    "element": "SPECTRO",
+    "weaponType": "PISTOLS",
+    "rarity": 5,
+    "role": "Support and Healer",
+    "icon": "characters/lily.webp",
+    "materials": {
+      "boss": "suncoveters-reach",
+      "localSpecialty": "reverie-lily",
+      "weeklyBoss": "gold-in-memory",
+      "enemySeries": "exoswarm-core",
+      "forgerySeries": "combustor"
+    }
+  },
+  {
+    "id": "lucilla",
+    "name": "Lucilla",
+    "element": "GLACIO",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "role": "Concerto Efficiency",
+    "icon": "characters/lucilla.webp",
+    "materials": {
+      "boss": "suncoveters-reach",
+      "localSpecialty": "forget-me-not",
+      "weeklyBoss": "we-who-question",
+      "enemySeries": "mech-core",
+      "forgerySeries": "string"
+    }
+  },
+  {
+    "id": "lucy",
+    "name": "Lucy",
+    "element": "SPECTRO",
+    "weaponType": "PISTOLS",
+    "rarity": 5,
+    "role": "Main Damage Dealer",
+    "icon": "characters/lucy.webp",
+    "materials": {
+      "boss": "nightmare-flashdrive",
+      "localSpecialty": "past-reveries",
+      "weeklyBoss": "gold-in-memory",
+      "enemySeries": "exoswarm-core",
+      "forgerySeries": "combustor"
+    }
+  },
+  {
+    "id": "lumi",
+    "name": "Lumi",
+    "element": "ELECTRO",
+    "weaponType": "BROADBLADE",
+    "rarity": 4,
+    "role": "Main Damage Dealer",
+    "icon": "characters/lumi.webp",
+    "materials": {
+      "boss": "thundering-tacet-core",
+      "localSpecialty": "terraspawn-fungus",
+      "weeklyBoss": "sentinels-dagger",
+      "enemySeries": "howler-core",
+      "forgerySeries": "waveworn-residue"
+    }
+  },
+  {
+    "id": "lupa",
+    "name": "Lupa",
+    "element": "FUSION",
+    "weaponType": "BROADBLADE",
+    "rarity": 5,
+    "role": "Concerto Efficiency",
+    "icon": "characters/lupa.webp",
+    "materials": {
+      "boss": "unfading-glory",
+      "localSpecialty": "bloodleaf-viburnum",
+      "weeklyBoss": "the-netherworlds-stare",
+      "enemySeries": "howler-core",
+      "forgerySeries": "waveworn-residue"
+    }
+  },
+  {
+    "id": "luuk-herssen",
+    "name": "Luuk Herssen",
+    "element": "SPECTRO",
+    "weaponType": "GAUNTLETS",
+    "rarity": 5,
+    "role": "Main Damage Dealer",
+    "icon": "characters/luuk-herssen.webp",
+    "materials": {
+      "boss": "suncoveters-reach",
+      "localSpecialty": "edelschnee",
+      "weeklyBoss": "gold-in-memory",
+      "enemySeries": "exoswarm-pendant",
+      "forgerySeries": "waveworn-shard"
+    }
+  },
+  {
+    "id": "lynae",
+    "name": "Lynae",
+    "element": "SPECTRO",
+    "weaponType": "PISTOLS",
+    "rarity": 5,
+    "role": "Concerto Efficiency",
+    "icon": "characters/lynae.webp",
+    "materials": {
+      "boss": "suncoveters-reach",
+      "localSpecialty": "rimewisp",
+      "weeklyBoss": "dreamless-feather",
+      "enemySeries": "exoswarm-core",
+      "forgerySeries": "combustor"
+    }
+  },
+  {
+    "id": "mornye",
+    "name": "Mornye",
+    "element": "FUSION",
+    "weaponType": "BROADBLADE",
+    "rarity": 5,
+    "role": "Support and Healer",
+    "icon": "characters/mornye.webp",
+    "materials": {
+      "boss": "burning-judgment",
+      "localSpecialty": "gemini-spore",
+      "weeklyBoss": "the-netherworlds-stare",
+      "enemySeries": "mech-core",
+      "forgerySeries": "carved-crystal"
+    }
+  },
+  {
+    "id": "mortefi",
+    "name": "Mortefi",
+    "element": "FUSION",
+    "weaponType": "PISTOLS",
+    "rarity": 4,
+    "role": "Concerto Efficiency",
+    "icon": "characters/mortefi.webp",
+    "materials": {
+      "boss": "rage-tacet-core",
+      "localSpecialty": "coriolus",
+      "weeklyBoss": "monument-bell",
+      "enemySeries": "whisperin-core",
+      "forgerySeries": "phlogiston"
+    }
+  },
+  {
+    "id": "phoebe",
+    "name": "Phoebe",
+    "element": "SPECTRO",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "role": "Main Damage Dealer",
+    "icon": "characters/phoebe.webp",
+    "materials": {
+      "boss": "cleansing-conch",
+      "localSpecialty": "firecracker-jewelweed",
+      "weeklyBoss": "sentinels-dagger",
+      "enemySeries": "whisperin-core",
+      "forgerySeries": "helix"
+    }
+  },
+  {
+    "id": "phrolova",
+    "name": "Phrolova",
+    "element": "HAVOC",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "role": "Main Damage Dealer",
+    "icon": "characters/phrolova.webp",
+    "materials": {
+      "boss": "truth-in-lies",
+      "localSpecialty": "afterlife",
+      "weeklyBoss": "the-netherworlds-stare",
+      "enemySeries": "polygon-core",
+      "forgerySeries": "helix"
+    }
+  },
+  {
+    "id": "qingxiao",
+    "name": "Qingxiao",
+    "element": "AERO",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "role": "Main Damage Dealer",
+    "icon": "characters/qingxiao.webp",
+    "materials": {
+      "boss": "forged-empyreans-sigh",
+      "localSpecialty": "blade-blossom",
+      "weeklyBoss": "we-who-question",
+      "enemySeries": "autopuppet-kernel",
+      "forgerySeries": "polarizer"
+    }
+  },
+  {
+    "id": "qiuyuan",
+    "name": "Qiuyuan",
+    "element": "AERO",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "role": "Concerto Efficiency",
+    "icon": "characters/qiuyuan.webp",
+    "materials": {
+      "boss": "truth-in-lies",
+      "localSpecialty": "wintry-bell",
+      "weeklyBoss": "curse-of-the-abyss",
+      "enemySeries": "whisperin-core",
+      "forgerySeries": "metallic-drip"
+    }
+  },
+  {
+    "id": "rebecca",
+    "name": "Rebecca",
+    "element": "ELECTRO",
+    "weaponType": "PISTOLS",
+    "rarity": 5,
+    "role": "Concerto Efficiency",
+    "icon": "characters/rebecca.webp",
+    "materials": {
+      "boss": "nightmare-flashdrive",
+      "localSpecialty": "past-reveries",
+      "weeklyBoss": "we-who-question",
+      "enemySeries": "mech-core",
+      "forgerySeries": "combustor"
+    }
+  },
+  {
+    "id": "roccia",
+    "name": "Roccia",
+    "element": "HAVOC",
+    "weaponType": "GAUNTLETS",
+    "rarity": 5,
+    "role": "Concerto Efficiency",
+    "icon": "characters/roccia.webp",
+    "materials": {
+      "boss": "cleansing-conch",
+      "localSpecialty": "firecracker-jewelweed",
+      "weeklyBoss": "the-netherworlds-stare",
+      "enemySeries": "tidal-residuum",
+      "forgerySeries": "cadence"
+    }
+  },
+  {
+    "id": "rover-aero",
+    "name": "Rover-Aero",
+    "element": "AERO",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "role": "Support and Healer",
+    "levelGroup": "rover",
+    "icon": "characters/rover-aero.webp",
+    "materials": {
+      "boss": "mysterious-code",
+      "localSpecialty": "pecok-flower",
+      "weeklyBoss": "when-irises-bloom",
+      "enemySeries": "whisperin-core",
+      "forgerySeries": "metallic-drip",
+      "skillEnemySeries": "tidal-residuum",
+      "bossQuantity": 1
+    }
+  },
+  {
+    "id": "rover-electro",
+    "name": "Rover-Electro",
+    "element": "ELECTRO",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "role": "Concerto Efficiency",
+    "levelGroup": "rover",
+    "icon": "characters/rover-electro.webp",
+    "materials": {
+      "boss": "mysterious-code",
+      "localSpecialty": "pecok-flower",
+      "weeklyBoss": "we-who-question",
+      "enemySeries": "whisperin-core",
+      "forgerySeries": "polarizer",
+      "bossQuantity": 1
+    }
+  },
+  {
+    "id": "rover-havoc",
+    "name": "Rover-Havoc",
+    "element": "HAVOC",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "role": "Main Damage Dealer",
+    "levelGroup": "rover",
+    "icon": "characters/rover-havoc.webp",
+    "materials": {
+      "boss": "mysterious-code",
+      "localSpecialty": "pecok-flower",
+      "weeklyBoss": "dreamless-feather",
+      "enemySeries": "whisperin-core",
+      "forgerySeries": "metallic-drip",
+      "bossQuantity": 1
+    }
+  },
+  {
+    "id": "rover-spectro",
+    "name": "Rover-Spectro",
+    "element": "SPECTRO",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "role": "Concerto Efficiency",
+    "levelGroup": "rover",
+    "icon": "characters/rover-spectro.webp",
+    "materials": {
+      "boss": "mysterious-code",
+      "localSpecialty": "pecok-flower",
+      "weeklyBoss": "unending-destruction",
+      "enemySeries": "whisperin-core",
+      "forgerySeries": "metallic-drip",
+      "bossQuantity": 1
+    }
+  },
+  {
+    "id": "sanhua",
+    "name": "Sanhua",
+    "element": "GLACIO",
+    "weaponType": "SWORD",
+    "rarity": 4,
+    "role": "Concerto Efficiency",
+    "icon": "characters/sanhua.webp",
+    "materials": {
+      "boss": "sound-keeping-tacet-core",
+      "localSpecialty": "wintry-bell",
+      "weeklyBoss": "unending-destruction",
+      "enemySeries": "whisperin-core",
+      "forgerySeries": "metallic-drip"
+    }
+  },
+  {
+    "id": "shorekeeper",
+    "name": "Shorekeeper",
+    "element": "SPECTRO",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "role": "Support and Healer",
+    "icon": "characters/shorekeeper.webp",
+    "materials": {
+      "boss": "topological-confinement",
+      "localSpecialty": "nova",
+      "weeklyBoss": "sentinels-dagger",
+      "enemySeries": "whisperin-core",
+      "forgerySeries": "helix"
+    }
+  },
+  {
+    "id": "sigrika",
+    "name": "Sigrika",
+    "element": "AERO",
+    "weaponType": "GAUNTLETS",
+    "rarity": 5,
+    "role": "Main Damage Dealer",
+    "icon": "characters/sigrika.webp",
+    "materials": {
+      "boss": "our-choice",
+      "localSpecialty": "arithmetic-shell",
+      "weeklyBoss": "gold-in-memory",
+      "enemySeries": "exoswarm-pendant",
+      "forgerySeries": "waveworn-shard"
+    }
+  },
+  {
+    "id": "suisui",
+    "name": "Suisui",
+    "element": "GLACIO",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "role": "Support and Healer",
+    "icon": "characters/suisui.webp",
+    "materials": {
+      "boss": "solidaritys-loneflame",
+      "localSpecialty": "flowborne-dream",
+      "weeklyBoss": "skyward-glazed-heart",
+      "enemySeries": "autopuppet-kernel",
+      "forgerySeries": "string"
+    }
+  },
+  {
+    "id": "suoming",
+    "name": "Suoming",
+    "element": "ELECTRO",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "role": "Concerto Efficiency",
+    "icon": "characters/suoming.webp",
+    "materials": {
+      "boss": "forged-empyreans-sigh",
+      "localSpecialty": "miasmic-branch",
+      "weeklyBoss": "remnant-of-the-wheel",
+      "enemySeries": "howler-core",
+      "forgerySeries": "polarizer"
+    }
+  },
+  {
+    "id": "taoqi",
+    "name": "Taoqi",
+    "element": "HAVOC",
+    "weaponType": "BROADBLADE",
+    "rarity": 4,
+    "role": "Support and Healer",
+    "icon": "characters/taoqi.webp",
+    "materials": {
+      "boss": "gold-dissolving-feather",
+      "localSpecialty": "iris",
+      "weeklyBoss": "dreamless-feather",
+      "enemySeries": "howler-core",
+      "forgerySeries": "waveworn-residue"
+    }
+  },
+  {
+    "id": "verina",
+    "name": "Verina",
+    "element": "SPECTRO",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "role": "Support and Healer",
+    "icon": "characters/verina.webp",
+    "materials": {
+      "boss": "elegy-tacet-core",
+      "localSpecialty": "belle-poppy",
+      "weeklyBoss": "monument-bell",
+      "enemySeries": "howler-core",
+      "forgerySeries": "helix"
+    }
+  },
+  {
+    "id": "xiangli-yao",
+    "name": "Xiangli Yao",
+    "element": "ELECTRO",
+    "weaponType": "GAUNTLETS",
+    "rarity": 5,
+    "role": "Main Damage Dealer",
+    "icon": "characters/xiangli-yao.webp",
+    "materials": {
+      "boss": "hidden-thunder-tacet-core",
+      "localSpecialty": "violet-coral",
+      "weeklyBoss": "unending-destruction",
+      "enemySeries": "whisperin-core",
+      "forgerySeries": "cadence"
+    }
+  },
+  {
+    "id": "yangyang",
+    "name": "Yangyang",
+    "element": "AERO",
+    "weaponType": "SWORD",
+    "rarity": 4,
+    "role": "Concerto Efficiency",
+    "icon": "characters/yangyang.webp",
+    "materials": {
+      "boss": "roaring-rock-fist",
+      "localSpecialty": "wintry-bell",
+      "weeklyBoss": "unending-destruction",
+      "enemySeries": "ring",
+      "forgerySeries": "metallic-drip"
+    }
+  },
+  {
+    "id": "yangyang-xuanling",
+    "name": "Yangyang: Xuanling",
+    "element": "HAVOC",
+    "weaponType": "SWORD",
+    "rarity": 5,
+    "role": "Main Damage Dealer",
+    "icon": "characters/yangyang-xuanling.webp",
+    "materials": {
+      "boss": "solidaritys-loneflame",
+      "localSpecialty": "cloudperch-seed",
+      "weeklyBoss": "skyward-glazed-heart",
+      "enemySeries": "autopuppet-kernel",
+      "forgerySeries": "polarizer"
+    }
+  },
+  {
+    "id": "youhu",
+    "name": "Youhu",
+    "element": "GLACIO",
+    "weaponType": "GAUNTLETS",
+    "rarity": 4,
+    "role": "Support and Healer",
+    "icon": "characters/youhu.webp",
+    "materials": {
+      "boss": "topological-confinement",
+      "localSpecialty": "violet-coral",
+      "weeklyBoss": "monument-bell",
+      "enemySeries": "ring",
+      "forgerySeries": "cadence"
+    }
+  },
+  {
+    "id": "yuanwu",
+    "name": "Yuanwu",
+    "element": "ELECTRO",
+    "weaponType": "GAUNTLETS",
+    "rarity": 4,
+    "role": "Concerto Efficiency",
+    "icon": "characters/yuanwu.webp",
+    "materials": {
+      "boss": "hidden-thunder-tacet-core",
+      "localSpecialty": "terraspawn-fungus",
+      "weeklyBoss": "unending-destruction",
+      "enemySeries": "ring",
+      "forgerySeries": "cadence"
+    }
+  },
+  {
+    "id": "zani",
+    "name": "Zani",
+    "element": "SPECTRO",
+    "weaponType": "GAUNTLETS",
+    "rarity": 5,
+    "role": "Main Damage Dealer",
+    "icon": "characters/zani.webp",
+    "materials": {
+      "boss": "platinum-core",
+      "localSpecialty": "sword-acorus",
+      "weeklyBoss": "the-netherworlds-stare",
+      "enemySeries": "polygon-core",
+      "forgerySeries": "cadence"
+    }
+  },
+  {
+    "id": "zhezhi",
+    "name": "Zhezhi",
+    "element": "GLACIO",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "role": "Concerto Efficiency",
+    "icon": "characters/zhezhi.webp",
+    "materials": {
+      "boss": "sound-keeping-tacet-core",
+      "localSpecialty": "lanternberry",
+      "weeklyBoss": "monument-bell",
+      "enemySeries": "howler-core",
+      "forgerySeries": "helix"
+    }
   }
 ]

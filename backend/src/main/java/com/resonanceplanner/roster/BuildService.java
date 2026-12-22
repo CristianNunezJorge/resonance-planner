@@ -91,14 +91,18 @@ public class BuildService {
 
     /** Refuses new ranks of a character that its saved skills do not allow; to call with the user locked. */
     void requireRanksFor(Long userId, OwnedCharacter owned, Progress progress) {
-        List<SkillGoal> skills = skillsOf(userId, owned);
-        if (skills.isEmpty()) {
-            return;
-        }
-        Map<String, String> problems = rules.rankProblems(skills, nodesOf(owned.getCharacterId()), progress);
+        Map<String, String> problems = rankProblemsOf(userId, owned, progress);
         if (!problems.isEmpty()) {
             throw new FieldValidationException(problems);
         }
+    }
+
+    /** The ranks that the saved skills of a character do not allow, by field; empty if they all fit. */
+    Map<String, String> rankProblemsOf(Long userId, OwnedCharacter owned, Progress progress) {
+        List<SkillGoal> skills = skillsOf(userId, owned);
+        return skills.isEmpty()
+                ? Map.of()
+                : rules.rankProblems(skills, nodesOf(owned.getCharacterId()), progress);
     }
 
     private List<SkillGoal> skillsOf(Long userId, OwnedCharacter owned) {

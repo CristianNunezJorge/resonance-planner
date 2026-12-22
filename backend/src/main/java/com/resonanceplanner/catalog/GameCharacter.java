@@ -50,6 +50,10 @@ public class GameCharacter {
     @Column(name = "banner_focus_y")
     private Integer bannerFocusY;
 
+    // The same for the characters that share level and ascensions, like the four Rovers; null for the others (D147)
+    @Column(length = 60)
+    private String levelGroup;
+
     protected GameCharacter() {
         // for JPA
     }
@@ -72,6 +76,14 @@ public class GameCharacter {
         this.banner = banner;
         this.bannerFocusX = bannerFocusX;
         this.bannerFocusY = bannerFocusY;
+    }
+
+    public void changeLevelGroup(String levelGroup) {
+        this.levelGroup = levelGroup;
+    }
+
+    public String getLevelGroup() {
+        return levelGroup;
     }
 
     public String getId() {

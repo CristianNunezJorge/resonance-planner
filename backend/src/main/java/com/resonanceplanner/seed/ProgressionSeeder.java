@@ -98,14 +98,16 @@ public class ProgressionSeeder {
             MaterialIndex materials) {
         template.steps().forEach(step -> step.cost().forEach(line -> costs.add(new Object[] {
                 item.id(), null, template.track().name(), step.step(),
-                materialOf(line, item.materials(), materials, "character " + item.id()).getId(), line.quantity()})));
+                materialOf(line, template.track(), item.materials(), materials, "character " + item.id()).getId(),
+                item.materials().quantityOf(line)})));
     }
 
     private static void addWeaponCosts(List<Object[]> costs, WeaponData item, UpgradeCostData template,
             MaterialIndex materials) {
         template.steps().forEach(step -> step.cost().forEach(line -> costs.add(new Object[] {
                 null, item.id(), template.track().name(), step.step(),
-                materialOf(line, item.materials(), materials, "weapon " + item.id()).getId(), line.quantity()})));
+                materialOf(line, template.track(), item.materials(), materials, "weapon " + item.id()).getId(),
+                item.materials().quantityOf(line)})));
     }
 
     private static UpgradeCostData template(Map<TemplateKey, UpgradeCostData> templates, UpgradeTrack track,
@@ -117,8 +119,8 @@ public class ProgressionSeeder {
         return template;
     }
 
-    private static Material materialOf(LineData line, UpgradeMaterialsData uses, MaterialIndex materials,
-            String usedBy) {
+    private static Material materialOf(LineData line, UpgradeTrack track, UpgradeMaterialsData uses,
+            MaterialIndex materials, String usedBy) {
         return switch (line.slot()) {
             case SHELL_CREDIT -> materials.requireCredit();
             case BOSS -> materials.require(uses.boss(), MaterialCategory.BOSS_DROP, usedBy);
@@ -126,7 +128,7 @@ public class ProgressionSeeder {
                     materials.require(uses.localSpecialty(), MaterialCategory.LOCAL_SPECIALTY, usedBy);
             case WEEKLY_BOSS -> materials.require(uses.weeklyBoss(), MaterialCategory.WEEKLY_BOSS_DROP, usedBy);
             case ENEMY ->
-                    materials.requireTier(uses.enemySeries(), line.tier(), MaterialCategory.ENEMY_DROP, usedBy);
+                    materials.requireTier(uses.enemySeriesOf(track), line.tier(), MaterialCategory.ENEMY_DROP, usedBy);
             case FORGERY ->
                     materials.requireTier(uses.forgerySeries(), line.tier(), MaterialCategory.FORGERY_DROP, usedBy);
         };

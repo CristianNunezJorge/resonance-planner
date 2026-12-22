@@ -5,9 +5,9 @@ import { enterAsGuest, login, register, restoreSession, sessionEnded } from '../
 import { completeCalendarTask } from '../calendar/calendarSlice'
 import {
   addToRoster,
+  getAllRequirements,
   getFarmingPlan,
   getInventory,
-  getRequirements,
   getRoster,
   putInventoryQuantity,
   removeFromRoster,
@@ -59,7 +59,7 @@ const NO_SESSION: RequestFailure = { code: 'NO_SESSION', message: NO_SESSION_MES
 type LoadConfig = { state: RootState; rejectValue: string }
 type ChangeConfig = { state: RootState; rejectValue: RequestFailure }
 
-/** Roster, inventory and plan together, then the requirements of every character of the roster (D115). */
+/** Roster, inventory, plan and the requirements of every character of the roster, together (D115, D147). */
 export const loadRoster = createAsyncThunk<RosterData, void, LoadConfig>(
   'roster/load',
   async (_, { getState, rejectWithValue }) => {
@@ -68,8 +68,12 @@ export const loadRoster = createAsyncThunk<RosterData, void, LoadConfig>(
       return rejectWithValue(NO_SESSION_MESSAGE)
     }
     try {
-      const [entries, items, plan] = await Promise.all([getRoster(token), getInventory(token), getFarmingPlan(token)])
-      const requirements = await Promise.all(entries.map((entry) => getRequirements(token, entry.characterId)))
+      const [entries, items, plan, requirements] = await Promise.all([
+        getRoster(token),
+        getInventory(token),
+        getFarmingPlan(token),
+        getAllRequirements(token),
+      ])
       return {
         entries,
         plan,

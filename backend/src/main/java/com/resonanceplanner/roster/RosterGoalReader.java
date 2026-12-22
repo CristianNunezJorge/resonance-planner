@@ -1,5 +1,7 @@
 package com.resonanceplanner.roster;
 
+import com.resonanceplanner.catalog.GameCharacter;
+import com.resonanceplanner.catalog.GameCharacterRepository;
 import com.resonanceplanner.roster.OwnedWeaponRepository.OwnedWeaponGoal;
 import com.resonanceplanner.roster.RosterGoal.EchoGoal;
 import com.resonanceplanner.roster.RosterGoal.SkillGoal;
@@ -8,9 +10,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 import org.springframework.stereotype.Component;
 
-/** Reads the goals of a user (D145) in four queries, whatever the size of the roster. */
+/** Reads the goals of a user (D145) in five queries, whatever the size of the roster. */
 @Component
 public class RosterGoalReader {
 
@@ -18,14 +21,16 @@ public class RosterGoalReader {
     private final OwnedSkillRepository ownedSkillRepository;
     private final OwnedEchoRepository ownedEchoRepository;
     private final OwnedWeaponRepository ownedWeaponRepository;
+    private final GameCharacterRepository gameCharacterRepository;
 
     public RosterGoalReader(OwnedCharacterRepository ownedCharacterRepository,
             OwnedSkillRepository ownedSkillRepository, OwnedEchoRepository ownedEchoRepository,
-            OwnedWeaponRepository ownedWeaponRepository) {
+            OwnedWeaponRepository ownedWeaponRepository, GameCharacterRepository gameCharacterRepository) {
         this.ownedCharacterRepository = ownedCharacterRepository;
         this.ownedSkillRepository = ownedSkillRepository;
         this.ownedEchoRepository = ownedEchoRepository;
         this.ownedWeaponRepository = ownedWeaponRepository;
+        this.gameCharacterRepository = gameCharacterRepository;
     }
 
     /** The characters in the order of the roster, then the weapons without a character, from the oldest. */
@@ -45,9 +50,12 @@ public class RosterGoalReader {
                 weapons.computeIfAbsent(row.ownedCharacterId(), id -> new ArrayList<>()).add(row.goal());
             }
         }
+        Map<String, String> levelGroups = gameCharacterRepository.findAllByLevelGroupIsNotNull().stream()
+                .collect(Collectors.toMap(GameCharacter::getId, GameCharacter::getLevelGroup));
         List<RosterGoal> goals = new ArrayList<>();
         for (OwnedCharacter owned : ownedCharacterRepository.findAllByUserIdOrderByIdAsc(userId)) {
-            goals.add(new RosterGoal(owned.getCharacterId(), owned.getProgress(),
+            goals.add(new RosterGoal(owned.getCharacterId(), levelGroups.get(owned.getCharacterId()),
+                    owned.getProgress(),
                     skills.getOrDefault(owned.getId(), List.of()), echoes.getOrDefault(owned.getId(), List.of()),
                     weapons.getOrDefault(owned.getId(), List.of())));
         }

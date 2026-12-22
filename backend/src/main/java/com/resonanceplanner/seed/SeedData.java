@@ -58,7 +58,8 @@ public record SeedData(
     private static final int MAX_TIER = 4;
 
     public record CharacterData(String id, String name, Element element, WeaponType weaponType, Integer rarity,
-            String role, String icon, String banner, BannerFocusData bannerFocus, UpgradeMaterialsData materials) {
+            String role, String levelGroup, String icon, String banner, BannerFocusData bannerFocus,
+            UpgradeMaterialsData materials) {
 
         public CharacterData {
             if (materials == null) {

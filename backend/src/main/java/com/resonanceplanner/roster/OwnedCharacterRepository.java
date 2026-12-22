@@ -21,6 +21,15 @@ public interface OwnedCharacterRepository extends Repository<OwnedCharacter, Lon
 
     Optional<OwnedCharacter> findByUserIdAndCharacterId(Long userId, String characterId);
 
+    /**
+     * The other characters of the user that share level and ascensions with this one, like the Rovers (D147): none for
+     * a character without a group, because null is equal to nothing.
+     */
+    @Query("select o from OwnedCharacter o where o.userId = :userId and o.characterId <> :characterId"
+            + " and o.characterId in (select c.id from GameCharacter c, GameCharacter self where self.id = :characterId"
+            + " and c.levelGroup = self.levelGroup)")
+    List<OwnedCharacter> findSharingLevels(@Param("userId") Long userId, @Param("characterId") String characterId);
+
     boolean existsByUserIdAndCharacterId(Long userId, String characterId);
 
     /** Deletes the whole roster of a user with a single statement, for the guided setup (D109). */

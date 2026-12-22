@@ -64,41 +64,48 @@ const onboardingSlice = createSlice({
   initialState,
   reducers: {
     // Chooses or unchooses a character. The first time, it starts from level 1 with the maximum level as the goal,
-    // ascended (the usual goal); unchosen and chosen again, it remembers the levels the user had set.
+    // ascended (the usual goal); unchosen and chosen again, it remembers the levels the user had set. sharedIds are
+    // the characters with the same levels, itself included (D147): all of them always have the same draft.
     characterToggled: {
-      reducer(state, action: PayloadAction<{ id: string; defaultTargetLevel: number }>) {
-        const { id, defaultTargetLevel } = action.payload
+      reducer(state, action: PayloadAction<{ id: string; sharedIds: string[]; defaultTargetLevel: number }>) {
+        const { id, sharedIds, defaultTargetLevel } = action.payload
         if (state.selected.includes(id)) {
           state.selected = state.selected.filter((chosen) => chosen !== id)
         } else {
           state.selected.push(id)
-          state.drafts[id] ??= {
-            current: { level: 1, ascended: false },
-            target: { level: defaultTargetLevel, ascended: true },
+          for (const sharedId of sharedIds) {
+            state.drafts[sharedId] ??= {
+              current: { level: 1, ascended: false },
+              target: { level: defaultTargetLevel, ascended: true },
+            }
           }
         }
         delete state.errors[CHARACTERS_KEY]
       },
-      prepare(id: string, defaultTargetLevel: number) {
-        return { payload: { id, defaultTargetLevel } }
+      prepare(id: string, sharedIds: string[], defaultTargetLevel: number) {
+        return { payload: { id, sharedIds, defaultTargetLevel } }
       },
     },
     // A new level always starts with the ascension "not done": it is shown only at the caps, and a stale tick from a
     // level the user left would be a surprise
-    levelChanged(state, action: PayloadAction<{ id: string; side: Side; level: number }>) {
-      const { id, side, level } = action.payload
-      const draft = state.drafts[id]
-      if (draft) {
-        draft[side] = { level, ascended: false }
-        delete state.errors[progressKey(id, side)]
+    levelChanged(state, action: PayloadAction<{ ids: string[]; side: Side; level: number }>) {
+      const { ids, side, level } = action.payload
+      for (const id of ids) {
+        const draft = state.drafts[id]
+        if (draft) {
+          draft[side] = { level, ascended: false }
+          delete state.errors[progressKey(id, side)]
+        }
       }
     },
-    ascensionChanged(state, action: PayloadAction<{ id: string; side: Side; ascended: boolean }>) {
-      const { id, side, ascended } = action.payload
-      const draft = state.drafts[id]
-      if (draft) {
-        draft[side].ascended = ascended
-        delete state.errors[progressKey(id, side)]
+    ascensionChanged(state, action: PayloadAction<{ ids: string[]; side: Side; ascended: boolean }>) {
+      const { ids, side, ascended } = action.payload
+      for (const id of ids) {
+        const draft = state.drafts[id]
+        if (draft) {
+          draft[side].ascended = ascended
+          delete state.errors[progressKey(id, side)]
+        }
       }
     },
     waveplateTyped(state, action: PayloadAction<string>) {

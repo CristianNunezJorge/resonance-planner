@@ -92,5 +92,6 @@
   { "id": "collect-arithmetic-shell", "name": "Raccolta: Arithmetic Shell", "type": "OVERWORLD_COLLECTION", "waveplateCost": 0, "minutesPerRun": 10, "rewards": "overworld-collection", "uniqueMaterial": "arithmetic-shell" },
   { "id": "collect-flowborne-dream", "name": "Raccolta: Flowborne Dream", "type": "OVERWORLD_COLLECTION", "waveplateCost": 0, "minutesPerRun": 10, "rewards": "overworld-collection", "uniqueMaterial": "flowborne-dream" },
   { "id": "collect-miasmic-branch", "name": "Raccolta: Miasmic Branch", "type": "OVERWORLD_COLLECTION", "waveplateCost": 0, "minutesPerRun": 10, "rewards": "overworld-collection", "uniqueMaterial": "miasmic-branch" },
-  { "id": "collect-violet-coral", "name": "Raccolta: Violet Coral", "type": "OVERWORLD_COLLECTION", "waveplateCost": 0, "minutesPerRun": 10, "rewards": "overworld-collection", "uniqueMaterial": "violet-coral" }
+  { "id": "collect-violet-coral", "name": "Raccolta: Violet Coral", "type": "OVERWORLD_COLLECTION", "waveplateCost": 0, "minutesPerRun": 10, "rewards": "overworld-collection", "uniqueMaterial": "violet-coral" },
+  { "id": "casket-delivery", "name": "Missioni e consegne dei Casket: Mysterious Code", "type": "OVERWORLD_COLLECTION", "waveplateCost": 0, "minutesPerRun": 30, "rewards": "casket-delivery" }
 ]

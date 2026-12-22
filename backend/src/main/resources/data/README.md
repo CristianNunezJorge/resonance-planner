@@ -1,4 +1,4 @@
-# Dati di gioco della demo
+# Dati di gioco
 
 Dati raccolti il 02/10/2026. Formato descritto in `docs/03-dati-demo.md`.
 
@@ -16,19 +16,19 @@ Fonte principale: [Wuthering Waves Wiki](https://wutheringwaves.fandom.com) su F
 | `materials.json` | Le serie dei materiali di nemici e Forgery (gradi 1-4), Energy Core, Sealed Tube, Tuner e materiali dei boss settimanali, letti il 21/12/2026 (D145) | Pagine dei singoli materiali | — |
 | `upgrade-costs.json` | Costi di ascensioni, abilità, bonus e armi per rarità, letti il 21/12/2026 (D145): le quantità sono uguali per tutti, cambiano solo i materiali | Moduli `Character Ascensions and Stats`, `Skill Upgrade` e `Weapon Ascensions and Stats` | — |
 | `characters.json`, `weapons.json` | `materials`: quali materiali usa ogni personaggio e ogni arma, letti il 21/12/2026 (D145) | Pagine `<Personaggio>`, `<Personaggio>/Combat` e delle armi | — |
-| `characters.json` | Elemento, arma, rarità, ruolo | Pagine `<Personaggio>` e `<Personaggio>/Combat` | Materiali e totali di Aalto e Danjin confermati da [SI](https://videogames.si.com/guides/wuthering-waves-aalto) e [Sportskeeda](https://www.sportskeeda.com/esports/wuthering-waves-danjin-ascension-materials) |
+| `characters.json` | Tutti i 61 personaggi usciti fino al 20/12/2026: elemento, arma, rarità, ruolo e materiali, letti il 22/12/2026 (D147) | Pagine `<Personaggio>` e i moduli dei costi qui sopra | Elenco, elemento, arma, rarità e materiali di ascensione di tutti confrontati con [wuthering.gg](https://wuthering.gg/characters), materiali delle abilità con [genshin-builds.com](https://genshin-builds.com/en/wuthering-waves) |
 | `farming-rewards.json` | Ricompense medie di ogni tipo di fonte per le 8 fasi SOL3, letti il 21/12/2026 (D145) | Simulation Training (Resonance Potion, Energy Core, Shell Credit), Forgery Challenge, Bosses, Weekly Challenge, Tacet Suppression | Medie misurate dalla community; EXP totale per run ricalcolata dalle quantità |
 | `farming-sources.json` | Le fonti, con il materiale o la serie che danno; tutte le altre lette il 21/12/2026 (D147) | Bosses, Forgery Challenge, pagine dei materiali | Boss di ogni materiale uguale al wiki (SHA-256) |
-| `materials.json` | Tutti i materiali di personaggi e armi usciti fino al 20/12/2026, tranne Mysterious Code di Rover, letti il 21/12/2026 (D147) | Moduli `Skill Upgrade/data`, `Resonator Ascensions and Stats/data` e `Weapon Ascensions and Stats/data` | Nomi e serie uguali al wiki (SHA-256) |
+| `materials.json` | Tutti i materiali di personaggi e armi usciti fino al 20/12/2026, letti il 21/12/2026 (D147) | Moduli `Skill Upgrade/data`, `Resonator Ascensions and Stats/data` e `Weapon Ascensions and Stats/data` | Nomi e serie uguali al wiki (SHA-256) |
 | `game-rules.json` | Livello massimo di ogni tipo di abilità e 4 bonus alle statistiche per personaggio (D145) | Pagine `<Personaggio>/Combat` (sezione Forte) e modulo `Skill Upgrade` | — |
-| `character-skills.json` | Abilità e catena di risonanza dei sei personaggi, letti il 21/12/2026 | Categorie `<Personaggio> Skills` e `<Personaggio> Sequence Nodes` | File identico ai testi letti dal wiki (SHA-256) |
+| `character-skills.json` | Abilità e catena di risonanza di tutti i personaggi, lette il 21 e 22/12/2026 | Categorie `<Personaggio> Skills` e `<Personaggio> Sequence Nodes` | File identico ai testi letti dal wiki (SHA-256) |
 | `sonatas.json` | I 37 set di eco con gli effetti, letti il 21/12/2026 | Pagine dei set (Sonata Effect) | Come sopra |
 | `weapons.json` | Tutte le 125 armi uscite fino al 20/12/2026, con l'effetto per ogni affinamento, lette il 21 e 22/12/2026 (D147) | Pagine delle singole armi e modulo `Weapon Ascensions and Stats/data` | Testi trasferiti con impronta SHA-256; materiali e nomi degli effetti di tutte le armi confrontati con [wuthering.gg](https://wuthering.gg/weapons) |
 | `echoes.json` | Tutti i 187 eco usciti fino al 20/12/2026, con l'abilità per ogni rarità, letti il 21 e 22/12/2026 (D147) | Pagine `<Nemico>/Echo` | Come sopra; elenco, classe e costo di tutti gli eco e numeri della rarità 5 confrontati con [wuthering.gg](https://wuthering.gg/echos) |
 | `events.json` | Bountiful Crescendo | Bountiful Crescendo | — |
 | `events.json` | Lament Recon: Solaris Soldier | Lament Recon: Solaris Soldier | — |
 | `events.json` | By Moon's Grace | By Moon's Grace | — |
-| `frontend/public/characters/*.webp` | Icone dei sei personaggi, 256×256 WebP | Immagini `Resonator_<Nome>.png` del wiki | Immagini di proprietà di Kuro Games, usate a scopo didattico non commerciale (D30) |
+| `frontend/public/characters/*.webp` | Icone di tutti i personaggi, WebP 256×256 (una 200×200), le ultime 55 scaricate il 22/12/2026 | Immagini `Resonator_<Nome>.png` del wiki | Immagini di proprietà di Kuro Games, usate a scopo didattico non commerciale (D30) |
 | `frontend/public/characters/banners/*.webp` e `characters.json` (`banner`, `bannerFocus`) | Illustrazioni dei sei personaggi dietro le card, WebP larghe 550-600 px, scaricate il 21/12/2026; punto del volto in percentuale, misurato a vista | Immagini `<Nome>_Full_Sprite.png` del wiki | Immagini di proprietà di Kuro Games, usate come le icone (D30, D142) |
 
 ## Ipotesi
@@ -46,6 +46,7 @@ Fonte principale: [Wuthering Waves Wiki](https://wutheringwaves.fandom.com) su F
 | Fasi senza misure | Forgery Challenge fasi 1 e 2 (le ricompense del dominio di livello 40, misurate da giocatori alla fase 3) e 8 (come la 7); Energy Core alla fase 8 (come la 7) | Il wiki non ha run misurate: si usa la fase misurata più vicina |
 | Drop dei nemici comuni in 10 minuti, uguali in tutte le fasi | 5 materiali di grado 1 e 2 di grado 2 | Il wiki non riporta le probabilità di drop |
 | Specialità locali raccolte in 10 minuti | 6 | Dipende dal percorso; il wiki indica solo le zone |
+| Mysterious Code | 1 in 30 minuti, senza Waveplate | Si ottiene da missioni e consegne dei Casket: il tempo dipende da cosa è già stato fatto |
 | Minuti per run | Simulation Training, Forgery Challenge e Tacet Suppression 3, Boss Challenge 4, Weekly Challenge 5, esplorazione 10 | Il gioco non fornisce i tempi |
 | Minuti delle attività degli eventi | 15 per drill o per obiettivi del giorno, 5 per gli acquisti | Come sopra |
 
@@ -57,6 +58,10 @@ Fonte principale: [Wuthering Waves Wiki](https://wutheringwaves.fandom.com) su F
   - Lullaby: materiali e nome dell'effetto; Unspoken Rue: nome dell'effetto (mancavano sul wiki; confermati anche da wuwabuild.com);
   - Skull Thrasher: il nome dell'effetto era quello di un'altra arma;
   - eco Sacerdos (il valore era sotto la rarità sbagliata), Bell-Borne Geochelone (valori spostati di una rarità), Calamity Effigy (stesso valore per tutte le rarità), Thundering Mephis alla rarità 3 e Nightmare: Gulpuff (refusi). I valori delle rarità da 2 a 4 seguono la crescita comune a tutti gli eco.
+- **Rover** (22/12/2026): i quattro Rover hanno lo stesso livello nel gioco (`levelGroup`).
+  - Rover-Aero usa Whisperin Core per le ascensioni e Tidal Residuum per le abilità (`skillEnemySeries`), confermato da genshin-builds.com.
+  - Ogni ascensione chiede 1 Mysterious Code (`bossQuantity`): il wiki mostra le quantità dei boss (46 in tutto), wuthering.gg e genshin-builds.com dicono 5.
+- Dai testi dei personaggi sono tolti i segni "[sic]" del wiki. Qualche numero nei testi è diverso su wuthering.gg (per esempio la Outro Skill di Iuno, 10 o 14 secondi): resta quello del wiki, e nessun calcolo lo usa.
 - **Eco senza testo dell'abilità**, perché sul wiki manca: Kronablight, La Guardia, Nightmare: Impermanence Heron, Nightmare: Lampylumen Myriad, Nightmare: Tempest Mephis, Nightmare: Thundering Mephis, Reminiscence: Kronaclaw, Sagittario, Shadow Stepper. Sacerdos e Nightmare: Feilian Beringal hanno solo la rarità 5.
 - **Differenze rimaste tra le due fonti**, lasciate come sul wiki: il danno di Nightmare: Crownless e Violet-Feathered Heron, il set Midnight Veil di Impermanence Heron e qualche bonus non citato (Forbidden Bastion, Thousand-Puppet Pavilion, Twin Nova).
 - Le sfide Forgery di regioni diverse danno la stessa serie: è indicata una sfida per serie.

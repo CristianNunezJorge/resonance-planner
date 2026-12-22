@@ -29,9 +29,9 @@ public record OnboardingRequest(
         Integer playTimeMinutes) {
 
     /**
-     * More than this can only be a mistake or an attack: a character can be chosen only once and the catalog of the
-     * demo has six. The limit runs after the list was built; the size of the whole body is limited before, by the
+     * More than this can only be a mistake or an attack: a character can be chosen only once and the catalog has 61
+     * (D147). The limit runs after the list was built; the size of the whole body is limited before, by the
      * limits of Jackson in application.yml.
      */
-    public static final int MAX_CHARACTERS = 50;
+    public static final int MAX_CHARACTERS = 100;
 }
