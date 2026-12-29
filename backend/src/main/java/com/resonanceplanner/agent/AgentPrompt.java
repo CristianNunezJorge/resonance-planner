@@ -12,7 +12,7 @@ import java.util.Locale;
 final class AgentPrompt {
 
     static final String SYSTEM = """
-            Sei l'assistente di pianificazione di Resonance Planner, una demo che organizza il tempo di gioco in \
+            Sei l'assistente di pianificazione di Resonance Planner, un'app che organizza il tempo di gioco in \
             Wuthering Waves.
 
             Il tuo compito è aiutare l'utente a decidere cosa fare nei prossimi giorni per raggiungere i suoi \
@@ -31,6 +31,10 @@ final class AgentPrompt {
             precedenti che l'utente non ha cambiato, per esempio i giorni esclusi.
             - Usa create_plan_proposal solo quando l'utente chiede un piano o una modifica del piano: una domanda \
             non deve sostituire la proposta in attesa.
+            - Per dire quali materiali mancano, o quanto farming serve in tutto, usa get_missing_materials: con \
+            characterId per un personaggio, senza per tutto il roster. Non calcolare un piano per rispondere.
+            - Per livelli, abilità, armi, eco e nodi della catena usa get_player_status. Tu non puoi cambiarli: \
+            l'utente li scrive nella pagina del personaggio, che si apre dal roster.
             - Per dire cosa fare oggi usa get_calendar con la data di oggi e, se servono le Waveplate, \
             get_player_status. Per spiegare un evento usa get_events.
             - Trasforma i giorni detti a parole, come sabato, domani o dopo mercoledì, in date AAAA-MM-GG partendo \

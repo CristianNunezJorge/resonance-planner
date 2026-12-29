@@ -3,19 +3,18 @@ package com.resonanceplanner.agent.tools;
 import static com.resonanceplanner.agent.tools.AgentToolDefinitions.CREATE_PLAN_PROPOSAL;
 import static com.resonanceplanner.agent.tools.AgentToolDefinitions.GET_CALENDAR;
 import static com.resonanceplanner.agent.tools.AgentToolDefinitions.GET_EVENTS;
+import static com.resonanceplanner.agent.tools.AgentToolDefinitions.GET_MISSING_MATERIALS;
 import static com.resonanceplanner.agent.tools.AgentToolDefinitions.GET_PLAYER_STATUS;
 import static com.resonanceplanner.agent.tools.AgentToolDefinitions.PLAN_SCHEDULE;
 
 import com.resonanceplanner.agent.client.ToolCall;
 import com.resonanceplanner.agent.client.ToolDefinition;
 import com.resonanceplanner.agent.tools.AgentTurn.PlannedDraft;
-import com.resonanceplanner.catalog.dto.CharacterSummaryResponse;
 import com.resonanceplanner.common.config.Today;
 import com.resonanceplanner.common.error.ApiException;
 import com.resonanceplanner.common.error.ConflictException;
 import com.resonanceplanner.common.error.ErrorCode;
 import com.resonanceplanner.common.error.FieldValidationException;
-import com.resonanceplanner.common.error.NotFoundException;
 import com.resonanceplanner.common.error.UnauthorizedException;
 import com.resonanceplanner.event.EventRules;
 import com.resonanceplanner.planner.PlannerService;
@@ -23,16 +22,11 @@ import com.resonanceplanner.planner.ScheduleDraft;
 import com.resonanceplanner.planner.ScheduleRequest;
 import com.resonanceplanner.planning.dto.CalendarResponse;
 import com.resonanceplanner.planning.dto.ProposalResponse;
-import com.resonanceplanner.waveplate.dto.WaveplateResponse;
-import java.time.Instant;
+import com.resonanceplanner.roster.dto.RosterEntryResponse;
 import java.time.LocalDate;
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.stream.Collectors;
 import org.springframework.stereotype.Component;
 import tools.jackson.core.JacksonException;
 import tools.jackson.core.StreamReadFeature;
@@ -58,6 +52,7 @@ public class AgentTools {
     static final int DEFAULT_RANGE_DAYS = PlannerService.MAX_DAYS;
 
     static final String STEP_PLAYER_STATUS = "Ho letto il tuo roster e le Waveplate";
+    static final String STEP_MISSING = "Ho calcolato i materiali che mancano";
     static final String STEP_EVENTS = "Ho controllato gli eventi";
     static final String STEP_CALENDAR = "Ho guardato il tuo calendario";
     static final String STEP_PLAN = "Ho calcolato il piano";
@@ -78,25 +73,18 @@ public class AgentTools {
     private static final String PROPOSAL_SAVED =
             "Proposta salvata: l'utente la vede nel calendario e può confermare o scartare. Il calendario non è ancora cambiato.";
     private static final int MAX_NAME_IN_MESSAGE = 50;
-    private static final String NO_WAVEPLATES = "L'utente non ha ancora salvato le Waveplate: il piano conta "
-            + "le Waveplate di un giorno intero anche per oggi.";
-    private static final String NO_PLAY_TIME = "L'utente non ha scelto il tempo di gioco: il piano usa "
-            + PlannerService.DEFAULT_MINUTES + " minuti al giorno.";
 
     private final AgentToolDefinitions definitions;
     private final AgentToolServices services;
     private final Today today;
-    private final ZoneId zone;
     private final JsonMapper jsonMapper;
     // Stricter than the mapper of the API, like DataFileReader: an unknown key, as a userId, is an error
     private final JsonMapper argumentsMapper;
 
-    public AgentTools(AgentToolDefinitions definitions, AgentToolServices services, Today today, ZoneId appZone,
-            JsonMapper jsonMapper) {
+    public AgentTools(AgentToolDefinitions definitions, AgentToolServices services, Today today, JsonMapper jsonMapper) {
         this.definitions = definitions;
         this.services = services;
         this.today = today;
-        this.zone = appZone;
         this.jsonMapper = jsonMapper;
         this.argumentsMapper = jsonMapper.rebuild()
                 .enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
@@ -125,6 +113,7 @@ public class AgentTools {
         try {
             outcome = switch (call.name()) {
                 case GET_PLAYER_STATUS -> playerStatus(turn, read(call, ToolArguments.None.class));
+                case GET_MISSING_MATERIALS -> missingMaterials(turn, read(call, ToolArguments.Character.class));
                 case GET_EVENTS -> events(read(call, ToolArguments.Range.class));
                 case GET_CALENDAR -> calendar(turn, read(call, ToolArguments.Range.class));
                 case PLAN_SCHEDULE -> plan(turn, read(call, ScheduleRequest.class));
@@ -145,36 +134,26 @@ public class AgentTools {
     }
 
     private ToolOutcome playerStatus(AgentTurn turn, ToolArguments.None none) {
-        Long userId = turn.userId();
-        Map<String, String> names = services.catalogService().listCharacters().stream()
-                .collect(Collectors.toMap(CharacterSummaryResponse::id, CharacterSummaryResponse::name));
-        List<ToolResults.RosterCharacter> roster = services.rosterService().list(userId).stream()
-                .map(entry -> new ToolResults.RosterCharacter(entry.characterId(),
-                        names.getOrDefault(entry.characterId(), entry.characterId()), entry.currentLevel(),
-                        entry.currentRank(), entry.targetLevel(), entry.targetRank()))
-                .toList();
-        ToolResults.Waveplates waveplates = waveplatesOf(userId);
-        Integer playTime = services.userService().getProfile(userId).playTimeMinutes();
-        List<String> notes = new ArrayList<>();
-        if (waveplates == null) {
-            notes.add(NO_WAVEPLATES);
-        }
-        if (playTime == null) {
-            notes.add(NO_PLAY_TIME);
-        }
-        return success(new ToolResults.PlayerStatus(roster, waveplates, playTime, notes), STEP_PLAYER_STATUS);
+        return success(services.playerStatusReader().read(turn.userId()), STEP_PLAYER_STATUS);
     }
 
-    // A user who has not saved the Waveplate yet still gets a plan: the planner counts a full day of them (D123)
-    private ToolResults.Waveplates waveplatesOf(Long userId) {
-        WaveplateResponse waveplate;
-        try {
-            waveplate = services.waveplateService().get(userId);
-        } catch (NotFoundException e) {
-            return null;
+    private ToolOutcome missingMaterials(AgentTurn turn, ToolArguments.Character arguments) {
+        Long userId = turn.userId();
+        List<String> assumptions = services.playerStatusReader().assumptions(userId);
+        if (arguments.characterId() == null) {
+            return success(ToolResults.MissingMaterials.of(services.farmingService().planFor(userId), assumptions),
+                    STEP_MISSING);
         }
-        return new ToolResults.Waveplates(waveplate.value(), waveplate.max(), inItalianTime(waveplate.fullAt()),
-                waveplate.crystals(), waveplate.crystalsMax(), inItalianTime(waveplate.crystalsFullAt()));
+        List<String> roster = services.rosterService().list(userId).stream()
+                .map(RosterEntryResponse::characterId)
+                .toList();
+        if (!roster.contains(arguments.characterId())) {
+            throw new FieldValidationException("characterId", roster.isEmpty()
+                    ? "Il roster dell'utente è vuoto."
+                    : "Questo personaggio non è nel roster. Gli id del roster sono: " + String.join(", ", roster) + ".");
+        }
+        return success(ToolResults.MissingMaterials.of(
+                services.farmingService().requirementsFor(userId, arguments.characterId()), assumptions), STEP_MISSING);
     }
 
     private ToolOutcome events(ToolArguments.Range range) {
@@ -195,7 +174,7 @@ public class AgentTools {
     private ToolOutcome plan(AgentTurn turn, ScheduleRequest request) {
         ScheduleDraft draft = services.plannerService().draft(turn.userId(), request);
         turn.planned(request, draft);
-        return success(draft, STEP_PLAN);
+        return success(ToolResults.Plan.of(draft), STEP_PLAN);
     }
 
     // The proposal is the last plan of the turn, calculated again before it is saved (D56, D127)
@@ -226,10 +205,6 @@ public class AgentTools {
 
     private static LocalDate toOf(ToolArguments.Range range, LocalDate from) {
         return range.to() == null ? from.plusDays(DEFAULT_RANGE_DAYS - 1L) : range.to();
-    }
-
-    private String inItalianTime(Instant instant) {
-        return instant == null ? null : DateTimeFormatter.ISO_OFFSET_DATE_TIME.format(instant.atZone(zone));
     }
 
     /** The arguments of the model as the given type, or an ApiException that tells the model what is wrong. */
