@@ -1,6 +1,6 @@
 import { useCallback, useEffect } from 'react'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
-import { fetchCharacters, fetchRules } from '../catalog/catalogSlice'
+import { fetchCharacters, fetchMaterials, fetchRules } from '../catalog/catalogSlice'
 import type { CharacterSummary, GameRules } from '../catalog/types'
 import { loadRoster } from './rosterSlice'
 
@@ -24,6 +24,8 @@ export function useRosterData(): RosterPageData {
   const loadCatalog = useCallback(() => {
     void dispatch(fetchCharacters())
     void dispatch(fetchRules())
+    // Not awaited: here they only give the icons of what is missing (D150), and the inventory tells if they fail
+    void dispatch(fetchMaterials())
   }, [dispatch])
 
   useEffect(() => {

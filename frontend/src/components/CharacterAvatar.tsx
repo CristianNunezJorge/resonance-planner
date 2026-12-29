@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { initialsOf } from '../features/catalog/format'
-import { characterImageUrl } from '../features/catalog/icons'
+import { imageUrl } from '../features/catalog/icons'
 import type { CharacterSummary } from '../features/catalog/types'
 
 type AvatarCharacter = Pick<CharacterSummary, 'name' | 'element' | 'icon'>
@@ -15,7 +15,7 @@ const AVATAR_PIXELS = 104
 // The official icon, or the initials in the colour of the element when the icon is missing or does not load (D30).
 // Hidden from screen readers: the name of the character is always written next to it.
 function CharacterAvatar({ character }: CharacterAvatarProps) {
-  const url = characterImageUrl(character.icon)
+  const url = imageUrl(character.icon)
   const [failedUrl, setFailedUrl] = useState<string | null>(null)
 
   if (url !== null && failedUrl !== url) {

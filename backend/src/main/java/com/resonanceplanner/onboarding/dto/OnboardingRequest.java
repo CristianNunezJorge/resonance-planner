@@ -11,9 +11,9 @@ import java.util.List;
 
 /**
  * The three steps of the guided setup, sent together at the end (D20, D50): the characters with their levels and
- * goals (the same shape as adding one to the roster), the Waveplate read in the game (the same shape as saving them)
- * and the daily play time. Here a value must only be there: the rules of the game are checked by the service, which
- * answers with every wrong field at once.
+ * goals (the same shape as adding one to the roster), the Waveplate read in the game (the same shape as saving them),
+ * the daily play time and, if the user wants, the Union Level (D149). Here a value must only be there: the rules of the
+ * game are checked by the service, which answers with every wrong field at once.
  */
 public record OnboardingRequest(
         @NotEmpty(message = "Scegli almeno un personaggio.")
@@ -26,7 +26,11 @@ public record OnboardingRequest(
 
         @Schema(description = "Minuti di gioco al giorno: 30, 60 o 120", example = "60")
         @NotNull(message = "Scegli quanto giochi al giorno.")
-        Integer playTimeMinutes) {
+        Integer playTimeMinutes,
+
+        @Schema(description = "Livello Union, da 1 a 80, facoltativo: assente o null = resta quello del profilo. "
+                + "I gradi dei personaggi non possono chiederne uno più alto", example = "60", nullable = true)
+        Integer unionLevel) {
 
     /**
      * More than this can only be a mistake or an attack: a character can be chosen only once and the catalog has 61

@@ -17,6 +17,8 @@ export interface DraftState {
   waveplate: string
   crystals: string
   playTimeMinutes: number | null
+  // Optional (D149): empty means that the user did not write it
+  unionLevel: string
 }
 
 export interface CharacterRequest {
@@ -31,4 +33,5 @@ export interface OnboardingRequest {
   characters: CharacterRequest[]
   waveplate: { value: number; crystals: number }
   playTimeMinutes: number
+  unionLevel: number | null
 }

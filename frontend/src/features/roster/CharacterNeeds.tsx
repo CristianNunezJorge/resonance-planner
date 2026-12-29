@@ -1,7 +1,7 @@
 import { useAppSelector } from '../../app/hooks'
 import FarmingSummary from './FarmingSummary'
-import { formatNeed } from './format'
 import MaterialsProgress from './MaterialsProgress'
+import MissingMaterials from './MissingMaterials'
 import { requirementsOf } from './rosterSlice'
 
 interface CharacterNeedsProps {
@@ -32,11 +32,7 @@ function CharacterNeeds({ characterId }: CharacterNeedsProps) {
               {missing.length === 0 ? (
                 <p className="mb-0">Hai già tutti i materiali che servono.</p>
               ) : (
-                <ul className="small mb-2">
-                  {missing.map((line) => (
-                    <li key={line.materialId}>{formatNeed(line)}</li>
-                  ))}
-                </ul>
+                <MissingMaterials materials={missing} />
               )}
               <p className="small text-body-secondary mb-0">
                 Contato come se tutto il tuo inventario fosse per questo personaggio.

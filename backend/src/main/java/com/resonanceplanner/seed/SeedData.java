@@ -1,5 +1,7 @@
 package com.resonanceplanner.seed;
 
+import static com.resonanceplanner.seed.DataChecks.requireOptionalImagePath;
+
 import com.resonanceplanner.catalog.Element;
 import com.resonanceplanner.catalog.FarmingSourceType;
 import com.resonanceplanner.catalog.MaterialCategory;
@@ -52,6 +54,7 @@ public record SeedData(
                 throw new IllegalStateException("Material '" + id + "' needs both series and a tier from 1 to "
                         + MAX_TIER + ", or neither");
             }
+            requireOptionalImagePath(icon, "Material '" + id + "'", "icon");
         }
     }
 

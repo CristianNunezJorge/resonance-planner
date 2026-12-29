@@ -74,7 +74,7 @@ public class RosterRules {
         }
         if (unionLevel != null && rank > gameRules.highestRank(unionLevel)) {
             problems.put(side + "Rank", "Il grado " + rank + " chiede il livello Union " + gameRules.minUnionLevel(rank)
-                    + ": nel profilo hai il " + unionLevel + ".");
+                    + ": il tuo è il " + unionLevel + ".");
             return false;
         }
         int lowest = caps.lowestLevel(rank);

@@ -24,11 +24,14 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final PlayTimeRules playTimeRules;
+    private final UnionLevelRules unionLevelRules;
     private final GameRules gameRules;
 
-    public UserService(UserRepository userRepository, PlayTimeRules playTimeRules, GameRules gameRules) {
+    public UserService(UserRepository userRepository, PlayTimeRules playTimeRules,
+            UnionLevelRules unionLevelRules, GameRules gameRules) {
         this.userRepository = userRepository;
         this.playTimeRules = playTimeRules;
+        this.unionLevelRules = unionLevelRules;
         this.gameRules = gameRules;
     }
 
@@ -108,10 +111,9 @@ public class UserService {
 
     // Between 1 and the maximum of the game, and high enough for every rank already in the roster (D145)
     private void requireValidUnionLevel(Long userId, int unionLevel) {
-        if (unionLevel < 1 || unionLevel > gameRules.maxUnionLevel()) {
-            throw new FieldValidationException("unionLevel",
-                    "Il livello Union va da 1 a " + gameRules.maxUnionLevel() + ".");
-        }
+        unionLevelRules.problem(unionLevel).ifPresent(message -> {
+            throw new FieldValidationException("unionLevel", message);
+        });
         int highestRank = userRepository.findHighestRankInRoster(userId);
         int needed = gameRules.minUnionLevel(highestRank);
         if (unionLevel < needed) {

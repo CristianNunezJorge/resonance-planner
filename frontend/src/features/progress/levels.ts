@@ -28,13 +28,17 @@ export function isLowerThan(target: LevelDraft, current: LevelDraft, rules: Game
   return targetRank < currentRank || (targetRank === currentRank && target.level < current.level)
 }
 
+/** The highest ascension rank that a Union Level allows (D145). */
+export function highestRankOf(unionLevel: number, rules: GameRules): number {
+  return rules.minUnionLevelByRank.filter((minimum) => minimum <= unionLevel).length - 1
+}
+
 /**
  * The usual goal of a new character: the maximum level (D111), or the cap that the Union Level allows, because a higher
  * rank would be refused (D145). Without a Union Level there is no limit.
  */
 export function usualGoalOf(unionLevel: number | null, rules: GameRules): LevelDraft {
-  const allowed = unionLevel === null ? [] : rules.minUnionLevelByRank.filter((minimum) => minimum <= unionLevel)
-  const cap = unionLevel === null ? undefined : rules.ascensionLevels[allowed.length - 1]
+  const cap = unionLevel === null ? undefined : rules.ascensionLevels[highestRankOf(unionLevel, rules)]
   return cap === undefined ? { level: rules.maxLevel, ascended: true } : { level: cap, ascended: false }
 }
 

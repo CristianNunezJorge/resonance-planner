@@ -1,5 +1,15 @@
 import { apiRequest } from '../../api/client'
-import type { CharacterBuild, CharacterRequirements, FarmingPlan, InventoryItem, Progress, RosterEntry } from './types'
+import type {
+  CharacterBuild,
+  CharacterRequirements,
+  FarmingPlan,
+  InventoryItem,
+  NewWeapon,
+  OwnedWeapon,
+  Progress,
+  RosterEntry,
+  WeaponProgress,
+} from './types'
 
 // The personal area of the roster page (D44): the user is always the one of the token. The identifiers go into the
 // path encoded, so a value can never change the address (T17-T27 reminder).
@@ -35,6 +45,22 @@ export function putBuild(token: string, characterId: string, build: CharacterBui
     body: build,
     token,
   })
+}
+
+export function getOwnedWeapons(token: string): Promise<OwnedWeapon[]> {
+  return apiRequest<OwnedWeapon[]>('/api/me/weapons', { token })
+}
+
+export function postWeapon(token: string, weapon: NewWeapon): Promise<OwnedWeapon> {
+  return apiRequest<OwnedWeapon>('/api/me/weapons', { method: 'POST', body: weapon, token })
+}
+
+export function putWeapon(token: string, id: number, progress: WeaponProgress): Promise<OwnedWeapon> {
+  return apiRequest<OwnedWeapon>(`/api/me/weapons/${id}`, { method: 'PUT', body: progress, token })
+}
+
+export function deleteWeapon(token: string, id: number): Promise<void> {
+  return apiRequest<void>(`/api/me/weapons/${id}`, { method: 'DELETE', token })
 }
 
 /** The requirements of every character of the roster, in one request (D147). */

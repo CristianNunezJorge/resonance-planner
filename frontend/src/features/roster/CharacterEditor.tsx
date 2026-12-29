@@ -10,6 +10,7 @@ import { formatGameTerm } from '../catalog/format'
 import type { CharacterSummary, GameRules } from '../catalog/types'
 import { draftOf } from '../progress/levels'
 import CharacterNeeds from './CharacterNeeds'
+import CharacterWeaponPanel from './CharacterWeaponPanel'
 import EchoesPanel from './EchoesPanel'
 import { describeGoal } from './format'
 import ProgressForm from './ProgressForm'
@@ -18,6 +19,7 @@ import { changesOthers } from './sharedLevels'
 import SkillsPanel from './SkillsPanel'
 import type { CharacterBuild, RosterEntry } from './types'
 import { useCharacterBuild } from './useCharacterBuild'
+import WeaponsLoader from './WeaponsLoader'
 
 interface CharacterEditorProps {
   character: CharacterSummary
@@ -99,6 +101,15 @@ function CharacterEditor({ character, entry, rules }: CharacterEditorProps) {
                     isSaving={isSaving}
                     onSave={(skills) => save({ ...loaded.build, skills }, 'abilità aggiornate.')}
                   />
+                ),
+              },
+              {
+                id: 'weapon',
+                label: 'Arma',
+                panel: (
+                  <WeaponsLoader>
+                    {(weapons) => <CharacterWeaponPanel character={character} weapons={weapons} rules={rules} />}
+                  </WeaponsLoader>
                 ),
               },
               {

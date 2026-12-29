@@ -6,8 +6,9 @@ import CharacterShowcase from '../../components/CharacterShowcase'
 import ConfirmModal from '../../components/ConfirmModal'
 import { formatGameTerm } from '../catalog/format'
 import type { CharacterSummary, GameRules } from '../catalog/types'
-import { describeGoal, missingSummary } from './format'
+import { describeGoal } from './format'
 import MaterialsProgress from './MaterialsProgress'
+import MissingMaterials from './MissingMaterials'
 import { characterPath } from './paths'
 import { removeCharacter, requirementsOf } from './rosterSlice'
 import type { RosterEntry } from './types'
@@ -44,7 +45,7 @@ function RosterCard({ entry, character, rules, onRemoved }: RosterCardProps) {
     onRemoved()
   }
 
-  const missing = requirements ? missingSummary(requirements.materials) : ''
+  const missing = requirements ? requirements.materials.filter((line) => line.missing > 0) : []
 
   return (
     <article className="card mb-3" aria-labelledby={titleId}>
@@ -77,18 +78,21 @@ function RosterCard({ entry, character, rules, onRemoved }: RosterCardProps) {
                 <MaterialsProgress id={progressId} percent={requirements.completionPercent} />
                 {requirements.materials.length === 0 ? (
                   <p className="small mb-0">Obiettivo raggiunto: non serve altro.</p>
-                ) : missing === '' ? (
+                ) : missing.length === 0 ? (
                   <p className="small mb-0">Hai già tutti i materiali che servono.</p>
                 ) : (
-                  <p className="small mb-0">
-                    <span className="fw-semibold">Mancano:</span> {missing}
-                    {requirements.containsEstimates && (
-                      <>
-                        {' '}
-                        <span className="badge text-bg-secondary">stima</span>
-                      </>
-                    )}
-                  </p>
+                  <>
+                    <p className="small mb-2">
+                      <span className="fw-semibold">Mancano:</span>
+                      {requirements.containsEstimates && (
+                        <>
+                          {' '}
+                          <span className="badge text-bg-secondary">stima</span>
+                        </>
+                      )}
+                    </p>
+                    <MissingMaterials materials={missing} />
+                  </>
                 )}
               </>
             )}
@@ -115,7 +119,7 @@ function RosterCard({ entry, character, rules, onRemoved }: RosterCardProps) {
       <ConfirmModal
         open={isConfirming}
         title={`Rimuovere ${name} dal roster?`}
-        message="Il personaggio esce dal roster con i suoi obiettivi. L'inventario e le attività già fatte restano."
+        message="Il personaggio esce dal roster con i suoi obiettivi. La sua arma, l'inventario e le attività già fatte restano."
         confirmLabel="Rimuovi"
         busy={isRemoving}
         onConfirm={() => void remove()}
