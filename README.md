@@ -56,6 +56,8 @@ Il catalogo ha tutti i 61 personaggi, le 125 armi e i 187 eco usciti fino al 20/
 |---|---|
 | ![La pagina di presentazione con "Prova la demo" e i tre passi](docs/screenshot/presentazione.webp) | ![Il roster: per ogni personaggio livello, obiettivo e materiali mancanti](docs/screenshot/roster.webp) |
 
+![Il catalogo pubblico: tutti i personaggi, con la ricerca per nome e i filtri per elemento e arma](docs/screenshot/catalogo.webp)
+
 <p align="center">
   <img src="docs/screenshot/telefono.webp" alt="Il calendario su telefono: un elenco per giorno con eventi e attività" width="300">
 </p>
