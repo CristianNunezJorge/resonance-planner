@@ -14,7 +14,7 @@ export interface AdminSchedule {
   repeatEveryDays: number | null
 }
 
-/** An event as stored: code is the id of events.json for the demo events, null for those made by the admin (D39). */
+/** An event as stored: code is the id of events.json for the events of the game, null for those made by the admin (D39). */
 export interface AdminEvent {
   id: number
   code: string | null
@@ -62,5 +62,5 @@ export interface EventDraft {
   weekdays: Weekday[]
   rewards: string[]
   activities: ActivityDraft[]
-  effect: { sourceType: FarmingSourceType; multiplier: string; dailyLimit: string }
+  effect: { sourceTypes: FarmingSourceType[]; multiplier: string; dailyLimit: string }
 }

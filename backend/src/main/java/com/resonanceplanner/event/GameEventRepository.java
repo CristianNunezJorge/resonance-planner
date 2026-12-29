@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-/** Game events; demo events are found by the code of the JSON file (D39). */
+/** Game events; those of events.json are found by their code (D39). */
 public interface GameEventRepository extends JpaRepository<GameEvent, Long> {
 
     boolean existsByCode(String code);

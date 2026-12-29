@@ -1,5 +1,6 @@
 package com.resonanceplanner.event;
 
+import com.resonanceplanner.catalog.FarmingSourceType;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
@@ -26,8 +27,8 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * A timed game event. Demo events are RECURRING, with dates computed from the anchor date (D29);
- * events created by the admin can also be FIXED, with real dates (D14).
+ * A timed game event. The events of the game are FIXED, with real dates (D152); those created by the admin can also
+ * be RECURRING, with dates computed from the anchor date (D14, D29).
  */
 @Entity
 @Table(name = "game_event")
@@ -41,7 +42,7 @@ public class GameEvent {
     @Column(name = "game_id", nullable = false, updatable = false)
     private String gameId;
 
-    // Identifier of the JSON file for demo events; empty for events created by the admin
+    // Identifier of events.json; empty for events created by the admin
     @Column(unique = true)
     private String code;
 
@@ -67,6 +68,13 @@ public class GameEvent {
 
     @Embedded
     private EventEffect effect;
+
+    // The types of source boosted by the effect, which share its daily limit (D152); no rows without an effect
+    @ElementCollection
+    @CollectionTable(name = "event_effect_source", joinColumns = @JoinColumn(name = "event_id"))
+    @Enumerated(EnumType.STRING)
+    @Column(name = "source_type")
+    private Set<FarmingSourceType> effectSources = new HashSet<>();
 
     // No rows = active every day (D96)
     @ElementCollection
@@ -99,13 +107,11 @@ public class GameEvent {
         this.scheduleType = scheduleType;
     }
 
-    /** A demo event that repeats every repeatEveryDays, starting startOffsetDays after the anchor date (D29). */
-    public static GameEvent recurring(String gameId, String code, String name, EventType type, String description,
-            int startOffsetDays, int durationDays, int repeatEveryDays) {
-        GameEvent event = new GameEvent(gameId, code, name, type, description, ScheduleType.RECURRING);
-        event.startOffsetDays = startOffsetDays;
-        event.durationDays = durationDays;
-        event.repeatEveryDays = repeatEveryDays;
+    /** An event of events.json, with its real dates, last day included (D152). */
+    public static GameEvent fromFile(String gameId, String code, String name, EventType type, String description,
+            LocalDate startDate, LocalDate endDate) {
+        GameEvent event = new GameEvent(gameId, code, name, type, description, ScheduleType.FIXED);
+        event.scheduleFixed(startDate, endDate);
         return event;
     }
 
@@ -143,8 +149,15 @@ public class GameEvent {
         this.repeatEveryDays = repeatEveryDays;
     }
 
-    public void setEffect(EventEffect effect) {
+    /** The effect and the types of source it boosts, at least one (D152). */
+    public void setEffect(EventEffect effect, Set<FarmingSourceType> sources) {
         this.effect = effect;
+        this.effectSources = new HashSet<>(sources);
+    }
+
+    public void removeEffect() {
+        this.effect = null;
+        this.effectSources = new HashSet<>();
     }
 
     // No days or all seven mean the same, every day (D96): both are stored as no rows
@@ -213,6 +226,10 @@ public class GameEvent {
 
     public EventEffect getEffect() {
         return effect;
+    }
+
+    public Set<FarmingSourceType> getEffectSources() {
+        return Collections.unmodifiableSet(effectSources);
     }
 
     public Set<DayOfWeek> getActiveWeekdays() {

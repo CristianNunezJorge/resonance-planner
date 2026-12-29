@@ -13,6 +13,7 @@ import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
@@ -32,14 +33,16 @@ public record EventRequest(
         @Size(max = 120, message = "Il nome può avere al massimo 120 caratteri.") String name,
         @Schema(example = "DOUBLE_DROP") @NotNull(message = "Scegli il tipo di evento.") EventType type,
         @Schema(description = "Da 1 a 2000 caratteri",
-                example = "Nel weekend Simulation Training dà ricompense doppie, fino a 3 volte al giorno.")
+                example = "Nel weekend Simulation Training e Forgery Challenge danno ricompense doppie, "
+                        + "fino a 3 volte al giorno.")
         @NotBlank(message = "Inserisci la descrizione.")
         @Size(max = 2000, message = "La descrizione può avere al massimo 2.000 caratteri.") String description,
         @NotNull(message = "Scegli le date dell'evento.") @Valid Schedule schedule,
         @Schema(description = "Giorni della settimana in cui è attivo; assente o vuoto = tutti",
                 example = "[\"SATURDAY\", \"SUNDAY\"]")
         Set<@NotNull(message = "Giorno della settimana non valido.") DayOfWeek> activeWeekdays,
-        @Schema(description = "Al massimo 10", example = "[\"Ricompense doppie in Simulation Training\"]")
+        @Schema(description = "Al massimo 10",
+                example = "[\"Ricompense doppie in Simulation Training e Forgery Challenge\"]")
         @Size(max = 10, message = "Un evento può avere al massimo 10 ricompense.")
         List<@NotBlank(message = "La ricompensa non può essere vuota.")
                 @Size(max = 120, message = "Una ricompensa può avere al massimo 120 caratteri.") String> rewards,
@@ -66,7 +69,7 @@ public record EventRequest(
             @NotNull(message = "Scegli se l'evento ha date fisse o si ripete.") ScheduleType type,
             @Schema(description = "Solo FIXED", example = "2026-10-24") LocalDate startDate,
             @Schema(description = "Solo FIXED", example = "2026-10-25") LocalDate endDate,
-            @Schema(description = "Solo RECURRING: giorni dalla data di partenza della demo", nullable = true,
+            @Schema(description = "Solo RECURRING: giorni dalla data di riferimento", nullable = true,
                     example = "null")
             Integer startOffsetDays,
             @Schema(description = "Solo RECURRING", nullable = true, example = "null") Integer durationDays,
@@ -88,8 +91,10 @@ public record EventRequest(
     @Schema(name = "EventEffectRequest")
     public record Effect(
             @Schema(example = "DROP_MULTIPLIER") @NotNull(message = "Scegli il tipo di effetto.") EffectType type,
-            @Schema(example = "SIMULATION_TRAINING") @NotNull(message = "Scegli il tipo di fonte.")
-            FarmingSourceType sourceType,
+            @Schema(description = "Almeno uno: insieme condividono il limite giornaliero",
+                    example = "[\"SIMULATION_TRAINING\", \"FORGERY_CHALLENGE\"]")
+            @NotEmpty(message = "Scegli almeno un tipo di fonte.")
+            Set<@NotNull(message = "Tipo di fonte non valido.") FarmingSourceType> sourceTypes,
             @Schema(description = "Più di 1 e al massimo 10, con due decimali", example = "2")
             @NotNull(message = "Inserisci il moltiplicatore.")
             @DecimalMin(value = "1", inclusive = false, message = "Il moltiplicatore deve essere maggiore di 1.")

@@ -32,7 +32,7 @@ export function emptyDraft(): EventDraft {
     weekdays: [...ALL_WEEKDAYS],
     rewards: [],
     activities: [],
-    effect: { sourceType: 'SIMULATION_TRAINING', multiplier: '2', dailyLimit: '' },
+    effect: { sourceTypes: ['SIMULATION_TRAINING'], multiplier: '2', dailyLimit: '' },
   }
 }
 
@@ -62,7 +62,11 @@ export function draftOf(event: AdminEvent): EventDraft {
       unlockDay: text(activity.unlockDay),
     })),
     effect: effect
-      ? { sourceType: effect.sourceType, multiplier: decimalFormat.format(effect.multiplier), dailyLimit: text(effect.dailyLimit) }
+      ? {
+          sourceTypes: [...effect.sourceTypes],
+          multiplier: decimalFormat.format(effect.multiplier),
+          dailyLimit: text(effect.dailyLimit),
+        }
       : emptyDraft().effect,
   }
 }
@@ -111,9 +115,12 @@ export function toRequest(draft: EventDraft): { request: EventRequest } | { erro
     if (!MULTIPLIER.test(multiplier)) {
       errors['effect.multiplier'] = NOT_MULTIPLIER
     }
+    if (draft.effect.sourceTypes.length === 0) {
+      errors['effect.sourceTypes'] = 'Scegli almeno un tipo di fonte.'
+    }
     effect = {
       type: 'DROP_MULTIPLIER',
-      sourceType: draft.effect.sourceType,
+      sourceTypes: draft.effect.sourceTypes,
       multiplier: Number(multiplier.replace(',', '.')),
       dailyLimit: whole(draft.effect.dailyLimit, 'effect.dailyLimit'),
     }

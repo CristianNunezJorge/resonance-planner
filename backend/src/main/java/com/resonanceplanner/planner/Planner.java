@@ -22,8 +22,11 @@ import com.resonanceplanner.roster.RosterGoal;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -125,6 +128,8 @@ public class Planner {
         private final Set<String> onceDone;
         private final List<TaskDraft> tasks = new ArrayList<>();
         private final Map<String, TaskDraft> farmingBySource = new HashMap<>();
+        // The runs of the day for each type of source: those already done, then those of the plan
+        private final Map<FarmingSourceType, Long> runsOfDay = new EnumMap<>(FarmingSourceType.class);
         private int waveplates;
         private int minutes;
 
@@ -135,13 +140,12 @@ public class Planner {
             this.onceDone = onceDone;
             this.waveplates = day.waveplates();
             this.minutes = day.minutes();
+            runsOfDay.putAll(day.runsDone());
         }
 
         DayPlan plan() {
             placeActivities();
-            for (FarmingSourceType type : FarmingSourceType.values()) {
-                CompletionRewards.strongest(day.effects(), type).ifPresent(this::placeBoostedRuns);
-            }
+            boostedTypes().forEach(this::placeBoostedRuns);
             placeRuns();
             return new DayPlan(day.date(), false, day.waveplates(), day.minutes(), day.waveplates() - waveplates,
                     day.minutes() - minutes, tasks.stream().map(TaskDraft::toDraft).toList());
@@ -164,11 +168,22 @@ public class Planner {
             }
         }
 
-        // D123, point 5: the runs already done that day use up the limit first, like at the completion (D118)
-        private void placeBoostedRuns(Effect effect) {
-            long counted = day.runsDone().getOrDefault(effect.sourceType(), 0L);
+        // Every effect of the day with the types of source for which it is the strongest one (D94, D152)
+        private Map<Effect, Set<FarmingSourceType>> boostedTypes() {
+            Map<Effect, Set<FarmingSourceType>> types = new LinkedHashMap<>();
+            for (FarmingSourceType type : FarmingSourceType.values()) {
+                CompletionRewards.strongest(day.effects(), type).ifPresent(effect ->
+                        types.computeIfAbsent(effect, key -> EnumSet.noneOf(FarmingSourceType.class)).add(type));
+            }
+            return types;
+        }
+
+        // D123, point 5: the runs of the day on every type of the effect use up its limit, like at the completion
+        // (D118, D152)
+        private void placeBoostedRuns(Effect effect, Set<FarmingSourceType> types) {
             while (true) {
-                Optional<Pick> pick = firstPick(source -> source.type() == effect.sourceType());
+                long counted = effect.sourceTypes().stream().mapToLong(type -> runsOfDay.getOrDefault(type, 0L)).sum();
+                Optional<Pick> pick = firstPick(source -> types.contains(source.type()));
                 if (pick.isEmpty()) {
                     return;
                 }
@@ -180,7 +195,6 @@ public class Planner {
                 }
                 int runs = (int) Math.min(allowed, Math.ceilDiv(pick.get().target().missingPoints(), perRun));
                 doRuns(pick.get(), runs, runs, effect.multiplier());
-                counted += runs;
             }
         }
 
@@ -229,6 +243,7 @@ public class Planner {
             pool.add(gained);
             waveplates -= runs * source.waveplateCost();
             minutes -= runs * source.minutesPerRun();
+            runsOfDay.merge(source.type(), (long) runs, Long::sum);
             if (source.isWeekly()) {
                 weeklyClaims.use(day.date(), runs);
             }

@@ -62,7 +62,7 @@ function AdminEventsPage() {
 
   const deleteMessage = (event: AdminEvent) =>
     `«${event.name}» sparisce dal calendario di tutti. Le attività già collegate restano, senza il collegamento all’evento.` +
-    (event.code ? ' È un evento della demo: ricompare al prossimo riavvio del server.' : '')
+    (event.code ? ' È un evento del file dei dati: ricompare al prossimo riavvio del server.' : '')
 
   return (
     <section>
@@ -105,7 +105,7 @@ function AdminEventsPage() {
                     <tr key={event.id}>
                       <th scope="row">
                         {event.name}
-                        {event.code && <span className="badge text-bg-secondary ms-2">Demo</span>}
+                        {event.code && <span className="badge text-bg-secondary ms-2">Dal file</span>}
                       </th>
                       <td>{EVENT_TYPE_LABEL[event.type]}</td>
                       <td>{scheduleText(event.schedule)}</td>

@@ -20,6 +20,10 @@ export const EVENT_TYPE_LABEL: Record<EventType, string> = {
   COMBAT_STAGES: 'Combattimento',
   DOUBLE_DROP: 'Ricompense doppie',
   POINTS_SHOP: 'Negozio a punti',
+  LOGIN: 'Accesso',
+  STORY: 'Storia',
+  LEISURE: 'Svago',
+  EXPLORATION: 'Esplorazione',
 }
 
 // "in Simulation Training", "nella raccolta": the preposition goes with the name
@@ -37,6 +41,7 @@ const SOURCE_TYPE_TEXT: Record<FarmingSourceType, string> = {
 const dayFormat = new Intl.DateTimeFormat('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 const dayMonthFormat = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', timeZone: 'UTC' })
 const dayMonthYearFormat = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+const listFormat = new Intl.ListFormat('it-IT', { type: 'conjunction' })
 const multiplierFormat = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 2 })
 
 function asDate(day: string): Date {
@@ -68,7 +73,7 @@ export function editionText(start: string, end: string): string {
   return `dal ${first} al ${dayMonthYearFormat.format(asDate(end))}`
 }
 
-/** "Ricompense ×2 in Simulation Training, per le prime 3 run del giorno" (D94). */
+/** "Ricompense ×2 in Simulation Training e in Forgery Challenge, per le prime 3 run del giorno" (D94, D152). */
 export function effectText(effect: EventEffect): string {
   const limit =
     effect.dailyLimit === null
@@ -76,7 +81,8 @@ export function effectText(effect: EventEffect): string {
       : effect.dailyLimit === 1
         ? 'per la prima run del giorno'
         : `per le prime ${effect.dailyLimit} run del giorno`
-  return `Ricompense ×${multiplierFormat.format(effect.multiplier)} ${SOURCE_TYPE_TEXT[effect.sourceType]}, ${limit}`
+  const sources = listFormat.format(effect.sourceTypes.map((type) => SOURCE_TYPE_TEXT[type]))
+  return `Ricompense ×${multiplierFormat.format(effect.multiplier)} ${sources}, ${limit}`
 }
 
 /** "Drill 1 · 15 minuti · una volta · dal 3° giorno" */

@@ -15,7 +15,7 @@ public record ProposalResponse(
         @Schema(example = "15") Long id,
         @Schema(example = "PENDING") ProposalStatus status,
         @Schema(description = "La spiegazione del piano, da mostrare come testo semplice",
-                example = "Piano per la settimana dal 22 al 28 ottobre: oggi i drill del Lament Recon e le run doppie di "
+                example = "Piano per la settimana dal 7 al 13 gennaio: oggi le commissioni di Traces of the Past e le run doppie di "
                         + "Simulation Training per Jinhsi, domani i boss.")
         String summary,
         @Schema(example = "2026-10-22T14:05:00Z") Instant createdAt,

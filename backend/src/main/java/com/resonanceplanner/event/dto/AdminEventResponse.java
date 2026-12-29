@@ -12,12 +12,12 @@ import java.util.List;
 
 /**
  * An event as the admin sees it: the schedule as it is stored, not the computed editions (D14). {@code code} is the
- * identifier of events.json for the demo events and null for those created by the admin (D39).
+ * identifier of events.json for the events of the game and null for those created by the admin (D39).
  */
 public record AdminEventResponse(
         @Schema(example = "1") Long id,
-        @Schema(description = "Identificativo in events.json per gli eventi della demo; null per quelli creati "
-                + "dall'admin", nullable = true, example = "bountiful-crescendo")
+        @Schema(description = "Identificativo in events.json per gli eventi del gioco; null per quelli creati "
+                + "dall'admin", nullable = true, example = "bountiful-crescendo-2027-01-07")
         String code,
         @Schema(example = "Bountiful Crescendo") String name,
         @Schema(example = "DOUBLE_DROP") EventType type,
@@ -40,18 +40,18 @@ public record AdminEventResponse(
                 : event.getActiveWeekdays().stream().sorted().toList();
         return new AdminEventResponse(event.getId(), event.getCode(), event.getName(), event.getType(),
                 event.getDescription(), schedule, weekdays, List.copyOf(event.getRewards()),
-                event.getActivities().stream().map(Activity::from).toList(), Effect.from(event.getEffect()));
+                event.getActivities().stream().map(Activity::from).toList(), Effect.from(event));
     }
 
     /** FIXED has the two dates, RECURRING the three numbers (D29); the others are null. */
     @Schema(name = "EventSchedule")
     public record Schedule(
-            @Schema(example = "RECURRING") ScheduleType type,
-            @Schema(description = "Solo FIXED", nullable = true, example = "null") LocalDate startDate,
-            @Schema(description = "Solo FIXED", nullable = true, example = "null") LocalDate endDate,
-            @Schema(description = "Solo RECURRING: giorni dalla data di partenza della demo", nullable = true,
-                    example = "3")
+            @Schema(example = "FIXED") ScheduleType type,
+            @Schema(description = "Solo FIXED", nullable = true, example = "2027-01-07") LocalDate startDate,
+            @Schema(description = "Solo FIXED", nullable = true, example = "2027-01-13") LocalDate endDate,
+            @Schema(description = "Solo RECURRING: giorni dalla data di riferimento", nullable = true,
+                    example = "null")
             Integer startOffsetDays,
-            @Schema(description = "Solo RECURRING", nullable = true, example = "7") Integer durationDays,
-            @Schema(description = "Solo RECURRING", nullable = true, example = "14") Integer repeatEveryDays) {}
+            @Schema(description = "Solo RECURRING", nullable = true, example = "null") Integer durationDays,
+            @Schema(description = "Solo RECURRING", nullable = true, example = "null") Integer repeatEveryDays) {}
 }

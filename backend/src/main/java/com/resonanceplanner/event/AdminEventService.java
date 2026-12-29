@@ -52,7 +52,7 @@ public class AdminEventService {
         return created;
     }
 
-    /** Replaces everything; a demo event keeps its code (D39). 404 before 400: a missing event has no rules. */
+    /** Replaces everything; an event of events.json keeps its code (D39). 404 before 400: a missing event has no rules. */
     public AdminEventResponse update(Long adminId, Long id, EventRequest request) {
         userService.requireAdmin(adminId);
         GameEvent event = gameEventRepository.findById(id).orElseThrow(() -> new NotFoundException(EVENT_NOT_FOUND));
@@ -86,8 +86,11 @@ public class AdminEventService {
         request.activitiesOrNone().forEach(activity ->
                 event.addActivity(activity.title(), activity.minutes(), activity.frequency(), activity.unlockDay()));
         Effect effect = request.effect();
-        event.setEffect(effect == null
-                ? null
-                : new EventEffect(effect.type(), effect.sourceType(), effect.multiplier(), effect.dailyLimit()));
+        if (effect == null) {
+            event.removeEffect();
+        } else {
+            event.setEffect(new EventEffect(effect.type(), effect.multiplier(), effect.dailyLimit()),
+                    effect.sourceTypes());
+        }
     }
 }
