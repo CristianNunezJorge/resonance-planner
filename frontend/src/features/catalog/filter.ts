@@ -9,16 +9,24 @@ export interface CharacterFilterValue {
 
 export const NO_FILTER: CharacterFilterValue = { text: '', element: '', weaponType: '' }
 
-// "Yangyang: Xuanling" is found with "yangyang xuan" too: only letters and digits count
+// "Yangyang: Xuanling" is found with "yangyang xuan" too, and "Jué" with "jue": only letters without accents and digits
+// count
 function searchable(text: string): string {
-  return text.toLowerCase().replace(/[^a-z0-9]/g, '')
+  return text
+    .normalize('NFD')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '')
+}
+
+/** True when the name contains the text that the user typed; an empty text finds every name. */
+export function matchesName(name: string, typed: string): boolean {
+  return searchable(name).includes(searchable(typed))
 }
 
 export function filterCharacters(characters: CharacterSummary[], filter: CharacterFilterValue): CharacterSummary[] {
-  const text = searchable(filter.text)
   return characters.filter(
     (character) =>
-      searchable(character.name).includes(text) &&
+      matchesName(character.name, filter.text) &&
       (filter.element === '' || character.element === filter.element) &&
       (filter.weaponType === '' || character.weaponType === filter.weaponType),
   )

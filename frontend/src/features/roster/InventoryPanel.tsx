@@ -5,7 +5,7 @@ import ItemIcon from '../../components/ItemIcon'
 import LoadingState from '../../components/LoadingState'
 import { fetchMaterials } from '../catalog/catalogSlice'
 import type { MaterialCategory, MaterialSummary } from '../catalog/types'
-import { formatNumber } from './format'
+import { formatNumber } from '../catalog/format'
 import { saveQuantity } from './rosterSlice'
 
 // The groups of the table, in the order a player looks for them

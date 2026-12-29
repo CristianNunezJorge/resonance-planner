@@ -38,8 +38,3 @@ export function possibleUsers(
       inRoster.has(character.id) && !busy.has(character.id) && character.weaponType === weapon?.weaponType,
   )
 }
-
-/** "5 stelle", "1 stella". */
-export function formatStars(rarity: number): string {
-  return rarity === 1 ? '1 stella' : `${rarity} stelle`
-}

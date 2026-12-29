@@ -1,0 +1,114 @@
+// The public catalog (D149): lists of links with an icon, texts that open on request and the materials of each step
+
+// The whole card of a character is a link: the texts keep the colours they have on the card
+.showcase-link {
+  display: block;
+  height: 100%;
+  border-radius: $border-radius-lg;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    color: inherit;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $neon-cyan-light;
+    outline-offset: 3px;
+  }
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.catalog-item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  height: 100%;
+  padding: 0.75rem;
+  border: 1px solid $border-tech;
+  border-radius: $border-radius;
+  background-color: $module;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $primary;
+    color: inherit;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $neon-cyan-light;
+    outline-offset: 2px;
+  }
+
+  > :last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.catalog-item-name {
+  font-weight: 700;
+}
+
+// The cost of an echo, in the place of an icon
+.echo-cost {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid $border-tech;
+  border-radius: $border-radius;
+  background-color: $module-raised;
+  font-family: $font-terminal;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+// A native <details>: it opens with the keyboard and is found by the search of the browser, with no code
+.catalog-details {
+  margin-bottom: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid $border-tech;
+  border-radius: $border-radius;
+  background-color: $module;
+
+  summary {
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  &[open] summary {
+    margin-bottom: 0.75rem;
+  }
+}
+
+.cost-step {
+  padding: 0.5rem 0;
+  border-top: 1px solid $border-tech;
+
+  @include media-breakpoint-up(md) {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+  }
+
+  dd,
+  .material-list {
+    margin-bottom: 0;
+  }
+}
+
+.catalog-choice {
+  max-width: 12rem;
+}

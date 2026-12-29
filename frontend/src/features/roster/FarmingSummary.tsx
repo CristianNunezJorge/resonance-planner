@@ -1,5 +1,6 @@
 import { formatPlayTime } from '../progress/levels'
-import { formatDays, formatNumber } from './format'
+import { formatNumber } from '../catalog/format'
+import { formatDays } from './format'
 import type { FarmingPlan } from './types'
 
 interface FarmingSummaryProps {

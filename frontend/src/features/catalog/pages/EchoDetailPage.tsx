@@ -1,0 +1,88 @@
+import { useState } from 'react'
+import { Link, useParams } from 'react-router'
+import SelectField from '../../../components/SelectField'
+import { getEcho } from '../catalogApi'
+import CatalogDetailPage from '../CatalogDetailPage'
+import { formatGameTerm, formatStars } from '../format'
+import { ECHOES_PATH, sonataPath } from '../paths'
+import type { EchoDetail } from '../types'
+import { useCatalogDetail } from '../useCatalogDetail'
+
+function EchoDetailPage() {
+  const { echoId = '' } = useParams()
+  const { state, retry } = useCatalogDetail(echoId, getEcho)
+
+  return (
+    <CatalogDetailPage
+      state={state}
+      onRetry={retry}
+      back={{ to: ECHOES_PATH, label: 'Torna agli eco' }}
+      placeholder="Eco"
+      missingMessage="Questo eco non è nel catalogo."
+      nameOf={(echo) => echo.name}
+    >
+      {(echo) => (
+        <>
+          <p className="mb-1">
+            Costo {echo.cost} · {formatGameTerm(echo.echoClass)}
+          </p>
+          <p className="text-body-secondary">
+            {echo.minRarity === echo.maxRarity
+              ? formatStars(echo.maxRarity)
+              : `Da ${echo.minRarity} a ${formatStars(echo.maxRarity)}`}
+          </p>
+          <section className="mb-4" aria-labelledby="sonatas-title">
+            <h2 id="sonatas-title" className="h4 terminal-section-title">
+              Set
+            </h2>
+            <ul>
+              {echo.sonatas.map((sonata) => (
+                <li key={sonata.id}>
+                  <Link to={sonataPath(sonata.id)} lang="en">
+                    {sonata.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section aria-labelledby="skill-title">
+            <h2 id="skill-title" className="h4 terminal-section-title">
+              Abilità
+            </h2>
+            {echo.skills.length === 0 ? (
+              <p className="text-body-secondary">Il testo non è ancora disponibile.</p>
+            ) : (
+              <EchoSkill key={echo.id} skills={echo.skills} />
+            )}
+          </section>
+        </>
+      )}
+    </CatalogDetailPage>
+  )
+}
+
+// The texts differ only in their numbers: one at a time, from the rarest, which is the one players use
+function EchoSkill({ skills }: Pick<EchoDetail, 'skills'>) {
+  const fromRarest = [...skills].sort((a, b) => b.rarity - a.rarity)
+  const [rarity, setRarity] = useState(String(fromRarest[0].rarity))
+  const text = skills.find((skill) => String(skill.rarity) === rarity)?.description
+
+  return (
+    <>
+      <div className="catalog-choice">
+        <SelectField
+          id="rarity"
+          label="Rarità"
+          value={rarity}
+          onChange={setRarity}
+          options={fromRarest.map((skill) => ({ value: String(skill.rarity), label: formatStars(skill.rarity) }))}
+        />
+      </div>
+      <p lang="en" className="text-pre-line">
+        {text}
+      </p>
+    </>
+  )
+}
+
+export default EchoDetailPage

@@ -1,16 +1,11 @@
 import type { GameRules } from '../catalog/types'
+import { formatNumber } from '../catalog/format'
 import { draftOf } from '../progress/levels'
 import type { MaterialNeed, Progress } from './types'
 
 // Texts of the roster page. The numbers come from the server (D3): here they are only written
 
 const EXP_LINE = 'character-exp'
-const numberFormat = new Intl.NumberFormat('it-IT')
-
-/** 208800 → "208.800". */
-export function formatNumber(value: number): string {
-  return numberFormat.format(value)
-}
 
 /** "3 Elegy Tacet Core"; the EXP is a sum of potions, written in points: "208.800 EXP" (D112). */
 export function formatNeed({ materialId, name, missing }: Pick<MaterialNeed, 'materialId' | 'name' | 'missing'>): string {

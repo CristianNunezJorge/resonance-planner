@@ -53,6 +53,19 @@ export interface CharacterSkill {
   maxLevel: number | null
 }
 
+export interface MaterialCost {
+  materialId: string
+  materialName: string
+  quantity: number
+}
+
+// The materials of an ascension, done when the level reaches atLevel
+export interface Ascension {
+  toRank: number
+  atLevel: number
+  costs: MaterialCost[]
+}
+
 export type SkillTrack = 'MAIN_SKILL' | 'INHERENT_SKILL' | 'STAT_BONUS'
 
 // A step of the skill tree: the level it reaches (for INHERENT_SKILL, the number of the skill) and the rank it needs
@@ -60,6 +73,7 @@ export interface SkillStep {
   track: SkillTrack
   step: number
   minRank: number
+  costs: MaterialCost[]
 }
 
 export interface ResonanceChainNode {
@@ -68,13 +82,50 @@ export interface ResonanceChainNode {
   description: string
 }
 
-// The parts of GET /api/game/characters/{id} that the app uses (D145)
-export interface CharacterDetail {
-  id: string
+// GET /api/game/characters/{id} (D145)
+export interface CharacterDetail extends Omit<CharacterSummary, 'levelGroup'> {
+  ascensions: Ascension[]
   skillCosts: SkillStep[]
   // In the order of the game, the stat bonuses at the end
   skills: CharacterSkill[]
   resonanceChain: ResonanceChainNode[]
+}
+
+// GET /api/game/weapons/{id} (D145)
+export interface WeaponDetail extends WeaponSummary {
+  effectName: string
+  refinements: { refinement: number; description: string }[]
+  ascensions: Ascension[]
+}
+
+export type EchoClass = 'COMMON' | 'ELITE' | 'OVERLORD' | 'CALAMITY'
+
+export interface SonataRef {
+  id: string
+  name: string
+}
+
+export interface EchoSummary {
+  id: string
+  name: string
+  // 1, 3 or 4
+  cost: number
+  echoClass: EchoClass
+  minRarity: number
+  maxRarity: number
+  sonatas: SonataRef[]
+}
+
+// GET /api/game/echoes/{id} (D145): a rarity is missing when its text is not known yet
+export interface EchoDetail extends EchoSummary {
+  skills: { rarity: number; description: string }[]
+}
+
+// A set of echoes, with what it gives for each number of pieces
+export interface Sonata {
+  id: string
+  name: string
+  effects: { pieces: number; description: string }[]
 }
 
 export type MaterialCategory =

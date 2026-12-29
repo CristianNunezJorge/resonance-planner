@@ -7,6 +7,18 @@ export function formatGameTerm(code: string): string {
     .join(' ')
 }
 
+const numberFormat = new Intl.NumberFormat('it-IT')
+
+/** 208800 → "208.800". */
+export function formatNumber(value: number): string {
+  return numberFormat.format(value)
+}
+
+/** "5 stelle", "1 stella". */
+export function formatStars(rarity: number): string {
+  return rarity === 1 ? '1 stella' : `${rarity} stelle`
+}
+
 /** "Jinhsi" → "JI", "Rover-Havoc" → "RH": the two letters of the avatar without an icon (D30). */
 export function initialsOf(name: string): string {
   const words = name.trim().split(/[\s-]+/)
