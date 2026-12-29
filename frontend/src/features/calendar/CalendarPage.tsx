@@ -264,8 +264,9 @@ function CalendarPage() {
   const characterName = (task: CalendarTask) =>
     characters.find((character) => character.id === task.characterId)?.name ?? null
 
-  // A new user (a login in another tab) gets a new chat, without the text written by the one before
-  const chat = <ChatPanel key={userId} onBasicPlan={makeBasicPlan} isPlanning={planning} />
+  // A new user (a login in another tab) gets a new chat, without the text written by the one before. The chat and the
+  // Waveplate panel are next to each other, so their keys must differ too
+  const chat = <ChatPanel key={`chat-${userId}`} onBasicPlan={makeBasicPlan} isPlanning={planning} />
 
   const firstLoadFailed = status === 'failed' || rulesStatus === 'failed'
   // Before the first answer ('idle' only until the calendar says which days it shows); a failure ends it, so the
@@ -421,7 +422,7 @@ function CalendarPage() {
         </div>
         <aside className="col-lg-3 order-1 order-lg-2" aria-label="Riepilogo">
           {/* A new user (a login in another tab) gets a new panel, without the values of the one before */}
-          <WaveplatePanel key={userId} rules={rules} />
+          <WaveplatePanel key={`waveplate-${userId}`} rules={rules} />
           {!isNarrow && chat}
         </aside>
       </div>

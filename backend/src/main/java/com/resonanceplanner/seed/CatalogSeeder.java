@@ -61,6 +61,12 @@ public class CatalogSeeder {
         this.progressionSeeder = progressionSeeder;
     }
 
+    /** True when the catalog in the database is the one of this version: a quick look, without reading the files. */
+    @Transactional(readOnly = true)
+    public boolean isUpToDate() {
+        return fingerprint.isAlreadyLoaded();
+    }
+
     /** All or nothing: if a file is wrong, the catalog stays as it was and the application stops. */
     @Transactional
     public void seed(SeedData data) {

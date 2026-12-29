@@ -7,7 +7,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-/** A character of the catalog (D17), with its icon. The banner columns of V5 are not used any more (D148). */
+/** A character of the catalog (D17), with its icon. */
 @Entity
 @Table(name = "game_character")
 public class GameCharacter {
