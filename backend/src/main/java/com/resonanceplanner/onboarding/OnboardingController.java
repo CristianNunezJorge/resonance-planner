@@ -29,7 +29,7 @@ public class OnboardingController {
     }
 
     @PostMapping
-    @Operation(summary = "Completa la configurazione guidata", description = "Salva in un'unica transazione i personaggi con livelli e obiettivi (almeno uno, nessuno ripetuto), le Waveplate lette nel gioco e il tempo di gioco al giorno. Se qualcosa non è valido non si salva niente e il 400 elenca tutti i campi sbagliati (`characters[0].currentLevel`, `waveplate.value`, `playTimeMinutes`...). 409 se la configurazione è già completata. Il roster aggiunto prima dall'API viene sostituito; l'inventario resta com'è. Risponde con l'utente aggiornato.")
+    @Operation(summary = "Completa la configurazione guidata", description = "Salva in un'unica transazione i personaggi con livelli e obiettivi (almeno uno, nessuno ripetuto), le Waveplate lette nel gioco, il tempo di gioco al giorno e, se c'è, il livello Union. Se qualcosa non è valido non si salva niente e il 400 elenca tutti i campi sbagliati (`characters[0].currentLevel`, `waveplate.value`, `playTimeMinutes`, `unionLevel`...). 409 se la configurazione è già completata. Il roster aggiunto prima dall'API viene sostituito; l'inventario resta com'è. Risponde con l'utente aggiornato.")
     public ApiResponse<UserResponse> complete(@AuthenticationPrincipal AuthenticatedUser user,
             @Valid @RequestBody OnboardingRequest request) {
         return ApiResponse.success(onboardingService.complete(user.id(), request));

@@ -77,3 +77,20 @@ export interface CharacterBuild {
   skills: SkillProgress[]
   echoes: EchoProgress[]
 }
+
+// What the user chooses about a weapon: who uses it (null = nobody), refinement, level and goal (D145)
+export interface WeaponProgress extends Progress {
+  characterId: string | null
+  // From 1 to 5
+  refinement: number
+}
+
+export interface NewWeapon extends WeaponProgress {
+  // The weapon of the catalog
+  weaponId: string
+}
+
+export interface OwnedWeapon extends NewWeapon {
+  // The copy of the user: the same weapon can be owned more than once
+  id: number
+}

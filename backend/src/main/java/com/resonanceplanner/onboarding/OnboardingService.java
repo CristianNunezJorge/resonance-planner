@@ -13,6 +13,7 @@ import com.resonanceplanner.roster.Progress;
 import com.resonanceplanner.roster.RosterRules;
 import com.resonanceplanner.roster.dto.AddCharacterRequest;
 import com.resonanceplanner.user.PlayTimeRules;
+import com.resonanceplanner.user.UnionLevelRules;
 import com.resonanceplanner.user.User;
 import com.resonanceplanner.user.UserRepository;
 import com.resonanceplanner.user.WaveplateSnapshot;
@@ -24,6 +25,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -45,17 +47,19 @@ public class OnboardingService {
     private final RosterRules rosterRules;
     private final WaveplateRules waveplateRules;
     private final PlayTimeRules playTimeRules;
+    private final UnionLevelRules unionLevelRules;
     private final Clock clock;
 
     public OnboardingService(UserRepository userRepository, OwnedCharacterRepository ownedCharacterRepository,
             GameCharacterRepository gameCharacterRepository, RosterRules rosterRules, WaveplateRules waveplateRules,
-            PlayTimeRules playTimeRules, Clock clock) {
+            PlayTimeRules playTimeRules, UnionLevelRules unionLevelRules, Clock clock) {
         this.userRepository = userRepository;
         this.ownedCharacterRepository = ownedCharacterRepository;
         this.gameCharacterRepository = gameCharacterRepository;
         this.rosterRules = rosterRules;
         this.waveplateRules = waveplateRules;
         this.playTimeRules = playTimeRules;
+        this.unionLevelRules = unionLevelRules;
         this.clock = clock;
     }
 
@@ -68,11 +72,12 @@ public class OnboardingService {
      */
     @Transactional
     public UserResponse complete(Long userId, OnboardingRequest request) {
-        // The Union Level limits the ranks of the characters (D145). The row of the user stays locked until the end
+        // The Union Level limits the ranks of the characters (D145): the one of the request, or, when it is missing, the
+        // one that the user may already have written in the profile. The row of the user stays locked until the end
         // (D118), so the profile cannot change it meanwhile; the user is read again after the claim below
         userRepository.lockById(userId).orElseThrow(UnauthorizedException::new);
-        Integer unionLevel = userRepository.findById(userId).orElseThrow(UnauthorizedException::new).getUnionLevel();
-        Map<String, String> problems = problemsOf(request, unionLevel);
+        Integer savedLevel = userRepository.findById(userId).orElseThrow(UnauthorizedException::new).getUnionLevel();
+        Map<String, String> problems = problemsOf(request, savedLevel);
         if (!problems.isEmpty()) {
             throw new FieldValidationException(problems);
         }
@@ -87,6 +92,9 @@ public class OnboardingService {
 
         User user = userRepository.findById(userId).orElseThrow(UnauthorizedException::new);
         user.changePlayTimeMinutes(request.playTimeMinutes());
+        if (request.unionLevel() != null) {
+            user.changeUnionLevel(request.unionLevel());
+        }
         user.recordWaveplate(new WaveplateSnapshot(request.waveplate().value(), request.waveplate().crystalsOrZero(),
                 clock.instant()));
         return UserResponse.from(user);
@@ -109,9 +117,13 @@ public class OnboardingService {
         }
     }
 
-    // Every wrong field, in the order of the three steps: characters, then Waveplate, then play time
-    private Map<String, String> problemsOf(OnboardingRequest request, Integer unionLevel) {
+    // Every wrong field, in the order of the three steps: characters, then Waveplate, play time and Union Level
+    private Map<String, String> problemsOf(OnboardingRequest request, Integer savedLevel) {
         Map<String, String> problems = new LinkedHashMap<>();
+        Optional<String> unionLevelProblem = Optional.ofNullable(request.unionLevel()).flatMap(unionLevelRules::problem);
+        // The ranks are not compared with a Union Level that does not exist
+        Integer allowedBy = request.unionLevel() == null ? savedLevel : request.unionLevel();
+        Integer unionLevel = unionLevelProblem.isPresent() ? null : allowedBy;
         List<AddCharacterRequest> characters = request.characters();
         Map<String, GameCharacter> inCatalog = gameCharacterRepository
                 .findAllById(characters.stream().map(AddCharacterRequest::characterId).distinct().toList()).stream()
@@ -130,12 +142,14 @@ public class OnboardingService {
                 problems.put(prefix + "currentLevel",
                         "Questo personaggio condivide livello e obiettivo con un altro scelto: usa gli stessi.");
             }
-            rosterRules.problems(character.progress(), unionLevel).forEach((field, message) -> problems.put(prefix + field, message));
+            rosterRules.problems(character.progress(), unionLevel)
+                    .forEach((field, message) -> problems.put(prefix + field, message));
         }
 
         waveplateRules.problems(request.waveplate().value(), request.waveplate().crystalsOrZero())
                 .forEach((field, message) -> problems.put("waveplate." + field, message));
         playTimeRules.problem(request.playTimeMinutes()).ifPresent(message -> problems.put("playTimeMinutes", message));
+        unionLevelProblem.ifPresent(message -> problems.put("unionLevel", message));
         return problems;
     }
 

@@ -18,6 +18,18 @@ export interface CharacterSummary {
   icon: string | null
 }
 
+export interface WeaponSummary {
+  id: string
+  name: string
+  weaponType: WeaponType
+  // Stars, from 1 to 5
+  rarity: number
+  secondaryStat: string | null
+  icon: string | null
+  // 70 for the weapons with 1 and 2 stars, 90 for the others; missing while the previous backend answers
+  maxLevel?: number
+}
+
 export type SkillType =
   | 'NORMAL_ATTACK'
   | 'RESONANCE_SKILL'

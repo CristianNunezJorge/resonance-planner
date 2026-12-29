@@ -17,12 +17,16 @@ export function formatNeed({ materialId, name, missing }: Pick<MaterialNeed, 'ma
   return materialId === EXP_LINE ? `${formatNumber(missing)} EXP` : `${formatNumber(missing)} ${name}`
 }
 
-/** The materials still missing, in the order of the calculation; empty when nothing is missing. */
-export function missingSummary(materials: Pick<MaterialNeed, 'materialId' | 'name' | 'missing'>[]): string {
-  return materials
-    .filter((line) => line.missing > 0)
-    .map(formatNeed)
-    .join(', ')
+// The EXP lines are not materials: each has the icon of one of the materials that give it (D150)
+const EXP_ICONS = new Map([
+  [EXP_LINE, 'premium-resonance-potion'],
+  ['weapon-exp', 'premium-energy-core'],
+  ['echo-exp', 'premium-sealed-tube'],
+])
+
+/** The material of the catalog whose icon stands for this line of a need. */
+export function iconMaterialOf(materialId: string): string {
+  return EXP_ICONS.get(materialId) ?? materialId
 }
 
 export function formatDays(days: number): string {

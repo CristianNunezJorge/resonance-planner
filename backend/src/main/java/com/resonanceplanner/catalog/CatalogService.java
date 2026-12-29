@@ -81,7 +81,9 @@ public class CatalogService {
     }
 
     public List<WeaponSummaryResponse> listWeapons() {
-        return weaponRepository.findAllByOrderByRarityDescNameAsc().stream().map(WeaponSummaryResponse::from).toList();
+        return weaponRepository.findAllByOrderByRarityDescNameAsc().stream()
+                .map(weapon -> WeaponSummaryResponse.from(weapon, gameRules))
+                .toList();
     }
 
     public WeaponDetailResponse getWeapon(String id) {

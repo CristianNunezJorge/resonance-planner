@@ -19,6 +19,7 @@ export function buildRequest(draft: DraftState, characters: CharacterSummary[], 
       crystals: draft.crystals.trim() === '' ? 0 : Number(draft.crystals.trim()),
     },
     playTimeMinutes: draft.playTimeMinutes,
+    unionLevel: draft.unionLevel.trim() === '' ? null : Number(draft.unionLevel.trim()),
   }
 }
 

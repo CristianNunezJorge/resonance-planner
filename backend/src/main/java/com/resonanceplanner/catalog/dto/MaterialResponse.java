@@ -15,7 +15,8 @@ public record MaterialResponse(
                 nullable = true, example = "null") String series,
         @Schema(description = "Il grado nella famiglia, da 1 a 4; null per gli altri", nullable = true,
                 example = "null") Integer tier,
-        @Schema(description = "null se il materiale non ha un'icona", nullable = true, example = "null") String icon) {
+        @Schema(description = "null se il materiale non ha un'icona", nullable = true,
+                example = "materials/shell-credit.webp") String icon) {
 
     public static MaterialResponse from(Material material) {
         return new MaterialResponse(material.getId(), material.getName(), material.getCategory(), material.getExp(),

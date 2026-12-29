@@ -4,6 +4,7 @@ import {
   CHARACTERS_KEY,
   CRYSTALS_KEY,
   PLAY_TIME_KEY,
+  UNION_LEVEL_KEY,
   WAVEPLATE_KEY,
   progressKey,
   type FieldErrors,
@@ -69,6 +70,8 @@ function placeField(field: string, characterIds: string[]): Place | null {
       return { key: CRYSTALS_KEY, step: 3 }
     case PLAY_TIME_KEY:
       return { key: PLAY_TIME_KEY, step: 3 }
+    case UNION_LEVEL_KEY:
+      return { key: UNION_LEVEL_KEY, step: 3 }
     default:
       return null
   }

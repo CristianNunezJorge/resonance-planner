@@ -5,25 +5,40 @@ import { enterAsGuest, login, register, restoreSession, sessionEnded } from '../
 import { completeCalendarTask } from '../calendar/calendarSlice'
 import {
   addToRoster,
+  deleteWeapon,
   getAllRequirements,
   getFarmingPlan,
   getInventory,
+  getOwnedWeapons,
   getRoster,
+  postWeapon,
   putBuild,
   putInventoryQuantity,
+  putWeapon,
   removeFromRoster,
   updateInRoster,
 } from './rosterApi'
-import type { CharacterBuild, CharacterRequirements, FarmingPlan, InventoryItem, Progress, RosterEntry } from './types'
+import type {
+  CharacterBuild,
+  CharacterRequirements,
+  FarmingPlan,
+  InventoryItem,
+  NewWeapon,
+  OwnedWeapon,
+  Progress,
+  RosterEntry,
+  WeaponProgress,
+} from './types'
 
-// The data of the roster page (D115): roster, inventory, the plan of the whole roster and the requirements of every
-// character. Only loadRoster writes them; a change asks the server again, because the numbers are always computed
+// The data of the roster page (D115): roster, weapons, inventory, the plan of the whole roster and the requirements of
+// every character. Only loadRoster writes them; a change asks the server again, because the numbers are always computed
 // in Java (D3). They belong to the user of the session: they are forgotten when it ends or another user logs in (D103).
 
 type LoadStatus = 'idle' | 'loading' | 'succeeded' | 'failed'
 
 interface RosterData {
   entries: RosterEntry[]
+  weapons: OwnedWeapon[]
   requirements: Record<string, CharacterRequirements>
   plan: FarmingPlan
   inventory: Record<string, number>
@@ -38,6 +53,7 @@ interface RosterState {
   // The load that is running: the answer of any older one is not used
   loadRequestId: string | null
   entries: RosterEntry[]
+  weapons: OwnedWeapon[]
   requirements: Record<string, CharacterRequirements>
   plan: FarmingPlan | null
   inventory: Record<string, number>
@@ -49,6 +65,7 @@ const initialState: RosterState = {
   refreshing: false,
   loadRequestId: null,
   entries: [],
+  weapons: [],
   requirements: {},
   plan: null,
   inventory: {},
@@ -60,7 +77,7 @@ const NO_SESSION: RequestFailure = { code: 'NO_SESSION', message: NO_SESSION_MES
 type LoadConfig = { state: RootState; rejectValue: string }
 type ChangeConfig = { state: RootState; rejectValue: RequestFailure }
 
-/** Roster, inventory, plan and the requirements of every character of the roster, together (D115, D147). */
+/** Roster, weapons, inventory, plan and the requirements of every character of the roster, together (D115, D147). */
 export const loadRoster = createAsyncThunk<RosterData, void, LoadConfig>(
   'roster/load',
   async (_, { getState, rejectWithValue }) => {
@@ -69,14 +86,16 @@ export const loadRoster = createAsyncThunk<RosterData, void, LoadConfig>(
       return rejectWithValue(NO_SESSION_MESSAGE)
     }
     try {
-      const [entries, items, plan, requirements] = await Promise.all([
+      const [entries, weapons, items, plan, requirements] = await Promise.all([
         getRoster(token),
+        getOwnedWeapons(token),
         getInventory(token),
         getFarmingPlan(token),
         getAllRequirements(token),
       ])
       return {
         entries,
+        weapons,
         plan,
         // fromEntries defines own keys: an id can never reach the prototype of the object
         requirements: Object.fromEntries(requirements.map((item) => [item.characterId, item])),
@@ -149,6 +168,30 @@ export const removeCharacter = createAsyncThunk<string, string, ChangeConfig>(
   },
 )
 
+export const addWeapon = createAsyncThunk<OwnedWeapon, NewWeapon, ChangeConfig>(
+  'roster/addWeapon',
+  async (weapon, { getState, dispatch, rejectWithValue }) => {
+    const outcome = await change(getState, dispatch, (token) => postWeapon(token, weapon))
+    return 'failure' in outcome ? rejectWithValue(outcome.failure) : outcome.result
+  },
+)
+
+export const updateWeapon = createAsyncThunk<OwnedWeapon, { id: number; progress: WeaponProgress }, ChangeConfig>(
+  'roster/updateWeapon',
+  async ({ id, progress }, { getState, dispatch, rejectWithValue }) => {
+    const outcome = await change(getState, dispatch, (token) => putWeapon(token, id, progress))
+    return 'failure' in outcome ? rejectWithValue(outcome.failure) : outcome.result
+  },
+)
+
+export const removeWeapon = createAsyncThunk<number, number, ChangeConfig>(
+  'roster/removeWeapon',
+  async (id, { getState, dispatch, rejectWithValue }) => {
+    const outcome = await change(getState, dispatch, (token) => deleteWeapon(token, id))
+    return 'failure' in outcome ? rejectWithValue(outcome.failure) : id
+  },
+)
+
 export const saveQuantity = createAsyncThunk<InventoryItem, InventoryItem, ChangeConfig>(
   'roster/saveQuantity',
   async ({ materialId, quantity }, { getState, dispatch, rejectWithValue }) => {
@@ -195,6 +238,7 @@ const rosterSlice = createSlice({
         state.refreshing = false
         state.loadRequestId = null
         state.entries = action.payload.entries
+        state.weapons = action.payload.weapons
         state.requirements = action.payload.requirements
         state.plan = action.payload.plan
         state.inventory = action.payload.inventory

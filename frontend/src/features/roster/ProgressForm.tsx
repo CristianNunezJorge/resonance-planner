@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import type { RequestFailure } from '../../api/client'
 import SelectField from '../../components/SelectField'
+import { useFocusOnFailure } from '../../components/useFocusOnFailure'
+import { useFocusOnOpen } from '../../components/useFocusOnOpen'
 import CharacterFilter from '../catalog/CharacterFilter'
 import { filterCharacters, NO_FILTER } from '../catalog/filter'
 import type { CharacterSummary, GameRules } from '../catalog/types'
@@ -75,16 +77,8 @@ function ProgressForm({
   const [filter, setFilter] = useState(NO_FILTER)
   const formRef = useRef<HTMLFormElement>(null)
 
-  // After a failed attempt the focus goes to the first wrong field, or to the alert (WCAG 3.3.1)
-  useEffect(() => {
-    if (failedAttempts === 0) {
-      return
-    }
-    const form = formRef.current
-    const problem =
-      form?.querySelector<HTMLElement>('[aria-invalid="true"]') ?? form?.querySelector<HTMLElement>('[role="alert"]')
-    problem?.focus()
-  }, [failedAttempts])
+  useFocusOnFailure(formRef, failedAttempts)
+  useFocusOnOpen(formRef, onCancel !== undefined)
 
   const fail = (nextErrors: FormErrors, message: string | null) => {
     setErrors(nextErrors)

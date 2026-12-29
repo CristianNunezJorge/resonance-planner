@@ -6,6 +6,7 @@ import { getProfile } from '../auth/authApi'
 import { enterAsGuest, login, register, restoreSession, sessionEnded, userUpdated } from '../auth/authSlice'
 import type { User } from '../auth/types'
 import type { CharacterSummary, GameRules } from '../catalog/types'
+import type { LevelDraft } from '../progress/types'
 import { mapFailure } from './failureMapping'
 import { postOnboarding } from './onboardingApi'
 import { buildRequest } from './request'
@@ -14,6 +15,7 @@ import {
   CHARACTERS_KEY,
   CRYSTALS_KEY,
   PLAY_TIME_KEY,
+  UNION_LEVEL_KEY,
   WAVEPLATE_KEY,
   progressKey,
   validateStep,
@@ -50,6 +52,7 @@ const initialState: OnboardingState = {
   waveplate: '',
   crystals: '0',
   playTimeMinutes: null,
+  unionLevel: '',
   errors: {},
   generalError: null,
   submitStatus: 'idle',
@@ -120,6 +123,20 @@ const onboardingSlice = createSlice({
       state.playTimeMinutes = action.payload
       delete state.errors[PLAY_TIME_KEY]
     },
+    unionLevelTyped(state, action: PayloadAction<string>) {
+      state.unionLevel = action.payload
+      delete state.errors[UNION_LEVEL_KEY]
+    },
+    // The goals that the Union Level does not allow come down to the highest level it allows (D149)
+    goalsLowered(state, action: PayloadAction<{ ids: string[]; target: LevelDraft }>) {
+      for (const id of action.payload.ids) {
+        const draft = state.drafts[id]
+        if (draft) {
+          draft.target = action.payload.target
+        }
+      }
+      delete state.errors[UNION_LEVEL_KEY]
+    },
     stepAdvanced(state) {
       state.step = Math.min(state.step + 1, LAST_STEP) as Step
       state.errors = {}
@@ -184,6 +201,8 @@ export const {
   waveplateTyped,
   crystalsTyped,
   playTimeChosen,
+  unionLevelTyped,
+  goalsLowered,
   stepAdvanced,
   stepBack,
   validationFailed,

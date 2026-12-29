@@ -86,6 +86,63 @@ $element-colors: (
   width: 12rem;
 }
 
+// The icon of a weapon or of a material (D150); the same sizes are in ItemIcon.tsx
+.item-icon {
+  flex-shrink: 0;
+  border: 1px solid $border-tech;
+  border-radius: $border-radius;
+  object-fit: contain;
+}
+
+.item-icon-sm {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.item-icon-md {
+  width: 3rem;
+  height: 3rem;
+}
+
+// The things of the game to choose from, with their icon: a long list scrolls in its own box
+.icon-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0.5rem;
+  max-height: 22rem;
+  padding: 0.25rem;
+  overflow-y: auto;
+}
+
+.icon-option {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid $border-tech;
+  border-radius: $border-radius;
+  cursor: pointer;
+
+  &:has(:checked) {
+    border-color: $primary;
+  }
+}
+
+.missing-materials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+  padding-left: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+}
+
 // A character to choose in step 1: the whole card is the label of a real checkbox in its corner. The tick says
 // "chosen"; the cyan border only adds to it (D70). The card itself is in _showcase.scss
 .character-choice {

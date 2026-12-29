@@ -29,6 +29,7 @@ Fonte principale: [Wuthering Waves Wiki](https://wutheringwaves.fandom.com) su F
 | `events.json` | Lament Recon: Solaris Soldier | Lament Recon: Solaris Soldier | — |
 | `events.json` | By Moon's Grace | By Moon's Grace | — |
 | `frontend/public/characters/*.webp` | Icone di tutti i personaggi, WebP 256×256 (una 200×200), le ultime 55 scaricate il 22/12/2026 | Immagini `Resonator_<Nome>.png` del wiki | Immagini di proprietà di Kuro Games, usate a scopo didattico non commerciale (D30) |
+| `frontend/public/weapons/*.webp`, `frontend/public/materials/*.webp` | Icone di tutte le 125 armi e dei 164 materiali, WebP 96×96, scaricate il 29/12/2026 (D150) | Immagini `Weapon_<Nome>.png` e `Item_<Nome>.png` del wiki | Immagini di proprietà di Kuro Games, usate a scopo non commerciale |
 
 ## Ipotesi
 

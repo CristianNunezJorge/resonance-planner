@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import ErrorState from '../../components/ErrorState'
+import ItemIcon from '../../components/ItemIcon'
 import LoadingState from '../../components/LoadingState'
 import { fetchMaterials } from '../catalog/catalogSlice'
 import type { MaterialCategory, MaterialSummary } from '../catalog/types'
@@ -162,12 +163,17 @@ function InventoryRow({ material, hidden, saved, onSaved }: InventoryRowProps) {
   return (
     <tr hidden={hidden}>
       <th scope="row" className="fw-normal">
-        <label htmlFor={inputId} className="mb-0">
-          {material.name}
-        </label>
-        {material.exp !== null && (
-          <span className="d-block small text-body-secondary">{formatNumber(material.exp)} EXP l'una</span>
-        )}
+        <div className="d-flex align-items-center gap-2">
+          <ItemIcon icon={material.icon} />
+          <div>
+            <label htmlFor={inputId} className="mb-0">
+              {material.name}
+            </label>
+            {material.exp !== null && (
+              <span className="d-block small text-body-secondary">{formatNumber(material.exp)} EXP l'una</span>
+            )}
+          </div>
+        </div>
       </th>
       <td className="inventory-quantity">
         <input

@@ -1,8 +1,8 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { ApiError } from '../../api/client'
 import type { RootState } from '../../app/store'
-import { getCharacters, getGameRules, getMaterials } from './catalogApi'
-import type { CharacterSummary, GameRules, MaterialSummary } from './types'
+import { getCharacters, getGameRules, getMaterials, getWeapons } from './catalogApi'
+import type { CharacterSummary, GameRules, MaterialSummary, WeaponSummary } from './types'
 
 // Catalog data shared by several pages (presentation, guided setup, roster): loaded once, kept in the store
 
@@ -20,6 +20,10 @@ interface CatalogState {
   materials: MaterialSummary[]
   materialsStatus: LoadStatus
   materialsError: string | null
+  // The weapons, for the roster and the page of a character (D149)
+  weapons: WeaponSummary[]
+  weaponsStatus: LoadStatus
+  weaponsError: string | null
 }
 
 const initialState: CatalogState = {
@@ -32,6 +36,9 @@ const initialState: CatalogState = {
   materials: [],
   materialsStatus: 'idle',
   materialsError: null,
+  weapons: [],
+  weaponsStatus: 'idle',
+  weaponsError: null,
 }
 
 const UNEXPECTED_ERROR_MESSAGE = 'Si è verificato un errore imprevisto. Riprova più tardi.'
@@ -93,6 +100,23 @@ export const fetchMaterials = createAsyncThunk<MaterialSummary[], void, { state:
   },
 )
 
+export const fetchWeapons = createAsyncThunk<WeaponSummary[], void, { state: RootState; rejectValue: string }>(
+  'catalog/fetchWeapons',
+  async (_, { rejectWithValue }) => {
+    try {
+      return await getWeapons()
+    } catch (error) {
+      return rejectWithValue(error instanceof ApiError ? error.message : UNEXPECTED_ERROR_MESSAGE)
+    }
+  },
+  {
+    condition: (_, { getState }) => {
+      const status = getState().catalog.weaponsStatus
+      return status !== 'loading' && status !== 'succeeded'
+    },
+  },
+)
+
 const catalogSlice = createSlice({
   name: 'catalog',
   initialState,
@@ -134,6 +158,18 @@ const catalogSlice = createSlice({
       .addCase(fetchMaterials.rejected, (state, action) => {
         state.materialsStatus = 'failed'
         state.materialsError = action.payload ?? UNEXPECTED_ERROR_MESSAGE
+      })
+      .addCase(fetchWeapons.pending, (state) => {
+        state.weaponsStatus = 'loading'
+        state.weaponsError = null
+      })
+      .addCase(fetchWeapons.fulfilled, (state, action) => {
+        state.weaponsStatus = 'succeeded'
+        state.weapons = action.payload
+      })
+      .addCase(fetchWeapons.rejected, (state, action) => {
+        state.weaponsStatus = 'failed'
+        state.weaponsError = action.payload ?? UNEXPECTED_ERROR_MESSAGE
       })
   },
 })
