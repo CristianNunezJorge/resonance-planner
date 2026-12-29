@@ -16,6 +16,9 @@ final class ToolArguments {
     /** {@code get_events} and {@code get_calendar}: both dates can be left out. */
     record Range(LocalDate from, LocalDate to) {}
 
+    /** {@code get_missing_materials}: without a character, the whole roster. */
+    record Character(String characterId) {}
+
     /** {@code create_plan_proposal}: the explanation of the plan, written by the model for the user (D56). */
     record Proposal(String summary) {}
 }

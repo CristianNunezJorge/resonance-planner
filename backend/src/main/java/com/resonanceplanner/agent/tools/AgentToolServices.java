@@ -1,13 +1,11 @@
 package com.resonanceplanner.agent.tools;
 
-import com.resonanceplanner.catalog.CatalogService;
 import com.resonanceplanner.event.EventService;
+import com.resonanceplanner.farming.FarmingService;
 import com.resonanceplanner.planner.PlannerService;
 import com.resonanceplanner.planning.CalendarService;
 import com.resonanceplanner.planning.ProposalService;
 import com.resonanceplanner.roster.RosterService;
-import com.resonanceplanner.user.UserService;
-import com.resonanceplanner.waveplate.WaveplateService;
 import org.springframework.stereotype.Component;
 
 /**
@@ -16,10 +14,9 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public record AgentToolServices(
+        PlayerStatusReader playerStatusReader,
         RosterService rosterService,
-        CatalogService catalogService,
-        WaveplateService waveplateService,
-        UserService userService,
+        FarmingService farmingService,
         EventService eventService,
         CalendarService calendarService,
         PlannerService plannerService,

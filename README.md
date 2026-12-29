@@ -39,7 +39,7 @@ Il backend usa il piano gratuito di Render: dopo 15 minuti senza richieste si sp
 - **Avviso di cambiamento:** se roster, obiettivi o eventi cambiano dopo l'ultimo piano, il calendario lo dice e propone di rifarlo, con il piano base o con l'agente.
 - **Agente IA con la chat:**
   - si chiede in italiano, per esempio "Organizzami la settimana", "Non gioco sabato e domenica" o "Cosa faccio oggi?";
-  - l'agente legge roster, eventi, Waveplate e calendario con cinque strumenti, chiede il piano al pianificatore in Java e prepara una proposta con la sua spiegazione;
+  - l'agente legge roster, materiali mancanti, eventi, Waveplate e calendario con sei strumenti, chiede il piano al pianificatore in Java e prepara una proposta con la sua spiegazione;
   - sotto la risposta compaiono i passaggi fatti ("Ho calcolato il piano");
   - "Spiegamelo" nel dettaglio di un evento chiede all'agente di spiegarlo;
   - su computer la chat sta accanto al calendario, su telefono e tablet si apre con il pulsante "Agente".
@@ -95,12 +95,12 @@ flowchart LR
     browser -- "API REST /api con il token JWT" --> backend
     backend -. "notifiche sul WebSocket /ws" .-> browser
     backend -- "JPA, schema con Flyway" --> db
-    backend -- "ciclo dell'agente con cinque strumenti" --> model
+    backend -- "ciclo dell'agente con sei strumenti" --> model
 ```
 
 - **Frontend:** un'applicazione React su un sito statico. Tutte le chiamate passano da un unico client HTTP, che manda il token JWT nell'header `Authorization`.
 - **Backend:** API REST con Spring Boot. I dati personali stanno solo sotto `/api/me` e l'utente si ricava sempre dal token. Waveplate, materiali mancanti, run e piano giorno per giorno sono calcolati in Java.
-- **Un messaggio all'agente:** il backend manda al modello la domanda con cinque strumenti (`get_player_status`, `get_events`, `get_calendar`, `plan_schedule`, `create_plan_proposal`). Il modello chiede i dati e sceglie i parametri del piano; Java esegue ogni strumento e gli restituisce il risultato, per al massimo 6 giri. La proposta salvata è sempre l'ultimo piano calcolato dal pianificatore, mai un testo scritto dal modello.
+- **Un messaggio all'agente:** il backend manda al modello la domanda con sei strumenti (`get_player_status`, `get_missing_materials`, `get_events`, `get_calendar`, `plan_schedule`, `create_plan_proposal`). Il modello chiede i dati e sceglie i parametri del piano; Java esegue ogni strumento e gli restituisce il risultato, per al massimo 6 giri. La proposta salvata è sempre l'ultimo piano calcolato dal pianificatore, mai un testo scritto dal modello.
 - **Notifiche:** il browser apre il WebSocket solo a pagina visibile e manda il token nel primo messaggio, mai nell'indirizzo. Il backend controlla ogni minuto gli utenti collegati e decide cosa avvisare. Il protocollo (`AUTH`, `PING`, tipi di notifica e chiusure) è descritto in cima alla pagina di Swagger, perché il WebSocket non è un'API REST.
 
 ## Scelte principali
@@ -277,4 +277,4 @@ Le prove sul sito online sono nelle checklist di rilascio, [`docs/rilascio-v1.md
 
 ## In English
 
-Resonance Planner is a planner for the game Wuthering Waves, built as the capstone project of the Epicode Full-Stack AI Developer master. It is online: a calendar that shows time-limited events only on the days they are active, manual tasks, the Waveplate stamina counter, the roster and inventory with the materials still missing for each character, a profile page and an admin area for events. On top of that, a basic plan built without AI, plans shown as proposals to confirm or discard, and an AI agent with a chat, running on a free model through OpenRouter: it reads the user's data through five tools, asks the Java planner for a day-by-day plan and explains it, with daily limits that keep it within the free quota. Three extras complete it: an Excel export of the plan made with Apache POI, a one-click guest account ("Prova la demo") deleted after 24 hours, and real-time notifications over a plain WebSocket. The Java backend does all the calculations, and the user always confirms the plan. Stack: React + TypeScript, Spring Boot, PostgreSQL, deployed on Render. To run it locally you need Docker Desktop, JDK 21 and Node.js 24: copy `.env.example` to `.env`, then run `docker compose up -d`, `./mvnw spring-boot:run` in `backend/` and `npm install && npm run dev` in `frontend/` (see "Avvio in locale").
+Resonance Planner is a planner for the game Wuthering Waves, built as the capstone project of the Epicode Full-Stack AI Developer master. It is online: a calendar that shows time-limited events only on the days they are active, manual tasks, the Waveplate stamina counter, the roster and inventory with the materials still missing for each character, a profile page and an admin area for events. On top of that, a basic plan built without AI, plans shown as proposals to confirm or discard, and an AI agent with a chat, running on a free model through OpenRouter: it reads the user's data through six tools, asks the Java planner for a day-by-day plan and explains it, with daily limits that keep it within the free quota. Three extras complete it: an Excel export of the plan made with Apache POI, a one-click guest account ("Prova la demo") deleted after 24 hours, and real-time notifications over a plain WebSocket. The Java backend does all the calculations, and the user always confirms the plan. Stack: React + TypeScript, Spring Boot, PostgreSQL, deployed on Render. To run it locally you need Docker Desktop, JDK 21 and Node.js 24: copy `.env.example` to `.env`, then run `docker compose up -d`, `./mvnw spring-boot:run` in `backend/` and `npm install && npm run dev` in `frontend/` (see "Avvio in locale").
