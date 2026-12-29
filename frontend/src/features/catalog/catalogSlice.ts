@@ -1,12 +1,12 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { ApiError } from '../../api/client'
 import type { RootState } from '../../app/store'
-import { getCharacters, getGameRules, getMaterials, getWeapons } from './catalogApi'
-import type { CharacterSummary, GameRules, MaterialSummary, WeaponSummary } from './types'
+import { getCharacters, getEchoes, getGameRules, getMaterials, getSonatas, getWeapons } from './catalogApi'
+import type { CharacterSummary, EchoSummary, GameRules, MaterialSummary, Sonata, WeaponSummary } from './types'
 
 // Catalog data shared by several pages (presentation, guided setup, roster): loaded once, kept in the store
 
-type LoadStatus = 'idle' | 'loading' | 'succeeded' | 'failed'
+export type LoadStatus = 'idle' | 'loading' | 'succeeded' | 'failed'
 
 interface CatalogState {
   characters: CharacterSummary[]
@@ -24,6 +24,13 @@ interface CatalogState {
   weapons: WeaponSummary[]
   weaponsStatus: LoadStatus
   weaponsError: string | null
+  // The echoes and their sets, for the public catalog (D149)
+  echoes: EchoSummary[]
+  echoesStatus: LoadStatus
+  echoesError: string | null
+  sonatas: Sonata[]
+  sonatasStatus: LoadStatus
+  sonatasError: string | null
 }
 
 const initialState: CatalogState = {
@@ -39,6 +46,12 @@ const initialState: CatalogState = {
   weapons: [],
   weaponsStatus: 'idle',
   weaponsError: null,
+  echoes: [],
+  echoesStatus: 'idle',
+  echoesError: null,
+  sonatas: [],
+  sonatasStatus: 'idle',
+  sonatasError: null,
 }
 
 const UNEXPECTED_ERROR_MESSAGE = 'Si è verificato un errore imprevisto. Riprova più tardi.'
@@ -117,6 +130,40 @@ export const fetchWeapons = createAsyncThunk<WeaponSummary[], void, { state: Roo
   },
 )
 
+export const fetchEchoes = createAsyncThunk<EchoSummary[], void, { state: RootState; rejectValue: string }>(
+  'catalog/fetchEchoes',
+  async (_, { rejectWithValue }) => {
+    try {
+      return await getEchoes()
+    } catch (error) {
+      return rejectWithValue(error instanceof ApiError ? error.message : UNEXPECTED_ERROR_MESSAGE)
+    }
+  },
+  {
+    condition: (_, { getState }) => {
+      const status = getState().catalog.echoesStatus
+      return status !== 'loading' && status !== 'succeeded'
+    },
+  },
+)
+
+export const fetchSonatas = createAsyncThunk<Sonata[], void, { state: RootState; rejectValue: string }>(
+  'catalog/fetchSonatas',
+  async (_, { rejectWithValue }) => {
+    try {
+      return await getSonatas()
+    } catch (error) {
+      return rejectWithValue(error instanceof ApiError ? error.message : UNEXPECTED_ERROR_MESSAGE)
+    }
+  },
+  {
+    condition: (_, { getState }) => {
+      const status = getState().catalog.sonatasStatus
+      return status !== 'loading' && status !== 'succeeded'
+    },
+  },
+)
+
 const catalogSlice = createSlice({
   name: 'catalog',
   initialState,
@@ -170,6 +217,30 @@ const catalogSlice = createSlice({
       .addCase(fetchWeapons.rejected, (state, action) => {
         state.weaponsStatus = 'failed'
         state.weaponsError = action.payload ?? UNEXPECTED_ERROR_MESSAGE
+      })
+      .addCase(fetchEchoes.pending, (state) => {
+        state.echoesStatus = 'loading'
+        state.echoesError = null
+      })
+      .addCase(fetchEchoes.fulfilled, (state, action) => {
+        state.echoesStatus = 'succeeded'
+        state.echoes = action.payload
+      })
+      .addCase(fetchEchoes.rejected, (state, action) => {
+        state.echoesStatus = 'failed'
+        state.echoesError = action.payload ?? UNEXPECTED_ERROR_MESSAGE
+      })
+      .addCase(fetchSonatas.pending, (state) => {
+        state.sonatasStatus = 'loading'
+        state.sonatasError = null
+      })
+      .addCase(fetchSonatas.fulfilled, (state, action) => {
+        state.sonatasStatus = 'succeeded'
+        state.sonatas = action.payload
+      })
+      .addCase(fetchSonatas.rejected, (state, action) => {
+        state.sonatasStatus = 'failed'
+        state.sonatasError = action.payload ?? UNEXPECTED_ERROR_MESSAGE
       })
   },
 })

@@ -1,8 +1,8 @@
-import { formatGameTerm } from '../catalog/format'
+import { formatGameTerm, formatStars } from '../catalog/format'
 import type { GameRules, WeaponSummary } from '../catalog/types'
 import { describeGoal } from './format'
 import type { OwnedWeapon } from './types'
-import { formatStars, rulesForWeapon } from './weapons'
+import { rulesForWeapon } from './weapons'
 
 interface WeaponTextProps {
   owned: OwnedWeapon

@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import Modal from '../../components/Modal'
 import { formatPlayTime } from '../progress/levels'
-import { formatNumber } from '../roster/format'
+import { formatNumber } from '../catalog/format'
 import { dayText } from './format'
 import type { CalendarTask } from './types'
 

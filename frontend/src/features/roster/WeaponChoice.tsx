@@ -1,11 +1,10 @@
 import { useState, type KeyboardEvent } from 'react'
 import IconRadioGroup from '../../components/IconRadioGroup'
 import SelectField from '../../components/SelectField'
-import { formatGameTerm } from '../catalog/format'
+import { formatGameTerm, formatStars } from '../catalog/format'
+import { WEAPON_TYPES } from '../catalog/options'
 import type { WeaponSummary, WeaponType } from '../catalog/types'
-import { filterWeapons, formatStars } from './weapons'
-
-const WEAPON_TYPES: WeaponType[] = ['BROADBLADE', 'GAUNTLETS', 'PISTOLS', 'RECTIFIER', 'SWORD']
+import { filterWeapons } from './weapons'
 
 interface WeaponChoiceProps {
   idPrefix: string

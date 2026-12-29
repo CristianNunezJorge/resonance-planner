@@ -7,8 +7,9 @@ import { usePageTitle } from '../../components/usePageTitle'
 import { enterAsGuest } from '../auth/authSlice'
 import { CALENDAR_PATH, homePath } from '../auth/navigation'
 import { fetchCharacters } from '../catalog/catalogSlice'
+import CharacterCard from '../catalog/CharacterCard'
+import { CATALOG_PATH } from '../catalog/paths'
 import type { CharacterSummary } from '../catalog/types'
-import CharacterCard from './CharacterCard'
 import HowItWorks from './HowItWorks'
 
 type CallToAction = { kind: 'home'; to: string; label: string } | { kind: 'visitor' }
@@ -143,10 +144,15 @@ function LandingPage() {
             <div className="row row-cols-2 row-cols-md-3 row-cols-xl-6 g-3">
               {shown.map((character) => (
                 <div className="col" key={character.id}>
-                  <CharacterCard character={character} />
+                  <CharacterCard character={character} heading="h3" />
                 </div>
               ))}
             </div>
+            <p className="mt-4 mb-0">
+              <Link to={CATALOG_PATH} className="btn btn-outline-light">
+                Apri il catalogo
+              </Link>
+            </p>
           </>
         )}
       </section>

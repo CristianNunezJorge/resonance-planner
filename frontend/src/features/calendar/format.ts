@@ -1,6 +1,6 @@
 import type { MaterialSummary } from '../catalog/types'
 import { formatPlayTime } from '../progress/levels'
-import { formatNumber } from '../roster/format'
+import { formatNumber } from '../catalog/format'
 import type { AddedMaterial, EventActivity, EventEffect, EventType, FarmingSourceType, Weekday } from './types'
 
 // Texts of the calendar page. The numbers come from the server (D3): here they are only written

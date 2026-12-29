@@ -1,0 +1,56 @@
+import { useRef, type ReactNode } from 'react'
+import { Link, useLocation } from 'react-router'
+import EmptyState from '../../components/EmptyState'
+import ErrorState from '../../components/ErrorState'
+import LoadingState from '../../components/LoadingState'
+import { usePageTitle } from '../../components/usePageTitle'
+import type { DetailState } from './useCatalogDetail'
+
+interface CatalogDetailPageProps<T> {
+  state: DetailState<T>
+  onRetry: () => void
+  back: { to: string; label: string }
+  // What it is called while it loads and when it does not exist: "Arma", "Questa arma non è nel catalogo."
+  placeholder: string
+  missingMessage: string
+  nameOf: (detail: T) => string
+  children: (detail: T) => ReactNode
+}
+
+// The frame of a detail page of the public catalog (D149): link to the list, name, loading, error and "not found"
+function CatalogDetailPage<T>(props: CatalogDetailPageProps<T>) {
+  const { state, onRetry, back, placeholder, missingMessage, nameOf, children } = props
+  const location = useLocation()
+  const headingRef = useRef<HTMLHeadingElement>(null)
+  const listSearch = (location.state as { listSearch?: string } | null)?.listSearch ?? ''
+  const name = state.status === 'ready' ? nameOf(state.detail) : null
+  const title = name ?? (state.status === 'missing' ? 'Pagina non trovata' : placeholder)
+  usePageTitle(`${title} · Catalogo`)
+
+  // The "Riprova" button disappears with the error: the focus moves to the title (WCAG 2.4.3)
+  const retry = () => {
+    headingRef.current?.focus()
+    onRetry()
+  }
+
+  return (
+    <article>
+      <p className="mb-2">
+        <Link to={back.to + listSearch}>
+          <span aria-hidden="true">← </span>
+          {back.label}
+        </Link>
+      </p>
+      {/* The names of the game are in English */}
+      <h1 ref={headingRef} tabIndex={-1} lang={name === null ? undefined : 'en'}>
+        {title}
+      </h1>
+      {state.status === 'loading' && <LoadingState size="page" />}
+      {state.status === 'failed' && <ErrorState message={state.message} onRetry={retry} />}
+      {state.status === 'missing' && <EmptyState message={missingMessage} />}
+      {state.status === 'ready' && children(state.detail)}
+    </article>
+  )
+}
+
+export default CatalogDetailPage

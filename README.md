@@ -28,6 +28,7 @@ Il backend usa il piano gratuito di Render: dopo 15 minuti senza richieste si sp
   - attività manuali con titolo, giorno, durata e note;
   - finestre di dettaglio per eventi e attività, e "Segna come fatta".
 - **Waveplate:** il valore attuale lo calcola il server, con l'orario in cui saranno piene; si aggiorna da solo ogni minuto.
+- **Catalogo pubblico:** personaggi, armi, eco e set con ricerca, filtri, testi e materiali, senza bisogno di un account.
 - **Roster e inventario:** per ogni personaggio i materiali mancanti; per tutto il roster le run da fare, le Waveplate, il tempo e i giorni stimati.
 - **Attività di farming segnate come fatte:** aggiungono all'inventario le ricompense medie. Le ricompense doppie di un evento contano solo entro il suo limite giornaliero.
 - **Profilo:** username, tempo di gioco, uscita ed eliminazione dell'account con conferma.
@@ -253,7 +254,7 @@ Le prove sul sito online sono nelle checklist di rilascio, [`docs/rilascio-v1.md
 - **Render gratuito:** il backend si sveglia in circa tre minuti, e il database gratuito scade dopo 30 giorni e va ricreato.
 - **Fuso orario:** "oggi" è sempre in ora italiana, per tutti gli utenti (D41).
 - **Token:** dopo "Esci" il token resta tecnicamente valido fino alla scadenza, 24 ore; se l'account viene eliminato, il server rifiuta comunque le sue richieste (D45, D102).
-- **Eventi:** solo tre, che si ripetono. Il calcolo copre personaggi, abilità, armi ed eco; abilità, armi ed eco si salvano per ora solo dall'API, le pagine arrivano dopo. Alcune quantità medie sono stime, e l'applicazione lo segnala.
+- **Eventi:** solo tre, che si ripetono. Il calcolo copre personaggi, abilità, armi ed eco. Alcune quantità medie sono stime, e l'applicazione lo segnala.
 - **Pianificatore:** sceglie giorno per giorno la soluzione migliore, senza risparmiare Waveplate in vista di eventi futuri (D57).
 - **Ricompense doppie:** nel calendario si vede il limite giornaliero di un evento, ma non ancora quante ricompense doppie restano quel giorno.
 - **Agente gratuito:**
