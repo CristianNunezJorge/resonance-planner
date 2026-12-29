@@ -25,9 +25,8 @@ Fonte principale: [Wuthering Waves Wiki](https://wutheringwaves.fandom.com) su F
 | `sonatas.json` | I 37 set di eco con gli effetti, letti il 21/12/2026 | Pagine dei set (Sonata Effect) | Come sopra |
 | `weapons.json` | Tutte le 125 armi uscite fino al 20/12/2026, con l'effetto per ogni affinamento, lette il 21 e 22/12/2026 (D147) | Pagine delle singole armi e modulo `Weapon Ascensions and Stats/data` | Testi trasferiti con impronta SHA-256; materiali e nomi degli effetti di tutte le armi confrontati con [wuthering.gg](https://wuthering.gg/weapons) |
 | `echoes.json` | Tutti i 187 eco usciti fino al 20/12/2026, con l'abilità per ogni rarità, letti il 21 e 22/12/2026 (D147) | Pagine `<Nemico>/Echo` | Come sopra; elenco, classe e costo di tutti gli eco e numeri della rarità 5 confrontati con [wuthering.gg](https://wuthering.gg/echos) |
-| `events.json` | Bountiful Crescendo | Bountiful Crescendo | — |
-| `events.json` | Lament Recon: Solaris Soldier | Lament Recon: Solaris Soldier | — |
-| `events.json` | By Moon's Grace | By Moon's Grace | — |
+| `events.json` | I nove eventi a tempo della versione 4.0, con date, premi e requisiti, letti il 29/12/2026 (D152) | Annunci di Kuro Games: [note della 4.0](https://wutheringwaves.kurogames.com/en/main/news/detail/6037) e [contenuti della 4.0](https://wutheringwaves.kurogames.com/en/main/news/detail/6015) | Date confrontate con [GachaFans](https://gachafans.com/wuwa/news/version-4-0-events-calendar-astrite) e [The Click GG](https://www.theclick.gg/wuthering-waves-4-0-events/) |
+| `events.json` | Limite di 3 ricompense doppie al giorno | Pagina Bountiful Crescendo del wiki (edizioni passate) | Una guida della 4.0; l'annuncio ufficiale non lo riporta |
 | `frontend/public/characters/*.webp` | Icone di tutti i personaggi, WebP 256×256 (una 200×200), le ultime 55 scaricate il 22/12/2026 | Immagini `Resonator_<Nome>.png` del wiki | Immagini di proprietà di Kuro Games, usate a scopo didattico non commerciale (D30) |
 | `frontend/public/weapons/*.webp`, `frontend/public/materials/*.webp` | Icone di tutte le 125 armi e dei 164 materiali, WebP 96×96, scaricate il 29/12/2026 (D150) | Immagini `Weapon_<Nome>.png` e `Item_<Nome>.png` del wiki | Immagini di proprietà di Kuro Games, usate a scopo non commerciale |
 
@@ -35,7 +34,8 @@ Fonte principale: [Wuthering Waves Wiki](https://wutheringwaves.fandom.com) su F
 
 - **La fase SOL3 segue il livello Union** scritto nel profilo; senza livello si usa la fase 4 (Union Level 30). Nel gioco alcune fasi chiedono anche una missione, che l'applicazione non può conoscere.
 - **Sintesi 3 a 1:** tre materiali di un grado ne danno uno del grado successivo. Il calcolo la usa solo verso l'alto.
-- **Date degli eventi:** le durate sono quelle reali (7, 39 e 44 giorni); data di inizio e ripetizione sono scelte per la demo, così c'è sempre un evento in corso o in arrivo.
+- **Ultimo giorno degli eventi:** la giornata di gioco cambia alle 04:00, quindi un evento che finisce alle 03:59 ha come ultimo giorno quello prima.
+- **Sessioni degli eventi:** quante sessioni servono e quanto durano è una nostra stima; gli eventi di accesso non hanno attività, perché basta entrare nel gioco.
 - **Descrizioni degli eventi** scritte da noi, non copiate.
 - **Medie con al massimo due decimali** (D98): la Premium Resonance Potion della fase 4, misurata in 1,099, è arrotondata a 1,10.
 

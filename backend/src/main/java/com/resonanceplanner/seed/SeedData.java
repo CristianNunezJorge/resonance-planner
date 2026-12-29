@@ -12,7 +12,9 @@ import com.resonanceplanner.event.EventType;
 import com.resonanceplanner.seed.UpgradeCostData.UpgradeMaterialsData;
 import java.math.BigDecimal;
 import java.time.DayOfWeek;
+import java.time.LocalDate;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Content of the JSON files in data/, with the same names and shape (docs/03-dati-demo.md, D26).
@@ -70,7 +72,7 @@ public record SeedData(
         }
     }
 
-    // "id" is the code that identifies a demo event in the database
+    // "id" is the code that identifies the event in the database: a returning event has a new one (D152)
     public record EventData(String id, String name, EventType type, String description, ScheduleData schedule,
             List<String> rewards, List<ActivityData> activities, EffectData effect) {
 
@@ -80,13 +82,20 @@ public record SeedData(
         }
     }
 
-    // activeWeekdays null = active every day (D96)
-    public record ScheduleData(int startOffsetDays, int durationDays, int repeatEveryDays,
-            List<DayOfWeek> activeWeekdays) {}
+    // Last day included; activeWeekdays null = active every day (D96)
+    public record ScheduleData(LocalDate startDate, LocalDate endDate, List<DayOfWeek> activeWeekdays) {}
 
     public record ActivityData(String title, int minutes, ActivityFrequency frequency, Integer unlockDay) {}
 
-    public record EffectData(EffectType type, FarmingSourceType sourceType, BigDecimal multiplier, Integer dailyLimit) {}
+    public record EffectData(EffectType type, Set<FarmingSourceType> sourceTypes, BigDecimal multiplier,
+            Integer dailyLimit) {
+
+        public EffectData {
+            if (sourceTypes == null || sourceTypes.isEmpty()) {
+                throw new IllegalStateException("The effect of an event needs at least one type of source");
+            }
+        }
+    }
 
     private static <T> List<T> readOnly(List<T> list) {
         return DataChecks.readOnly(list);

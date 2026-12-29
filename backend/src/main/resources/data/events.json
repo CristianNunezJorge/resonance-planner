@@ -1,46 +1,246 @@
 [
   {
-    "id": "bountiful-crescendo",
+    "id": "gifts-of-wilderness-2026-12-22",
+    "name": "Gifts of Wilderness",
+    "type": "LOGIN",
+    "description": "Premi di accesso: basta entrare nel gioco in sette giorni diversi e riscuotere dalla pagina dell'evento. Serve il livello Union 8.",
+    "schedule": {
+      "startDate": "2026-12-22",
+      "endDate": "2027-01-31",
+      "activeWeekdays": null
+    },
+    "rewards": [
+      "5 Radiant Tide",
+      "5 Lustrous Tide"
+    ],
+    "activities": [],
+    "effect": null
+  },
+  {
+    "id": "new-federation-an-invitation-2026-12-22",
+    "name": "New Federation: An Invitation",
+    "type": "STORY",
+    "description": "Avanzando nella missione principale \"Rustbone's Plaint\" (capitolo V, atto I) si completano gli obiettivi dell'evento. Serve il livello Union 14. Finisce l'1 febbraio alle 11:59, ora del server.",
+    "schedule": {
+      "startDate": "2026-12-22",
+      "endDate": "2027-02-01",
+      "activeWeekdays": null
+    },
+    "rewards": [
+      "300 Astrite"
+    ],
+    "activities": [
+      {
+        "title": "Rustbone's Plaint, sessione 1",
+        "minutes": 30,
+        "frequency": "ONCE",
+        "unlockDay": null
+      },
+      {
+        "title": "Rustbone's Plaint, sessione 2",
+        "minutes": 30,
+        "frequency": "ONCE",
+        "unlockDay": null
+      },
+      {
+        "title": "Rustbone's Plaint, sessione 3",
+        "minutes": 30,
+        "frequency": "ONCE",
+        "unlockDay": null
+      }
+    ],
+    "effect": null
+  },
+  {
+    "id": "square-up-game-of-fate-2026-12-22",
+    "name": "Square Up: Game of Fate",
+    "type": "LEISURE",
+    "description": "Gioco di dadi: si sfidano gli avversari delle partite classificate per salire di Fate Level. Serve il livello Union 14 e bisogna arrivare a Old Eden o Buffalo Rock. I premi a tempo finiscono l'1 febbraio alle 11:59, ora del server; il gioco resta.",
+    "schedule": {
+      "startDate": "2026-12-22",
+      "endDate": "2027-02-01",
+      "activeWeekdays": null
+    },
+    "rewards": [
+      "1.200 Astrite",
+      "Custom Livery: First Light",
+      "Phantom: Wreck Shark",
+      "Titolo Fate in Your Grasp",
+      "Modifier e materiali"
+    ],
+    "activities": [
+      {
+        "title": "Partite classificate, sessione 1",
+        "minutes": 20,
+        "frequency": "ONCE",
+        "unlockDay": null
+      },
+      {
+        "title": "Partite classificate, sessione 2",
+        "minutes": 20,
+        "frequency": "ONCE",
+        "unlockDay": null
+      },
+      {
+        "title": "Partite classificate, sessione 3",
+        "minutes": 20,
+        "frequency": "ONCE",
+        "unlockDay": null
+      }
+    ],
+    "effect": null
+  },
+  {
+    "id": "traces-of-the-past-2026-12-31",
+    "name": "Traces of the Past",
+    "type": "LEISURE",
+    "description": "Ogni giorno Lucilla manda due commissioni: da una foto si indovina il luogo sulla mappa, poi si va sul posto a rifare lo scatto. Serve il livello Union 8 e bisogna arrivare a Old Eden.",
+    "schedule": {
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-13",
+      "activeWeekdays": null
+    },
+    "rewards": [
+      "400 Astrite",
+      "Premium Resonance Potion",
+      "Premium Energy Core",
+      "Forgery Advanced Supply - New Federation"
+    ],
+    "activities": [
+      {
+        "title": "Le due commissioni del giorno",
+        "minutes": 10,
+        "frequency": "DAILY",
+        "unlockDay": null
+      }
+    ],
+    "effect": null
+  },
+  {
+    "id": "bountiful-crescendo-2027-01-07",
     "name": "Bountiful Crescendo",
     "type": "DOUBLE_DROP",
-    "description": "Per tutta la durata dell'evento, Simulation Training e Forgery Challenge danno ricompense doppie, fino a 3 volte al giorno in totale. Il contatore delle ricompense doppie si azzera ogni giorno.",
-    "schedule": { "startOffsetDays": 3, "durationDays": 7, "repeatEveryDays": 14, "activeWeekdays": null },
-    "rewards": ["Ricompense doppie in Simulation Training e Forgery Challenge, massimo 3 al giorno"],
-    "activities": [],
-    "effect": { "type": "DROP_MULTIPLIER", "sourceType": "SIMULATION_TRAINING", "multiplier": 2, "dailyLimit": 3 }
-  },
-  {
-    "id": "lament-recon-solaris-soldier",
-    "name": "Lament Recon: Solaris Soldier",
-    "type": "COMBAT_STAGES",
-    "description": "Evento di combattimento: si sceglie un personaggio e lo si guida attraverso 7 drill a ondate di nemici, potenziandolo con i moduli ottenuti superando ogni drill.",
-    "schedule": { "startOffsetDays": -2, "durationDays": 39, "repeatEveryDays": 42, "activeWeekdays": null },
+    "description": "Simulation Training e Forgery Challenge danno ricompense doppie, fino a 3 volte al giorno in totale. Serve il livello Union 14.",
+    "schedule": {
+      "startDate": "2027-01-07",
+      "endDate": "2027-01-13",
+      "activeWeekdays": null
+    },
     "rewards": [
-      "Medaglia e avatar esclusivi «Lighthouse and Blake Bloom»",
-      "Ricompense per ogni drill completato"
+      "Ricompense doppie in Simulation Training e Forgery Challenge, massimo 3 al giorno"
+    ],
+    "activities": [],
+    "effect": {
+      "type": "DROP_MULTIPLIER",
+      "sourceTypes": [
+        "SIMULATION_TRAINING",
+        "FORGERY_CHALLENGE"
+      ],
+      "multiplier": 2,
+      "dailyLimit": 3
+    }
+  },
+  {
+    "id": "dream-in-the-shell-2027-01-14",
+    "name": "Dream in the Shell",
+    "type": "LOGIN",
+    "description": "Premi di accesso: basta entrare nel gioco ogni giorno e riscuotere dalla pagina dell'evento. Comincia il 14 gennaio alle 10:00, ora del server. Serve il livello Union 8.",
+    "schedule": {
+      "startDate": "2027-01-14",
+      "endDate": "2027-01-31",
+      "activeWeekdays": null
+    },
+    "rewards": [
+      "800 Astrite",
+      "Custom Livery: Silence",
+      "Premium Tuner",
+      "Premium Sealed Tube",
+      "Shell Credit"
+    ],
+    "activities": [],
+    "effect": null
+  },
+  {
+    "id": "sync-simulation-2027-01-14",
+    "name": "Sync Simulation",
+    "type": "COMBAT_STAGES",
+    "description": "Prova di combattimento con lo Strider Mechsuit: i danni ai nemici riempiono due barre che alzano il Sync Level e danno potenziamenti. Comincia il 14 gennaio alle 10:00, ora del server. Serve il livello Union 14 e lo Strider Mechsuit, che si ottiene nel capitolo V, atto I.",
+    "schedule": {
+      "startDate": "2027-01-14",
+      "endDate": "2027-01-31",
+      "activeWeekdays": null
+    },
+    "rewards": [
+      "500 Astrite",
+      "Module Update Protocol",
+      "Premium Enclosure Tank - New Federation",
+      "Core Calibration Data",
+      "Shell Credit"
     ],
     "activities": [
-      { "title": "Drill 1", "minutes": 15, "frequency": "ONCE", "unlockDay": null },
-      { "title": "Drill 2", "minutes": 15, "frequency": "ONCE", "unlockDay": null },
-      { "title": "Drill 3", "minutes": 15, "frequency": "ONCE", "unlockDay": null },
-      { "title": "Drill 4", "minutes": 15, "frequency": "ONCE", "unlockDay": null },
-      { "title": "Drill 5", "minutes": 15, "frequency": "ONCE", "unlockDay": null },
-      { "title": "Drill 6", "minutes": 15, "frequency": "ONCE", "unlockDay": null },
-      { "title": "Drill 7", "minutes": 15, "frequency": "ONCE", "unlockDay": null }
+      {
+        "title": "Prove di combattimento, sessione 1",
+        "minutes": 20,
+        "frequency": "ONCE",
+        "unlockDay": null
+      },
+      {
+        "title": "Prove di combattimento, sessione 2",
+        "minutes": 20,
+        "frequency": "ONCE",
+        "unlockDay": null
+      }
     ],
     "effect": null
   },
   {
-    "id": "by-moons-grace",
-    "name": "By Moon's Grace",
-    "type": "POINTS_SHOP",
-    "description": "Festa della Luna: completando gli obiettivi della festa (desideri, bancarelle, compagni) si ottengono Palace Lantern, la valuta da spendere nel negozio dell'evento.",
-    "schedule": { "startOffsetDays": -10, "durationDays": 44, "repeatEveryDays": 49, "activeWeekdays": null },
-    "rewards": ["Palace Lantern da spendere nel negozio dell'evento"],
+    "id": "beyond-the-waves-sierra-buffalo-2027-01-21",
+    "name": "Beyond the Waves: Sierra Buffalo",
+    "type": "EXPLORATION",
+    "description": "Una volta al giorno si completano i compiti dell'evento e si ottengono Adventure Log, da scambiare con gli Adventure Package. Serve il livello Union 14.",
+    "schedule": {
+      "startDate": "2027-01-21",
+      "endDate": "2027-01-31",
+      "activeWeekdays": null
+    },
+    "rewards": [
+      "400 Astrite",
+      "5 Lustrous Tide",
+      "Premium Enclosure Tank - New Federation",
+      "Premium Tuner",
+      "Premium Sealed Tube"
+    ],
     "activities": [
-      { "title": "Obiettivi della festa", "minutes": 15, "frequency": "DAILY", "unlockDay": null },
-      { "title": "Acquisti nel negozio dell'evento", "minutes": 5, "frequency": "ONCE", "unlockDay": null }
+      {
+        "title": "Compiti del giorno",
+        "minutes": 15,
+        "frequency": "DAILY",
+        "unlockDay": null
+      }
     ],
     "effect": null
+  },
+  {
+    "id": "chord-cleansing-2027-01-25",
+    "name": "Chord Cleansing",
+    "type": "DOUBLE_DROP",
+    "description": "Tacet Suppression dà ricompense doppie, fino a 3 volte al giorno. Serve il livello Union 19.",
+    "schedule": {
+      "startDate": "2027-01-25",
+      "endDate": "2027-01-31",
+      "activeWeekdays": null
+    },
+    "rewards": [
+      "Ricompense doppie in Tacet Suppression, massimo 3 al giorno"
+    ],
+    "activities": [],
+    "effect": {
+      "type": "DROP_MULTIPLIER",
+      "sourceTypes": [
+        "TACET_FIELD"
+      ],
+      "multiplier": 2,
+      "dailyLimit": 3
+    }
   }
 ]

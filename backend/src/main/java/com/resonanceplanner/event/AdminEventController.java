@@ -37,7 +37,7 @@ public class AdminEventController {
     }
 
     @GetMapping
-    @Operation(summary = "Tutti gli eventi", description = "Gli eventi con la programmazione come è salvata (date fisse o scostamento, durata e ripetizione), non le edizioni calcolate. `code` è l'identificativo degli eventi della demo, `null` per quelli creati dall'admin.")
+    @Operation(summary = "Tutti gli eventi", description = "Gli eventi con la programmazione come è salvata (date fisse o scostamento, durata e ripetizione), non le edizioni calcolate. `code` è l'identificativo degli eventi di `events.json`, `null` per quelli creati dall'admin.")
     public ApiResponse<List<AdminEventResponse>> list(@AuthenticationPrincipal AuthenticatedUser user) {
         return ApiResponse.success(adminEventService.list(user.id()));
     }
@@ -51,7 +51,7 @@ public class AdminEventController {
     }
 
     @PutMapping("/{id}")
-    @Operation(summary = "Modifica un evento", description = "Sostituisce tutto, con le stesse regole della creazione; un evento della demo conserva il suo `code`. 404 se l'evento non esiste.")
+    @Operation(summary = "Modifica un evento", description = "Sostituisce tutto, con le stesse regole della creazione; un evento di `events.json` conserva il suo `code`. 404 se l'evento non esiste.")
     public ApiResponse<AdminEventResponse> update(@AuthenticationPrincipal AuthenticatedUser user,
             @Parameter(description = "Identificativo dell'evento", example = "4") @PathVariable Long id,
             @Valid @RequestBody EventRequest request) {
@@ -60,7 +60,7 @@ public class AdminEventController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Cancella un evento", description = "Le attività del calendario collegate restano, senza il collegamento. Un evento della demo cancellato ricompare al riavvio del server (D39). 404 se non esiste.")
+    @Operation(summary = "Cancella un evento", description = "Le attività del calendario collegate restano, senza il collegamento. Un evento di `events.json` cancellato ricompare al riavvio del server (D39). 404 se non esiste.")
     public void delete(@AuthenticationPrincipal AuthenticatedUser user,
             @Parameter(description = "Identificativo dell'evento", example = "4") @PathVariable Long id) {
         adminEventService.delete(user.id(), id);

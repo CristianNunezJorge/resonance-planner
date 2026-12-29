@@ -48,11 +48,11 @@ public interface PlannedTaskRepository extends Repository<PlannedTask, Long> {
     List<PlannedTask> findInRange(@Param("userId") Long userId, @Param("from") LocalDate from,
             @Param("to") LocalDate to, @Param("statuses") Collection<TaskStatus> statuses);
 
-    /** How many runs of a type of source the user has in tasks with that status on that day (D94, D118). */
+    /** How many runs of some types of source the user has in tasks with that status on that day (D118, D152). */
     @Query("""
             select coalesce(sum(t.runs), 0L) from PlannedTask t
-            where t.userId = :userId and t.taskDate = :day and t.status = :status and t.farmingSource.type = :type
+            where t.userId = :userId and t.taskDate = :day and t.status = :status and t.farmingSource.type in :types
             """)
     long sumRuns(@Param("userId") Long userId, @Param("day") LocalDate day, @Param("status") TaskStatus status,
-            @Param("type") FarmingSourceType type);
+            @Param("types") Collection<FarmingSourceType> types);
 }

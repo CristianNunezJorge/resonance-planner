@@ -373,7 +373,7 @@ function CalendarPage() {
               </button>
               <button
                 type="button"
-                className="btn btn-sm btn-outline-dark"
+                className="btn btn-sm btn-outline-light"
                 onClick={() => askAgent(UPDATE_PLAN_TEXT)}
                 disabled={!canAskAgent}
               >

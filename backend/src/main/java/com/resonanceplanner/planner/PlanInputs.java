@@ -111,7 +111,7 @@ public class PlanInputs {
         Effect effect = event.effect();
         if (effect != null) {
             // 2 and 2.00 are the same multiplier
-            fields.add(join("effect", effect.type(), effect.sourceType(),
+            fields.add(join("effect", effect.type(), effect.sourceTypes(),
                     effect.multiplier().stripTrailingZeros().toPlainString(), effect.dailyLimit()));
         }
         return join(fields.toArray());

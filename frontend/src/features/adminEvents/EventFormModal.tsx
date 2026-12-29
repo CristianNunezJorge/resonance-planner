@@ -60,7 +60,7 @@ function shownFields(draft: EventDraft): Set<string> {
     names.push(...['title', 'minutes', 'frequency', 'unlockDay'].map((field) => `activities[${index}].${field}`)),
   )
   if (draft.type === 'DOUBLE_DROP') {
-    names.push('effect.sourceType', 'effect.multiplier', 'effect.dailyLimit')
+    names.push('effect.sourceTypes', 'effect.multiplier', 'effect.dailyLimit')
   }
   return new Set(names)
 }
@@ -115,6 +115,13 @@ function EventFormModal({ event, anchorDate, onSubmit, onClose }: EventFormModal
       weekdays: current.weekdays.includes(day) ? current.weekdays.filter((item) => item !== day) : [...current.weekdays, day],
     }))
 
+  const toggleSource = (type: FarmingSourceType) =>
+    setDraft((current) => {
+      const { sourceTypes } = current.effect
+      const next = sourceTypes.includes(type) ? sourceTypes.filter((item) => item !== type) : [...sourceTypes, type]
+      return { ...current, effect: { ...current.effect, sourceTypes: next } }
+    })
+
   const handleSubmit = async (submitEvent: FormEvent<HTMLFormElement>) => {
     submitEvent.preventDefault()
     if (saving) {
@@ -144,6 +151,7 @@ function EventFormModal({ event, anchorDate, onSubmit, onClose }: EventFormModal
   }
 
   const weekdaysErrorId = 'event-weekdays-error'
+  const sourcesErrorId = 'event-effect-sources-error'
   const descriptionErrorId = 'event-description-error'
   const anchorText = anchorDate ? anchorFormat.format(new Date(`${anchorDate}T00:00:00Z`)) : null
 
@@ -274,7 +282,7 @@ function EventFormModal({ event, anchorDate, onSubmit, onClose }: EventFormModal
                     inputMode="numeric"
                     value={draft.startOffsetDays}
                     onChange={(startOffsetDays) => update({ startOffsetDays })}
-                    hint={`Contati dal ${anchorText ?? 'giorno di riferimento della demo'}; anche negativi.`}
+                    hint={`Contati dal ${anchorText ?? 'giorno di riferimento'}; anche negativi.`}
                     error={errors['schedule.startOffsetDays']}
                   />
                 </div>
@@ -443,18 +451,32 @@ function EventFormModal({ event, anchorDate, onSubmit, onClose }: EventFormModal
         {draft.type === 'DOUBLE_DROP' && (
           <fieldset className="mb-0">
             <legend className="fs-6 fw-semibold">Ricompense moltiplicate</legend>
+            <p className="form-text mt-0">Le fonti scelte condividono il limite di run al giorno.</p>
+            <div className="mb-3" role="group" aria-label="Tipi di fonte">
+              {SOURCE_OPTIONS.map(({ value, label }) => (
+                <div className="form-check form-check-inline" key={value}>
+                  <input
+                    id={`event-effect-source-${value}`}
+                    type="checkbox"
+                    className="form-check-input"
+                    checked={draft.effect.sourceTypes.includes(value)}
+                    onChange={() => toggleSource(value)}
+                    aria-invalid={errors['effect.sourceTypes'] ? true : undefined}
+                    aria-describedby={errors['effect.sourceTypes'] ? sourcesErrorId : undefined}
+                  />
+                  <label htmlFor={`event-effect-source-${value}`} className="form-check-label">
+                    {label}
+                  </label>
+                </div>
+              ))}
+              {errors['effect.sourceTypes'] && (
+                <p id={sourcesErrorId} className="text-danger-emphasis small mt-1 mb-0">
+                  {errors['effect.sourceTypes']}
+                </p>
+              )}
+            </div>
             <div className="row g-3">
-              <div className="col-sm-4">
-                <SelectField
-                  id="event-effect-source"
-                  label="Tipo di fonte"
-                  value={draft.effect.sourceType}
-                  onChange={(sourceType) => updateEffect({ sourceType: sourceType as FarmingSourceType })}
-                  options={SOURCE_OPTIONS}
-                  error={errors['effect.sourceType']}
-                />
-              </div>
-              <div className="col-sm-4">
+              <div className="col-sm-6">
                 <FormField
                   id="event-effect-multiplier"
                   label="Moltiplicatore"
@@ -465,7 +487,7 @@ function EventFormModal({ event, anchorDate, onSubmit, onClose }: EventFormModal
                   error={errors['effect.multiplier']}
                 />
               </div>
-              <div className="col-sm-4">
+              <div className="col-sm-6">
                 <FormField
                   id="event-effect-limit"
                   label="Run al giorno"

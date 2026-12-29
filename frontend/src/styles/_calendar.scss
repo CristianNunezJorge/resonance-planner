@@ -1,11 +1,15 @@
 // Colours of the calendar (D120, D139). FullCalendar reads them through the color fields of the items
 // (calendarItems.ts); every background is bright and the text on it is the black of the page, so the contrast stays
-// AA: about 15:1 on cyan, 10:1 on orange and green, 16:1 on a confirmed task, 5:1 for a done task.
+// AA: about 15:1 on cyan, at least 9:1 on the other events, 16:1 on a confirmed task, 5:1 for a done task.
 :root {
   --rp-on-event: #{$terminal-black};
   --rp-event-double-drop: #{$neon-cyan};
   --rp-event-combat-stages: #{$neon-orange};
   --rp-event-points-shop: #{$status-green};
+  --rp-event-login: #a9b8ff;
+  --rp-event-story: #ff9ec7;
+  --rp-event-leisure: #ffe066;
+  --rp-event-exploration: #b8e986;
   --rp-task: #dfe6ef;
   --rp-task-done: #{$border-tech};
   --rp-on-task-done: #{$text-muted};
@@ -108,6 +112,22 @@
 
   &--points-shop {
     background-color: var(--rp-event-points-shop);
+  }
+
+  &--login {
+    background-color: var(--rp-event-login);
+  }
+
+  &--story {
+    background-color: var(--rp-event-story);
+  }
+
+  &--leisure {
+    background-color: var(--rp-event-leisure);
+  }
+
+  &--exploration {
+    background-color: var(--rp-event-exploration);
   }
 }
 

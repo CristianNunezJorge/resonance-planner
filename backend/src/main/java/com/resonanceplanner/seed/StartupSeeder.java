@@ -4,20 +4,20 @@ import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Component;
 
-/** Loads catalog and demo events from the JSON files and creates the admin account every time the application starts (D19, D39). */
+/** Loads catalog and events from the JSON files and creates the admin account every time the application starts (D19, D39). */
 @Component
 public class StartupSeeder implements ApplicationRunner {
 
     private final SeedDataReader seedDataReader;
     private final CatalogSeeder catalogSeeder;
-    private final DemoEventSeeder demoEventSeeder;
+    private final EventSeeder eventSeeder;
     private final AdminSeeder adminSeeder;
 
-    public StartupSeeder(SeedDataReader seedDataReader, CatalogSeeder catalogSeeder, DemoEventSeeder demoEventSeeder,
+    public StartupSeeder(SeedDataReader seedDataReader, CatalogSeeder catalogSeeder, EventSeeder eventSeeder,
             AdminSeeder adminSeeder) {
         this.seedDataReader = seedDataReader;
         this.catalogSeeder = catalogSeeder;
-        this.demoEventSeeder = demoEventSeeder;
+        this.eventSeeder = eventSeeder;
         this.adminSeeder = adminSeeder;
     }
 
@@ -25,7 +25,7 @@ public class StartupSeeder implements ApplicationRunner {
     public void run(ApplicationArguments args) {
         SeedData data = seedDataReader.read();
         catalogSeeder.seed(data);
-        demoEventSeeder.seed(data.events());
+        eventSeeder.seed(data.events());
         adminSeeder.seed();
     }
 }

@@ -203,6 +203,10 @@ public final class PlanSpreadsheet {
             case COMBAT_STAGES -> "Combattimento";
             case DOUBLE_DROP -> "Ricompense doppie";
             case POINTS_SHOP -> "Negozio a punti";
+            case LOGIN -> "Accesso";
+            case STORY -> "Storia";
+            case LEISURE -> "Svago";
+            case EXPLORATION -> "Esplorazione";
         };
     }
 

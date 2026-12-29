@@ -31,6 +31,10 @@ const EVENT_SUFFIX: Record<EventType, string> = {
   COMBAT_STAGES: 'combat-stages',
   DOUBLE_DROP: 'double-drop',
   POINTS_SHOP: 'points-shop',
+  LOGIN: 'login',
+  STORY: 'story',
+  LEISURE: 'leisure',
+  EXPLORATION: 'exploration',
 }
 
 export function addDays(day: string, days: number): string {

@@ -2,7 +2,7 @@
 
 export type Weekday = 'MONDAY' | 'TUESDAY' | 'WEDNESDAY' | 'THURSDAY' | 'FRIDAY' | 'SATURDAY' | 'SUNDAY'
 
-export type EventType = 'COMBAT_STAGES' | 'DOUBLE_DROP' | 'POINTS_SHOP'
+export type EventType = 'COMBAT_STAGES' | 'DOUBLE_DROP' | 'POINTS_SHOP' | 'LOGIN' | 'STORY' | 'LEISURE' | 'EXPLORATION'
 
 export type FarmingSourceType =
   | 'SIMULATION_TRAINING'
@@ -23,7 +23,8 @@ export interface EventActivity {
 
 export interface EventEffect {
   type: 'DROP_MULTIPLIER'
-  sourceType: FarmingSourceType
+  // They share the daily limit (D152)
+  sourceTypes: FarmingSourceType[]
   multiplier: number
   // null = every run of the day (D94)
   dailyLimit: number | null

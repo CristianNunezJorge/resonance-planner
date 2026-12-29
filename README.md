@@ -50,7 +50,7 @@ Il backend usa il piano gratuito di Render: dopo 15 minuti senza richieste si sp
 - **Prova la demo:** un clic crea un account ospite, senza email né password. L'ospite fa la stessa configurazione guidata e usa tutta l'app, con limiti più stretti per l'agente; dopo 24 ore l'account e i suoi dati si cancellano da soli.
 - **Notifiche in tempo reale:** con la pagina aperta arrivano avvisi quando le Waveplate stanno per riempirsi, quando un evento finisce oggi o domani, e quando l'admin cambia gli eventi (il calendario si aggiorna da solo).
 
-Il catalogo ha tutti i 61 personaggi, le 125 armi e i 187 eco usciti fino al 20/12/2026, più tre eventi reali del gioco; calcolo dei materiali fino al livello 90, con la sintesi 3 a 1 e le ricompense della fase del giocatore.
+Il catalogo ha tutti i 61 personaggi, le 125 armi e i 187 eco usciti fino al 20/12/2026, più i nove eventi a tempo della versione 4.0, con le date vere degli annunci di Kuro Games; calcolo dei materiali fino al livello 90, con la sintesi 3 a 1 e le ricompense della fase del giocatore.
 
 | Pagina di presentazione | Roster e inventario |
 |---|---|
@@ -215,7 +215,7 @@ cd backend
 
 In PowerShell il comando è `.\mvnw.cmd spring-boot:run`. Se `java -version` non mostra la versione 21, prima si imposta `JAVA_HOME` sulla cartella del JDK 21.
 
-Al primo avvio Flyway crea lo schema, e il backend carica il catalogo, gli eventi della demo e l'account admin. Il backend è pronto quando http://localhost:8080/actuator/health risponde con `"status":"UP"`; Swagger è su http://localhost:8080/swagger-ui.html.
+Al primo avvio Flyway crea lo schema, e il backend carica il catalogo, gli eventi del gioco e l'account admin. Il backend è pronto quando http://localhost:8080/actuator/health risponde con `"status":"UP"`; Swagger è su http://localhost:8080/swagger-ui.html.
 
 **5. Avviare il frontend** (in un altro terminale, dalla cartella `frontend/`)
 
@@ -256,7 +256,7 @@ Le prove sul sito online sono nelle checklist di rilascio, [`docs/rilascio-v1.md
 - **Render gratuito:** il backend si sveglia in circa tre minuti, e il database gratuito scade dopo 30 giorni e va ricreato.
 - **Fuso orario:** "oggi" è sempre in ora italiana, per tutti gli utenti (D41).
 - **Token:** dopo "Esci" il token resta tecnicamente valido fino alla scadenza, 24 ore; se l'account viene eliminato, il server rifiuta comunque le sue richieste (D45, D102).
-- **Eventi:** solo tre, che si ripetono. Il calcolo copre personaggi, abilità, armi ed eco. Alcune quantità medie sono stime, e l'applicazione lo segnala.
+- **Eventi:** quelli della versione 4.0 (dal 22 dicembre 2026 all'1 febbraio 2027); quelli delle versioni dopo si aggiungono a mano. I requisiti, come il livello Union, sono scritti nella descrizione ma il pianificatore non li controlla. Il calcolo copre personaggi, abilità, armi ed eco. Alcune quantità medie sono stime, e l'applicazione lo segnala.
 - **Pianificatore:** sceglie giorno per giorno la soluzione migliore, senza risparmiare Waveplate in vista di eventi futuri (D57).
 - **Ricompense doppie:** nel calendario si vede il limite giornaliero di un evento, ma non ancora quante ricompense doppie restano quel giorno.
 - **Agente gratuito:**

@@ -61,7 +61,7 @@ public final class CompletionRewards {
     /** The effect of the events on that type of source with the highest multiplier, then the highest daily limit. */
     public static Optional<Effect> strongest(List<Effect> effects, FarmingSourceType type) {
         return effects.stream()
-                .filter(effect -> effect.sourceType() == type)
+                .filter(effect -> effect.sourceTypes().contains(type))
                 .max(STRENGTH);
     }
 }

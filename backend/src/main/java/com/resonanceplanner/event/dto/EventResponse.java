@@ -44,7 +44,7 @@ public record EventResponse(
                 : event.getActiveWeekdays().stream().sorted().toList();
         return new EventResponse(event.getId(), event.getName(), event.getType(), event.getDescription(),
                 edition.start(), edition.end(), weekdays, edition.activeDates(), List.copyOf(event.getRewards()),
-                event.getActivities().stream().map(Activity::from).toList(), Effect.from(event.getEffect()));
+                event.getActivities().stream().map(Activity::from).toList(), Effect.from(event));
     }
 
     /** {@code unlockDay} is the day of the edition from which the activity is available; null = from the first. */
@@ -63,21 +63,25 @@ public record EventResponse(
         }
     }
 
-    /** {@code dailyLimit} is null when every run of the day gets the multiplier (D94). */
+    /** The types of source share the daily limit (D152), which is null when every run gets the multiplier (D94). */
     @Schema(name = "EventEffect")
     public record Effect(
             @Schema(example = "DROP_MULTIPLIER") EffectType type,
-            @Schema(example = "SIMULATION_TRAINING") FarmingSourceType sourceType,
+            @Schema(description = "I tipi di fonte con il moltiplicatore, che condividono il limite giornaliero",
+                    example = "[\"SIMULATION_TRAINING\", \"FORGERY_CHALLENGE\"]")
+            List<FarmingSourceType> sourceTypes,
             @Schema(example = "2") BigDecimal multiplier,
             @Schema(description = "Run al giorno con il moltiplicatore; null = tutte", nullable = true, example = "3")
             Integer dailyLimit) {
 
-        static Effect from(EventEffect effect) {
+        static Effect from(GameEvent event) {
+            EventEffect effect = event.getEffect();
             // Hibernate gives an embedded value with all its columns empty as null
             if (effect == null || effect.getType() == null) {
                 return null;
             }
-            return new Effect(effect.getType(), effect.getSourceType(), effect.getMultiplier(), effect.getDailyLimit());
+            return new Effect(effect.getType(), event.getEffectSources().stream().sorted().toList(),
+                    effect.getMultiplier(), effect.getDailyLimit());
         }
     }
 }

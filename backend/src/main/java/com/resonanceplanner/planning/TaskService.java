@@ -117,7 +117,8 @@ public class TaskService {
     }
 
     // The runs of the task with the strongest event effect of its day on the type of its source (D94, D118); the runs
-    // already done that day use up the daily limit first. Counted before this task becomes DONE.
+    // already done that day on every type of the effect use up its limit first (D152).
+    // Counted before this task becomes DONE.
     private List<InventoryItemResponse> addDrops(Long userId, PlannedTask task) {
         FarmingSource source = task.getFarmingSource();
         int runs = task.getRuns();
@@ -126,7 +127,7 @@ public class TaskService {
         BigDecimal multiplier = BigDecimal.ONE;
         if (effect.isPresent()) {
             long runsAlreadyDone = taskRepository.sumRuns(userId, task.getTaskDate(), TaskStatus.DONE,
-                    source.getType());
+                    effect.get().sourceTypes());
             boostedRuns = CompletionRewards.boostedRuns(runs, effect.get().dailyLimit(), runsAlreadyDone);
             multiplier = effect.get().multiplier();
         }

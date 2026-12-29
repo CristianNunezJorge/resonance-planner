@@ -8,7 +8,7 @@ import java.util.List;
 import org.springframework.stereotype.Component;
 import tools.jackson.core.type.TypeReference;
 
-/** Reads the JSON files of the catalog and of the demo events (D26, D145). */
+/** Reads the JSON files of the catalog and of the events (D26, D145). */
 @Component
 public class SeedDataReader {
 
