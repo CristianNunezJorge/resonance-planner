@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import ItemIcon from '../../../components/ItemIcon'
 import SelectField from '../../../components/SelectField'
+import { compareEchoPath } from '../../compare/paths'
 import { getEcho } from '../catalogApi'
 import CatalogDetailPage from '../CatalogDetailPage'
+import { formatStat, statName } from '../echoStats'
 import { formatGameTerm, formatStars } from '../format'
 import GameText from '../GameText'
 import { ECHOES_PATH, sonataPath } from '../paths'
@@ -31,11 +33,14 @@ function EchoDetailPage() {
               <p className="mb-1">
                 Costo {echo.cost} · {formatGameTerm(echo.echoClass)}
               </p>
-              <p className="text-body-secondary mb-0">
+              <p className="text-body-secondary mb-2">
                 {echo.minRarity === echo.maxRarity
                   ? formatStars(echo.maxRarity)
                   : `Da ${echo.minRarity} a ${formatStars(echo.maxRarity)}`}
               </p>
+              <Link to={compareEchoPath(echo.id)} className="btn btn-outline-light btn-sm">
+                Confronta
+              </Link>
             </div>
           </div>
           <section className="mb-4" aria-labelledby="sonatas-title">
@@ -53,6 +58,7 @@ function EchoDetailPage() {
               ))}
             </ul>
           </section>
+          {echo.stats && <PossibleStats stats={echo.stats} />}
           <section aria-labelledby="skill-title">
             <h2 id="skill-title" className="h4 terminal-section-title">
               Abilità
@@ -66,6 +72,31 @@ function EchoDetailPage() {
         </>
       )}
     </CatalogDetailPage>
+  )
+}
+
+// The stats of an echo are random (D156): what it can have, at its best
+function PossibleStats({ stats }: { stats: NonNullable<EchoDetail['stats']> }) {
+  return (
+    <section className="mb-4" aria-labelledby="stats-title">
+      <h2 id="stats-title" className="h4 terminal-section-title">
+        Statistiche al livello {stats.level}
+      </h2>
+      <p>
+        Sempre <span lang="en">{statName(stats.secondStat.stat)}</span> {formatStat(stats.secondStat)}, più una di queste
+        come statistica principale:
+      </p>
+      <dl className="stat-tiles">
+        {stats.mainStats.map((item) => (
+          <div key={item.stat}>
+            <dt lang="en">{statName(item.stat)}</dt>
+            <dd>
+              <span className="game-value">{formatStat(item)}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   )
 }
 

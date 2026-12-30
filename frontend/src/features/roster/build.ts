@@ -1,4 +1,6 @@
-import type { CharacterDetail, CharacterSkill, SkillTrack } from '../catalog/types'
+import { substatCount } from '../catalog/echoStats'
+import type { CharacterDetail, CharacterSkill, EchoSummary, SkillTrack } from '../catalog/types'
+import type { EchoCatalog } from '../catalog/useEchoCatalog'
 import { formatGameTerm } from '../catalog/format'
 import type { EchoProgress, SkillProgress } from './types'
 
@@ -94,6 +96,40 @@ export function rangeOf(first: number, last: number): number[] {
   return Array.from({ length: Math.max(0, last - first + 1) }, (_, index) => first + index)
 }
 
+/** Which echo it is in the catalog, or null if the user did not write it. */
+export function echoOf(echo: EchoProgress, catalog: EchoCatalog): EchoSummary | null {
+  return catalog.echoes.find(({ id }) => id === echo.echoId) ?? null
+}
+
+export function canHaveRarity({ minRarity, maxRarity }: EchoSummary, rarity: number): boolean {
+  return rarity >= minRarity && rarity <= maxRarity
+}
+
+/** An echo without what it is: only rarity and levels. */
+export function withoutDetails(echo: EchoProgress): EchoProgress {
+  return { ...echo, echoId: null, sonataId: null, mainStat: null, substats: [] }
+}
+
+/**
+ * The echo with everything written, always in the same order, so two of them can be compared. The substats that its
+ * level does not allow are left out: on the page they come back if the level goes up again before saving.
+ */
+export function echoToSave(echo: EchoProgress, catalog: EchoCatalog | null): EchoProgress {
+  const substats = (echo.substats ?? []).map(({ stat, value }) => ({ stat, value }))
+  return {
+    slot: echo.slot,
+    rarity: echo.rarity,
+    currentLevel: echo.currentLevel,
+    targetLevel: echo.targetLevel,
+    echoId: echo.echoId ?? null,
+    sonataId: echo.sonataId ?? null,
+    mainStat: echo.mainStat ?? null,
+    substats: catalog
+      ? substats.slice(0, substatCount(catalog.rules, echo.rarity, echo.currentLevel))
+      : substats,
+  }
+}
+
 /** The echo of a slot with another rarity: a new echo aims at its maximum, one already there stays within it. */
 export function withRarity(
   slot: number,
@@ -102,6 +138,7 @@ export function withRarity(
   maxLevel: number,
 ): EchoProgress {
   return {
+    ...echo,
     slot,
     rarity,
     currentLevel: Math.min(echo?.currentLevel ?? 0, maxLevel),

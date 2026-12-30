@@ -20,7 +20,7 @@ import java.util.Set;
 
 /**
  * An echo of the catalog (D145): cost, class, the rarities it can have, the sonata sets it can belong to and the text
- * of its skill for each rarity. No stats: they are random and the planner does not need them.
+ * of its skill for each rarity. Its stats are random: the ones it can have are in EchoStatRules (D156).
  */
 @Entity
 @Table(name = "echo")

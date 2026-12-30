@@ -39,12 +39,14 @@ interface NumberRowProps {
   // Null when it is not known
   values: [number | null, number | null]
   format: (value: number) => string
+  // A short text under each number
+  notes?: [string | undefined, string | undefined]
   // The numbers are on their way: the row waits for both, so it never says which is higher too early
   isLoading?: boolean
 }
 
 /** A row of numbers with the highest one in evidence. */
-export function CompareNumberRow({ label, values, format, isLoading = false }: NumberRowProps) {
+export function CompareNumberRow({ label, values, format, notes, isLoading = false }: NumberRowProps) {
   if (isLoading) {
     return <CompareRow label={label} cells={['…', '…']} />
   }
@@ -63,7 +65,21 @@ export function CompareNumberRow({ label, values, format, isLoading = false }: N
       </span>
     )
   }
-  return <CompareRow label={label} cells={[cellOf(values[0], values[1]), cellOf(values[1], values[0])]} />
+  const withNote = (cell: ReactNode, note: string | undefined) => (
+    <>
+      {cell}
+      {note && <span className="compare-side">{note}</span>}
+    </>
+  )
+  return (
+    <CompareRow
+      label={label}
+      cells={[
+        withNote(cellOf(values[0], values[1]), notes?.[0]),
+        withNote(cellOf(values[1], values[0]), notes?.[1]),
+      ]}
+    />
+  )
 }
 
 export function NoValue() {

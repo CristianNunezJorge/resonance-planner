@@ -1,11 +1,15 @@
 import { apiRequest } from '../../api/client'
 import type {
+  BuildStats,
+  BuildStatsRequest,
   CharacterCost,
   CharacterDetail,
   CharacterSummary,
   EchoDetail,
+  EchoStatRules,
+  EchoStats,
+  EchoStatsRequest,
   EchoSummary,
-  EquippedStatValues,
   GameRules,
   MaterialSummary,
   Sonata,
@@ -64,37 +68,34 @@ export function getWeaponStats(
   return apiRequest<WeaponStatValues>(`/api/game/weapons/${encodeURIComponent(weaponId)}/stats?${query}`, { signal })
 }
 
-export interface LeveledItem {
-  id: string
-  level: number
-  rank: number
-}
-
-/** The stats of a character with a weapon, each at its level (D156). */
-export function getEquippedStats(
-  character: LeveledItem,
-  weapon: LeveledItem,
-  signal?: AbortSignal,
-): Promise<EquippedStatValues> {
-  const query = new URLSearchParams({
-    level: String(character.level),
-    rank: String(character.rank),
-    weaponId: weapon.id,
-    weaponLevel: String(weapon.level),
-    weaponRank: String(weapon.rank),
-  })
-  return apiRequest<EquippedStatValues>(
-    `/api/game/characters/${encodeURIComponent(character.id)}/equipped-stats?${query}`,
-    { signal },
-  )
-}
-
 export function getEchoes(signal?: AbortSignal): Promise<EchoSummary[]> {
   return apiRequest<EchoSummary[]>('/api/game/echoes', { signal })
 }
 
 export function getEcho(echoId: string, signal?: AbortSignal): Promise<EchoDetail> {
   return apiRequest<EchoDetail>(`/api/game/echoes/${encodeURIComponent(echoId)}`, { signal })
+}
+
+export function getEchoStatRules(signal?: AbortSignal): Promise<EchoStatRules> {
+  return apiRequest<EchoStatRules>('/api/game/echo-stats', { signal })
+}
+
+/** How much the stats of an echo are worth at its level (D156). It saves nothing, like the next one. */
+export function calculateEchoStats(echo: EchoStatsRequest, signal?: AbortSignal): Promise<EchoStats> {
+  return apiRequest<EchoStats>('/api/game/echoes/stats', { method: 'POST', body: echo, signal })
+}
+
+/** The stats of a character with weapon and echoes (D156). */
+export function calculateBuildStats(
+  characterId: string,
+  build: BuildStatsRequest,
+  signal?: AbortSignal,
+): Promise<BuildStats> {
+  return apiRequest<BuildStats>(`/api/game/characters/${encodeURIComponent(characterId)}/build-stats`, {
+    method: 'POST',
+    body: build,
+    signal,
+  })
 }
 
 export function getSonatas(signal?: AbortSignal): Promise<Sonata[]> {

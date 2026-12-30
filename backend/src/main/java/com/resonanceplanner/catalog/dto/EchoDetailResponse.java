@@ -3,6 +3,7 @@ package com.resonanceplanner.catalog.dto;
 import com.resonanceplanner.catalog.Echo;
 import com.resonanceplanner.catalog.EchoClass;
 import com.resonanceplanner.catalog.EchoSkill;
+import com.resonanceplanner.catalog.EchoStatCalculator;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.List;
 
@@ -18,7 +19,22 @@ public record EchoDetailResponse(
                 example = "echoes/hoochief.webp") String icon,
         List<SonataRefResponse> sonatas,
         @Schema(description = "Il testo dell'abilità per ogni rarità. Una rarità manca, o l'elenco è vuoto, se il testo "
-                + "non è ancora disponibile") List<EchoSkillResponse> skills) {
+                + "non è ancora disponibile") List<EchoSkillResponse> skills,
+        StatsResponse stats) {
+
+    /** The stats that the echo can have at its highest rarity and level (D156). */
+    public record StatsResponse(
+            @Schema(example = "25") int level,
+            @Schema(description = "La statistica principale è una di queste") List<StatValue> mainStats,
+            @Schema(description = "La seconda, sempre la stessa") StatValue secondStat) {
+
+        static StatsResponse of(Echo echo, int maxLevel, EchoStatCalculator calculator) {
+            int rarity = echo.getMaxRarity();
+            return new StatsResponse(maxLevel,
+                    calculator.mainStatsOf(echo, rarity, maxLevel).stream().map(StatValue::from).toList(),
+                    StatValue.from(calculator.secondOf(echo, rarity, maxLevel)));
+        }
+    }
 
     public record EchoSkillResponse(
             @Schema(example = "5") Integer rarity,
@@ -30,9 +46,10 @@ public record EchoDetailResponse(
         }
     }
 
-    public static EchoDetailResponse from(Echo echo) {
+    public static EchoDetailResponse from(Echo echo, int maxLevel, EchoStatCalculator calculator) {
         return new EchoDetailResponse(echo.getId(), echo.getName(), echo.getCost(), echo.getEchoClass(),
                 echo.getMinRarity(), echo.getMaxRarity(), echo.getIcon(), SonataRefResponse.listOf(echo),
-                echo.getSkills().stream().map(EchoSkillResponse::from).toList());
+                echo.getSkills().stream().map(EchoSkillResponse::from).toList(),
+                StatsResponse.of(echo, maxLevel, calculator));
     }
 }

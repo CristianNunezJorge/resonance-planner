@@ -9,28 +9,31 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import tools.jackson.core.type.TypeReference;
 
-/** Reads game-rules.json once at startup; the application stops if the file is missing or invalid (D33). */
+/** Reads the rules of the game once at startup; the application stops if a file is missing or invalid (D33). */
 @Configuration(proxyBeanMethods = false)
 public class GameRulesConfig {
 
-    private static final String RULES_FILE = "game-rules.json";
-
     @Bean
     public GameRules gameRules(DataFileReader dataFileReader) {
-        GameRules rules = dataFileReader.read(RULES_FILE, new TypeReference<GameRules>() {});
-        checkValid(rules);
-        return rules;
+        return read(dataFileReader, "game-rules.json", new TypeReference<GameRules>() {});
     }
 
-    private static void checkValid(GameRules rules) {
+    @Bean
+    public EchoStatRules echoStatRules(DataFileReader dataFileReader) {
+        return read(dataFileReader, "echo-stats.json", new TypeReference<EchoStatRules>() {});
+    }
+
+    private static <T> T read(DataFileReader dataFileReader, String fileName, TypeReference<T> type) {
+        T rules = dataFileReader.read(fileName, type);
         try (var factory = Validation.buildDefaultValidatorFactory()) {
-            Set<ConstraintViolation<GameRules>> violations = factory.getValidator().validate(rules);
+            Set<ConstraintViolation<T>> violations = factory.getValidator().validate(rules);
             if (!violations.isEmpty()) {
                 String problems = violations.stream()
                         .map(violation -> violation.getPropertyPath() + " " + violation.getMessage())
                         .collect(Collectors.joining(", "));
-                throw new IllegalStateException(RULES_FILE + " is not valid: " + problems);
+                throw new IllegalStateException(fileName + " is not valid: " + problems);
             }
         }
+        return rules;
     }
 }
