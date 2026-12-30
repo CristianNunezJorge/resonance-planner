@@ -1,6 +1,6 @@
 import ListFilter from '../../components/ListFilter'
 import type { CharacterFilterValue } from './filter'
-import { ELEMENTS, optionsOf, WEAPON_TYPES } from './options'
+import { ELEMENTS, optionsOf, weaponTypeOptions } from './options'
 import type { GameElement, WeaponType } from './types'
 
 interface CharacterFilterProps {
@@ -32,7 +32,7 @@ function CharacterFilter({ idPrefix, value, onChange, found }: CharacterFilterPr
           label: 'Arma',
           value: value.weaponType,
           onChange: (weaponType) => onChange({ ...value, weaponType: weaponType as WeaponType | '' }),
-          options: optionsOf('Tutte', WEAPON_TYPES),
+          options: weaponTypeOptions('Tutte'),
         },
       ]}
       result={found === 1 ? '1 personaggio trovato' : `${found} personaggi trovati`}

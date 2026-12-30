@@ -3,6 +3,7 @@ import type { RequestFailure } from '../../api/client'
 import SelectField from '../../components/SelectField'
 import { useFocusOnFailure } from '../../components/useFocusOnFailure'
 import { useFocusOnOpen } from '../../components/useFocusOnOpen'
+import { namedOptions } from '../catalog/options'
 import type { CharacterSummary, GameRules, WeaponSummary, WeaponType } from '../catalog/types'
 import LevelPicker from '../progress/LevelPicker'
 import { draftOf, isLowerThan, rankOf } from '../progress/levels'
@@ -179,10 +180,7 @@ function WeaponForm({
                 setChosenUserId(value)
                 clearError('characterId')
               }}
-              options={[
-                { value: NOBODY, label: 'Nessuno' },
-                ...users.map((user) => ({ value: user.id, label: user.name })),
-              ]}
+              options={[{ value: NOBODY, label: 'Nessuno' }, ...namedOptions(users)]}
               hint="I personaggi del tuo roster con questo tipo di arma e senza un'altra."
               error={errors.characterId}
             />

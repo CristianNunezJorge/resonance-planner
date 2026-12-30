@@ -8,7 +8,15 @@ interface FocusTrapOptions {
   initialFocusRef?: RefObject<HTMLElement | null>
 }
 
-const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+// The button inside a select only draws it (SelectField): it never takes the focus
+const FOCUSABLE = [
+  'a[href]',
+  'button:not([disabled], select > button)',
+  'input:not([disabled])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])',
+].join(', ')
 
 /**
  * The focus of a window over the page (D69, D120, D130), used by Modal and by the chat that slides from the side: the

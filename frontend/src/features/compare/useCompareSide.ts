@@ -1,10 +1,9 @@
 import { useCallback } from 'react'
-import { useAppDispatch, useAppSelector } from '../../app/hooks'
+import { useAppSelector } from '../../app/hooks'
 import { getCharacter, getCharacterStats } from '../catalog/catalogApi'
 import type { GameRules, StatValues } from '../catalog/types'
 import { useCatalogDetail } from '../catalog/useCatalogDetail'
 import { getBuild } from '../roster/rosterApi'
-import { loadRoster } from '../roster/rosterSlice'
 import type { RosterEntry } from '../roster/types'
 import { parseSideId, resolveSide, type CompareSide, type LoadedSide } from './compare'
 import type { SideChoice } from './sideChoice'
@@ -14,9 +13,13 @@ export type SideState =
   // The stats of a level just chosen arrive a moment later: until then the side has none
   | { status: 'ready'; side: CompareSide; statsStatus: 'ready' | 'loading' | 'failed' }
 
+/** The character did not arrive, or only its stats at the chosen level. */
+export function hasFailed(state: SideState): boolean {
+  return state.status === 'failed' || (state.status === 'ready' && state.statsStatus === 'failed')
+}
+
 /** A side of the comparison: the character, with the build of the user if it is his, and the stats at its level. */
 export function useCompareSide(choice: SideChoice, entries: RosterEntry[], rules: GameRules) {
-  const dispatch = useAppDispatch()
   const token = useAppSelector((state) => state.auth.token)
   const loadSide = useCallback(
     async (sideId: string, signal: AbortSignal): Promise<LoadedSide | null> => {
@@ -46,11 +49,7 @@ export function useCompareSide(choice: SideChoice, entries: RosterEntry[], rules
   const retry = useCallback(() => {
     retryCharacter()
     retryStats()
-    // A character removed from the roster on another device: the fresh roster takes it away from the choices
-    if (isOwn) {
-      void dispatch(loadRoster())
-    }
-  }, [retryCharacter, retryStats, isOwn, dispatch])
+  }, [retryCharacter, retryStats])
 
   return { state: sideStateOf(), retry }
 

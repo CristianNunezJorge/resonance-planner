@@ -6,7 +6,8 @@ import { readGear, type EquippedSide } from './sideGear'
 import { useCompareSide } from './useCompareSide'
 import type { GearState } from './useGearSources'
 
-interface Sources {
+/** What is needed to read a side from the address. */
+export interface SideSources {
   characters: CharacterSummary[]
   // The roster of the user, empty for a visitor
   entries: RosterEntry[]
@@ -15,7 +16,7 @@ interface Sources {
 }
 
 /** A side of the comparison as the address describes it: who it is and, once they are known, its weapon and echoes. */
-export function useEquippedSide(key: SideKey, params: URLSearchParams, sources: Sources) {
+export function useEquippedSide(key: SideKey, params: URLSearchParams, sources: SideSources) {
   const { characters, entries, rules, gearState } = sources
   const written = readSide(params, key, rules)
   const choice = { ...written, sideId: availableSideId(written.sideId, characters, entries) }

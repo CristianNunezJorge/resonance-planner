@@ -5,6 +5,7 @@ export const COMPARE_PATH = '/confronti'
 export const TAB_PARAM = 'scheda'
 export const WEAPONS_TAB = 'armi'
 export const ECHOES_TAB = 'eco'
+export const TEAMS_TAB = 'squadre'
 
 /** The comparison with this character already on the first side. */
 export function comparePath(characterId: string, isOwn: boolean): string {

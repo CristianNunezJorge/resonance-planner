@@ -1,6 +1,10 @@
+import ItemIcon from './ItemIcon'
+
 export interface SelectOption {
   value: string
   label: string
+  // The icon of a thing of the game, null when it has none (D157). Left out when the option is not one, like "Nessuno"
+  icon?: string | null
 }
 
 // Options under a title, like "I miei personaggi"
@@ -21,11 +25,16 @@ interface SelectFieldProps {
   error?: string
 }
 
-// A labelled select with its hint and its error, like FormField is for the text inputs
+// A labelled select with its hint and its error, like FormField is for the text inputs. The options can have an icon:
+// it is still the select of the browser, and the ones that cannot draw icons write only the text (D157)
 function SelectField({ id, label, value, onChange, options, hint, error }: SelectFieldProps) {
   const hintId = `${id}-hint`
   const errorId = `${id}-error`
   const describedBy = [hint ? hintId : null, error ? errorId : null].filter(Boolean).join(' ') || undefined
+  const everyOption = options.flatMap((item) => ('options' in item ? item.options : [item]))
+  const hasIcons = everyOption.some(({ icon }) => icon !== undefined)
+  const chosen = everyOption.find((option) => option.value === value)
+  const className = ['form-select', hasIcons && 'select-icons', error && 'is-invalid'].filter(Boolean).join(' ')
 
   return (
     <div className="mb-3">
@@ -35,12 +44,18 @@ function SelectField({ id, label, value, onChange, options, hint, error }: Selec
       <select
         id={id}
         name={id}
-        className={error ? 'form-select is-invalid' : 'form-select'}
+        className={className}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
       >
+        {/* What the closed select shows. It is not a button of the page: nobody can press it or reach it */}
+        {hasIcons && chosen && (
+          <button type="button">
+            <OptionContent {...chosen} />
+          </button>
+        )}
         {options.map((item) =>
           'options' in item ? (
             <optgroup key={item.label} label={item.label}>
@@ -65,11 +80,20 @@ function SelectField({ id, label, value, onChange, options, hint, error }: Selec
   )
 }
 
-function renderOption({ value, label }: SelectOption) {
+function renderOption(option: SelectOption) {
   return (
-    <option key={value} value={value}>
-      {label}
+    <option key={option.value} value={option.value}>
+      {option.icon === undefined ? option.label : <OptionContent {...option} />}
     </option>
+  )
+}
+
+function OptionContent({ label, icon }: SelectOption) {
+  return (
+    <>
+      {icon !== undefined && <ItemIcon icon={icon} size="sm" />}
+      <span className="select-label">{label}</span>
+    </>
   )
 }
 

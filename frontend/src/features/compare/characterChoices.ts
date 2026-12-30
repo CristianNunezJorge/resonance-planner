@@ -21,16 +21,17 @@ export function groupsOf(characters: CharacterSummary[], entries: RosterEntry[])
   const mine = characters.filter(({ id }) => levels.has(id))
   const catalog = {
     label: 'Dal catalogo',
-    options: characters.map(({ id, name }) => ({ value: sideIdOf(id, false), label: name })),
+    options: characters.map(({ id, name, icon }) => ({ value: sideIdOf(id, false), label: name, icon })),
   }
   if (mine.length === 0) {
     return [catalog]
   }
   const own = {
     label: 'I miei personaggi',
-    options: mine.map(({ id, name }) => ({
+    options: mine.map(({ id, name, icon }) => ({
       value: sideIdOf(id, true),
       label: `${name} (dal tuo roster, livello ${levels.get(id)})`,
+      icon,
     })),
   }
   return [own, catalog]

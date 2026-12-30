@@ -1,6 +1,7 @@
 import SelectField from '../../components/SelectField'
 import EchoStatFields from '../catalog/EchoStatFields'
 import { echoGroups, substatCount } from '../catalog/echoStats'
+import { namedOptions } from '../catalog/options'
 import type { EchoCatalog } from '../catalog/useEchoCatalog'
 import { canHaveRarity, echoOf, withoutDetails } from './build'
 import type { EchoProgress } from './types'
@@ -53,10 +54,7 @@ function EchoIdentityFields({ echo, catalog, onChange }: EchoIdentityFieldsProps
               label="Set"
               value={echo.sonataId ?? NONE}
               onChange={(sonataId) => onChange({ ...echo, sonataId: sonataId === NONE ? null : sonataId })}
-              options={[
-                { value: NONE, label: 'Non indicato' },
-                ...known.sonatas.map((sonata) => ({ value: sonata.id, label: sonata.name })),
-              ]}
+              options={[{ value: NONE, label: 'Non indicato' }, ...namedOptions(known.sonatas)]}
             />
             <EchoStatFields
               id={id}
