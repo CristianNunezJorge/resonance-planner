@@ -37,6 +37,10 @@
     "aemeath": {
       "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"]
     },
+    "anna": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"],
+      "chain": {"4": [{"stat": "ATK_PERCENT", "value": 20}]}
+    },
     "augusta": {
       "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"]
     },
@@ -108,6 +112,9 @@
       "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"]
     },
     "lily": {
+      "statNodes": ["HEALING_BONUS", "HP_PERCENT", "HP_PERCENT", "HEALING_BONUS"]
+    },
+    "lucielle": {
       "statNodes": ["HEALING_BONUS", "HP_PERCENT", "HP_PERCENT", "HEALING_BONUS"]
     },
     "lucilla": {
@@ -250,7 +257,10 @@
     "luminous-hymn": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
     "lustrous-razor": [{"stat": "ENERGY_REGEN", "values": [12.8, 16, 19.2, 22.4, 25.6]}],
     "lux-umbra": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "meow": [{"stat": "HP_PERCENT", "values": [12, 15, 18, 21, 24]}],
     "moongazers-sigil": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "nightmares-desire": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "old-fang": [{"stat": "RESONANCE_LIBERATION_DMG", "values": [12, 15, 18, 21, 24]}],
     "phasic-homogenizer": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
     "pulsation-bracer": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
     "radiance-cleaver": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
@@ -313,9 +323,11 @@
     "sierra-gale": {"2": [{"stat": "AERO_DMG", "value": 10}]},
     "song-of-feathered-trace": {"2": [{"stat": "ENERGY_REGEN", "value": 10}]},
     "sound-of-true-name": {"2": [{"stat": "AERO_DMG", "value": 10}]},
+    "thorns-of-ambition": {"2": [{"stat": "FUSION_DMG", "value": 10}]},
     "tidebreaking-courage": {"2": [{"stat": "ENERGY_REGEN", "value": 10}], "5": [{"stat": "ATK_PERCENT", "value": 15}]},
     "trailblazing-star": {"2": [{"stat": "FUSION_DMG", "value": 10}]},
     "void-thunder": {"2": [{"stat": "ELECTRO_DMG", "value": 10}]},
+    "vow-for-tomorrow": {"2": [{"stat": "HEALING_BONUS", "value": 10}]},
     "windward-pilgrimage": {"2": [{"stat": "AERO_DMG", "value": 10}]},
     "wishes-of-quiet-snowfall": {"2": [{"stat": "GLACIO_DMG", "value": 10}]}
   },
@@ -323,6 +335,7 @@
     "abyssal-patricius": [{"stat": "GLACIO_DMG", "value": 12}],
     "calamity-effigy": [{"stat": "AERO_DMG", "value": 10}],
     "capitaneus": [{"stat": "SPECTRO_DMG", "value": 12}, {"stat": "HEAVY_ATTACK_DMG", "value": 12}],
+    "ceto": [{"stat": "SPECTRO_DMG", "value": 12}],
     "corrosaurus": [{"stat": "FUSION_DMG", "value": 12}, {"stat": "ECHO_SKILL_DMG", "value": 20}],
     "dragon-of-dirge": [{"stat": "FUSION_DMG", "value": 12}, {"stat": "BASIC_ATTACK_DMG", "value": 12}],
     "forbidden-bastion": [{"stat": "HEALING_BONUS", "value": 10}],
@@ -348,6 +361,7 @@
     "reminiscence-fenrico": [{"stat": "AERO_DMG", "value": 12}, {"stat": "HEAVY_ATTACK_DMG", "value": 12}],
     "reminiscence-fleurdelys": [{"stat": "AERO_DMG", "value": 10}, {"stat": "AERO_DMG", "value": 10, "characterIds": ["rover-aero", "cartethyia"]}],
     "reminiscence-nightmare-adam-smasher": [{"stat": "CRIT_RATE", "value": 15, "characterIds": ["lucy", "rebecca"]}],
+    "reminiscence-satoris": [{"stat": "ENERGY_REGEN", "value": 10}],
     "reminiscence-suhsin-the-inevitable": [{"stat": "ELECTRO_DMG", "value": 10}],
     "reminiscence-threnodian-leviathan": [{"stat": "HAVOC_DMG", "value": 12}, {"stat": "RESONANCE_LIBERATION_DMG", "value": 12}],
     "reminiscence-threnodian-voidborne-construct": [{"stat": "GLACIO_DMG", "value": 12}, {"stat": "RESONANCE_LIBERATION_DMG", "value": 12}],
@@ -357,6 +371,8 @@
     "thousand-puppet-pavilion": [{"stat": "HAVOC_DMG", "value": 12}, {"stat": "HEAVY_ATTACK_DMG", "value": 12}],
     "twin-nova-collapsar-blade": [{"stat": "ELECTRO_DMG", "value": 12}, {"stat": "BASIC_ATTACK_DMG", "value": 12}],
     "twin-nova-nebulous-cannon": [{"stat": "SPECTRO_DMG", "value": 12}, {"stat": "BASIC_ATTACK_DMG", "value": 12}],
-    "vitreum-dancer": [{"stat": "ELECTRO_DMG", "value": 12}]
+    "vitreum-dancer": [{"stat": "ELECTRO_DMG", "value": 12}],
+    "wreckborn-siren": [{"stat": "AERO_DMG", "value": 12}, {"stat": "BASIC_ATTACK_DMG", "value": 12}],
+    "wreckborn-siren-fractured": [{"stat": "AERO_DMG", "value": 12}, {"stat": "BASIC_ATTACK_DMG", "value": 12}]
   }
 }

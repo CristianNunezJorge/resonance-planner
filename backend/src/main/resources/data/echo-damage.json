@@ -54,6 +54,7 @@
       "multipliers": ["36.92%+14.35%*6", "41.73%+16.22%*6", "46.55%+18.10%*6", "51.36%+19.97%*6"]
     }],
     "calamity-effigy": [{"element": "AERO", "multipliers": ["270.00%", "315.00%", "360.00%", "405.00%"]}],
+    "ceto": [{"element": "SPECTRO", "multipliers": ["182.40%", "212.80%", "243.20%", "273.60%"]}],
     "dragon-of-dirge": [{
       "name": "Grief Rift (each hit)",
       "element": "FUSION",
@@ -109,6 +110,10 @@
     }],
     "nightmare-kelpie": [{"element": "GLACIO", "multipliers": ["270.00%", "315.00%", "360.00%", "405.00%"]}, {"name": "Outro Skill", "element": "AERO", "multipliers": ["270.00%", "315.00%", "360.00%", "405.00%"]}],
     "nightmare-mourning-aix": [{"element": "SPECTRO", "multipliers": ["182.40%", "212.80%", "243.20%", "273.60%"]}],
+    "polemos": [{
+      "element": "FUSION",
+      "multipliers": ["27.36%+6.07%*6+118.56%", "31.92%+7.08%*6+138.32%", "36.48%+8.09%*6+158.08%", "41.04%+9.12%*6+177.84%"]
+    }],
     "reactor-husk": [{"element": "FUSION", "multipliers": ["234.00%", "273.00%", "312.00%", "351.00%"]}],
     "reminiscence-denia": [{"element": "FUSION", "multipliers": ["182.40%", "212.80%", "243.20%", "273.60%"]}],
     "reminiscence-fenrico": [{"element": "AERO", "multipliers": ["182.40%", "212.80%", "243.20%", "273.60%"]}],
@@ -120,6 +125,11 @@
       "element": "ELECTRO",
       "onlyFor": "rebecca",
       "multipliers": ["11.40%*16", "13.30%*16", "15.20%*16", "17.10%*16"]
+    }],
+    "reminiscence-satoris": [{
+      "element": "SPECTRO",
+      "stat": "HP",
+      "multipliers": ["6.27%+0.85%*6", "7.31%+0.99%*6", "8.36%+1.14%*6", "9.40%+1.28%*6"]
     }],
     "reminiscence-suhsin-the-inevitable": [{
       "element": "ELECTRO",
@@ -198,6 +208,13 @@
       "element": "AERO",
       "multipliers": ["104.40%+104.40%", "121.80%+121.80%", "139.20%+139.20%", "156.60%+156.60%"]
     }],
+    "ibar-v2-blast": [{"element": "ELECTRO", "multipliers": ["158.40%", "184.80%", "211.20%", "237.60%"]}],
+    "ibar-v2-laser": [{"element": "ELECTRO", "multipliers": ["158.40%", "184.80%", "211.20%", "237.60%"]}],
+    "iron-roar": [{
+      "element": "SPECTRO",
+      "multipliers": ["51.36%+77.04%", "59.92%+89.88%", "68.48%+102.72%", "77.04%+115.56%"]
+    }],
+    "iron-roar-fractured": [{"element": "SPECTRO", "multipliers": ["178.80%", "208.60%", "238.40%", "268.20%"]}],
     "ironhoof": [{
       "element": "FUSION",
       "multipliers": ["35.76%+8.94%*3+116.22%", "41.72%+10.43%*3+135.59%", "47.68%+11.92%*3+154.96%", "53.64%+13.41%*3+174.33%"]
@@ -237,6 +254,7 @@
     "sabercat-reaver": [{"element": "FUSION", "multipliers": ["128.40%", "149.80%", "171.20%", "192.60%"]}],
     "skywatch-lancer": [{"element": "AERO", "multipliers": ["21.39%*6", "24.96%*6", "28.52%*6", "32.09%*6"]}],
     "soulfrayer": [{"element": "ELECTRO", "multipliers": ["60.79%*3", "70.92%*3", "81.05%*3", "91.18%*3"]}],
+    "spiny-saucer": [{"element": "SPECTRO", "multipliers": ["128.40%", "149.80%", "171.20%", "192.60%"]}],
     "tambourinist": [{"element": "HAVOC", "multipliers": ["10.35%*10", "11.70%*10", "13.05%*10", "14.40%*10"]}],
     "twin-nova-collapsar-blade": [{"name": "Each Hit", "element": "ELECTRO", "multipliers": ["1.34%", "1.56%", "1.79%", "2.01%"]}],
     "twin-nova-nebulous-cannon": [{"element": "SPECTRO", "multipliers": ["53.67%*2", "62.62%*2", "71.56%*2", "80.51%*2"]}],
@@ -249,6 +267,17 @@
       "multipliers": ["32.89%*12", "38.37%*12", "43.85%*12", "49.33%*12"]
     }],
     "windlash-coleoid": [{"element": "AERO", "multipliers": ["178.80%", "208.60%", "238.40%", "268.20%"]}],
+    "wreck-shark": [{
+      "element": "FUSION",
+      "multipliers": ["16.04%*8+30.01%", "18.71%*8+35.01%", "21.39%*8+40.01%", "24.06%*8+45.01%"]
+    }],
+    "wreck-shark-blast": [{"element": "FUSION", "multipliers": ["16.04%*8", "18.71%*8", "21.39%*8", "24.06%*8"]}],
+    "wreck-shark-swift": [{
+      "element": "FUSION",
+      "multipliers": ["71.52%+35.76%*3", "83.44%+41.72%*3", "95.36%+47.68%*3", "107.28%+53.64%*3"]
+    }],
+    "wreckborn-siren": [{"element": "AERO", "multipliers": ["145.92%", "170.24%", "194.56%", "218.88%"]}, {"name": "Intro Skill", "element": "AERO", "multipliers": ["36.48%", "42.56%", "48.64%", "54.72%"]}],
+    "wreckborn-siren-fractured": [{"element": "AERO", "multipliers": ["145.92%", "170.24%", "194.56%", "218.88%"]}, {"name": "Intro Skill", "element": "AERO", "multipliers": ["36.48%", "42.56%", "48.64%", "54.72%"]}],
     "aero-drake": [{"element": "AERO", "multipliers": ["86.40%*3", "100.80%*3", "115.20%*3", "129.60%*3"]}],
     "aero-predator": [{"name": "Each Hit", "element": "AERO", "multipliers": ["20.70%", "23.40%", "26.10%", "28.80%"]}],
     "aero-prism": [{"element": "AERO", "multipliers": ["12.84%", "14.98%", "17.12%", "19.26%"]}],
@@ -258,12 +287,21 @@
       "element": "GLACIO",
       "multipliers": ["17.28%+8.64%*2+51.84%", "20.16%+10.08%*2+60.48%", "23.04%+11.52%*2+69.12%", "25.92%+12.96%*2+77.76%"]
     }],
+    "boomie-zoomie": [{
+      "element": "FUSION",
+      "multipliers": ["82.17%+7.70%*6", "95.87%+8.98%*6", "109.56%+10.27%*6", "123.26%+11.55%*6"]
+    }],
+    "boomie-zoomie-fractured": [{
+      "element": "FUSION",
+      "multipliers": ["82.17%+7.70%*6", "95.87%+8.98%*6", "109.56%+10.27%*6", "123.26%+11.55%*6"]
+    }],
     "chest-mimic": [{"element": "SPECTRO", "multipliers": ["42.80%*3", "49.93%*3", "57.06%*3", "64.20%*3"]}],
     "chirpuff": [{"element": "AERO", "multipliers": ["27.60%*3", "31.20%*3", "34.80%*3", "38.40%*3"]}],
     "chop-chop-headless": [{"element": "FUSION", "multipliers": ["86.40%", "100.80%", "115.20%", "129.60%"]}],
     "chop-chop-leftless": [{"element": "SPECTRO", "multipliers": ["86.40%", "100.80%", "115.20%", "129.60%"]}],
     "chop-chop-rightless": [{"element": "HAVOC", "multipliers": ["86.40%", "100.80%", "115.20%", "129.60%"]}],
     "clang-bang": [{"element": "GLACIO", "multipliers": ["23.00%+46", "26.00%+52", "29.00%+58", "32.00%+64"]}],
+    "deep-digger": [{"element": "GLACIO", "multipliers": ["136.80%", "159.60%", "182.40%", "205.20%"]}],
     "devotees-flesh": [{"element": "AERO", "multipliers": ["28.80%*3", "33.60%*3", "38.40%*3", "43.20%*3"]}],
     "electro-drake": [{"element": "ELECTRO", "multipliers": ["28.80%*3", "33.60%*3", "38.40%*3", "43.20%*3"]}],
     "electro-predator": [{
@@ -309,6 +347,14 @@
     "lava-larva": [{"name": "Each Hit", "element": "FUSION", "multipliers": ["27.60%", "31.20%", "34.80%", "38.40%"]}],
     "lottie-lost": [{"element": "SPECTRO", "multipliers": ["86.40%", "100.80%", "115.20%", "129.60%"]}],
     "mining-drone": [{"element": "HAVOC", "multipliers": ["68.40%*2", "79.80%*2", "91.20%*2", "102.60%*2"]}],
+    "mirabelle-mbd-01": [{
+      "element": "SPECTRO",
+      "multipliers": ["25.68%*2+19.26%*4", "29.96%*2+22.47%*4", "34.24%*2+25.68%*4", "38.52%*2+28.89%*4"]
+    }],
+    "mirabelle-mbd-01-fractured": [{
+      "element": "SPECTRO",
+      "multipliers": ["25.68%*2+19.26%*4", "29.96%*2+22.47%*4", "34.24%*2+25.68%*4", "38.52%*2+28.89%*4"]
+    }],
     "nightmare-aero-predator": [{"name": "Each Hit", "element": "AERO", "multipliers": ["20.70%", "23.40%", "26.10%", "28.80%"]}],
     "nightmare-baby-roseshroom": [{"element": "HAVOC", "multipliers": ["23.00%+46", "26.00%+52", "29.00%+58", "32.00%+64"]}],
     "nightmare-chirpuff": [{"element": "AERO", "multipliers": ["27.60%*3", "31.20%*3", "34.80%*3", "38.40%*3"]}],
@@ -330,7 +376,17 @@
       "element": "AERO",
       "multipliers": ["12.96%*2+8.64%*7", "15.12%*2+10.08%*7", "17.28%*2+11.52%*7", "19.44%*2+12.96%*7"]
     }],
+    "r8-dio-ldr600": [{"element": "ELECTRO", "multipliers": ["68.40%*2", "79.80%*2", "91.20%*2", "102.60%*2"]}],
+    "r8-dio-ldr600-fractured": [{
+      "element": "ELECTRO",
+      "multipliers": ["34.56%+51.84%", "40.32%+60.48%", "46.08%+69.12%", "51.84%+77.76%"]
+    }],
     "sacerdos": [{"element": "AERO", "multipliers": ["64.80%*2"]}],
+    "scavenging-miner": [{"element": "AERO", "multipliers": ["86.40%", "100.80%", "115.20%", "129.60%"]}],
+    "scavenging-miner-fractured": [{
+      "element": "AERO",
+      "multipliers": ["27.36%+109.44%", "31.92%+127.68%", "36.48%+145.92%", "41.04%+164.16%"]
+    }],
     "smiter": [{
       "element": "SPECTRO",
       "multipliers": ["12.84%*7+38.52%", "14.98%*7+44.94%", "17.12%*7+51.36%", "19.26%*7+57.78%"]

@@ -12,6 +12,7 @@ export interface CharacterVideo {
 const VIDEOS: Readonly<Record<string, CharacterVideo | undefined>> = {
   aalto: { youtubeId: 'DKIcH6N-QVU', seconds: 111, kind: 'STORY' },
   aemeath: { youtubeId: 'psq5Izh9GHM', seconds: 107, kind: 'COMBAT' },
+  anna: { youtubeId: 'AQkuWYyymQQ', seconds: 100, kind: 'COMBAT' },
   augusta: { youtubeId: 'HKzgVf8lNAE', seconds: 98, kind: 'COMBAT' },
   brant: { youtubeId: 'Chm2vZz3gTQ', seconds: 62, kind: 'COMBAT' },
   camellya: { youtubeId: 'Llksg9T670A', seconds: 46, kind: 'COMBAT' },

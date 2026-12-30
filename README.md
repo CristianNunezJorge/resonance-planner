@@ -51,7 +51,7 @@ Il backend usa il piano gratuito di Render: dopo 15 minuti senza richieste si sp
 - **Prova la demo:** un clic crea un account ospite, senza email né password. L'ospite fa la stessa configurazione guidata e usa tutta l'app, con limiti più stretti per l'agente; dopo 24 ore l'account e i suoi dati si cancellano da soli.
 - **Notifiche in tempo reale:** con la pagina aperta arrivano avvisi quando le Waveplate stanno per riempirsi, quando un evento finisce oggi o domani, e quando l'admin cambia gli eventi (il calendario si aggiorna da solo).
 
-Il catalogo ha tutti i 61 personaggi, le 125 armi e i 187 eco usciti fino al 20/12/2026, più i nove eventi a tempo della versione 4.0, con le date vere degli annunci di Kuro Games; calcolo dei materiali fino al livello 90, con la sintesi 3 a 1 e le ricompense della fase del giocatore.
+Il catalogo ha tutti i 63 personaggi, le 128 armi e i 209 eco fino alla versione 4.0 compresa, più i nove eventi a tempo della versione 4.0, con le date vere degli annunci di Kuro Games; calcolo dei materiali fino al livello 90, con la sintesi 3 a 1 e le ricompense della fase del giocatore.
 
 | Pagina di presentazione | Roster e inventario |
 |---|---|
