@@ -40,6 +40,12 @@ export function writeSide(params: URLSearchParams, key: SideKey, choice: SideCho
   return withValues(params, values)
 }
 
+/** The address with another character on a side, or the same one from the start: every other choice of the side leaves. */
+export function chooseSide(params: URLSearchParams, key: SideKey, sideId: string): URLSearchParams {
+  const others = [...params].filter(([name]) => !name.startsWith(`${key}-`))
+  return withValues(new URLSearchParams(others), { [key]: sideId })
+}
+
 /** The address with these values; the ones that are empty leave it. */
 export function withValues(params: URLSearchParams, values: Record<string, string | null | undefined>) {
   const next = new URLSearchParams(params)
@@ -50,11 +56,6 @@ export function withValues(params: URLSearchParams, values: Record<string, strin
 /** The opposite of levelOf. */
 export function levelText({ level, ascended }: LevelDraft): string {
   return `${level}${ascended ? `-${ASCENDED}` : ''}`
-}
-
-/** A character just chosen, with nothing changed. */
-export function sideOf(sideId: string): SideChoice {
-  return { sideId, level: null, chainNodes: null, skillLevels: null }
 }
 
 export function wholeNumberOf(text: string | null): number | null {

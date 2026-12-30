@@ -117,6 +117,10 @@ public class Echo {
         return Collections.unmodifiableSet(sonatas);
     }
 
+    public boolean canHave(String sonataId) {
+        return sonatas.stream().anyMatch(sonata -> sonata.getId().equals(sonataId));
+    }
+
     public List<EchoSkill> getSkills() {
         return Collections.unmodifiableList(skills);
     }

@@ -62,6 +62,32 @@ public record GameRules(
         return skillMaxLevels.get(type);
     }
 
+    /** False for the types without levels, like the outro skill. */
+    public boolean hasLevels(SkillType type) {
+        return maxSkillLevel(type) != null;
+    }
+
+    /** The five main skills start from level 1; the others are locked, level 0, until the first upgrade. */
+    public int lowestSkillLevel(SkillType type) {
+        return UpgradeTrack.of(type) == UpgradeTrack.MAIN_SKILL ? 1 : 0;
+    }
+
+    /**
+     * How far a skill can go at an ascension rank. The upgrades are in order, each with its minimum rank: the level is
+     * as high as the ones the rank allows. The two inherent skills have one upgrade each.
+     */
+    public int highestSkillLevel(SkillType type, int position, int rank) {
+        UpgradeTrack track = UpgradeTrack.of(type);
+        if (track == UpgradeTrack.INHERENT_SKILL) {
+            return minRankOf(track, position) <= rank ? 1 : 0;
+        }
+        int level = lowestSkillLevel(type);
+        while (level < maxSkillLevel(type) && minRankOf(track, level + 1) <= rank) {
+            level++;
+        }
+        return level;
+    }
+
     /**
      * The SOL3 phase of a Union Level, which decides the drops (D145); a user who never wrote it (null) gets the default
      * phase. Some phases also ask for a quest in the game: the app cannot know it, so it trusts the level.

@@ -83,7 +83,12 @@ function ComparePage() {
                 id: CHARACTERS_TAB,
                 label: 'Personaggi',
                 panel: activeTab === CHARACTERS_TAB && (
-                  <CharacterComparison characters={characters} entries={entries} rules={rules} />
+                  <CharacterComparison
+                    characters={characters}
+                    entries={entries}
+                    ownWeapons={weapons}
+                    rules={rules}
+                  />
                 ),
               },
               {

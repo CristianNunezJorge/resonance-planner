@@ -6,7 +6,7 @@ import { draftOf, rankOf } from '../progress/levels'
 import type { LevelDraft } from '../progress/types'
 import type { OwnedWeapon } from '../roster/types'
 import { REFINEMENTS, rulesForWeapon } from '../roster/weapons'
-import { levelOf, levelText, wholeNumberOf, withValues, type SideKey } from './sideChoice'
+import { levelOf, levelText, wholeNumberOf, withValues } from './sideChoice'
 
 /** What the user chose for a weapon (D156); null = as in the roster, or for the catalog maximum level, refinement 1. */
 export interface WeaponChoiceValues {
@@ -41,15 +41,21 @@ export function chosenWeapon(sideId: string): WeaponChoiceValues {
   return { sideId, level: null, refinement: null }
 }
 
-/** The weapon in the address, or null when there is none or it does not exist: it can be written by hand. */
+/**
+ * The weapon in the address, or null when there is none or it does not exist: it can be written by hand.
+ *
+ * @param name the name of its parameter, like "arma-a": the ones of its values start with it
+ * @param startId the weapon when the address says nothing
+ */
 export function readWeapon(
   params: URLSearchParams,
-  key: SideKey,
+  name: string,
   weapons: WeaponSummary[],
   owned: OwnedWeapon[],
   gameRules: GameRules,
+  startId = '',
 ): WeaponSide | null {
-  const text = params.get(`arma-${key}`) ?? ''
+  const text = params.get(name) ?? startId
   const [, copyId, ownWeapon] = OWN_WEAPON.exec(text) ?? []
   const weaponId = ownWeapon ?? text
   const weapon = weapons.find(({ id }) => id === weaponId)
@@ -62,19 +68,19 @@ export function readWeapon(
     ? draftOf(own.currentLevel, own.currentRank, rules)
     : { level: rules.maxLevel, ascended: false }
   const startRefinement = own?.refinement ?? REFINEMENTS[0]
-  const level = levelOf(params.get(`arma-${key}-livello`), rules) ?? startLevel
-  const wanted = wholeNumberOf(params.get(`arma-${key}-affinamento`))
+  const level = levelOf(params.get(`${name}-livello`), rules) ?? startLevel
+  const wanted = wholeNumberOf(params.get(`${name}-affinamento`))
   const refinement = wanted !== null && REFINEMENTS.includes(wanted) ? wanted : startRefinement
   const isCustom =
     level.level !== startLevel.level || level.ascended !== startLevel.ascended || refinement !== startRefinement
   return { weapon, own, rules, level, rank: rankOf(level, rules), refinement, isCustom }
 }
 
-export function writeWeapon(params: URLSearchParams, key: SideKey, choice: WeaponChoiceValues): URLSearchParams {
+export function writeWeapon(params: URLSearchParams, name: string, choice: WeaponChoiceValues): URLSearchParams {
   return withValues(params, {
-    [`arma-${key}`]: choice.sideId,
-    [`arma-${key}-livello`]: choice.level && levelText(choice.level),
-    [`arma-${key}-affinamento`]: choice.refinement?.toString(),
+    [name]: choice.sideId,
+    [`${name}-livello`]: choice.level && levelText(choice.level),
+    [`${name}-affinamento`]: choice.refinement?.toString(),
   })
 }
 

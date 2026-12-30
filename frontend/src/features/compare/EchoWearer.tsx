@@ -47,8 +47,16 @@ function Stats({ wearer, weapon, left, right, statRules }: StatsProps) {
   const buildOf = (side: EchoSide) => ({
     level: wearer.level.level,
     rank: wearer.rank,
-    weapon: weapon ? { weaponId: weapon.weaponId, level: weapon.currentLevel, rank: weapon.currentRank } : null,
-    echoes: [requestOf(side, statRules)],
+    weapon: weapon
+      ? {
+          weaponId: weapon.weaponId,
+          level: weapon.currentLevel,
+          rank: weapon.currentRank,
+          refinement: weapon.refinement,
+        }
+      : null,
+    // The main one, so what it gives in that place counts too
+    echoes: [{ ...requestOf(side, statRules), slot: 1, sonataId: null }],
   })
   const first = useBuildStats(wearer.characterId, buildOf(left))
   const second = useBuildStats(wearer.characterId, buildOf(right))
@@ -61,9 +69,9 @@ function Stats({ wearer, weapon, left, right, statRules }: StatsProps) {
         answers={[first, second]}
       />
       <p className="small text-body-secondary">
-        {weapon ? 'Il personaggio con la sua arma e un eco solo' : 'Il personaggio senza arma, con un eco solo'}: qui non
-        ci sono gli altri quattro eco, i bonus delle abilità e gli effetti di arma, set ed eco, che spesso valgono solo in
-        certe condizioni.
+        {weapon ? 'Il personaggio con la sua arma e un eco solo' : 'Il personaggio senza arma, con un eco solo'}, quello
+        principale: qui non ci sono gli altri quattro, i set e le abilità. Degli effetti conta solo la parte sempre attiva.
+        Per il personaggio completo c'è la scheda Personaggi.
       </p>
     </>
   )

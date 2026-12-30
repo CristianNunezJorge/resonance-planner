@@ -1,0 +1,362 @@
+{
+  "statNodeValues": {
+    "GLACIO_DMG": [1.8, 6],
+    "ATK_PERCENT": [1.8, 6],
+    "HEALING_BONUS": [1.8, 6],
+    "HP_PERCENT": [1.8, 6],
+    "FUSION_DMG": [1.8, 6],
+    "CRIT_DMG": [2.4, 8],
+    "CRIT_RATE": [1.2, 4],
+    "ELECTRO_DMG": [1.8, 6],
+    "DEF_PERCENT": [2.28, 7.6],
+    "AERO_DMG": [1.8, 6],
+    "SPECTRO_DMG": [1.8, 6],
+    "HAVOC_DMG": [1.8, 6]
+  },
+  "characters": {
+    "jinhsi": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"],
+      "inherentSkills": {"1": [{"stat": "SPECTRO_DMG", "value": 20}]}
+    },
+    "yinlin": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"]
+    },
+    "changli": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"]
+    },
+    "lingyang": {
+      "statNodes": ["GLACIO_DMG", "ATK_PERCENT", "ATK_PERCENT", "GLACIO_DMG"]
+    },
+    "danjin": {
+      "statNodes": ["HAVOC_DMG", "ATK_PERCENT", "ATK_PERCENT", "HAVOC_DMG"],
+      "chain": {"3": [{"stat": "RESONANCE_LIBERATION_DMG", "value": 30}]}
+    },
+    "aalto": {
+      "statNodes": ["AERO_DMG", "ATK_PERCENT", "ATK_PERCENT", "AERO_DMG"]
+    },
+    "aemeath": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"]
+    },
+    "augusta": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"]
+    },
+    "baizhi": {
+      "statNodes": ["HEALING_BONUS", "HP_PERCENT", "HP_PERCENT", "HEALING_BONUS"]
+    },
+    "brant": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"]
+    },
+    "buling": {
+      "statNodes": ["HEALING_BONUS", "ATK_PERCENT", "ATK_PERCENT", "HEALING_BONUS"],
+      "chain": {"4": [{"stat": "HEALING_BONUS", "value": 20}]}
+    },
+    "calcharo": {
+      "statNodes": ["CRIT_DMG", "ATK_PERCENT", "ATK_PERCENT", "CRIT_DMG"]
+    },
+    "camellya": {
+      "statNodes": ["CRIT_DMG", "ATK_PERCENT", "ATK_PERCENT", "CRIT_DMG"],
+      "inherentSkills": {"1": [{"stat": "HAVOC_DMG", "value": 15}], "2": [{"stat": "BASIC_ATTACK_DMG", "value": 15}]}
+    },
+    "cantarella": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"],
+      "inherentSkills": {"1": [{"stat": "HEALING_BONUS", "value": 20}]}
+    },
+    "carlotta": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"]
+    },
+    "cartethyia": {
+      "statNodes": ["CRIT_RATE", "HP_PERCENT", "HP_PERCENT", "CRIT_RATE"]
+    },
+    "chisa": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"]
+    },
+    "chixia": {
+      "statNodes": ["FUSION_DMG", "ATK_PERCENT", "ATK_PERCENT", "FUSION_DMG"]
+    },
+    "ciaccona": {
+      "statNodes": ["CRIT_DMG", "ATK_PERCENT", "ATK_PERCENT", "CRIT_DMG"],
+      "chain": {"5": [{"stat": "RESONANCE_LIBERATION_DMG", "value": 40}]}
+    },
+    "denia": {
+      "statNodes": ["CRIT_DMG", "ATK_PERCENT", "ATK_PERCENT", "CRIT_DMG"],
+      "chain": {"1": [{"stat": "CRIT_DMG", "value": 30}]}
+    },
+    "encore": {
+      "statNodes": ["FUSION_DMG", "ATK_PERCENT", "ATK_PERCENT", "FUSION_DMG"],
+      "chain": {"5": [{"stat": "RESONANCE_SKILL_DMG", "value": 35}]}
+    },
+    "galbrena": {
+      "statNodes": ["CRIT_DMG", "ATK_PERCENT", "ATK_PERCENT", "CRIT_DMG"]
+    },
+    "hiyuki": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"]
+    },
+    "hsin": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"]
+    },
+    "iuno": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"],
+      "chain": {"5": [{"stat": "RESONANCE_LIBERATION_DMG", "value": 20}]}
+    },
+    "jianxin": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"]
+    },
+    "jingran": {
+      "statNodes": ["CRIT_RATE", "HP_PERCENT", "HP_PERCENT", "CRIT_RATE"]
+    },
+    "jiyan": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"]
+    },
+    "lily": {
+      "statNodes": ["HEALING_BONUS", "HP_PERCENT", "HP_PERCENT", "HEALING_BONUS"]
+    },
+    "lucilla": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"]
+    },
+    "lucy": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"]
+    },
+    "lumi": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"],
+      "chain": {"4": [{"stat": "BASIC_ATTACK_DMG", "value": 30}]}
+    },
+    "lupa": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"]
+    },
+    "luuk-herssen": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"]
+    },
+    "lynae": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"],
+      "chain": {"4": [{"stat": "ATK_PERCENT", "value": 20}]}
+    },
+    "mornye": {
+      "statNodes": ["HEALING_BONUS", "DEF_PERCENT", "DEF_PERCENT", "HEALING_BONUS"],
+      "inherentSkills": {"1": [{"stat": "ENERGY_REGEN", "value": 10}]}
+    },
+    "mortefi": {
+      "statNodes": ["FUSION_DMG", "ATK_PERCENT", "ATK_PERCENT", "FUSION_DMG"]
+    },
+    "phoebe": {
+      "statNodes": ["CRIT_DMG", "ATK_PERCENT", "ATK_PERCENT", "CRIT_DMG"]
+    },
+    "phrolova": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"]
+    },
+    "qingxiao": {
+      "statNodes": ["CRIT_DMG", "ATK_PERCENT", "ATK_PERCENT", "CRIT_DMG"],
+      "chain": {"1": [{"stat": "CRIT_RATE", "value": 16}]}
+    },
+    "qiuyuan": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"],
+      "chain": {"1": [{"stat": "CRIT_RATE", "value": 20}], "4": [{"stat": "ATK_PERCENT", "value": 20}]}
+    },
+    "rebecca": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"]
+    },
+    "roccia": {
+      "statNodes": ["CRIT_DMG", "ATK_PERCENT", "ATK_PERCENT", "CRIT_DMG"]
+    },
+    "rover-aero": {
+      "statNodes": ["HEALING_BONUS", "ATK_PERCENT", "ATK_PERCENT", "HEALING_BONUS"],
+      "chain": {"3": [{"stat": "AERO_DMG", "value": 15}]}
+    },
+    "rover-electro": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"]
+    },
+    "rover-havoc": {
+      "statNodes": ["HAVOC_DMG", "ATK_PERCENT", "ATK_PERCENT", "HAVOC_DMG"],
+      "chain": {"1": [{"stat": "RESONANCE_SKILL_DMG", "value": 30}]}
+    },
+    "rover-spectro": {
+      "statNodes": ["SPECTRO_DMG", "ATK_PERCENT", "ATK_PERCENT", "SPECTRO_DMG"],
+      "chain": {"2": [{"stat": "SPECTRO_DMG", "value": 20}], "3": [{"stat": "ENERGY_REGEN", "value": 20}], "5": [{"stat": "RESONANCE_LIBERATION_DMG", "value": 40}]}
+    },
+    "sanhua": {
+      "statNodes": ["GLACIO_DMG", "ATK_PERCENT", "ATK_PERCENT", "GLACIO_DMG"]
+    },
+    "shorekeeper": {
+      "statNodes": ["HEALING_BONUS", "HP_PERCENT", "HP_PERCENT", "HEALING_BONUS"]
+    },
+    "sigrika": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"]
+    },
+    "suisui": {
+      "statNodes": ["HEALING_BONUS", "HP_PERCENT", "HP_PERCENT", "HEALING_BONUS"]
+    },
+    "suoming": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"],
+      "chain": {"2": [{"stat": "CRIT_DMG", "value": 40}], "4": [{"stat": "ATK_PERCENT", "value": 20}]}
+    },
+    "taoqi": {
+      "statNodes": ["HAVOC_DMG", "DEF_PERCENT", "DEF_PERCENT", "HAVOC_DMG"]
+    },
+    "verina": {
+      "statNodes": ["HEALING_BONUS", "ATK_PERCENT", "ATK_PERCENT", "HEALING_BONUS"]
+    },
+    "xiangli-yao": {
+      "statNodes": ["CRIT_DMG", "ATK_PERCENT", "ATK_PERCENT", "CRIT_DMG"]
+    },
+    "yangyang": {
+      "statNodes": ["AERO_DMG", "ATK_PERCENT", "ATK_PERCENT", "AERO_DMG"],
+      "chain": {"3": [{"stat": "RESONANCE_SKILL_DMG", "value": 40}]}
+    },
+    "yangyang-xuanling": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"]
+    },
+    "youhu": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"],
+      "chain": {"3": [{"stat": "ATK_PERCENT", "value": 20}]}
+    },
+    "yuanwu": {
+      "statNodes": ["ELECTRO_DMG", "DEF_PERCENT", "DEF_PERCENT", "ELECTRO_DMG"]
+    },
+    "zani": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"],
+      "chain": {"2": [{"stat": "CRIT_RATE", "value": 20}]}
+    },
+    "zhezhi": {
+      "statNodes": ["CRIT_RATE", "ATK_PERCENT", "ATK_PERCENT", "CRIT_RATE"]
+    }
+  },
+  "weapons": {
+    "abyss-surges": [{"stat": "ENERGY_REGEN", "values": [12.8, 16, 19.2, 22.4, 25.6]}],
+    "ages-of-harvest": [{"stat": "ALL_ELEMENTS_DMG", "values": [12, 15, 18, 21, 24]}],
+    "azure-oath": [{"stat": "ALL_ELEMENTS_DMG", "values": [12, 15, 18, 21, 24]}],
+    "blazing-brilliance": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "blazing-justice": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "blooming-jadehaven": [{"stat": "ALL_ELEMENTS_DMG", "values": [12, 15, 18, 21, 24]}],
+    "boson-astrolabe": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "cosmic-ripples": [{"stat": "ENERGY_REGEN", "values": [12.8, 16, 19.2, 22.4, 25.6]}],
+    "daybreakers-spine": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "defiers-thorn": [{"stat": "HP_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "emerald-of-genesis": [{"stat": "ENERGY_REGEN", "values": [12.8, 16, 19.2, 22.4, 25.6]}],
+    "emerald-sentence": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "everbright-polestar": [{"stat": "ALL_ELEMENTS_DMG", "values": [12, 15, 18, 21, 24]}],
+    "firstlights-herald": [{"stat": "HP_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "forged-dwarf-star": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "freeze-frame": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "frostburn": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "glint-of-clouds": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "guardian-broadblade": [{"stat": "BASIC_ATTACK_DMG", "values": [12, 15, 18, 21, 24]}, {"stat": "HEAVY_ATTACK_DMG", "values": [12, 15, 18, 21, 24]}],
+    "guardian-gauntlets": [{"stat": "RESONANCE_LIBERATION_DMG", "values": [12, 15, 18, 21, 24]}],
+    "guardian-pistols": [{"stat": "RESONANCE_SKILL_DMG", "values": [12, 15, 18, 21, 24]}],
+    "guardian-rectifier": [{"stat": "BASIC_ATTACK_DMG", "values": [12, 15, 18, 21, 24]}, {"stat": "HEAVY_ATTACK_DMG", "values": [12, 15, 18, 21, 24]}],
+    "guardian-sword": [{"stat": "RESONANCE_SKILL_DMG", "values": [12, 15, 18, 21, 24]}],
+    "kumokiri": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "laser-shearer": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "lethean-elegy": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "lullaby": [{"stat": "HP_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "luminous-hymn": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "lustrous-razor": [{"stat": "ENERGY_REGEN", "values": [12.8, 16, 19.2, 22.4, 25.6]}],
+    "lux-umbra": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "moongazers-sigil": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "phasic-homogenizer": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "pulsation-bracer": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "radiance-cleaver": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "red-spring": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "rime-draped-sprouts": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "skull-thrasher": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "solsworn-ciphers": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "spectral-trigger": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "spectrum-blaster": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "starfield-calibrator": [{"stat": "DEF_PERCENT", "values": [16, 20, 24, 28, 32]}],
+    "static-mist": [{"stat": "ENERGY_REGEN", "values": [12.8, 16, 19.2, 22.4, 25.6]}],
+    "stellar-symphony": [{"stat": "HP_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "stringmaster": [{"stat": "ALL_ELEMENTS_DMG", "values": [12, 15, 18, 21, 24]}],
+    "the-last-dance": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "thousandfold-deliverance": [{"stat": "ALL_ELEMENTS_DMG", "values": [12, 15, 18, 21, 24]}],
+    "thunderflare-dominion": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "tragicomedy": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "training-broadblade": [{"stat": "ATK_PERCENT", "values": [4, 5, 6, 7, 8]}],
+    "training-gauntlets": [{"stat": "ATK_PERCENT", "values": [4, 5, 6, 7, 8]}],
+    "training-pistols": [{"stat": "ATK_PERCENT", "values": [4, 5, 6, 7, 8]}],
+    "training-rectifier": [{"stat": "ATK_PERCENT", "values": [4, 5, 6, 7, 8]}],
+    "training-sword": [{"stat": "ATK_PERCENT", "values": [4, 5, 6, 7, 8]}],
+    "tyro-broadblade": [{"stat": "ATK_PERCENT", "values": [5, 6.25, 7.5, 8.75, 10]}],
+    "tyro-gauntlets": [{"stat": "ATK_PERCENT", "values": [5, 6.25, 7.5, 8.75, 10]}],
+    "tyro-pistols": [{"stat": "ATK_PERCENT", "values": [5, 6.25, 7.5, 8.75, 10]}],
+    "tyro-rectifier": [{"stat": "ATK_PERCENT", "values": [5, 6.25, 7.5, 8.75, 10]}],
+    "tyro-sword": [{"stat": "ATK_PERCENT", "values": [5, 6.25, 7.5, 8.75, 10]}],
+    "unflickering-valor": [{"stat": "CRIT_RATE", "values": [8, 10, 12, 14, 16]}],
+    "unspoken-rue": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "verdant-summit": [{"stat": "ALL_ELEMENTS_DMG", "values": [12, 15, 18, 21, 24]}],
+    "veritys-handle": [{"stat": "ALL_ELEMENTS_DMG", "values": [12, 15, 18, 21, 24]}],
+    "whispers-of-sirens": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "wildfire-mark": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}],
+    "woodland-aria": [{"stat": "ATK_PERCENT", "values": [12, 15, 18, 21, 24]}]
+  },
+  "sonatas": {
+    "celestial-light": {"2": [{"stat": "SPECTRO_DMG", "value": 10}]},
+    "chromatic-foam": {"2": [{"stat": "FUSION_DMG", "value": 10}]},
+    "empyrean-anthem": {"2": [{"stat": "ENERGY_REGEN", "value": 10}], "5": [{"stat": "COORDINATED_ATTACK_DMG", "value": 80}]},
+    "eternal-radiance": {"2": [{"stat": "SPECTRO_DMG", "value": 10}]},
+    "flaming-clawprint": {"2": [{"stat": "FUSION_DMG", "value": 10}]},
+    "flash-of-electric-reflection": {"2": [{"stat": "ELECTRO_DMG", "value": 10}]},
+    "flower-of-tinged-yearning": {"2": [{"stat": "HEALING_BONUS", "value": 10}]},
+    "freezing-frost": {"2": [{"stat": "GLACIO_DMG", "value": 10}]},
+    "frosty-resolve": {"2": [{"stat": "RESONANCE_SKILL_DMG", "value": 12}]},
+    "gusts-of-welkin": {"2": [{"stat": "AERO_DMG", "value": 10}]},
+    "halo-of-starry-radiance": {"2": [{"stat": "HEALING_BONUS", "value": 10}]},
+    "havoc-eclipse": {"2": [{"stat": "HAVOC_DMG", "value": 10}]},
+    "heart-of-evils-purge": {"2": [{"stat": "AERO_DMG", "value": 10}]},
+    "heart-of-sworn-vigil": {"2": [{"stat": "ELECTRO_DMG", "value": 10}]},
+    "lamp-of-nether-road": {"2": [{"stat": "HP_PERCENT", "value": 10}]},
+    "lingering-tunes": {"2": [{"stat": "ATK_PERCENT", "value": 10}], "5": [{"stat": "OUTRO_SKILL_DMG", "value": 60}]},
+    "midnight-veil": {"2": [{"stat": "HAVOC_DMG", "value": 10}]},
+    "molten-rift": {"2": [{"stat": "FUSION_DMG", "value": 10}]},
+    "moonlit-clouds": {"2": [{"stat": "ENERGY_REGEN", "value": 10}]},
+    "pact-of-neonlight-leap": {"2": [{"stat": "SPECTRO_DMG", "value": 10}]},
+    "reel-of-spliced-memories": {"2": [{"stat": "ATK_PERCENT", "value": 10}]},
+    "rejuvenating-glow": {"2": [{"stat": "HEALING_BONUS", "value": 10}]},
+    "rite-of-gilded-revelation": {"2": [{"stat": "SPECTRO_DMG", "value": 10}]},
+    "sierra-gale": {"2": [{"stat": "AERO_DMG", "value": 10}]},
+    "song-of-feathered-trace": {"2": [{"stat": "ENERGY_REGEN", "value": 10}]},
+    "sound-of-true-name": {"2": [{"stat": "AERO_DMG", "value": 10}]},
+    "tidebreaking-courage": {"2": [{"stat": "ENERGY_REGEN", "value": 10}], "5": [{"stat": "ATK_PERCENT", "value": 15}]},
+    "trailblazing-star": {"2": [{"stat": "FUSION_DMG", "value": 10}]},
+    "void-thunder": {"2": [{"stat": "ELECTRO_DMG", "value": 10}]},
+    "windward-pilgrimage": {"2": [{"stat": "AERO_DMG", "value": 10}]},
+    "wishes-of-quiet-snowfall": {"2": [{"stat": "GLACIO_DMG", "value": 10}]}
+  },
+  "mainEchoes": {
+    "abyssal-patricius": [{"stat": "GLACIO_DMG", "value": 12}],
+    "calamity-effigy": [{"stat": "AERO_DMG", "value": 10}],
+    "capitaneus": [{"stat": "SPECTRO_DMG", "value": 12}, {"stat": "HEAVY_ATTACK_DMG", "value": 12}],
+    "corrosaurus": [{"stat": "FUSION_DMG", "value": 12}, {"stat": "ECHO_SKILL_DMG", "value": 20}],
+    "dragon-of-dirge": [{"stat": "FUSION_DMG", "value": 12}, {"stat": "BASIC_ATTACK_DMG", "value": 12}],
+    "forbidden-bastion": [{"stat": "HEALING_BONUS", "value": 10}],
+    "formrender": [{"stat": "ENERGY_REGEN", "value": 10}],
+    "hecate": [{"stat": "COORDINATED_ATTACK_DMG", "value": 40}],
+    "kerasaur": [{"stat": "AERO_DMG", "value": 12}, {"stat": "RESONANCE_LIBERATION_DMG", "value": 12}],
+    "lady-of-the-sea": [{"stat": "AERO_DMG", "value": 12}, {"stat": "RESONANCE_LIBERATION_DMG", "value": 12}],
+    "lioness-of-glory": [{"stat": "FUSION_DMG", "value": 12}, {"stat": "RESONANCE_LIBERATION_DMG", "value": 12}],
+    "lorelei": [{"stat": "HAVOC_DMG", "value": 12}, {"stat": "BASIC_ATTACK_DMG", "value": 12}],
+    "myriad-snare-rustfire-chassis": [{"stat": "FUSION_DMG", "value": 12}, {"stat": "HEAVY_ATTACK_DMG", "value": 12}],
+    "nameless-explorer": [{"stat": "AERO_DMG", "value": 12}, {"stat": "ECHO_SKILL_DMG", "value": 20}],
+    "nightmare-crownless": [{"stat": "HAVOC_DMG", "value": 12}, {"stat": "BASIC_ATTACK_DMG", "value": 12}],
+    "nightmare-feilian-beringal": [{"stat": "AERO_DMG", "value": 12}, {"stat": "HEAVY_ATTACK_DMG", "value": 12}],
+    "nightmare-hecate": [{"stat": "HAVOC_DMG", "value": 12}, {"stat": "ECHO_SKILL_DMG", "value": 20}],
+    "nightmare-impermanence-heron": [{"stat": "HAVOC_DMG", "value": 12}, {"stat": "HEAVY_ATTACK_DMG", "value": 12}],
+    "nightmare-inferno-rider": [{"stat": "FUSION_DMG", "value": 12}, {"stat": "RESONANCE_SKILL_DMG", "value": 12}],
+    "nightmare-kelpie": [{"stat": "GLACIO_DMG", "value": 12}, {"stat": "AERO_DMG", "value": 12}],
+    "nightmare-lampylumen-myriad": [{"stat": "GLACIO_DMG", "value": 12}, {"stat": "COORDINATED_ATTACK_DMG", "value": 30}],
+    "nightmare-mourning-aix": [{"stat": "SPECTRO_DMG", "value": 12}],
+    "nightmare-tempest-mephis": [{"stat": "ELECTRO_DMG", "value": 12}, {"stat": "RESONANCE_SKILL_DMG", "value": 12}],
+    "nightmare-thundering-mephis": [{"stat": "ELECTRO_DMG", "value": 12}, {"stat": "RESONANCE_LIBERATION_DMG", "value": 12}],
+    "reactor-husk": [{"stat": "ENERGY_REGEN", "value": 10}],
+    "reminiscence-fenrico": [{"stat": "AERO_DMG", "value": 12}, {"stat": "HEAVY_ATTACK_DMG", "value": 12}],
+    "reminiscence-fleurdelys": [{"stat": "AERO_DMG", "value": 10}, {"stat": "AERO_DMG", "value": 10, "characterIds": ["rover-aero", "cartethyia"]}],
+    "reminiscence-nightmare-adam-smasher": [{"stat": "CRIT_RATE", "value": 15, "characterIds": ["lucy", "rebecca"]}],
+    "reminiscence-suhsin-the-inevitable": [{"stat": "ELECTRO_DMG", "value": 10}],
+    "reminiscence-threnodian-leviathan": [{"stat": "HAVOC_DMG", "value": 12}, {"stat": "RESONANCE_LIBERATION_DMG", "value": 12}],
+    "reminiscence-threnodian-voidborne-construct": [{"stat": "GLACIO_DMG", "value": 12}, {"stat": "RESONANCE_LIBERATION_DMG", "value": 12}],
+    "sentry-construct": [{"stat": "GLACIO_DMG", "value": 12}, {"stat": "RESONANCE_SKILL_DMG", "value": 12}],
+    "sigillum": [{"stat": "RESONANCE_LIBERATION_DMG", "value": 25, "characterIds": ["aemeath"]}],
+    "the-false-sovereign": [{"stat": "ELECTRO_DMG", "value": 12}, {"stat": "HEAVY_ATTACK_DMG", "value": 12}],
+    "thousand-puppet-pavilion": [{"stat": "HAVOC_DMG", "value": 12}, {"stat": "HEAVY_ATTACK_DMG", "value": 12}],
+    "twin-nova-collapsar-blade": [{"stat": "ELECTRO_DMG", "value": 12}, {"stat": "BASIC_ATTACK_DMG", "value": 12}],
+    "twin-nova-nebulous-cannon": [{"stat": "SPECTRO_DMG", "value": 12}, {"stat": "BASIC_ATTACK_DMG", "value": 12}],
+    "vitreum-dancer": [{"stat": "ELECTRO_DMG", "value": 12}]
+  }
+}

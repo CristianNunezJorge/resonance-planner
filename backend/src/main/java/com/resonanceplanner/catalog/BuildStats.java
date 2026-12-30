@@ -8,8 +8,7 @@ import java.util.Map;
 
 /**
  * The stats of a character with what it wears (D156). The ATK of the weapon adds to the one of the character; the
- * percentages of HP, ATK and DEF multiply that total, and the points of the echoes are added at the end. The effects
- * written as texts, of weapons and sets, are not counted: they often have conditions.
+ * percentages of HP, ATK and DEF multiply that total, and the points of the echoes are added at the end.
  *
  * @param bonuses healing and damage bonuses in percent, only the ones that the character has
  */

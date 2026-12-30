@@ -1,18 +1,24 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router'
-import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import CharacterAvatar from '../../components/CharacterAvatar'
-import { useOwnRoster } from '../roster/useOwnRoster'
-import { fetchWeapons } from '../catalog/catalogSlice'
-import { isSameCharacter, sideLabel, type ComparePair, type CompareSide } from './compare'
-import CompareTable, { CompareNumberRow, CompareRow, NoValue } from './CompareTable'
 import { formatGameTerm, formatNumber } from '../catalog/format'
 import { catalogCharacterPath } from '../catalog/paths'
-import { STATS } from '../catalog/stats'
 import Stars from '../catalog/Stars'
+import type { BuildStats } from '../catalog/types'
+import BuildStatRows from './BuildStatRows'
+import { isSameCharacter, sideLabel } from './compare'
+import CompareTable, { CompareNumberRow, CompareRow } from './CompareTable'
+import type { EquippedSide } from './sideGear'
 
-// Who the two are, their level, base stats and chain; weapon and echoes only when one of the two is of the user
-function CompareStats({ left, right, areStatsLoading }: ComparePair & { areStatsLoading: boolean }) {
+interface CompareStatsProps {
+  left: EquippedSide
+  right: EquippedSide
+  // Null until the server calculates them
+  builds: [BuildStats | null, BuildStats | null]
+  isLoading: boolean
+}
+
+// Who the two are, what they wear and the stats they have with all of it
+function CompareStats({ left, right, builds, isLoading }: CompareStatsProps) {
   const isSame = isSameCharacter({ left, right })
   return (
     <CompareTable
@@ -24,26 +30,18 @@ function CompareStats({ left, right, areStatsLoading }: ComparePair & { areStats
         values={[left.level.level, right.level.level]}
         format={formatNumber}
       />
-      {STATS.map(({ key, label }) => (
-        <CompareNumberRow
-          key={key}
-          label={label}
-          values={[left.stats?.[key] ?? null, right.stats?.[key] ?? null]}
-          format={formatNumber}
-          isLoading={areStatsLoading}
-        />
-      ))}
       <CompareNumberRow
         label="Catena"
         values={[left.chainNodes, right.chainNodes]}
         format={(nodes) => `${nodes} di ${left.detail.resonanceChain.length}`}
       />
-      {(left.own || right.own) && (
+      {left.gear && right.gear && (
         <>
-          <CompareRow label="Arma usata" cells={[<UsedWeapon side={left} />, <UsedWeapon side={right} />]} />
+          <CompareRow label="Arma" cells={[<Weapon side={left} />, <Weapon side={right} />]} />
           <CompareRow label="Eco" cells={[<Echoes side={left} />, <Echoes side={right} />]} />
         </>
       )}
+      <BuildStatRows builds={builds} isLoading={isLoading} base={[left.stats, right.stats]} />
       {!isSame && (
         <>
           <CompareRow label="Elemento" cells={[<ElementBadge side={left} />, <ElementBadge side={right} />]} />
@@ -65,7 +63,7 @@ function CompareStats({ left, right, areStatsLoading }: ComparePair & { areStats
   )
 }
 
-function Head({ side }: { side: CompareSide }) {
+function Head({ side }: { side: EquippedSide }) {
   const { detail } = side
   return (
     <>
@@ -76,53 +74,36 @@ function Head({ side }: { side: CompareSide }) {
   )
 }
 
-function ElementBadge({ side }: { side: CompareSide }) {
+function ElementBadge({ side }: { side: EquippedSide }) {
   const { element } = side.detail
   return <span className={`badge element-${element.toLowerCase()}`}>{formatGameTerm(element)}</span>
 }
 
-function UsedWeapon({ side }: { side: CompareSide }) {
-  const dispatch = useAppDispatch()
-  const catalog = useAppSelector((state) => state.catalog.weapons)
-  const used = useOwnRoster().weapons.find(({ characterId }) => characterId === side.detail.id)
-  const needsName = side.own !== null && used !== undefined
-
-  useEffect(() => {
-    if (needsName) {
-      void dispatch(fetchWeapons())
-    }
-  }, [needsName, dispatch])
-
-  if (!side.own) {
-    return <NoValue />
-  }
-  if (!used) {
+function Weapon({ side: { gear } }: { side: EquippedSide }) {
+  if (!gear?.weapon) {
     return 'Nessuna'
   }
-  // Missing while the weapons load, or if they cannot be read
-  const name = catalog.find(({ id }) => id === used.weaponId)?.name
+  const { weapon, level, refinement } = gear.weapon
   return (
     <>
-      {name ? <span lang="en">{name}</span> : 'Nome non disponibile'}
+      <span lang="en">{weapon.name}</span>
       <span className="compare-side">
-        Livello {used.currentLevel}, affinamento {used.refinement}
+        Livello {level.level}, affinamento {refinement}
       </span>
     </>
   )
 }
 
-function Echoes({ side }: { side: CompareSide }) {
-  if (!side.own) {
-    return <NoValue />
-  }
-  const { echoes } = side.own
-  if (echoes.length === 0) {
+function Echoes({ side: { gear } }: { side: EquippedSide }) {
+  if (!gear || gear.echoes.length === 0) {
     return 'Nessuno'
   }
   return (
     <>
-      {echoes.length} di 5
-      <span className="compare-side">Livelli {echoes.map(({ currentLevel }) => currentLevel).join(', ')}</span>
+      {gear.echoes.length} di 5
+      <span className="compare-side" lang="en">
+        {gear.echoes.map(({ echo }) => echo.name).join(', ')}
+      </span>
     </>
   )
 }

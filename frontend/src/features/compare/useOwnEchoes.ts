@@ -13,5 +13,5 @@ export function useOwnEchoes() {
     async (_id: string, signal: AbortSignal) => (token ? getOwnedEchoes(token, signal) : NONE),
     [token],
   )
-  return useCatalogDetail(token ? 'own' : '', load).state
+  return useCatalogDetail(token ? 'own' : '', load)
 }

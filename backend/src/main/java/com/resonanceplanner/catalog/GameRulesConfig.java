@@ -23,6 +23,11 @@ public class GameRulesConfig {
         return read(dataFileReader, "echo-stats.json", new TypeReference<EchoStatRules>() {});
     }
 
+    @Bean
+    public FixedBonuses fixedBonuses(DataFileReader dataFileReader) {
+        return read(dataFileReader, "fixed-bonuses.json", new TypeReference<FixedBonuses>() {});
+    }
+
     private static <T> T read(DataFileReader dataFileReader, String fileName, TypeReference<T> type) {
         T rules = dataFileReader.read(fileName, type);
         try (var factory = Validation.buildDefaultValidatorFactory()) {

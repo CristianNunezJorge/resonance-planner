@@ -2,6 +2,7 @@ package com.resonanceplanner.seed;
 
 import com.resonanceplanner.catalog.FarmingSource;
 import com.resonanceplanner.catalog.FarmingSourceRepository;
+import com.resonanceplanner.catalog.FixedBonuses;
 import com.resonanceplanner.catalog.GameCharacter;
 import com.resonanceplanner.catalog.GameCharacterRepository;
 import com.resonanceplanner.catalog.Games;
@@ -45,11 +46,12 @@ public class CatalogSeeder {
     private final SkillSeeder skillSeeder;
     private final EquipmentSeeder equipmentSeeder;
     private final ProgressionSeeder progressionSeeder;
+    private final FixedBonuses fixedBonuses;
 
     public CatalogSeeder(SeedLock seedLock, CatalogFingerprint fingerprint, MaterialRepository materialRepository,
             FarmingSourceRepository farmingSourceRepository, GameCharacterRepository gameCharacterRepository,
             FarmingSourceSeeder farmingSourceSeeder, SkillSeeder skillSeeder, EquipmentSeeder equipmentSeeder,
-            ProgressionSeeder progressionSeeder) {
+            ProgressionSeeder progressionSeeder, FixedBonuses fixedBonuses) {
         this.seedLock = seedLock;
         this.fingerprint = fingerprint;
         this.materialRepository = materialRepository;
@@ -59,6 +61,7 @@ public class CatalogSeeder {
         this.skillSeeder = skillSeeder;
         this.equipmentSeeder = equipmentSeeder;
         this.progressionSeeder = progressionSeeder;
+        this.fixedBonuses = fixedBonuses;
     }
 
     /** True when the catalog in the database is the one of this version: a quick look, without reading the files. */
@@ -75,6 +78,7 @@ public class CatalogSeeder {
             log.info("Catalog already loaded: nothing changed since the last time");
             return;
         }
+        requireFixedBonusesOf(data);
         MaterialIndex materials = seedMaterials(data.materials());
         farmingSourceSeeder.seed(data.farmingSources(), data.farmingRewards(), materials);
         Map<String, GameCharacter> characters = seedCharacters(data.characters());
@@ -87,6 +91,18 @@ public class CatalogSeeder {
         log.info("Catalog loaded: {} materials, {} farming sources, {} levels, {} characters, {} skills, {} weapons,"
                 + " {} sonatas, {} echoes", materials.size(), data.farmingSources().size(), levels,
                 characters.size(), skills, data.weapons().size(), data.sonatas().size(), data.echoes().size());
+    }
+
+    // fixed-bonuses.json is not in the database: a wrong id would only make a bonus disappear from the stats (D156)
+    private void requireFixedBonusesOf(SeedData data) {
+        Set<String> wrong = fixedBonuses.idsOutOf(
+                data.characters().stream().map(CharacterData::id).toList(),
+                data.weapons().stream().map(WeaponData::id).toList(),
+                data.sonatas().stream().map(SonataData::id).toList(),
+                data.echoes().stream().map(EchoData::id).toList());
+        if (!wrong.isEmpty()) {
+            throw new IllegalStateException("fixed-bonuses.json does not fit the catalog: " + wrong);
+        }
     }
 
     // A renamed or removed entry stays in the database without drops or costs: the log says which ones

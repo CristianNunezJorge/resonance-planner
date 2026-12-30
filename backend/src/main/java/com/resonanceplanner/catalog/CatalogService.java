@@ -48,13 +48,14 @@ public class CatalogService {
     private final UpgradeCostRepository upgradeCostRepository;
     private final GameRules gameRules;
     private final EchoStatCalculator echoStatCalculator;
+    private final FixedBonusCalculator fixedBonusCalculator;
 
     public CatalogService(GameCharacterRepository gameCharacterRepository,
             CharacterSkillRepository characterSkillRepository,
             ResonanceChainNodeRepository resonanceChainNodeRepository, MaterialRepository materialRepository,
             FarmingSourceRepository farmingSourceRepository, WeaponRepository weaponRepository,
             SonataRepository sonataRepository, EchoRepository echoRepository, UpgradeCostRepository upgradeCostRepository,
-            GameRules gameRules, EchoStatCalculator echoStatCalculator) {
+            GameRules gameRules, EchoStatCalculator echoStatCalculator, FixedBonusCalculator fixedBonusCalculator) {
         this.gameCharacterRepository = gameCharacterRepository;
         this.characterSkillRepository = characterSkillRepository;
         this.resonanceChainNodeRepository = resonanceChainNodeRepository;
@@ -66,6 +67,7 @@ public class CatalogService {
         this.upgradeCostRepository = upgradeCostRepository;
         this.gameRules = gameRules;
         this.echoStatCalculator = echoStatCalculator;
+        this.fixedBonusCalculator = fixedBonusCalculator;
     }
 
     public List<CharacterSummaryResponse> listCharacters() {
@@ -79,7 +81,8 @@ public class CatalogService {
                 .sorted(SKILL_ORDER)
                 .toList();
         return CharacterDetailResponse.from(character, upgradeCostRepository.findAllByCharacterIdOrderByIdAsc(id), skills,
-                resonanceChainNodeRepository.findByCharacterIdOrderByPositionAsc(id), gameRules);
+                resonanceChainNodeRepository.findByCharacterIdOrderByPositionAsc(id), gameRules,
+                fixedBonusCalculator);
     }
 
     public List<WeaponSummaryResponse> listWeapons() {

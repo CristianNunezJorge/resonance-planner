@@ -29,7 +29,7 @@ Il backend usa il piano gratuito di Render: dopo 15 minuti senza richieste si sp
   - finestre di dettaglio per eventi e attività, e "Segna come fatta".
 - **Waveplate:** il valore attuale lo calcola il server, con l'orario in cui saranno piene; si aggiorna da solo ogni minuto.
 - **Catalogo pubblico:** personaggi, armi, eco e set con ricerca, filtri, testi, statistiche e materiali, senza bisogno di un account.
-- **Confronti:** due personaggi, due armi o due eco fianco a fianco, dal catalogo o dal proprio roster, al livello, con la catena, con le abilità, con l'affinamento e con le statistiche che si vogliono. Per armi ed eco si vede anche come cambiano le statistiche di un personaggio. Il link porta con sé tutte le scelte.
+- **Confronti:** due personaggi, due armi o due eco fianco a fianco, dal catalogo o dal proprio roster, al livello, con la catena, con le abilità, con l'affinamento e con le statistiche che si vogliono. Un personaggio si confronta completo, con la sua arma e i suoi cinque eco, e la pagina dice da dove viene ogni bonus. Per armi ed eco si vede anche come cambiano le statistiche di un personaggio. Il link porta con sé tutte le scelte.
 - **Roster e inventario:** per ogni personaggio i materiali mancanti; per tutto il roster le run da fare, le Waveplate, il tempo e i giorni stimati.
 - **Attività di farming segnate come fatte:** aggiungono all'inventario le ricompense medie. Le ricompense doppie di un evento contano solo entro il suo limite giornaliero.
 - **Profilo:** username, tempo di gioco, uscita ed eliminazione dell'account con conferma.
