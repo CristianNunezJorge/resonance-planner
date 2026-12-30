@@ -7,6 +7,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["celestial-light"],
+    "icon": "echoes/jue.webp",
     "skills": [
       { "rarity": 2, "description": "Summon Jué to the aid. Jué soars through the air, dealing 34.96% Spectro DMG, and summons thunderbolts that strike nearby enemies up to 5 times, each hit dealing 13.98% Spectro DMG. Jué then spirals downward, attacking surrounding enemies twice, each hit dealing 34.96% Spectro DMG. Casting this Echo Skill grants the Resonator a Blessing of Time effect that lasts 15s, during when:\n- The Resonator gains 16.00% Resonance Skill DMG Bonus.\n- When the Resonator's Resonance Skill hits the target, inflict 11.50% Spectro DMG 1 time per second for 15s, considered as the Resonator's Resonance Skill DMG." },
       { "rarity": 3, "description": "Summon Jué to the aid. Jué soars through the air, dealing 39.52% Spectro DMG, and summons thunderbolts that strike nearby enemies up to 5 times, each hit dealing 15.81% Spectro DMG. Jué then spirals downward, attacking surrounding enemies twice, each hit dealing 39.52% Spectro DMG. Casting this Echo Skill grants the Resonator a Blessing of Time effect that lasts 15s, during when:\n- The Resonator gains 16.00% Resonance Skill DMG Bonus.\n- When the Resonator's Resonance Skill hits the target, inflict 13.00% Spectro DMG 1 time per second for 15s, considered as the Resonator's Resonance Skill DMG." },
@@ -22,6 +23,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["rejuvenating-glow", "moonlit-clouds"],
+    "icon": "echoes/bell-borne-geochelone.webp",
     "skills": [
       { "rarity": 2, "description": "Activate the protection of Bell-Borne Geochelone. Deal Glacio DMG based on 104.88% of the current character's DEF to nearby enemies, and obtain a Bell-Borne Shield that lasts for 15s\nThe Bell-Borne Shield provides 50.00% DMG Reduction and 10.00% DMG Boost for the current team members, and disappears after the current character is hit for 3 times." },
       { "rarity": 3, "description": "Activate the protection of Bell-Borne Geochelone. Deal Glacio DMG based on 118.56% of the current character's DEF to nearby enemies, and obtain a Bell-Borne Shield that lasts for 15s\nThe Bell-Borne Shield provides 50.00% DMG Reduction and 10.00% DMG Boost for the current team members, and disappears after the current character is hit for 3 times." },
@@ -37,6 +39,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["havoc-eclipse"],
+    "icon": "echoes/dreamless.webp",
     "skills": [
       { "rarity": 2, "description": "Transforms into Dreamless and perform 6 consecutive attacks. The first 5 attacks deal 38.87% Havoc DMG each, and the last attack deals 194.35% Havoc DMG.\nThe DMG of this Echo Skill is increased by 50.00% during the first 5s after Rover-Havoc casts Resonance Liberation." },
       { "rarity": 3, "description": "Transforms into Dreamless and perform 6 consecutive attacks. The first 5 attacks deal 43.94% Havoc DMG each, and the last attack deals 219.70% Havoc DMG.\nThe DMG of this Echo Skill is increased by 50.00% during the first 5s after Rover-Havoc casts Resonance Liberation." },
@@ -52,6 +55,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["havoc-eclipse"],
+    "icon": "echoes/crownless.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Crownless and perform up to 4 consecutive attacks. The first 2 attacks deal 96.37% Havoc DMG each, the 3rd attack deals 72.28% Havoc DMG 2 times, and the 4th attack deals 48.19% Havoc DMG 3 times.\nAfter the transformation, increase current character's Havoc DMG by 12.00% and Resonance Skill DMG by 12.00% for 15s.\nCD: 20s" },
       { "rarity": 3, "description": "Transform into Crownless and perform up to 4 consecutive attacks. The first 2 attacks deal 108.94% Havoc DMG each, the 3rd attack deals 81.71% Havoc DMG 2 times, and the 4th attack deals 54.47% Havoc DMG 3 times.\nAfter the transformation, increase current character's Havoc DMG by 12.00% and Resonance Skill DMG by 12.00% for 15s.\nCD: 20s" },
@@ -67,6 +71,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["sierra-gale"],
+    "icon": "echoes/feilian-beringal.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Feilian Beringal to perform a powerful kick. If the kick lands on an enemy, immediately perform a follow-up strike. The kick deals 166.64% Aero DMG, and the follow-up strike deals 203.67% Aero DMG.\nAfter the follow-up strike hits, the current character's Aero DMG increases by 12.00%, and the Heavy Attack DMG increases by 12.00% for 15s\n\nCD: 20s" },
       { "rarity": 3, "description": "Transform into Feilian Beringal to perform a powerful kick. If the kick lands on an enemy, immediately perform a follow-up strike. The kick deals 188.37% Aero DMG, and the follow-up strike deals 230.23% Aero DMG.\nAfter the follow-up strike hits, the current character's Aero DMG increases by 12.00%, and the Heavy Attack DMG increases by 12.00% for 15s\n\nCD: 20s" },
@@ -82,6 +87,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["moonlit-clouds", "midnight-veil"],
+    "icon": "echoes/impermanence-heron.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Impermanence Heron to fly up and smack down, dealing 223.22% Havoc DMG. Long press to stay as Impermanence Heron and continuously spit flames, each attack dealing 40.05% Havoc DMG.\nOnce the initial attack lands on any enemy, the current character regains 10 Resonance Energy. If the current character uses their Outro Skill within the next 15s, the next character’s damage dealt will be boosted by 12% for 15s.\n\nCD: 20s" },
       { "rarity": 3, "description": "Transform into Impermanence Heron to fly up and smack down, dealing 252.33% Havoc DMG. Long press to stay as Impermanence Heron and continuously spit flames, each attack dealing 45.28% Havoc DMG.\nOnce the initial attack lands on any enemy, the current character regains 10 Resonance Energy. If the current character uses their Outro Skill within the next 15s, the next character’s damage dealt will be boosted by 12% for 15s.\n\nCD: 20s" },
@@ -97,6 +103,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["molten-rift"],
+    "icon": "echoes/inferno-rider.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Inferno Rider to launch up to 3 consecutive slashes in a row, each slash dealing 174.23%, 203.26%, and 203.26% Fusion DMG respectively. After the final hit, increase the current character’s Fusion DMG by 12.00% and Basic Attack DMG by 12.00% for 15s.\nLong press the Echo Skill to transform into Inferno Rider and enter the Riding Mode. When exiting the Riding Mode, deal 203.26% Fusion DMG to enemies in front." },
       { "rarity": 3, "description": "Transform into Inferno Rider to launch up to 3 consecutive slashes in a row, each slash dealing 196.95%, 229.78%, and 229.78% Fusion DMG respectively. After the final hit, increase the current character’s Fusion DMG by 12.00% and Basic Attack DMG by 12.00% for 15s.\nLong press the Echo Skill to transform into Inferno Rider and enter the Riding Mode. When exiting the Riding Mode, deal 229.78% Fusion DMG to enemies in front." },
@@ -112,6 +119,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["freezing-frost"],
+    "icon": "echoes/lampylumen-myriad.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Lampylumen Myriad. Perform up to 3 consecutive attacks.\n\nUnleash a freezing shock by performing consecutive forward strikes, with the initial two strikes inflicting 143.86% and 143.86% Glacio DMG respectively, and the final strike dealing 191.82% Glacio DMG. Enemies will be frozen on hit.\n\nEach shock increases the current character's Glacio DMG by 4.00% and Resonance Skill DMG dealt by 4.00% for 15s, stacking up to 3 times" },
       { "rarity": 3, "description": "Transform into Lampylumen Myriad. Perform up to 3 consecutive attacks.\n\nUnleash a freezing shock by performing consecutive forward strikes, with the initial two strikes inflicting 162.63% and 162.63% Glacio DMG respectively, and the final strike dealing 216.84% Glacio DMG. Enemies will be frozen on hit.\n\nEach shock increases the current character's Glacio DMG by 4.00% and Resonance Skill DMG dealt by 4.00% for 15s, stacking up to 3 times" },
@@ -127,6 +135,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["void-thunder"],
+    "icon": "echoes/tempest-mephis.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Tempest Memphis to perform tail swing attacks followed by a claw attack. The lightning strike summoned by the tail swing deals 73.65% Electro DMG each time, while the claw attack deals 126.27% Electro DMG.\nAfter the claw hit, increase current character's Electro DMG by 12.00% and Heavy Attack DMG by 12.00% for 15s." },
       { "rarity": 3, "description": "Transform into Tempest Memphis to perform tail swing attacks followed by a claw attack. The lightning strike summoned by the tail swing deals 83.26% Electro DMG each time, while the claw attack deals 142.74% Electro DMG.\nAfter the claw hit, increase current character's Electro DMG by 12.00% and Heavy Attack DMG by 12.00% for 15s." },
@@ -142,6 +151,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["sierra-gale", "rejuvenating-glow"],
+    "icon": "echoes/hoochief.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Hoochief and smack the enemies, dealing 178.80% Aero DMG." },
       { "rarity": 3, "description": "Transform into Hoochief and smack the enemies, dealing 208.60% Aero DMG." },
@@ -157,6 +167,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["havoc-eclipse", "rejuvenating-glow", "lingering-tunes"],
+    "icon": "echoes/tick-tack.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Tick Tack that charges and bites the enemy. The charge from Tick Tack will deal 49.22% Havoc DMG to the enemy, and the bite will deal 73.83% Havoc DMG to the enemy. Reduces enemy Vibration Strength by up to 5.00% during 5s.\n\nCD: 15s" },
       { "rarity": 3, "description": "Summon a Tick Tack that charges and bites the enemy. The charge from Tick Tack will deal 55.64% Havoc DMG to the enemy, and the bite will deal 83.46% Havoc DMG to the enemy. Reduces enemy Vibration Strength by up to 5.00% during 5s.\n\nCD: 15s" },
@@ -172,6 +183,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["rejuvenating-glow", "moonlit-clouds", "sierra-gale"],
+    "icon": "echoes/whiff-whaff.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Whiff Whaff that triggers an air explosion dealing 36.92% Aero DMG and produces a Low-pressure Zone. The Low-pressure Zone continuously oull enemies nearby towards the center for 2s, dealing 14.35% Aero DMG up to 6 times." },
       { "rarity": 3, "description": "Summon a Whiff Whaff that triggers an air explosion dealing 41.73% Aero DMG and produces a Low-pressure Zone. The Low-pressure Zone continuously oull enemies nearby towards the center for 2s, dealing 16.22% Aero DMG up to 6 times." },
@@ -187,6 +199,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["heart-of-evils-purge", "lamp-of-nether-road"],
+    "icon": "echoes/calamity-effigy.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Calamity Effigy to deal 270.00% Aero DMG.\n\nThe Resonator with this Echo equipped in the main slot gains 10.00% Aero DMG Bonus, and additionally gains 10.00% Aero DMG Bonus for 15s when inflicting Tune Strain - Shifting on the target." },
       { "rarity": 3, "description": "Transform into Calamity Effigy to deal 315.00% Aero DMG.\n\nThe Resonator with this Echo equipped in the main slot gains 10.00% Aero DMG Bonus, and additionally gains 10.00% Aero DMG Bonus for 15s when inflicting Tune Strain - Shifting on the target." },
@@ -202,6 +215,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["tidebreaking-courage"],
+    "icon": "echoes/dragon-of-dirge.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Dragon of Dirge and summon a Grief Rift lasting for 5s. Periodically deal 24.54% Fusion DMG to enemies within the area of effect.\nThe Resonator with this Echo equipped in the main slot gains 12.00% Fusion DMG Bonus and 12.00% Basic Attack DMG Bonus.\n\nCD: 25s" },
       { "rarity": 3, "description": "Transform into Dragon of Dirge and summon a Grief Rift lasting for 5s. Periodically deal 28.63% Fusion DMG to enemies within the area of effect.\nThe Resonator with this Echo equipped in the main slot gains 12.00% Fusion DMG Bonus and 12.00% Basic Attack DMG Bonus.\n\nCD: 25s" },
@@ -217,6 +231,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["rejuvenating-glow"],
+    "icon": "echoes/fallacy-of-no-return.webp",
     "skills": [
       { "rarity": 2, "description": "Activate the Echo Skill to summon a fraction of the Fallacy of No Return's power and deal a blast to the surrounding area, inflicting Spectro DMG equal to 11.40% of max HP, after which the Resonator gains 10% bonus Energy Regen and all team members 10% bonus ATK for 20s.\nHold Echo Skill to unleash a series of flurry assaults at the cost of STA, each dealing Spectro DMG equal to 1.14% of max HP; Release to end the assail in a powerful blow, dealing Spectro DMG equal to 14.25% of max HP.\nCD: 20s" },
       { "rarity": 3, "description": "Activate the Echo Skill to summon a fraction of the Fallacy of No Return's power and deal a blast to the surrounding area, inflicting Spectro DMG equal to 12.88% of max HP, after which the Resonator gains 10% bonus Energy Regen and all team members 10% bonus ATK for 20s.\nHold Echo Skill to unleash a series of flurry assaults at the cost of STA, each dealing Spectro DMG equal to 1.29% of max HP; Release to end the assail in a powerful blow, dealing Spectro DMG equal to 16.11% of max HP.\nCD: 20s" },
@@ -232,6 +247,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["empyrean-anthem"],
+    "icon": "echoes/hecate.webp",
     "skills": [
       { "rarity": 2, "description": "Summon 3 twirling Crescent Servants around you. Crescent Servants attack enemies with their spinning blades, dealing 30.40% Havoc DMG. Triggering a Counterattack with the Echo attacks resets the Crescent Servants' duration.\nThe Resonator with this Echo equipped in the main slot has their Coordinated Attack DMG increased by 40.00%.\n\nCD: 20s" },
       { "rarity": 3, "description": "Summon 3 twirling Crescent Servants around you. Crescent Servants attack enemies with their spinning blades, dealing 35.46% Havoc DMG. Triggering a Counterattack with the Echo attacks resets the Crescent Servants' duration.\nThe Resonator with this Echo equipped in the main slot has their Coordinated Attack DMG increased by 40.00%.\n\nCD: 20s" },
@@ -247,6 +263,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["pact-of-neonlight-leap", "rite-of-gilded-revelation"],
+    "icon": "echoes/hyvatia.webp",
     "skills": [
       { "rarity": 2, "description": "Summon Hyvatia to fire lasers at enemies from mid-air, dealing 18.24% Spectro DMG 10 times.\n\nCasting Outro Skill within 15s after summoning Hyvatia grants 10.00% All-Attribute DMG Bonus to the next Resonator using Intro Skill for 15s." },
       { "rarity": 3, "description": "Summon Hyvatia to fire lasers at enemies from mid-air, dealing 21.28% Spectro DMG 10 times.\n\nCasting Outro Skill within 15s after summoning Hyvatia grants 10.00% All-Attribute DMG Bonus to the next Resonator using Intro Skill for 15s." },
@@ -262,6 +279,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["crown-of-valor"],
+    "icon": "echoes/lady-of-the-sea.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Tidestorm to deal 9.12% Aero DMG ten times and 109.44% Aero DMG one time to enemies.\nThe Resonator with this Echo equipped in the main slot gains 12.00% Aero DMG Bonus and 12.00% Resonance Liberation DMG Bonus." },
       { "rarity": 3, "description": "Summon a Tidestorm to deal 10.64% Aero DMG ten times and 127.68% Aero DMG one time to enemies.\nThe Resonator with this Echo equipped in the main slot gains 12.00% Aero DMG Bonus and 12.00% Resonance Liberation DMG Bonus." },
@@ -277,6 +295,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["flaming-clawprint"],
+    "icon": "echoes/lioness-of-glory.webp",
     "skills": [
       { "rarity": 2, "description": "Summon the Halberd of Glory to crush an area, dealing 54.72% Fusion DMG to nearby targets, and then blast off after a short delay, dealing 127.68% Fusion DMG. The Resonator with this Echo equipped in the main slot gains 12.00% Fusion DMG Bonus and 12.00% Resonance Liberation DMG Bonus." },
       { "rarity": 3, "description": "Summon the Halberd of Glory to crush an area, dealing 63.84% Fusion DMG to nearby targets, and then blast off after a short delay, dealing 148.96% Fusion DMG. The Resonator with this Echo equipped in the main slot gains 12.00% Fusion DMG Bonus and 12.00% Resonance Liberation DMG Bonus." },
@@ -292,6 +311,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["midnight-veil"],
+    "icon": "echoes/lorelei.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Lorelei and attack surrounding enemies, dealing 270% Havoc DMG.\nThe Resonator with this Echo equipped in their main slot gains 12.00% Havoc DMG Bonus and 12.00% Basic Attack DMG Bonus." },
       { "rarity": 3, "description": "Transform into Lorelei and attack surrounding enemies, dealing 315% Havoc DMG.\nThe Resonator with this Echo equipped in their main slot gains 12.00% Havoc DMG Bonus and 12.00% Basic Attack DMG Bonus." },
@@ -307,6 +327,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["lingering-tunes"],
+    "icon": "echoes/mech-abomination.webp",
     "skills": [
       { "rarity": 2, "description": "Strike the enemies in front, dealing 34.96% Electro DMG. Summon Mech Waste to attack enemies. Mech Waste deals 230.00% Electro DMG on-hit and explode after a while to deal 115.00% Electro DMG.\n\nAfter casting this Echo Skill, increase current character's ATK by 12.00% for 15s. Damage dealt by Mech Waste is considered Outro Skill DMG." },
       { "rarity": 3, "description": "Strike the enemies in front, dealing 39.52% Electro DMG. Summon Mech Waste to attack enemies. Mech Waste deals 260.00% Electro DMG on-hit and explode after a while to deal 130.00% Electro DMG.\n\nAfter casting this Echo Skill, increase current character's ATK by 12.00% for 15s. Damage dealt by Mech Waste is considered Outro Skill DMG." },
@@ -322,6 +343,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["celestial-light"],
+    "icon": "echoes/mourning-aix.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Mourning Aix and perform 2 consecutive claw attacks, each attack dealing 113.16% and 169.74% Spectro DMG respectively.\nAfter the transformation, increase current character's Spectro DMG by 12.00% and Resonance Liberation DMG by 12.00% for 15s." },
       { "rarity": 3, "description": "Transform into Mourning Aix and perform 2 consecutive claw attacks, each attack dealing 127.92% and 191.88% Spectro DMG respectively.\nAfter the transformation, increase current character's Spectro DMG by 12.00% and Resonance Liberation DMG by 12.00% for 15s." },
@@ -337,6 +359,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["heart-of-evils-purge", "lamp-of-nether-road"],
+    "icon": "echoes/myriad-snare-rustfire-chassis.webp",
     "skills": [
       { "rarity": 2, "description": "Summon Myriad Snare: Rustfire Chassis, dealing Fusion DMG equal to 6.80% of the Max HP on initial impact. During its duration, it repeatedly crushes enemies along its path up to 19 times, dealing Fusion DMG equal to 0.24% of the Max HP each time.\n\nResonators with this Echo equipped in the main slot gain 12.00% Fusion DMG Bonus and 12.00% Heavy Attack DMG Bonus." },
       { "rarity": 3, "description": "Summon Myriad Snare: Rustfire Chassis, dealing Fusion DMG equal to 7.93% of the Max HP on initial impact. During its duration, it repeatedly crushes enemies along its path up to 19 times, dealing Fusion DMG equal to 0.29% of the Max HP each time.\n\nResonators with this Echo equipped in the main slot gain 12.00% Fusion DMG Bonus and 12.00% Heavy Attack DMG Bonus." },
@@ -352,6 +375,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["sound-of-true-name", "reel-of-spliced-memories"],
+    "icon": "echoes/nameless-explorer.webp",
     "skills": [
       { "rarity": 2, "description": "Summon Nameless Explorer to attack enemies along its path, dealing 182.40% Aero DMG.\nThe Resonator with this Echo equipped in their main slot gains 12% Aero DMG Bonus and 20% Echo Skill DMG Bonus.\nCD: 20s." },
       { "rarity": 3, "description": "Summon Nameless Explorer to attack enemies along its path, dealing 212.80% Aero DMG.\nThe Resonator with this Echo equipped in their main slot gains 12% Aero DMG Bonus and 20% Echo Skill DMG Bonus.\nCD: 20s." },
@@ -367,6 +391,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["havoc-eclipse"],
+    "icon": "echoes/nightmare-crownless.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Nightmare: Crownless and attack enemies in front, dealing 270.00% Havoc DMG. The Resonator with this Echo equipped in their main slot gains 12.00% Havoc DMG Bonus and 12.00% Basic Attack DMG Bonus. This skill has 3 initial charges, replenished once every 12s, max 3 charges. When Nightmare: Crownless hits a target, DMG dealt by this skill is increased by 20.00%. This effect lasts for 2s and does not stack.\nCD: 12s" },
       { "rarity": 3, "description": "Transform into Nightmare: Crownless and attack enemies in front, dealing 315.00% Havoc DMG. The Resonator with this Echo equipped in their main slot gains 12.00% Havoc DMG Bonus and 12.00% Basic Attack DMG Bonus. This skill has 3 initial charges, replenished once every 12s, max 3 charges. When Nightmare: Crownless hits a target, DMG dealt by this skill is increased by 20.00%. This effect lasts for 2s and does not stack.\nCD: 12s" },
@@ -382,6 +407,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["sierra-gale"],
+    "icon": "echoes/nightmare-feilian-beringal.webp",
     "skills": [
       { "rarity": 5, "description": "Summon a Nightmare: Feilian Beringal to attack enemies, dealing 164.16% Aero DMG. The remaining Whirlwind Deam will continuously attack surrounding enemies up to 5 times, each dealing 21.89% Aero DMG. The Resonator with this Echo equipped in their main slot gains 12.00% Aero DMG Bonus and 12.00% Heavy Attack DMG Bonus." }
     ]
@@ -394,6 +420,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["dream-of-the-lost"],
+    "icon": "echoes/nightmare-hecate.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Nightmare: Hecate. Leap up and smash down, dealing 3 stages of damage, each dealing Havoc DMG equal to 101.59% of her ATK.\n\nThe Resonator with the Echo equipped in the main slot gains 12.00% Havoc DMG Bonus and 20.00% Echo Skill DMG Bonus." },
       { "rarity": 3, "description": "Transform into Nightmare: Hecate. Leap up and smash down, dealing 3 stages of damage, each dealing Havoc DMG equal to 118.52% of her ATK.\n\nThe Resonator with the Echo equipped in the main slot gains 12.00% Havoc DMG Bonus and 20.00% Echo Skill DMG Bonus." },
@@ -409,6 +436,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["midnight-veil"],
+    "icon": "echoes/nightmare-impermanence-heron.webp",
     "skills": []
   },
   {
@@ -419,6 +447,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["molten-rift"],
+    "icon": "echoes/nightmare-inferno-rider.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Nightmare: Inferno Rider and jump to attack enemies in front, dealing 270.00% Fusion DMG.\nThe Resonator with this Echo equipped in their main slot gains 12.00% Fusion DMG Bonus and 12.00% Resonance Skill DMG Bonus.\nHold Echo Skill to transform into Nightmare: Inferno Rider and enter Riding Mode. When exiting Riding Mode, deal 189.00% Fusion DMG to enemies in front." },
       { "rarity": 3, "description": "Transform into Nightmare: Inferno Rider and jump to attack enemies in front, dealing 315.00% Fusion DMG.\nThe Resonator with this Echo equipped in their main slot gains 12.00% Fusion DMG Bonus and 12.00% Resonance Skill DMG Bonus.\nHold Echo Skill to transform into Nightmare: Inferno Rider and enter Riding Mode. When exiting Riding Mode, deal 220.50% Fusion DMG to enemies in front." },
@@ -434,6 +463,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["gusts-of-welkin", "windward-pilgrimage"],
+    "icon": "echoes/nightmare-kelpie.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Nightmare: Kelpie to attack nearby targets, dealing 270.00% Glacio DMG. The Resonator with this Echo equipped in the main slot gains 12.00% Glacio DMG Bonus and 12.00% Aero DMG Bonus. Switching out the Resonator with Outro Skill summons Nightmares: Kelpie to deal 270.00% Aero DMG." },
       { "rarity": 3, "description": "Transform into Nightmare: Kelpie to attack nearby targets, dealing 315.00% Glacio DMG. The Resonator with this Echo equipped in the main slot gains 12.00% Glacio DMG Bonus and 12.00% Aero DMG Bonus. Switching out the Resonator with Outro Skill summons Nightmares: Kelpie to deal 315.00% Aero DMG." },
@@ -449,6 +479,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["frosty-resolve", "empyrean-anthem"],
+    "icon": "echoes/nightmare-lampylumen-myriad.webp",
     "skills": []
   },
   {
@@ -459,6 +490,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["eternal-radiance"],
+    "icon": "echoes/nightmare-mourning-aix.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Nightmare: Mourning Aix to attack surrounding enemies, dealing 182.40% Spectro DMG. DMG dealt to enemies inflicted by Spectro Frazzle is increased by 100.00%.\nThe Resonator with this Echo equipped in their main slot gains 12.00% Spectro DMG Bonus." },
       { "rarity": 3, "description": "Summon a Nightmare: Mourning Aix to attack surrounding enemies, dealing 212.80% Spectro DMG. DMG dealt to enemies inflicted by Spectro Frazzle is increased by 100.00%.\nThe Resonator with this Echo equipped in their main slot gains 12.00% Spectro DMG Bonus." },
@@ -474,6 +506,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["void-thunder", "empyrean-anthem"],
+    "icon": "echoes/nightmare-tempest-mephis.webp",
     "skills": []
   },
   {
@@ -484,6 +517,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["void-thunder"],
+    "icon": "echoes/nightmare-thundering-mephis.webp",
     "skills": []
   },
   {
@@ -494,6 +528,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["halo-of-starry-radiance", "chromatic-foam"],
+    "icon": "echoes/reactor-husk.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into a Reactor Husk, jumping into the air and unleashing a heavy slash that deals 234.00% Fusion DMG to enemies.\n\nThe Resonator with this Echo equipped in their main slot gain 10% Energy Regen.\n\nCD: 20s" },
       { "rarity": 3, "description": "Transform into a Reactor Husk, jumping into the air and unleashing a heavy slash that deals 273.00% Fusion DMG to enemies.\n\nThe Resonator with this Echo equipped in their main slot gain 10% Energy Regen.\n\nCD: 20s" },
@@ -509,6 +544,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["chromatic-foam"],
+    "icon": "echoes/reminiscence-denia.webp",
     "skills": [
       { "rarity": 2, "description": "Summon \"Trickster\" to deal 182.40% Fusion DMG to enemies. Within the next 15s, casting Outro Skill grants the incoming Resonator 12.00% Fusion DMG Bonus for 15s." },
       { "rarity": 3, "description": "Summon \"Trickster\" to deal 212.80% Fusion DMG to enemies. Within the next 15s, casting Outro Skill grants the incoming Resonator 12.00% Fusion DMG Bonus for 15s." },
@@ -524,6 +560,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["dream-of-the-lost", "law-of-harmony"],
+    "icon": "echoes/reminiscence-fenrico.webp",
     "skills": [
       { "rarity": 2, "description": "Summon the Talons of Decree to attack nearby enemies, dealing 182.40% Aero DMG.\nThe Resonator with this Echo equipped in their main slot gains 12% Aero DMG Bonus and Heavy Attack DMG Bonus." },
       { "rarity": 3, "description": "Summon the Talons of Decree to attack nearby enemies, dealing 212.80% Aero DMG.\nThe Resonator with this Echo equipped in their main slot gains 12% Aero DMG Bonus and Heavy Attack DMG Bonus." },
@@ -539,6 +576,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["gusts-of-welkin", "windward-pilgrimage"],
+    "icon": "echoes/reminiscence-fleurdelys.webp",
     "skills": [
       { "rarity": 2, "description": "Summon Windcleaver and attack the target, dealing 18.24% Aero DMG 8 times and 91.20% Aero DMG once.\nThe Resonator with this Echo equipped in the main slot gains 10.00% Aero DMG Bonus. When Rover: Aero or Cartethyia equips this Echo, they gain 10.00% more Aero DMG Bonus." },
       { "rarity": 3, "description": "Summon Windcleaver and attack the target, dealing 21.28% Aero DMG 8 times and 106.40% Aero DMG once.\nThe Resonator with this Echo equipped in the main slot gains 10.00% Aero DMG Bonus. When Rover: Aero or Cartethyia equips this Echo, they gain 10.00% more Aero DMG Bonus." },
@@ -554,6 +592,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["shadow-of-shattered-dreams"],
+    "icon": "echoes/reminiscence-nightmare-adam-smasher.webp",
     "skills": [
       { "rarity": 2, "description": "Cast Echo Skill to deal 16 instances of Physical DMG equal to 6.84% of ATK to the enemies within the range.\nWhen Lucy or Rebecca has this Echo equipped in the main slot, their Crit. Rate is increased by 15% and they unlock special Echo Skills.\n\nIf equipped by Lucy:\n- Press the Echo Skill button to deal Spectro DMG equal to 182.40% of ATK to nearby enemies.\n- Hold the Echo Skill button to deal Spectro DMG equal to 182.40% of ATK to nearby enemies and enter a special moving state, increasing Lucy's movement speed while slowing nearby enemies.\n\nIf equipped by Rebecca:\n- Cast Echo Skill to fire missiles, dealing 16 instances of Electro DMG equal to 11.40% of ATK to the enemies." },
       { "rarity": 3, "description": "Cast Echo Skill to deal 16 instances of Physical DMG equal to 7.98% of ATK to the enemies within the range.\nWhen Lucy or Rebecca has this Echo equipped in the main slot, their Crit. Rate is increased by 15% and they unlock special Echo Skills.\n\nIf equipped by Lucy:\n- Press the Echo Skill button to deal Spectro DMG equal to 212.80% of ATK to nearby enemies.\n- Hold the Echo Skill button to deal Spectro DMG equal to 212.80% of ATK to nearby enemies and enter a special moving state, increasing Lucy's movement speed while slowing nearby enemies.\n\nIf equipped by Rebecca:\n- Cast Echo Skill to fire missiles, dealing 16 instances of Electro DMG equal to 13.30% of ATK to the enemies." },
@@ -569,6 +608,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["heart-of-sworn-vigil", "flash-of-electric-reflection"],
+    "icon": "echoes/reminiscence-suhsin-the-inevitable.webp",
     "skills": [
       { "rarity": 2, "description": "Cast Echo Skill to deal 4 instances of 18.24% Electro DMG and 1 instance of 109.44% Electro DMG.\nWhen equipped by Hsin, the Echo Skill instead deals 5 instances of 5.47% Electro DMG and 1 instance of 155.04% Electro DMG to targets within a larger range.\nThe Resonator with this Echo equipped in their main slot gains 10.00% Electro DMG Bonus. Inflicting Electro Flare, gaining Unison, or triggering Unison Response grants the Resonator an extra 10.00% Electro DMG Bonus for 30s." },
       { "rarity": 3, "description": "Cast Echo Skill to deal 4 instances of 21.28% Electro DMG and 1 instance of 127.68% Electro DMG.\nWhen equipped by Hsin, the Echo Skill instead deals 5 instances of 6.38% Electro DMG and 1 instance of 180.88% Electro DMG to targets within a larger range.\nThe Resonator with this Echo equipped in their main slot gains 10.00% Electro DMG Bonus. Inflicting Electro Flare, gaining Unison, or triggering Unison Response grants the Resonator an extra 10.00% Electro DMG Bonus for 30s." },
@@ -584,6 +624,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["flamewings-shadow", "thread-of-severed-fate"],
+    "icon": "echoes/reminiscence-threnodian-leviathan.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Collapsing Horizon, dealing two instances of 87.36% Havoc DMG to the nearby enemies and obtaining the Core of Collapse for 15s.\nWhile it lasts, Core of Collapse deals 24.57% Havoc DMG when the active Resonator in the team deals damage. This effect can be triggered once every 0.5s, up to 8 times. Enemies with Havoc Bane take 100% more DMG from this effect.\nThe Resonator with this Echo equipped in the main slot gains 12.00% Havoc DMG Bonus and 12.00% Resonance Liberation DMG Bonus." },
       { "rarity": 3, "description": "Summon a Collapsing Horizon, dealing two instances of 101.92% Havoc DMG to the nearby enemies and obtaining the Core of Collapse for 15s.\nWhile it lasts, Core of Collapse deals 24.57% Havoc DMG when the active Resonator in the team deals damage. This effect can be triggered once every 0.5s, up to 8 times. Enemies with Havoc Bane take 100% more DMG from this effect.\nThe Resonator with this Echo equipped in the main slot gains 12.00% Havoc DMG Bonus and 12.00% Resonance Liberation DMG Bonus." },
@@ -599,6 +640,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["wishes-of-quiet-snowfall"],
+    "icon": "echoes/reminiscence-threnodian-voidborne-construct.webp",
     "skills": [
       { "rarity": 2, "description": "Summon Aleph-1's Creation to deal 14.59% Glacio DMG 5 times and 109.44% Glacio DMG 1 time to enemies.\nThe Resonator with this Echo equipped in the main slot gains 12.00% Glacio DMG Bonus and 12.00% Resonance Liberation DMG Bonus." },
       { "rarity": 3, "description": "Summon Aleph-1's Creation to deal 17.02% Glacio DMG 5 times and 127.68% Glacio DMG 1 time to enemies.\nThe Resonator with this Echo equipped in the main slot gains 12.00% Glacio DMG Bonus and 12.00% Resonance Liberation DMG Bonus." },
@@ -614,6 +656,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["frosty-resolve"],
+    "icon": "echoes/sentry-construct.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Sentry Construct and attack enemies in front, dealing 270.00% Glacio DMG. Each time the Resonator with this Echo casts Resonance Liberation, it charges the Strike Capacitor. Once Strike Capacitor is at max level, the Echo Skill cooldown will be reset. Use Echo Skill to transform into Sentry Construct and dive into enemies from the air, dealing 270.00% Glacio DMG and freezing the target. The Resonator with this Echo equipped in their main slot gains 12.00% Glacio DMG Bonus and 12.00% Resonance Skill DMG Bonus.\n\nCD: 25s." },
       { "rarity": 3, "description": "Transform into Sentry Construct and attack enemies in front, dealing 315.00% Glacio DMG. Each time the Resonator with this Echo casts Resonance Liberation, it charges the Strike Capacitor. Once Strike Capacitor is at max level, the Echo Skill cooldown will be reset. Use Echo Skill to transform into Sentry Construct and dive into enemies from the air, dealing 315.00% Glacio DMG and freezing the target. The Resonator with this Echo equipped in their main slot gains 12.00% Glacio DMG Bonus and 12.00% Resonance Skill DMG Bonus.\n\nCD: 25s." },
@@ -629,6 +672,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["trailblazing-star"],
+    "icon": "echoes/sigillum.webp",
     "skills": [
       { "rarity": 2, "description": "Summon Sigillum to unleash two attacks, dealing 45.60% and 136.80% Fusion DMG respectively.\n\nWhen equipped in the main slot by Aemeath, it grants 25% Resonance Liberation DMG Bonus.\n\nCD: 20s" },
       { "rarity": 3, "description": "Summon Sigillum to unleash two attacks, dealing 53.20% and 159.60% Fusion DMG respectively.\n\nWhen equipped in the main slot by Aemeath, it grants 25% Resonance Liberation DMG Bonus.\n\nCD: 20s" },
@@ -644,6 +688,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["crown-of-valor"],
+    "icon": "echoes/the-false-sovereign.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into the False Sovereign and dash forward in a spinning strike, dealing 36.90% Electro DMG 4 times.\nThe Resonator with this Echo equipped in the main slot gains 12.00% Electro DMG Bonus and 12.00% Heavy Attack DMG Bonus. Upon casting Intro Skill, the False Sovereign is also summoned to deal 270.00% Electro DMG.\nStart with 2 charges. Gain 1 charge every 8s, up to 2 charges." },
       { "rarity": 3, "description": "Transform into the False Sovereign and dash forward in a spinning strike, dealing 43.05% Electro DMG 4 times.\nThe Resonator with this Echo equipped in the main slot gains 12.00% Electro DMG Bonus and 12.00% Heavy Attack DMG Bonus. Upon casting Intro Skill, the False Sovereign is also summoned to deal 315.00% Electro DMG.\nStart with 2 charges. Gain 1 charge every 8s, up to 2 charges." },
@@ -659,6 +704,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["song-of-feathered-trace", "flower-of-tinged-yearning"],
+    "icon": "echoes/thousand-puppet-pavilion.webp",
     "skills": [
       { "rarity": 2, "description": "Use Echo Skill to attack nearby enemies, dealing 72.96% Havoc DMG and summoning 4 Blades of Thousand Memories that last 15s." },
       { "rarity": 3, "description": "Use Echo Skill to attack nearby enemies, dealing 85.12% Havoc DMG and summoning 4 Blades of Thousand Memories that last 15s." },
@@ -674,6 +720,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["void-thunder"],
+    "icon": "echoes/thundering-mephis.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Thundering Mephis, engaging in a rapid assault of up to 6 strikes. The first 5 strikes deal 95.31% Electro DMG each, while the final strike inflicts 136.16% Electro DMG, with an additional 22.69% Electro DMG from the thunder.\n\nAfter the final hit, increase the current character’s Electro DMG by 12% and Resonance Liberation DMG by 12% for 15s.\n\nCD: 20s" },
       { "rarity": 3, "description": "Transform into Thundering Mephis, engaging in a rapid assault of up to 6 strikes. The first 5 strikes deal 107.74% Electro DMG each, while the final strike inflicts 153.92% Electro DMG, with an additional 25.65% Electro DMG from the thunder.\n\nAfter the final hit, increase the current character’s Electro DMG by 12% and Resonance Liberation DMG by 12% for 15s.\n\nCD: 20s" },
@@ -689,6 +736,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["midnight-veil", "tidebreaking-courage", "thread-of-severed-fate"],
+    "icon": "echoes/abyssal-gladius.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Abyssal Gladius and attack enemies in front of you with the sword, dealing 178.80% Glacio DMG.\nHold the Echo Skill to maintain the Echo form for a while to slash enemies and cast a ranged attack forward, dealing 178.80% and 447.00% Glacio DMG respectively." },
       { "rarity": 3, "description": "Transform into Abyssal Gladius and attack enemies in front of you with the sword, dealing 208.60% Glacio DMG.\nHold the Echo Skill to maintain the Echo form for a while to slash enemies and cast a ranged attack forward, dealing 208.60% and 521.50% Glacio DMG respectively." },
@@ -704,6 +752,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["frosty-resolve", "eternal-radiance"],
+    "icon": "echoes/abyssal-mercator.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Abyssal Mercator and summon 3 Ice Spikes to attack enemies, each dealing 59.59% Glacio DMG.\n\nCD: 15s." },
       { "rarity": 3, "description": "Transform into Abyssal Mercator and summon 3 Ice Spikes to attack enemies, each dealing 69.52% Glacio DMG.\n\nCD: 15s." },
@@ -719,6 +768,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["frosty-resolve", "empyrean-anthem"],
+    "icon": "echoes/abyssal-patricius.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Abyssal Patricius and charge forward to attack enemies, dealing 178.80% Glacio DMG.\n\nThe Resonator with this Echo equipped in the main slot gains 12.00% Glacio DMG Bonus." },
       { "rarity": 3, "description": "Transform into Abyssal Patricius and charge forward to attack enemies, dealing 208.60% Glacio DMG.\n\nThe Resonator with this Echo equipped in the main slot gains 12.00% Glacio DMG Bonus." },
@@ -734,6 +784,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["freezing-frost", "celestial-light"],
+    "icon": "echoes/autopuppet-scout.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Autopuppet Scout, dealing 195.50% Glacio DMG to the surroundings, and generate up to 3 Ice Walls to block off the enemies." },
       { "rarity": 3, "description": "Transform into Autopuppet Scout, dealing 221.00% Glacio DMG to the surroundings, and generate up to 3 Ice Walls to block off the enemies." },
@@ -749,6 +800,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["eternal-radiance", "gusts-of-welkin", "windward-pilgrimage"],
+    "icon": "echoes/capitaneus.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Capitaneus to jump up and smash enemies, dealing 79.20% Spectro DMG. This attack generates 4 extra Merciless Judgements, each dealing 39.60% Spectro DMG.\n\nThe Resonator with this Echo equipped in their main slot gains 12.00% Spectro DMG Bonus and 12.00% Heavy Attack DMG Bonus." },
       { "rarity": 3, "description": "Summon a Capitaneus to jump up and smash enemies, dealing 92.40% Spectro DMG. This attack generates 4 extra Merciless Judgements, each dealing 46.20% Spectro DMG.\n\nThe Resonator with this Echo equipped in their main slot gains 12.00% Spectro DMG Bonus and 12.00% Heavy Attack DMG Bonus." },
@@ -764,6 +816,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["sierra-gale", "moonlit-clouds"],
+    "icon": "echoes/carapace.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Carapace to perform a spinning attack that deals 80.50% Aero DMG, followed by a slash that deals 120.75% Aero DMG." },
       { "rarity": 3, "description": "Transform into Carapace to perform a spinning attack that deals 91.00% Aero DMG, followed by a slash that deals 136.50% Aero DMG." },
@@ -779,6 +832,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["rejuvenating-glow", "lingering-tunes"],
+    "icon": "echoes/chasm-guardian.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Chasm Guardian to perform a Leap Strike that deals 196.65% Havoc DMG on hit. Current character loses 10.00% HP after the hit lands. Periodically restore current character's HP after 5s for up to 10.00% of their Max HP." },
       { "rarity": 3, "description": "Transform into Chasm Guardian to perform a Leap Strike that deals 222.30% Havoc DMG on hit. Current character loses 10.00% HP after the hit lands. Periodically restore current character's HP after 5s for up to 10.00% of their Max HP." },
@@ -794,6 +848,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["empyrean-anthem", "tidebreaking-courage", "dream-of-the-lost"],
+    "icon": "echoes/chop-chop.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Chop Chop to perform a series of consecutive attacks. The first 6 strikes each deal 12.84% Fusion DMG and finishing strike deals 51.36% Fusion DMG." },
       { "rarity": 3, "description": "Summon a Chop Chop to perform a series of consecutive attacks. The first 6 strikes each deal 14.98% Fusion DMG and finishing strike deals 59.92% Fusion DMG." },
@@ -809,6 +864,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["flaming-clawprint", "flamewings-shadow"],
+    "icon": "echoes/corrosaurus.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Corrosaurus to attack enemies, dealing 182.40% Fusion DMG.\n\nThe Resonator with this Echo equipped in the main slot gains 12.00% Fusion DMG Bonus and 20.00% Echo Skill DMG Bonus." },
       { "rarity": 3, "description": "Summon a Corrosaurus to attack enemies, dealing 212.80% Fusion DMG.\n\nThe Resonator with this Echo equipped in the main slot gains 12.00% Fusion DMG Bonus and 20.00% Echo Skill DMG Bonus." },
@@ -824,6 +880,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["frosty-resolve", "midnight-veil"],
+    "icon": "echoes/cuddle-wuddle.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Cuddle Wuddle and attack enemies with 4 strikes dealing 31.32% Physical DMG and 1 strike dealing 83.52% Physical DMG." },
       { "rarity": 3, "description": "Transform into Cuddle Wuddle and attack enemies with 4 strikes dealing 36.54% Physical DMG and 1 strike dealing 97.44% Physical DMG." },
@@ -839,6 +896,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["sierra-gale", "celestial-light"],
+    "icon": "echoes/cyan-feathered-heron.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Cyan-Feathered Heron and charge at the enemies, dealing 170.20% Aero DMG; This Echo Skill interrupts enemy Special Skills upon dealing damage." },
       { "rarity": 3, "description": "Transform into Cyan-Feathered Heron and charge at the enemies, dealing 192.40% Aero DMG; This Echo Skill interrupts enemy Special Skills upon dealing damage." },
@@ -854,6 +912,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["eternal-radiance", "tidebreaking-courage"],
+    "icon": "echoes/diurnus-knight.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Diurnus Knight and charge forward to attack enemies with the sword, dealing 178.80% Spectro DMG. DMG dealt to enemies inflicted by Spectro Frazzle is increased by 100.00%." },
       { "rarity": 3, "description": "Transform into Diurnus Knight and charge forward to attack enemies with the sword, dealing 208.60% Spectro DMG. DMG dealt to enemies inflicted by Spectro Frazzle is increased by 100.00%." },
@@ -869,6 +928,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["void-thunder", "lingering-tunes"],
+    "icon": "echoes/flautist.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Flautist, continuously emitting Electro lasers, dealing 38.29% Electro DMG for a total of 10 times. Gain 1 Concerto Energy every time a hit lands." },
       { "rarity": 3, "description": "Transform into Flautist, continuously emitting Electro lasers, dealing 43.29% Electro DMG for a total of 10 times. Gain 1 Concerto Energy every time a hit lands." },
@@ -884,6 +944,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["rite-of-gilded-revelation", "reel-of-spliced-memories"],
+    "icon": "echoes/flora-reindeer.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Flora Reindeer to attack enemies within a large range, dealing 128.4% Aero DMG." },
       { "rarity": 3, "description": "Summon a Flora Reindeer to attack enemies within a large range, dealing 149.8% Aero DMG." },
@@ -899,6 +960,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["song-of-feathered-trace", "heart-of-evils-purge", "lamp-of-nether-road"],
+    "icon": "echoes/fog-lionarch.webp",
     "skills": [
       { "rarity": 2, "description": "Use Echo Skill to summon Fog Lionarch to spit fire toward enemies, dealing 7 stages of 22.62% Fusion DMG." },
       { "rarity": 3, "description": "Use Echo Skill to summon Fog Lionarch to spit fire toward enemies, dealing 7 stages of 26.39% Fusion DMG." },
@@ -914,6 +976,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["song-of-feathered-trace", "heart-of-evils-purge", "lamp-of-nether-road"],
+    "icon": "echoes/forbidden-bastion.webp",
     "skills": [
       { "rarity": 2, "description": "Use Echo Skill to summon Forbidden Bastion to bash over enemies, dealing 158.40% Glacio DMG.\n\nResonators with this Echo equipped in the main slot gain Healing Bonus." },
       { "rarity": 3, "description": "Use Echo Skill to summon Forbidden Bastion to bash over enemies, dealing 184.80% Glacio DMG.\n\nResonators with this Echo equipped in the main slot gain Healing Bonus." },
@@ -929,6 +992,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["heart-of-sworn-vigil", "flower-of-tinged-yearning"],
+    "icon": "echoes/formrender.webp",
     "skills": [
       { "rarity": 2, "description": "Use Echo Skill to summon a Formrender, dealing 182.40% Fusion DMG.\nThe Resonator with this Echo equipped in the main slot gains 10.00% Energy Regen." },
       { "rarity": 3, "description": "Use Echo Skill to summon a Formrender, dealing 212.80% Fusion DMG.\nThe Resonator with this Echo equipped in the main slot gains 10.00% Energy Regen." },
@@ -944,6 +1008,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["halo-of-starry-radiance", "wishes-of-quiet-snowfall"],
+    "icon": "echoes/frostbite-coleoid.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Frostbite Coleoid to punch enemies, dealing 128.40% Glacio DMG." },
       { "rarity": 3, "description": "Summon a Frostbite Coleoid to punch enemies, dealing 149.80% Glacio DMG." },
@@ -959,6 +1024,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["freezing-frost", "moonlit-clouds"],
+    "icon": "echoes/glacio-dreadmane.webp",
     "skills": [
       { "rarity": 2, "description": "Lacerate enemies as a Glacio Dreadmane, dealing 154.10% Glacio DMG on each hit. Equipped with 2 charges and can be cast mid-air. Glacio Dreadmane deals 20.00% more DMG while in mid-air and generates 6 Icicles upon landing, each dealing 23.00% Glacio DMG." },
       { "rarity": 3, "description": "Lacerate enemies as a Glacio Dreadmane, dealing 174.20% Glacio DMG on each hit. Equipped with 2 charges and can be cast mid-air. Glacio Dreadmane deals 20.00% more DMG while in mid-air and generates 6 Icicles upon landing, each dealing 26.00% Glacio DMG." },
@@ -974,6 +1040,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["trailblazing-star", "wishes-of-quiet-snowfall"],
+    "icon": "echoes/glommoth.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Glommoth to stomp enemies, dealing 182.40% Glacio DMG.\nCasting Outro Skill within 15s after summoning Glommoth grants 12.00% Glacio DMG Bonus to the incoming Resonator for 15s." },
       { "rarity": 3, "description": "Summon a Glommoth to stomp enemies, dealing 212.80% Glacio DMG.\nCasting Outro Skill within 15s after summoning Glommoth grants 12.00% Glacio DMG Bonus to the incoming Resonator for 15s." },
@@ -989,6 +1056,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["molten-rift", "havoc-eclipse"],
+    "icon": "echoes/havoc-dreadmane.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into a Havoc Dreadmane to perform up to 2 tail strikes. Each stroke deals 83.84% Havoc DMG and inflicts an additional 55.89% Havoc DMG upon hitting the target.\n\nCD: 15s" },
       { "rarity": 3, "description": "Transform into a Havoc Dreadmane to perform up to 2 tail strikes. Each stroke deals 94.77% Havoc DMG and inflicts an additional 63.18% Havoc DMG upon hitting the target.\n\nCD: 15s" },
@@ -1004,6 +1072,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["tidebreaking-courage", "gusts-of-welkin", "crown-of-valor"],
+    "icon": "echoes/hurriclaw.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Hurriclaw and charge forward, dealing 104.40% Aero DMG upon hit plus 104.40% Aero DMG with a sweep attack. Hold the Echo Skill to continue charging forward. Use Echo Skill again while charging to perform a sweep attack." },
       { "rarity": 3, "description": "Transform into Hurriclaw and charge forward, dealing 121.80% Aero DMG upon hit plus 121.80% Aero DMG with a sweep attack. Hold the Echo Skill to continue charging forward. Use Echo Skill again while charging to perform a sweep attack." },
@@ -1019,6 +1088,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["pact-of-neonlight-leap", "wishes-of-quiet-snowfall", "reel-of-spliced-memories"],
+    "icon": "echoes/ironhoof.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into an Ironhoof to charge at enemies, dealing 35.76% Fusion DMG. At the end of the charge, unleash a goring attack that deals 8.94% Fusion DMG 3 times and 116.22% Fusion DMG once." },
       { "rarity": 3, "description": "Transform into an Ironhoof to charge at enemies, dealing 41.72% Fusion DMG. At the end of the charge, unleash a goring attack that deals 10.43% Fusion DMG 3 times and 135.59% Fusion DMG once." },
@@ -1034,6 +1104,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["windward-pilgrimage", "flaming-clawprint", "flamewings-shadow"],
+    "icon": "echoes/kerasaur.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into a Kerasaur to leap into the air and slam down, dealing 178.80% Aero DMG. Shortly after hittng the target, cast Echo Skill to charge at the target, 178.80% dealing Aero DMG. The Resonator with this Echo equipped in the main slot gains 12.00% Aero DMG Bonux and 12.00% Resonance Liberation DMG Bonus." },
       { "rarity": 3, "description": "Transform into a Kerasaur to leap into the air and slam down, dealing 208.60% Aero DMG. Shortly after hittng the target, cast Echo Skill to charge at the target, 208.60% dealing Aero DMG. The Resonator with this Echo equipped in the main slot gains 12.00% Aero DMG Bonux and 12.00% Resonance Liberation DMG Bonus." },
@@ -1049,6 +1120,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["trailblazing-star", "chromatic-foam"],
+    "icon": "echoes/kronablight.webp",
     "skills": []
   },
   {
@@ -1059,6 +1131,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["celestial-light"],
+    "icon": "echoes/lightcrusher.webp",
     "skills": [
       { "rarity": 2, "description": "Lunge forward as a Lightcrusher, dealing 97.29% Spectro DMG. Generate 6 Ablucence on hit. Each Ablucence explosion deals 10.81% Spectro DMG.\nHold the Echo Skill to stay in the Lightcrusher form, which allows you to leap up and pounce forward in the air for a short distance.\n\nCD: 15s" },
       { "rarity": 3, "description": "Lunge forward as a Lightcrusher, dealing 109.98% Spectro DMG. Generate 6 Ablucence on hit. Each Ablucence explosion deals 12.22% Spectro DMG.\nHold the Echo Skill to stay in the Lightcrusher form, which allows you to leap up and pounce forward in the air for a short distance.\n\nCD: 15s" },
@@ -1074,6 +1147,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["void-thunder", "freezing-frost"],
+    "icon": "echoes/lumiscale-construct.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into a Lumiscale Construct and enter a Parry Stance. If you are not attacked during the Parry Stance, slash to deal 397.90% Glacio DMG when the stance finishes. If attacked, counterattack instantly, dealing 397.90%+198.95% Glacio DMG. When hit with a Special Skill attack while in the Parry Stance, break the Special Skill and counterattack, dealing 397.90%+198.95% Glacio DMG.\n\nCD: 15s" },
       { "rarity": 3, "description": "Transform into a Lumiscale Construct and enter a Parry Stance. If you are not attacked during the Parry Stance, slash to deal 449.80% Glacio DMG when the stance finishes. If attacked, counterattack instantly, dealing 449.80%+224.90% Glacio DMG. When hit with a Special Skill attack while in the Parry Stance, break the Special Skill and counterattack, dealing 449.80%+224.90% Glacio DMG.\n\nCD: 15s" },
@@ -1089,6 +1163,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["pact-of-neonlight-leap", "reel-of-spliced-memories"],
+    "icon": "echoes/mining-reindeer.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Mining Reindeer to launch a charged attack at enemies, dealing 158.4% Electro DMG." },
       { "rarity": 3, "description": "Summon a Mining Reindeer to launch a charged attack at enemies, dealing 184.8% Electro DMG." },
@@ -1104,6 +1179,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["law-of-harmony"],
+    "icon": "echoes/nightmare-cyan-feathered-heron.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Cyan-Feathered Heron and charge at the enemies, dealing 170.20% Aero DMG; This Echo Skill interrupts enemy Special Skills upon dealing damage." },
       { "rarity": 3, "description": "Transform into Cyan-Feathered Heron and charge at the enemies, dealing 192.40% Aero DMG; This Echo Skill interrupts enemy Special Skills upon dealing damage." },
@@ -1119,6 +1195,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["thread-of-severed-fate"],
+    "icon": "echoes/nightmare-roseshroom.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Roseshroom that fires a laser, dealing 41.02% Havoc DMG up to 3 times." },
       { "rarity": 3, "description": "Summon a Roseshroom that fires a laser, dealing 46.37% Havoc DMG up to 3 times." },
@@ -1134,6 +1211,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["dream-of-the-lost"],
+    "icon": "echoes/nightmare-tambourinist.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Tambourinist that plays out Melodies of Annihilation. Any Resonator on the team gains the following effect for 10s upon obtaining a Melody of Annihilation: When the Resonator hits a target, the Tambourinist deals 10.35% Havoc DMG to the target, up to 10 times." },
       { "rarity": 3, "description": "Summon a Tambourinist that plays out Melodies of Annihilation. Any Resonator on the team gains the following effect for 10s upon obtaining a Melody of Annihilation: When the Resonator hits a target, the Tambourinist deals 11.70% Havoc DMG to the target, up to 10 times." },
@@ -1149,6 +1227,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["crown-of-valor"],
+    "icon": "echoes/nightmare-violet-feathered-heron.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Violet-Feathered Heron and enter a Parry Stance. Counterattack when the Parry stance is over, dealing 207.00% Electro DMG. If attacked during Parry Stance, you can counterattack in advance and additionally recover 5 Concerto Energy." },
       { "rarity": 3, "description": "Transform into Violet-Feathered Heron and enter a Parry Stance. Counterattack when the Parry stance is over, dealing 234.00% Electro DMG. If attacked during Parry Stance, you can counterattack in advance and additionally recover 5 Concerto Energy." },
@@ -1164,6 +1243,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["flamewings-shadow"],
+    "icon": "echoes/nightmare-viridblaze-saurian.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Viridblaze Saurian to continuously spit fire, dealing 12.31% Fusion DMG 10 times." },
       { "rarity": 3, "description": "Summon a Viridblaze Saurian to continuously spit fire, dealing 13.91% Fusion DMG 10 times." },
@@ -1179,6 +1259,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["midnight-veil", "empyrean-anthem"],
+    "icon": "echoes/nocturnus-knight.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Nocturnus Knight and strike enemies in front of you from the air, dealing 178.80% Havoc DMG." },
       { "rarity": 3, "description": "Transform into Nocturnus Knight and strike enemies in front of you from the air, dealing 208.60% Havoc DMG." },
@@ -1194,6 +1275,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["windward-pilgrimage", "flaming-clawprint"],
+    "icon": "echoes/pilgrims-shell.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Pilgrim's Shell to attack nearby enemies, dealing 178.80% Aero DMG." },
       { "rarity": 3, "description": "Summon a Pilgrim's Shell to attack nearby enemies, dealing 208.60% Aero DMG." },
@@ -1209,6 +1291,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["frosty-resolve", "midnight-veil"],
+    "icon": "echoes/questless-knight.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Questless Knight and smash the surrounding enemies, dealing 208.80% Electro DMG." },
       { "rarity": 3, "description": "Transform into Questless Knight and smash the surrounding enemies, dealing 243.60% Electro DMG." },
@@ -1224,6 +1307,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["eternal-radiance", "gusts-of-welkin", "law-of-harmony"],
+    "icon": "echoes/rage-against-the-statue.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Rage Against the Statue to attack enemies, dealing 208.80% Spectro DMG. Hold the Echo Skill to maintain the Echo form and charge towards enemies, dealing 313.20% Spectro DMG." },
       { "rarity": 3, "description": "Transform into Rage Against the Statue to attack enemies, dealing 243.60% Spectro DMG. Hold the Echo Skill to maintain the Echo form and charge towards enemies, dealing 365.40% Spectro DMG." },
@@ -1239,6 +1323,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["trailblazing-star", "chromatic-foam"],
+    "icon": "echoes/reminiscence-kronaclaw.webp",
     "skills": []
   },
   {
@@ -1249,6 +1334,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["rejuvenating-glow", "celestial-light"],
+    "icon": "echoes/rocksteady-guardian.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Rocksteady Guardian and enter a Parry State. Upon being attacked, deal Spectro DMG equal to 5.96% of the Resonator's Max HP, and perform a follow-up attack that deals Spectro DMG equal to 5.96% of the Resonator's Max HP.\n\nUse the Echo Skill again to exit the transformation.\n\nIf the attack received is a Special Skill attack, interrupt the enemy's Special Skill, gain a Shield equal to 30% Max HP, and perform a two-stage follow-up attack, each dealing Spectro DMG equal to 3.97% of the Resonator's Max HP. These follow-up attacks simultaneously launch three ground-breaking waves, each dealing Spectro DMG equal to 3.31% of the Resonator's Max HP." },
       { "rarity": 3, "description": "Transform into Rocksteady Guardian and enter a Parry State. Upon being attacked, deal Spectro DMG equal to 6.73% of the Resonator's Max HP, and perform a follow-up attack that deals Spectro DMG equal to 6.73% of the Resonator's Max HP.\n\nUse the Echo Skill again to exit the transformation.\n\nIf the attack received is a Special Skill attack, interrupt the enemy's Special Skill, gain a Shield equal to 30% Max HP, and perform a two-stage follow-up attack, each dealing Spectro DMG equal to 4.49% of the Resonator's Max HP. These follow-up attacks simultaneously launch three ground-breaking waves, each dealing Spectro DMG equal to 3.74% of the Resonator's Max HP." },
@@ -1264,6 +1350,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["freezing-frost", "havoc-eclipse"],
+    "icon": "echoes/roseshroom.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Roseshroom that fires a laser, dealing 41.01% Havoc DMG up to 3 times." },
       { "rarity": 3, "description": "Summon a Roseshroom that fires a laser, dealing 46.36% Havoc DMG up to 3 times." },
@@ -1279,6 +1366,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["pact-of-neonlight-leap", "halo-of-starry-radiance", "sound-of-true-name"],
+    "icon": "echoes/sabercat-prowler.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Sabercat Prowler to fire beams at enemies, dealing 128.40% Havoc DMG." },
       { "rarity": 3, "description": "Summon a Sabercat Prowler to fire beams at enemies, dealing 149.80% Havoc DMG." },
@@ -1294,6 +1382,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["pact-of-neonlight-leap", "halo-of-starry-radiance", "sound-of-true-name"],
+    "icon": "echoes/sabercat-reaver.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Sabercat Reaver to attack enemies, dealing 128.40% Fusion DMG." },
       { "rarity": 3, "description": "Summon a Sabercat Reaver to attack enemies, dealing 149.80% Fusion DMG." },
@@ -1309,6 +1398,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["flash-of-electric-reflection", "flower-of-tinged-yearning"],
+    "icon": "echoes/skywatch-lancer.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Skywatch Lancer to attack the target, dealing 21.39% Aero DMG 6 times." },
       { "rarity": 3, "description": "Summon a Skywatch Lancer to attack the target, dealing 24.96% Aero DMG 6 times." },
@@ -1324,6 +1414,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["heart-of-sworn-vigil", "flash-of-electric-reflection"],
+    "icon": "echoes/soulfrayer.webp",
     "skills": [
       { "rarity": 2, "description": "Use Echo Skill to summon a Soulfrayer, dealing 60.79% Electro DMG 3 times.\nCasting Outro Skill within 15s after summoning Soulfrayer grants 12.00% Electro DMG Bonus to the incoming Resonator for 15s." },
       { "rarity": 3, "description": "Use Echo Skill to summon a Soulfrayer, dealing 70.92% Electro DMG 3 times.\nCasting Outro Skill within 15s after summoning Soulfrayer grants 12.00% Electro DMG Bonus to the incoming Resonator for 15s." },
@@ -1339,6 +1430,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["halo-of-starry-radiance", "chromatic-foam", "sound-of-true-name"],
+    "icon": "echoes/spacetrek-explorer.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Spacetrek Explorer to grant nearby active Resonators in the team a Shield equal to 10% of the summoner's Max HP for 4s." },
       { "rarity": 3, "description": "Summon a Spacetrek Explorer to grant nearby active Resonators in the team a Shield equal to 10% of the summoner's Max HP for 4s." },
@@ -1354,6 +1446,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["moonlit-clouds", "lingering-tunes"],
+    "icon": "echoes/spearback.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Spearback to perform 5 consecutive attacks. The first 4 attacks deal 21.53% Physical DMG, and the last deals 36.91% Physical DMG." },
       { "rarity": 3, "description": "Summon a Spearback to perform 5 consecutive attacks. The first 4 attacks deal 24.34% Physical DMG, and the last deals 41.73% Physical DMG." },
@@ -1369,6 +1462,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["rejuvenating-glow", "moonlit-clouds"],
+    "icon": "echoes/stonewall-bracer.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Stonewall Bracer and charge forward, dealing 80.96% Physical DMG on-hit, then smash to deal 121.44% Physical DMG, and gain a shield of 10.00% of current character's Max HP that lasts 7s. Use the Echo skill again to exit the transformation state." },
       { "rarity": 3, "description": "Transform into Stonewall Bracer and charge forward, dealing 91.52% Physical DMG on-hit, then smash to deal 137.28% Physical DMG, and gain a shield of 10.00% of current character's Max HP that lasts 7s. Use the Echo skill again to exit the transformation state." },
@@ -1384,6 +1478,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["freezing-frost", "havoc-eclipse"],
+    "icon": "echoes/tambourinist.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Tambourinist that plays out Melodies of Annihilation. Any Resonator on the team gains the following effect for 10s upon obtaining a Melody of Annihilation: When the Resonator hits a target, the Tambourinist deals 10.35% Havoc DMG to the target, up to 10 times." },
       { "rarity": 3, "description": "Summon a Tambourinist that plays out Melodies of Annihilation. Any Resonator on the team gains the following effect for 10s upon obtaining a Melody of Annihilation: When the Resonator hits a target, the Tambourinist deals 11.70% Havoc DMG to the target, up to 10 times." },
@@ -1399,6 +1494,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["rite-of-gilded-revelation", "trailblazing-star", "sound-of-true-name"],
+    "icon": "echoes/twin-nova-collapsar-blade.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into a Twin Nova: Collapsar Blade to rapidly fire at enemies for 5s, with each attack dealing 1.34% Electro DMG.\n\nThe Resonator with this Echo equipped in the main slot gains 12.00% Electro DMG Bonus and 12.00% Basic Attack DMG Bonus." },
       { "rarity": 3, "description": "Transform into a Twin Nova: Collapsar Blade to rapidly fire at enemies for 5s, with each attack dealing 1.56% Electro DMG.\n\nThe Resonator with this Echo equipped in the main slot gains 12.00% Electro DMG Bonus and 12.00% Basic Attack DMG Bonus." },
@@ -1414,6 +1510,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["rite-of-gilded-revelation", "chromatic-foam"],
+    "icon": "echoes/twin-nova-nebulous-cannon.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into a Twin Nova: Nebulous Cannon to slash enemies twice, with each attack dealing 53.67% Spectro DMG.\n\nThe Resonator with this Echo equipped in the main slot gains 12.00% Spectro DMG Bonus and 12.00% Basic Attack DMG Bonus." },
       { "rarity": 3, "description": "Transform into a Twin Nova: Nebulous Cannon to slash enemies twice, with each attack dealing 62.62% Spectro DMG.\n\nThe Resonator with this Echo equipped in the main slot gains 12.00% Spectro DMG Bonus and 12.00% Basic Attack DMG Bonus." },
@@ -1429,6 +1526,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["molten-rift", "void-thunder"],
+    "icon": "echoes/violet-feathered-heron.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Violet-Feathered Heron and enter a Parry Stance. Counterattack when the Parry stance is over, dealing 216.00% Electro DMG. If attacked during Parry Stance, you can counterattack in advance and additionally recover 5 Concerto Energy." },
       { "rarity": 3, "description": "Transform into Violet-Feathered Heron and enter a Parry Stance. Counterattack when the Parry stance is over, dealing 252.00% Electro DMG. If attacked during Parry Stance, you can counterattack in advance and additionally recover 5 Concerto Energy." },
@@ -1444,6 +1542,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["molten-rift", "moonlit-clouds"],
+    "icon": "echoes/viridblaze-saurian.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Viridblaze Saurian to continuously spit fire, dealing 12.30% Fusion DMG 10 times." },
       { "rarity": 3, "description": "Summon a Viridblaze Saurian to continuously spit fire, dealing 13.91% Fusion DMG 10 times." },
@@ -1459,6 +1558,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["eternal-radiance", "empyrean-anthem"],
+    "icon": "echoes/vitreum-dancer.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Vitreum Dancer and attack surrounding enemies, dealing 208.80% Electro DMG.\nThe Resonator with this Echo equipped in their main slot gains 12% Electro DMG Bonus." },
       { "rarity": 3, "description": "Transform into Vitreum Dancer and attack surrounding enemies, dealing 243.60% Electro DMG.\nThe Resonator with this Echo equipped in their main slot gains 12% Electro DMG Bonus." },
@@ -1474,6 +1574,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["reel-of-spliced-memories"],
+    "icon": "echoes/voidwing-moth.webp",
     "skills": [
       { "rarity": 2, "description": "Press Echo Skill to transform into Voidwing Moth, dealing 270.00% Spectro DMG to nearby enemies.\nHold Echo Skill to continuously attack, dealing up to 12 instances of 32.89% Spectro DMG.\nWithin 15s after using this Echo skill, casting Outro Skill increases the incoming Resonator's ATK by 12.00% for 15s." },
       { "rarity": 3, "description": "Press Echo Skill to transform into Voidwing Moth, dealing 315.00% Spectro DMG to nearby enemies.\nHold Echo Skill to continuously attack, dealing up to 12 instances of 38.37% Spectro DMG.\nWithin 15s after using this Echo skill, casting Outro Skill increases the incoming Resonator's ATK by 12.00% for 15s." },
@@ -1489,6 +1590,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["rite-of-gilded-revelation", "wishes-of-quiet-snowfall"],
+    "icon": "echoes/windlash-coleoid.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into a Windlash Coleoid to kick enemies, dealing 178.80% Aero DMG." },
       { "rarity": 3, "description": "Transform into a Windlash Coleoid to kick enemies, dealing 208.60% Aero DMG." },
@@ -1504,6 +1606,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["tidebreaking-courage", "gusts-of-welkin", "flaming-clawprint"],
+    "icon": "echoes/aero-drake.webp",
     "skills": [
       { "rarity": 2, "description": "Summon an Aero Drake to attack enemies, dealing 86.40% Aero DMG 3 times." },
       { "rarity": 3, "description": "Summon an Aero Drake to attack enemies, dealing 100.80% Aero DMG 3 times." },
@@ -1519,6 +1622,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["void-thunder", "sierra-gale"],
+    "icon": "echoes/aero-predator.webp",
     "skills": [
       { "rarity": 2, "description": "Summon an Aero Predator that throws a dart forward. The dart will bounce between enemies up to three times, dealing 20.70% Aero DMG each time it hits." },
       { "rarity": 3, "description": "Summon an Aero Predator that throws a dart forward. The dart will bounce between enemies up to three times, dealing 23.40% Aero DMG each time it hits." },
@@ -1534,6 +1638,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["eternal-radiance", "tidebreaking-courage"],
+    "icon": "echoes/aero-prism.webp",
     "skills": [
       { "rarity": 2, "description": "Summon an Aero Prism to attack enemies, dealing 12.84% Aero DMG." },
       { "rarity": 3, "description": "Summon an Aero Prism to attack enemies, dealing 14.98% Aero DMG." },
@@ -1549,6 +1654,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["heart-of-evils-purge", "flash-of-electric-reflection"],
+    "icon": "echoes/aureate-picket.webp",
     "skills": [
       { "rarity": 2, "description": "Use Echo Skill to transform into an Aureate Picket, immediately recover 0.55% HP times plus an additional instance of 24 points of HP, then bash into enemies and deal 102.60% Aero DMG." },
       { "rarity": 3, "description": "Use Echo Skill to transform into an Aureate Picket, immediately recover 0.55% HP times plus an additional instance of 24 points of HP, then bash into enemies and deal 119.70% Aero DMG." },
@@ -1564,6 +1670,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["sierra-gale", "havoc-eclipse"],
+    "icon": "echoes/baby-roseshroom.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Baby Roseshroom that fires a laser, dealing 23.00%+46 Havoc DMG." },
       { "rarity": 3, "description": "Summon a Baby Roseshroom that fires a laser, dealing 26.00%+52 Havoc DMG." },
@@ -1579,6 +1686,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["molten-rift", "void-thunder", "lingering-tunes"],
+    "icon": "echoes/baby-viridblaze-saurian.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Baby Viridblaze Saurian to rest in place, and slowly restore HP." },
       { "rarity": 3, "description": "Transform into Baby Viridblaze Saurian to rest in place, and slowly restore HP." },
@@ -1594,6 +1702,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["heart-of-sworn-vigil"],
+    "icon": "echoes/bloomburst-puppet.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Bloomburst Puppet to startle the target, dealing 1 instance of 17.28% Glacio DMG, followed by 2 instances of 8.64% Glacio DMG and 1 instance of 51.84% Glacio DMG." },
       { "rarity": 3, "description": "Summon a Bloomburst Puppet to startle the target, dealing 1 instance of 20.16% Glacio DMG, followed by 2 instances of 10.08% Glacio DMG and 1 instance of 60.48% Glacio DMG." },
@@ -1609,6 +1718,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["tidebreaking-courage", "empyrean-anthem", "crown-of-valor"],
+    "icon": "echoes/calcified-junrock.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Calcified Junrock that restores HP for nearby Resonators in the team by 1.68% of their Max HP, up to 5 times." },
       { "rarity": 3, "description": "Summon a Calcified Junrock that restores HP for nearby Resonators in the team by 1.96% of their Max HP, up to 5 times." },
@@ -1624,6 +1734,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["frosty-resolve", "midnight-veil", "empyrean-anthem"],
+    "icon": "echoes/chest-mimic.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Chest Mimic to attack enemies with 3 consecutive strikes, each dealing 42.80% Spectro DMG." },
       { "rarity": 3, "description": "Summon a Chest Mimic to attack enemies with 3 consecutive strikes, each dealing 49.93% Spectro DMG." },
@@ -1639,6 +1750,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["sierra-gale", "havoc-eclipse"],
+    "icon": "echoes/chirpuff.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Chirpuff that self-inflates and blasts a powerful gust of wind forward 3 times. Each blast inflicts 27.60% Aero DMG and pushes enemies backwards." },
       { "rarity": 3, "description": "Summon a Chirpuff that self-inflates and blasts a powerful gust of wind forward 3 times. Each blast inflicts 31.20% Aero DMG and pushes enemies backwards." },
@@ -1654,6 +1766,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["eternal-radiance", "tidebreaking-courage"],
+    "icon": "echoes/chop-chop-headless.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Chop Chop: Headless to attack enemies, dealing 86.40% Fusion DMG." },
       { "rarity": 3, "description": "Summon a Chop Chop: Headless to attack enemies, dealing 100.80% Fusion DMG." },
@@ -1669,6 +1782,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["frosty-resolve", "tidebreaking-courage"],
+    "icon": "echoes/chop-chop-leftless.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Chop Chop: Leftless to attack enemies, dealing 86.40% Spectro DMG." },
       { "rarity": 3, "description": "Summon a Chop Chop: Leftless to attack enemies, dealing 100.80% Spectro DMG." },
@@ -1684,6 +1798,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["frosty-resolve", "tidebreaking-courage"],
+    "icon": "echoes/chop-chop-rightless.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Chop Chop: Rightless to attack enemies, dealing 86.40% Havoc DMG." },
       { "rarity": 3, "description": "Summon a Chop Chop: Rightless to attack enemies, dealing 100.80% Havoc DMG." },
@@ -1699,6 +1814,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["celestial-light", "freezing-frost"],
+    "icon": "echoes/clang-bang.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Clang Bang that follows the enemy and eventually self-combusts, dealing 23.00%+46 Glacio DMG.\n\nCD: 8s" },
       { "rarity": 3, "description": "Summon a Clang Bang that follows the enemy and eventually self-combusts, dealing 26.00%+52 Glacio DMG.\n\nCD: 8s" },
@@ -1714,6 +1830,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["celestial-light", "rejuvenating-glow", "moonlit-clouds"],
+    "icon": "echoes/cruisewing.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Cruisewing that restores HP for all current team characters by 1.20% of their Max HPs plus an additional 80 points of HP, up to 4 times." },
       { "rarity": 3, "description": "Summon a Cruisewing that restores HP for all current team characters by 1.40% of their Max HPs plus an additional 80 points of HP, up to 4 times." },
@@ -1729,6 +1846,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["gusts-of-welkin", "windward-pilgrimage", "flaming-clawprint"],
+    "icon": "echoes/devotees-flesh.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Devotee's Flesh to attack enemies, dealing 28.80% Aero DMG 3 times." },
       { "rarity": 3, "description": "Summon a Devotee's Flesh to attack enemies, dealing 33.60% Aero DMG 3 times." },
@@ -1744,6 +1862,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["moonlit-clouds", "lingering-tunes"],
+    "icon": "echoes/diamondclaw.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Crystal Scorpion and enter a Parry State. Counterattack when the Parry State is over, dealing 34.50%+69 Physical DMG." },
       { "rarity": 3, "description": "Transform into Crystal Scorpion and enter a Parry State. Counterattack when the Parry State is over, dealing 39.00%+78 Physical DMG." },
@@ -1759,6 +1878,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["eternal-radiance", "tidebreaking-courage"],
+    "icon": "echoes/diggy-duggy.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Diggy Duggy and jump up into the air to smash onto enemies, dealing 178.80% Physical DMG." },
       { "rarity": 3, "description": "Transform into Diggy Duggy and jump up into the air to smash onto enemies, dealing 208.60% Physical DMG." },
@@ -1774,6 +1894,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["sierra-gale", "rejuvenating-glow"],
+    "icon": "echoes/dwarf-cassowary.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Dwarf Cassowary that tracks and attacks the enemy, dealing 27.60% Physical DMG 3 times(s).\n\nCD: 8s" },
       { "rarity": 3, "description": "Summon a Dwarf Cassowary that tracks and attacks the enemy, dealing 31.20% Physical DMG 3 times(s).\n\nCD: 8s" },
@@ -1789,6 +1910,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["midnight-veil", "gusts-of-welkin", "flaming-clawprint"],
+    "icon": "echoes/electro-drake.webp",
     "skills": [
       { "rarity": 2, "description": "Summon an Electro Drake to attack enemies, dealing 28.80% Electro DMG 3 times." },
       { "rarity": 3, "description": "Summon an Electro Drake to attack enemies, dealing 33.60% Electro DMG 3 times." },
@@ -1804,6 +1926,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["molten-rift", "void-thunder"],
+    "icon": "echoes/electro-predator.webp",
     "skills": [
       { "rarity": 2, "description": "Summon an Electro Predator to shoot the enemy 5 times. The first 4 shots deals 12.42% Electro DMG, and the last deals 33.12% Electro DMG." },
       { "rarity": 3, "description": "Summon an Electro Predator to shoot the enemy 5 times. The first 4 shots deals 14.04% Electro DMG, and the last deals 37.44% Electro DMG." },
@@ -1819,6 +1942,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["freezing-frost", "havoc-eclipse"],
+    "icon": "echoes/excarat.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into an Excarat and tunnel underground to advance. In this state, you have the ability to change your direction and are immune to damage." },
       { "rarity": 3, "description": "Transform into an Excarat and tunnel underground to advance. In this state, you have the ability to change your direction and are immune to damage." },
@@ -1834,6 +1958,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["eternal-radiance", "midnight-veil", "dream-of-the-lost"],
+    "icon": "echoes/fae-ignis.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Fae Ignis to attack enemies, dealing 86.40% Havoc DMG." },
       { "rarity": 3, "description": "Summon a Fae Ignis to attack enemies, dealing 100.80% Havoc DMG." },
@@ -1849,6 +1974,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["void-thunder", "rejuvenating-glow", "moonlit-clouds"],
+    "icon": "echoes/fission-junrock.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Fission Junrock. Generate a Resonance Effect that restores 2% HP for friendly units each time. If not in combat, you can pick up minerals or plants nearby." },
       { "rarity": 3, "description": "Summon a Fission Junrock. Generate a Resonance Effect that restores 2% HP for friendly units each time. If not in combat, you can pick up minerals or plants nearby." },
@@ -1864,6 +1990,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["pact-of-neonlight-leap", "rite-of-gilded-revelation", "sound-of-true-name", "reel-of-spliced-memories"],
+    "icon": "echoes/flora-drone.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Flora Drone, dealing 43.20% Aero DMG to enemies and healing Resonators within range by 2.40% of their Max HP plus an additional 160 HP." },
       { "rarity": 3, "description": "Summon a Flora Drone, dealing 50.40% Aero DMG to enemies and healing Resonators within range by 2.80% of their Max HP plus an additional 160 HP." },
@@ -1879,6 +2006,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["song-of-feathered-trace", "heart-of-sworn-vigil"],
+    "icon": "echoes/fog-lionarch-body.webp",
     "skills": [
       { "rarity": 2, "description": "Use Echo Skill to summon Fog Lionarch: Body to ram into enemies, dealing 128.40% Fusion DMG." },
       { "rarity": 3, "description": "Use Echo Skill to summon Fog Lionarch: Body to ram into enemies, dealing 149.80% Fusion DMG." },
@@ -1894,6 +2022,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["song-of-feathered-trace", "heart-of-sworn-vigil"],
+    "icon": "echoes/fog-lionarch-head.webp",
     "skills": [
       { "rarity": 2, "description": "Use Echo Skill to summon Fog Lionarch: Head to dart toward enemies, dealing 86.40% Fusion DMG." },
       { "rarity": 3, "description": "Use Echo Skill to summon Fog Lionarch: Head to dart toward enemies, dealing 100.80% Fusion DMG." },
@@ -1909,6 +2038,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["eternal-radiance", "midnight-veil"],
+    "icon": "echoes/frostscourge-stalker.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Frostscourge Stalker to attack enemies, dealing 86.40% Glacio DMG." },
       { "rarity": 3, "description": "Summon a Frostscourge Stalker to attack enemies, dealing 100.80% Glacio DMG." },
@@ -1924,6 +2054,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["windward-pilgrimage", "flaming-clawprint"],
+    "icon": "echoes/fusion-drake.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Fusion Drake to attack enemies, dealing 17.28% Fusion DMG 3 times." },
       { "rarity": 3, "description": "Summon a Fusion Drake to attack enemies, dealing 20.16% Fusion DMG 3 times." },
@@ -1939,6 +2070,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["molten-rift", "rejuvenating-glow"],
+    "icon": "echoes/fusion-dreadmane.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Fusion Dreadmane that fiercely strikes the enemy, dealing 23.00%+46 Fusion DMG." },
       { "rarity": 3, "description": "Summon a Fusion Dreadmane that fiercely strikes the enemy, dealing 26.00%+52 Fusion DMG." },
@@ -1954,6 +2086,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["freezing-frost", "molten-rift", "lingering-tunes"],
+    "icon": "echoes/fusion-prism.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Fusion Prism to fire a crystal shard, dealing 23.00%+46 Fusion DMG." },
       { "rarity": 3, "description": "Summon a Fusion Prism to fire a crystal shard, dealing 26.00%+52 Fusion DMG." },
@@ -1969,6 +2102,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["molten-rift", "void-thunder", "sierra-gale"],
+    "icon": "echoes/fusion-warrior.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Fusion Warrior to perform a Counterattack. If the Counterattack is successful, the cooldown time of this skill will be reduced by 70.00%, and 207.00% Fusion DMG will be dealt." },
       { "rarity": 3, "description": "Transform into Fusion Warrior to perform a Counterattack. If the Counterattack is successful, the cooldown time of this skill will be reduced by 70.00%, and 234.00% Fusion DMG will be dealt." },
@@ -1984,6 +2118,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["frosty-resolve", "empyrean-anthem"],
+    "icon": "echoes/galescourge-stalker.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Galescourge Stalker that restores nearby party members' HP by 1.80% of their Max HP, up to 3 times." },
       { "rarity": 3, "description": "Summon a Galescourge Stalker that restores nearby party members' HP by 2.10% of their Max HP, up to 3 times." },
@@ -1999,6 +2134,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["pact-of-neonlight-leap", "halo-of-starry-radiance", "trailblazing-star"],
+    "icon": "echoes/geospider-s4.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Geospider S4 to attack enemies, dealing 34.56% Spectro DMG once and 51.84% Spectro DMG once." },
       { "rarity": 3, "description": "Summon a Geospider S4 to attack enemies, dealing 40.32% Spectro DMG once and 60.48% Spectro DMG once." },
@@ -2014,6 +2150,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["gusts-of-welkin", "windward-pilgrimage"],
+    "icon": "echoes/glacio-drake.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Glacio Drake to attack enemies, dealing 17.28% Glacio DMG 5 times." },
       { "rarity": 3, "description": "Summon a Glacio Drake to attack enemies, dealing 20.16% Glacio DMG 5 times." },
@@ -2029,6 +2166,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["freezing-frost", "celestial-light"],
+    "icon": "echoes/glacio-predator.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Glacio Predator that throws an ice spear, dealing 33.12% Glacio DMG on hit. Deal 3.31% Glacio DMG up to 10 times during the charging time, and 16.56% Glacio DMG when the spear explodes." },
       { "rarity": 3, "description": "Summon a Glacio Predator that throws an ice spear, dealing 37.44% Glacio DMG on hit. Deal 3.74% Glacio DMG up to 10 times during the charging time, and 18.72% Glacio DMG when the spear explodes." },
@@ -2044,6 +2182,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["freezing-frost", "havoc-eclipse", "moonlit-clouds"],
+    "icon": "echoes/glacio-prism.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Glacio Prism that continuously fires three crystal shards, each dealing 27.60% Glacio DMG." },
       { "rarity": 3, "description": "Summon a Glacio Prism that continuously fires three crystal shards, each dealing 31.20% Glacio DMG." },
@@ -2059,6 +2198,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["eternal-radiance", "frosty-resolve", "law-of-harmony"],
+    "icon": "echoes/golden-junrock.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Golden Junrock that charges forward, dealing 86.40% Spectro DMG to enemies in its path." },
       { "rarity": 3, "description": "Summon a Golden Junrock that charges forward, dealing 100.80% Spectro DMG to enemies in its path." },
@@ -2074,6 +2214,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["freezing-frost", "celestial-light"],
+    "icon": "echoes/gulpuff.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Gulpuff that blows bubbles 5 times, each time dealing 16.56% Glacio DMG." },
       { "rarity": 3, "description": "Summon a Gulpuff that blows bubbles 5 times, each time dealing 18.72% Glacio DMG." },
@@ -2089,6 +2230,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["windward-pilgrimage", "flaming-clawprint", "thread-of-severed-fate"],
+    "icon": "echoes/havoc-drake.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Havoc Drake to attack enemies, dealing 86.40% Havoc DMG 3 times." },
       { "rarity": 3, "description": "Summon a Havoc Drake to attack enemies, dealing 100.80% Havoc DMG 3 times." },
@@ -2104,6 +2246,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["void-thunder", "celestial-light", "havoc-eclipse"],
+    "icon": "echoes/havoc-prism.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Havoc Prism to fire five crystal shards, each dealing 16.56% Havoc DMG." },
       { "rarity": 3, "description": "Summon a Havoc Prism to fire five crystal shards, each dealing 18.72% Havoc DMG." },
@@ -2119,6 +2262,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["celestial-light", "havoc-eclipse"],
+    "icon": "echoes/havoc-warrior.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Havoc Warrior to attack up to 3 times, dealing 123.43% Havoc DMG each time." },
       { "rarity": 3, "description": "Transform into Havoc Warrior to attack up to 3 times, dealing 139.53% Havoc DMG each time." },
@@ -2134,6 +2278,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["freezing-frost", "celestial-light"],
+    "icon": "echoes/hoartoise.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Hoartoise and slowly restore HP. Use the Echo skill again to exit the transformation state." },
       { "rarity": 3, "description": "Transform into Hoartoise and slowly restore HP. Use the Echo skill again to exit the transformation state." },
@@ -2149,6 +2294,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["frosty-resolve", "empyrean-anthem"],
+    "icon": "echoes/hocus-pocus.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Hocus Pocus to attack enemies with 3 consecutive strikes, each dealing 28.80% Havoc DMG." },
       { "rarity": 3, "description": "Summon a Hocus Pocus to attack enemies with 3 consecutive strikes, each dealing 33.60% Havoc DMG." },
@@ -2164,6 +2310,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["sierra-gale", "lingering-tunes"],
+    "icon": "echoes/hooscamp.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Hooscamp Flinger and pounce at the enemies, dealing 34.50%+69 Aero DMG." },
       { "rarity": 3, "description": "Transform into Hooscamp Flinger and pounce at the enemies, dealing 39.00%+78 Aero DMG." },
@@ -2179,6 +2326,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["trailblazing-star", "wishes-of-quiet-snowfall", "reel-of-spliced-memories"],
+    "icon": "echoes/iceglint-dancer.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into an Iceglint Dancer to attack enemies, dealing 136.80% Glacio DMG." },
       { "rarity": 3, "description": "Transform into an Iceglint Dancer to attack enemies, dealing 159.60% Glacio DMG." },
@@ -2194,6 +2342,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["heart-of-sworn-vigil"],
+    "icon": "echoes/jade-nether-serpent.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Jade Nether Serpent that bombards the target with fireballs, dealing 8.64% Fusion DMG 5 times, then 43.20% Fusion DMG once." },
       { "rarity": 3, "description": "Summon a Jade Nether Serpent that bombards the target with fireballs, dealing 10.08% Fusion DMG 5 times, then 50.40% Fusion DMG once." },
@@ -2209,6 +2358,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["heart-of-evils-purge", "flower-of-tinged-yearning"],
+    "icon": "echoes/kernel-puppet-anger.webp",
     "skills": [
       { "rarity": 2, "description": "Use Echo Skill to summon Kernel Puppet: Worry to attack enemies, dealing 86.40% Fusion DMG." },
       { "rarity": 3, "description": "Use Echo Skill to summon Kernel Puppet: Worry to attack enemies, dealing 100.80% Fusion DMG." },
@@ -2224,6 +2374,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["lamp-of-nether-road", "flower-of-tinged-yearning"],
+    "icon": "echoes/kernel-puppet-fright.webp",
     "skills": [
       { "rarity": 2, "description": "Use Echo Skill to summon Kernel Puppet: Fright to attack enemies, dealing an instance of 34.56% Havoc DMG and an instance of 51.84% Havoc DMG." },
       { "rarity": 3, "description": "Use Echo Skill to summon Kernel Puppet: Fright to attack enemies, dealing an instance of 40.32% Havoc DMG and an instance of 60.48% Havoc DMG." },
@@ -2239,6 +2390,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["lamp-of-nether-road", "flower-of-tinged-yearning"],
+    "icon": "echoes/kernel-puppet-grief.webp",
     "skills": [
       { "rarity": 2, "description": "Use Echo Skill to summon Kernel Puppet: Grief to attack enemies, dealing 86.40% Spectro DMG." },
       { "rarity": 3, "description": "Use Echo Skill to summon Kernel Puppet: Grief to attack enemies, dealing 100.80% Spectro DMG." },
@@ -2254,6 +2406,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["song-of-feathered-trace", "heart-of-sworn-vigil"],
+    "icon": "echoes/kernel-puppet-joy.webp",
     "skills": [
       { "rarity": 2, "description": "Use Echo Skill to summon Kernel Puppet: Joy to attack enemies, dealing 86.40% Physical DMG." },
       { "rarity": 3, "description": "Use Echo Skill to summon Kernel Puppet: Joy to attack enemies, dealing 100.80% Physical DMG." },
@@ -2269,6 +2422,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["heart-of-evils-purge", "flower-of-tinged-yearning"],
+    "icon": "echoes/kernel-puppet-reflection.webp",
     "skills": [
       { "rarity": 2, "description": "Use Echo Skill to summon Kernel Puppet: Reflection to attack enemies, dealing 43.20% Electro DMG." },
       { "rarity": 3, "description": "Use Echo Skill to summon Kernel Puppet: Reflection to attack enemies, dealing 50.40% Electro DMG." },
@@ -2284,6 +2438,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["heart-of-evils-purge", "flash-of-electric-reflection"],
+    "icon": "echoes/kernel-puppet-worry.webp",
     "skills": [
       { "rarity": 2, "description": "Use Echo Skill to summon Kernel Puppet: Worry to attack enemies, dealing 43.20% Glacio DMG." },
       { "rarity": 3, "description": "Use Echo Skill to summon Kernel Puppet: Worry to attack enemies, dealing 50.40% Glacio DMG." },
@@ -2299,6 +2454,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["gusts-of-welkin", "midnight-veil", "flaming-clawprint"],
+    "icon": "echoes/la-guardia.webp",
     "skills": []
   },
   {
@@ -2309,6 +2465,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["lingering-tunes", "molten-rift"],
+    "icon": "echoes/lava-larva.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Lava Larva that continuously attacks enemies, dealing 27.60% Fusion DMG with each hit. The Lava Larva disappears when the summoner is switched out or moves too far away." },
       { "rarity": 3, "description": "Summon a Lava Larva that continuously attacks enemies, dealing 31.20% Fusion DMG with each hit. The Lava Larva disappears when the summoner is switched out or moves too far away." },
@@ -2324,6 +2481,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["frosty-resolve", "tidebreaking-courage"],
+    "icon": "echoes/lottie-lost.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Lottie Lost to attack enemies, dealing 86.40% Spectro DMG." },
       { "rarity": 3, "description": "Summon a Lottie Lost to attack enemies, dealing 100.80% Spectro DMG." },
@@ -2339,6 +2497,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["halo-of-starry-radiance", "rite-of-gilded-revelation", "sound-of-true-name", "reel-of-spliced-memories"],
+    "icon": "echoes/mining-drone.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into a Mining Drone to attack enemies, dealing 68.40% Havoc DMG twice." },
       { "rarity": 3, "description": "Transform into a Mining Drone to attack enemies, dealing 79.80% Havoc DMG twice." },
@@ -2354,6 +2513,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["crown-of-valor"],
+    "icon": "echoes/nightmare-aero-predator.webp",
     "skills": [
       { "rarity": 2, "description": "Summon an Aero Predator that throws a dart forward. The dart will bounce between enemies up to three times, dealing 20.70% Aero DMG each time it hits." },
       { "rarity": 3, "description": "Summon an Aero Predator that throws a dart forward. The dart will bounce between enemies up to three times, dealing 23.40% Aero DMG each time it hits." },
@@ -2369,6 +2529,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["flamewings-shadow"],
+    "icon": "echoes/nightmare-baby-roseshroom.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Baby Roseshroom that fires a laser, dealing 23.00%+46 Havoc DMG." },
       { "rarity": 3, "description": "Summon a Baby Roseshroom that fires a laser, dealing 26.00%+52 Havoc DMG." },
@@ -2384,6 +2545,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["flamewings-shadow"],
+    "icon": "echoes/nightmare-baby-viridblaze-saurian.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Baby Viridblaze Saurian to rest in place, and slowly restore HP." },
       { "rarity": 3, "description": "Transform into Baby Viridblaze Saurian to rest in place, and slowly restore HP." },
@@ -2399,6 +2561,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["law-of-harmony"],
+    "icon": "echoes/nightmare-chirpuff.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Chirpuff that self-inflates and blasts a powerful gust of wind forward 3 times. Each blast inflicts 27.60% Aero DMG and pushes enemies backwards." },
       { "rarity": 3, "description": "Summon a Chirpuff that self-inflates and blasts a powerful gust of wind forward 3 times. Each blast inflicts 31.20% Aero DMG and pushes enemies backwards." },
@@ -2414,6 +2577,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["thread-of-severed-fate"],
+    "icon": "echoes/nightmare-dwarf-cassowary.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Dwarf Cassowary that tracks and attacks the enemy, dealing 27.60% Physical DMG 3 times." },
       { "rarity": 3, "description": "Summon a Dwarf Cassowary that tracks and attacks the enemy, dealing 31.20% Physical DMG 3 times." },
@@ -2429,6 +2593,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["crown-of-valor"],
+    "icon": "echoes/nightmare-electro-predator.webp",
     "skills": [
       { "rarity": 2, "description": "Summon an Electro Predator to shoot the enemy 5 times. The first 4 shots deals 12.42% Electro DMG, and the last deals 33.12% Electro DMG." },
       { "rarity": 3, "description": "Summon an Electro Predator to shoot the enemy 5 times. The first 4 shots deals 14.04% Electro DMG, and the last deals 37.44% Electro DMG." },
@@ -2444,6 +2609,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["dream-of-the-lost"],
+    "icon": "echoes/nightmare-glacio-predator.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Glacio Predator that throws an ice spear, dealing 33.12% Glacio DMG on hit. Deal 3.31% Glacio DMG up to 10 times during the charging time, and 16.56% Glacio DMG when the spear explodes." },
       { "rarity": 3, "description": "Summon a Glacio Predator that throws an ice spear, dealing 37.44% Glacio DMG on hit. Deal 3.74% Glacio DMG up to 10 times during the charging time, and 18.72% Glacio DMG when the spear explodes." },
@@ -2459,6 +2625,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["law-of-harmony"],
+    "icon": "echoes/nightmare-gulpuff.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Gulpuff that blows bubbles 5 times, each time dealing 16.56% Glacio DMG." },
       { "rarity": 3, "description": "Summon a Gulpuff that blows bubbles 5 times, each time dealing 18.72% Glacio DMG." },
@@ -2474,6 +2641,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["dream-of-the-lost"],
+    "icon": "echoes/nightmare-havoc-warrior.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into Havoc Warrior to attack up to 3 times, dealing 123.43% Havoc DMG each time." },
       { "rarity": 3, "description": "Transform into Havoc Warrior to attack up to 3 times, dealing 139.53% Havoc DMG each time." },
@@ -2489,6 +2657,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["thread-of-severed-fate"],
+    "icon": "echoes/nightmare-tick-tack.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Tick Tack that charges and bites the enemy. The charge from Tick Tack will deal 49.22% Havoc DMG to the enemy, and the bite will deal 73.83% Havoc DMG to the enemy. Reduces enemy Vibration Strength by up to 5.00% during 5s." },
       { "rarity": 3, "description": "Summon a Tick Tack that charges and bites the enemy. The charge from Tick Tack will deal 55.64% Havoc DMG to the enemy, and the bite will deal 83.46% Havoc DMG to the enemy. Reduces enemy Vibration Strength by up to 5.00% during 5s." },
@@ -2504,6 +2673,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["midnight-veil", "empyrean-anthem", "flamewings-shadow"],
+    "icon": "echoes/nimbus-wraith.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Nimbus Wraith that restores the active Resonator's HP by 1.80% of their Max HP, up to 4 times." },
       { "rarity": 3, "description": "Summon a Nimbus Wraith that restores the active Resonator's HP by 2.10% of their Max HP, up to 4 times." },
@@ -2519,6 +2689,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["lamp-of-nether-road", "flash-of-electric-reflection"],
+    "icon": "echoes/porcelain-picket.webp",
     "skills": [
       { "rarity": 2, "description": "Use Echo Skill to summon a Porcelain Picket to slash forward, dealing 2 instances of 12.96% Aero DMG and 7 instances of 8.64% Aero DMG to enemies along the path." },
       { "rarity": 3, "description": "Use Echo Skill to summon a Porcelain Picket to slash forward, dealing 2 instances of 15.12% Aero DMG and 7 instances of 10.08% Aero DMG to enemies along the path." },
@@ -2534,6 +2705,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["freezing-frost", "sierra-gale", "moonlit-clouds"],
+    "icon": "echoes/sabyr-boar.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Sabyr Boar to headbutt the enemy into the air, dealing 23.00%+46 Physical DMG." },
       { "rarity": 3, "description": "Summon a Sabyr Boar to headbutt the enemy into the air, dealing 26.00%+52 Physical DMG." },
@@ -2549,6 +2721,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["gusts-of-welkin", "windward-pilgrimage"],
+    "icon": "echoes/sacerdos.webp",
     "skills": [
       { "rarity": 5, "description": "Summon a Sacerdos to attack enemies, dealing 64.80% Aero DMG 2 times." }
     ]
@@ -2561,6 +2734,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["gusts-of-welkin", "eternal-radiance", "flaming-clawprint"],
+    "icon": "echoes/sagittario.webp",
     "skills": []
   },
   {
@@ -2571,6 +2745,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["trailblazing-star", "chromatic-foam", "wishes-of-quiet-snowfall"],
+    "icon": "echoes/shadow-stepper.webp",
     "skills": []
   },
   {
@@ -2581,6 +2756,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["song-of-feathered-trace"],
+    "icon": "echoes/smiter.webp",
     "skills": [
       { "rarity": 2, "description": "Use Echo Skill to summon a Smiter to jab at enemies, dealing 7 instances of 12.84% Spectro DMG, and finish with an uppercut, dealing 38.52% Spectro DMG." },
       { "rarity": 3, "description": "Use Echo Skill to summon a Smiter to jab at enemies, dealing 7 instances of 14.98% Spectro DMG, and finish with an uppercut, dealing 44.94% Spectro DMG." },
@@ -2596,6 +2772,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["song-of-feathered-trace"],
+    "icon": "echoes/smolder.webp",
     "skills": [
       { "rarity": 2, "description": "Use Echo Skill to summon Smolder to hurl fireballs toward enemies, dealing 128.40% Fusion DMG. If the fireball hits the ground, it explodes to deal 128.40% Fusion DMG to all enemies within the range." },
       { "rarity": 3, "description": "Use Echo Skill to summon Smolder to hurl fireballs toward enemies, dealing 149.80% Fusion DMG. If the fireball hits the ground, it explodes to deal 149.80% Fusion DMG to all enemies within the range." },
@@ -2611,6 +2788,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["molten-rift", "rejuvenating-glow", "lingering-tunes"],
+    "icon": "echoes/snip-snap.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Snip Snap that throws fireballs at the enemy, dealing 23.00%+46 Fusion DMG on-hit." },
       { "rarity": 3, "description": "Summon a Snip Snap that throws fireballs at the enemy, dealing 26.00%+52 Fusion DMG on-hit." },
@@ -2626,6 +2804,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["windward-pilgrimage", "flaming-clawprint"],
+    "icon": "echoes/spectro-drake.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Spectro Drake to attack enemies, dealing 28.80% Spectro DMG 3 times." },
       { "rarity": 3, "description": "Summon a Spectro Drake to attack enemies, dealing 33.60% Spectro DMG 3 times." },
@@ -2641,6 +2820,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["molten-rift", "void-thunder", "celestial-light"],
+    "icon": "echoes/spectro-prism.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Spectro Prism to emit a laser that hits the enemy up to 8 times, dealing 10.35% Spectro DMG each time." },
       { "rarity": 3, "description": "Summon a Spectro Prism to emit a laser that hits the enemy up to 8 times, dealing 11.70% Spectro DMG each time." },
@@ -2656,6 +2836,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["lamp-of-nether-road", "flash-of-electric-reflection"],
+    "icon": "echoes/stone-picket.webp",
     "skills": [
       { "rarity": 2, "description": "Use Echo Skill to summon a Stone Picket, dealing 86.40% Aero DMG." },
       { "rarity": 3, "description": "Use Echo Skill to summon a Stone Picket, dealing 100.80% Aero DMG." },
@@ -2671,6 +2852,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["molten-rift", "void-thunder", "sierra-gale"],
+    "icon": "echoes/traffic-illuminator.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Traffic Illuminator, immobilizing enemies for up to 1s. The immobilization will be lifted once the enemy is hit." },
       { "rarity": 3, "description": "Summon a Traffic Illuminator, immobilizing enemies for up to 1s. The immobilization will be lifted once the enemy is hit." },
@@ -2686,6 +2868,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["halo-of-starry-radiance", "chromatic-foam", "wishes-of-quiet-snowfall"],
+    "icon": "echoes/tremor-warrior.webp",
     "skills": [
       { "rarity": 2, "description": "Transform into a Tremor Warrior and viciously attack enemies in the front, dealing 136.80% Electro DMG." },
       { "rarity": 3, "description": "Transform into a Tremor Warrior and viciously attack enemies in the front, dealing 159.60% Electro DMG." },
@@ -2701,6 +2884,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["void-thunder", "rejuvenating-glow", "lingering-tunes"],
+    "icon": "echoes/vanguard-junrock.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Vanguard Junrock that charges forward, dealing 23.00%+46 Physical DMG to enemies in its path." },
       { "rarity": 3, "description": "Summon a Vanguard Junrock that charges forward, dealing 26.00%+52 Physical DMG to enemies in its path." },
@@ -2716,6 +2900,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["midnight-veil", "empyrean-anthem"],
+    "icon": "echoes/voltscourge-stalker.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Voltscourge Stalker to perform 3 stages of attacks on enemies, each dealing 28.80% Electro DMG." },
       { "rarity": 3, "description": "Summon a Voltscourge Stalker to perform 3 stages of attacks on enemies, each dealing 33.60% Electro DMG." },
@@ -2731,6 +2916,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["celestial-light", "moonlit-clouds", "lingering-tunes"],
+    "icon": "echoes/zig-zag.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Zig Zag that detonates Spectro energy, dealing 34.50%+69 Spectro DMG and creating a Stagnation Zone that lasts 1.8s.\n\nCD: 15s" },
       { "rarity": 3, "description": "Summon a Zig Zag that detonates Spectro energy, dealing 39.00%+78 Spectro DMG and creating a Stagnation Zone that lasts 1.8s.\n\nCD: 15s" },
@@ -2746,6 +2932,7 @@
     "minRarity": 2,
     "maxRarity": 5,
     "sonatas": ["pact-of-neonlight-leap", "rite-of-gilded-revelation", "chromatic-foam", "sound-of-true-name"],
+    "icon": "echoes/zip-zap.webp",
     "skills": [
       { "rarity": 2, "description": "Summon a Zip Zap to launch spinning attacks at enemies, dealing 17.28% Electro DMG 5 times." },
       { "rarity": 3, "description": "Summon a Zip Zap to launch spinning attacks at enemies, dealing 20.16% Electro DMG 5 times." },

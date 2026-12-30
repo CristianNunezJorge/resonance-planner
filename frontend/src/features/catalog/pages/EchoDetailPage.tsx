@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
+import ItemIcon from '../../../components/ItemIcon'
 import SelectField from '../../../components/SelectField'
 import { getEcho } from '../catalogApi'
 import CatalogDetailPage from '../CatalogDetailPage'
@@ -24,21 +25,27 @@ function EchoDetailPage() {
     >
       {(echo) => (
         <>
-          <p className="mb-1">
-            Costo {echo.cost} · {formatGameTerm(echo.echoClass)}
-          </p>
-          <p className="text-body-secondary">
-            {echo.minRarity === echo.maxRarity
-              ? formatStars(echo.maxRarity)
-              : `Da ${echo.minRarity} a ${formatStars(echo.maxRarity)}`}
-          </p>
+          <div className="d-flex align-items-center gap-3 mb-4">
+            <ItemIcon icon={echo.icon} size="lg" />
+            <div>
+              <p className="mb-1">
+                Costo {echo.cost} · {formatGameTerm(echo.echoClass)}
+              </p>
+              <p className="text-body-secondary mb-0">
+                {echo.minRarity === echo.maxRarity
+                  ? formatStars(echo.maxRarity)
+                  : `Da ${echo.minRarity} a ${formatStars(echo.maxRarity)}`}
+              </p>
+            </div>
+          </div>
           <section className="mb-4" aria-labelledby="sonatas-title">
             <h2 id="sonatas-title" className="h4 terminal-section-title">
               Set
             </h2>
-            <ul>
+            <ul className="list-unstyled">
               {echo.sonatas.map((sonata) => (
-                <li key={sonata.id}>
+                <li key={sonata.id} className="d-flex align-items-center gap-2 mb-2">
+                  <ItemIcon icon={sonata.icon} size="sm" />
                   <Link to={sonataPath(sonata.id)} lang="en">
                     {sonata.name}
                   </Link>

@@ -14,7 +14,8 @@ public record EchoDetailResponse(
         @Schema(example = "ELITE") EchoClass echoClass,
         @Schema(description = "La rarità più bassa che può avere", example = "2") Integer minRarity,
         @Schema(description = "La rarità più alta che può avere", example = "5") Integer maxRarity,
-        @Schema(description = "null se l'eco non ha un'icona", nullable = true, example = "null") String icon,
+        @Schema(description = "null se l'eco non ha un'icona", nullable = true,
+                example = "echoes/hoochief.webp") String icon,
         List<SonataRefResponse> sonatas,
         @Schema(description = "Il testo dell'abilità per ogni rarità. Una rarità manca, o l'elenco è vuoto, se il testo "
                 + "non è ancora disponibile") List<EchoSkillResponse> skills) {

@@ -104,6 +104,11 @@ $element-colors: (
   height: 3rem;
 }
 
+.item-icon-lg {
+  width: 6rem;
+  height: 6rem;
+}
+
 // The things of the game to choose from, with their icon: a long list scrolls in its own box
 .icon-options {
   display: grid;

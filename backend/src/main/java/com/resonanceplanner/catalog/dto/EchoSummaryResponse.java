@@ -13,7 +13,8 @@ public record EchoSummaryResponse(
         @Schema(example = "CALAMITY") EchoClass echoClass,
         @Schema(description = "La rarità più bassa che può avere", example = "2") Integer minRarity,
         @Schema(description = "La rarità più alta che può avere", example = "5") Integer maxRarity,
-        @Schema(description = "null se l'eco non ha un'icona", nullable = true, example = "null") String icon,
+        @Schema(description = "null se l'eco non ha un'icona", nullable = true,
+                example = "echoes/jue.webp") String icon,
         List<SonataRefResponse> sonatas) {
 
     public static EchoSummaryResponse from(Echo echo) {

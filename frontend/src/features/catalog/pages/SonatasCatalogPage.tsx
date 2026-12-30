@@ -1,4 +1,5 @@
 import { useAppSelector } from '../../../app/hooks'
+import ItemIcon from '../../../components/ItemIcon'
 import ListFilter from '../../../components/ListFilter'
 import CatalogLink from '../CatalogLink'
 import CatalogListPage from '../CatalogListPage'
@@ -34,9 +35,12 @@ function SonatasCatalogPage() {
           <div className="col" key={sonata.id}>
             <article className="card h-100">
               <div className="card-body">
-                <h2 className="h5" lang="en">
-                  <CatalogLink to={sonataPath(sonata.id)}>{sonata.name}</CatalogLink>
-                </h2>
+                <div className="info-card-header">
+                  <ItemIcon icon={sonata.icon} />
+                  <h2 className="h5 mb-0" lang="en">
+                    <CatalogLink to={sonataPath(sonata.id)}>{sonata.name}</CatalogLink>
+                  </h2>
+                </div>
                 <SonataEffects effects={sonata.effects} />
               </div>
             </article>

@@ -9,7 +9,8 @@ import java.util.List;
 public record SonataResponse(
         @Schema(example = "celestial-light") String id,
         @Schema(example = "Celestial Light") String name,
-        @Schema(description = "null se il set non ha un'icona", nullable = true, example = "null") String icon,
+        @Schema(description = "null se il set non ha un'icona", nullable = true,
+                example = "sonatas/celestial-light.webp") String icon,
         List<SonataEffectResponse> effects) {
 
     public record SonataEffectResponse(
