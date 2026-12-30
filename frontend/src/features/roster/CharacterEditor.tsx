@@ -117,6 +117,7 @@ function CharacterEditor({ character, entry, rules }: CharacterEditorProps) {
                 label: 'Eco e catena',
                 panel: (
                   <EchoesPanel
+                    characterId={character.id}
                     chain={loaded.detail.resonanceChain}
                     rules={rules}
                     savedChainNodes={loaded.build.chainNodes}

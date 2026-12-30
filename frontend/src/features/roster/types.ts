@@ -1,4 +1,4 @@
-import type { MaterialCategory, StatValues } from '../catalog/types'
+import type { MaterialCategory, StatCode, StatValue, StatValues } from '../catalog/types'
 
 // Shapes of the roster, inventory and farming APIs (docs/05-api.md, D104, D108, D112)
 
@@ -70,6 +70,24 @@ export interface EchoProgress {
   rarity: number
   currentLevel: number
   targetLevel: number
+  // Which echo it is, its set and its stats, all optional (D156); missing also while the previous backend answers
+  echoId?: string | null
+  sonataId?: string | null
+  mainStat?: StatCode | null
+  substats?: StatValue[]
+}
+
+// An echo of any character of the user, to choose it in a comparison (D156)
+export interface OwnedEcho {
+  characterId: string
+  slot: number
+  echoId: string
+  sonataId: string | null
+  rarity: number
+  // The level of now
+  level: number
+  mainStat: StatCode | null
+  substats: StatValue[]
 }
 
 export interface CharacterBuild {

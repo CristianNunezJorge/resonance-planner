@@ -339,3 +339,12 @@
 .compare-row {
   margin-bottom: 1.25rem;
 }
+
+// The echo chosen for a slot of a character, next to its number
+.echo-slot-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 0.75rem;
+  vertical-align: middle;
+}

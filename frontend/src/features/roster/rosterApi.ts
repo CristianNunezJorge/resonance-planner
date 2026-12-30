@@ -5,6 +5,7 @@ import type {
   FarmingPlan,
   InventoryItem,
   NewWeapon,
+  OwnedEcho,
   OwnedWeapon,
   Progress,
   RosterEntry,
@@ -46,6 +47,11 @@ export function putBuild(token: string, characterId: string, build: CharacterBui
     body: build,
     token,
   })
+}
+
+/** The echoes of all the characters of which the user wrote which echo they are (D156). */
+export function getOwnedEchoes(token: string, signal?: AbortSignal): Promise<OwnedEcho[]> {
+  return apiRequest<OwnedEcho[]>('/api/me/echoes', { token, signal })
 }
 
 export function getOwnedWeapons(token: string): Promise<OwnedWeapon[]> {

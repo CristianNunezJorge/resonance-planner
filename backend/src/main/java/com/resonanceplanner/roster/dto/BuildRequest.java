@@ -1,6 +1,10 @@
 package com.resonanceplanner.roster.dto;
 
+import com.resonanceplanner.catalog.Stat;
+import com.resonanceplanner.catalog.dto.SubstatValue;
 import com.resonanceplanner.roster.BuildRules.SkillLevels;
+import com.resonanceplanner.roster.EchoDetails;
+import com.resonanceplanner.roster.EchoEntry;
 import com.resonanceplanner.roster.OwnedEcho;
 import com.resonanceplanner.roster.RosterGoal.EchoGoal;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -46,7 +50,23 @@ public record BuildRequest(
             @Schema(description = "Da 2 a 5", example = "5") @NotNull(message = "Inserisci la rarità.") Integer rarity,
             @Schema(description = "Da 0 al massimo della rarità: 10, 15, 20 o 25", example = "0")
             @NotNull(message = "Inserisci il livello attuale.") Integer currentLevel,
-            @Schema(example = "25") @NotNull(message = "Inserisci il livello obiettivo.") Integer targetLevel) {}
+            @Schema(example = "25") @NotNull(message = "Inserisci il livello obiettivo.") Integer targetLevel,
+            @Schema(description = "Quale eco è, da `/api/game/echoes`: facoltativo, come tutto quello che segue",
+                    nullable = true, example = "jue") String echoId,
+            @Schema(description = "Uno dei set dell'eco", nullable = true, example = "celestial-light")
+            String sonataId,
+            @Schema(description = "Una statistica principale del costo dell'eco, da `/api/game/echo-stats`",
+                    nullable = true, example = "CRIT_RATE") Stat mainStat,
+            @Schema(description = "Le secondarie, una ogni 5 livelli di quello attuale", nullable = true)
+            @Size(max = SubstatValue.MAX_SUBSTATS, message = "Un eco ha al massimo 5 statistiche secondarie.")
+            List<@NotNull(message = "Questa statistica è vuota.") @Valid SubstatValue> substats) {
+
+        EchoEntry toEntry() {
+            return new EchoEntry(new EchoGoal(slot, rarity, currentLevel, targetLevel),
+                    new EchoDetails(echoId, sonataId, mainStat,
+                            substats == null ? List.of() : SubstatValue.toBonuses(substats)));
+        }
+    }
 
     public List<SkillLevels> skillLevels() {
         return skills.stream()
@@ -54,9 +74,7 @@ public record BuildRequest(
                 .toList();
     }
 
-    public List<EchoGoal> echoGoals() {
-        return echoes.stream()
-                .map(echo -> new EchoGoal(echo.slot(), echo.rarity(), echo.currentLevel(), echo.targetLevel()))
-                .toList();
+    public List<EchoEntry> echoEntries() {
+        return echoes.stream().map(EchoProgressRequest::toEntry).toList();
     }
 }

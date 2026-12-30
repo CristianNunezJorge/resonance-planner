@@ -2,6 +2,8 @@ package com.resonanceplanner.roster;
 
 import com.resonanceplanner.catalog.CharacterSkill;
 import com.resonanceplanner.catalog.CharacterSkillRepository;
+import com.resonanceplanner.catalog.Echo;
+import com.resonanceplanner.catalog.EchoRepository;
 import com.resonanceplanner.catalog.GameCharacter;
 import com.resonanceplanner.catalog.GameCharacterRepository;
 import com.resonanceplanner.catalog.GameRules;
@@ -11,15 +13,17 @@ import com.resonanceplanner.common.error.NotFoundException;
 import com.resonanceplanner.common.error.UnauthorizedException;
 import com.resonanceplanner.roster.BuildRules.SkillLevels;
 import com.resonanceplanner.roster.OwnedSkillRepository.OwnedSkillGoal;
-import com.resonanceplanner.roster.RosterGoal.EchoGoal;
 import com.resonanceplanner.roster.RosterGoal.SkillGoal;
 import com.resonanceplanner.roster.dto.BuildRequest;
 import com.resonanceplanner.roster.dto.BuildResponse;
+import com.resonanceplanner.roster.dto.OwnedEchoResponse;
 import com.resonanceplanner.user.UserRepository;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
@@ -39,19 +43,21 @@ public class BuildService {
     private final OwnedEchoRepository ownedEchoRepository;
     private final CharacterSkillRepository characterSkillRepository;
     private final GameCharacterRepository gameCharacterRepository;
+    private final EchoRepository echoRepository;
     private final UserRepository userRepository;
     private final BuildRules rules;
     private final GameRules gameRules;
 
     public BuildService(OwnedCharacterRepository ownedCharacterRepository, OwnedSkillRepository ownedSkillRepository,
             OwnedEchoRepository ownedEchoRepository, CharacterSkillRepository characterSkillRepository,
-            GameCharacterRepository gameCharacterRepository, UserRepository userRepository, BuildRules rules,
-            GameRules gameRules) {
+            GameCharacterRepository gameCharacterRepository, EchoRepository echoRepository,
+            UserRepository userRepository, BuildRules rules, GameRules gameRules) {
         this.ownedCharacterRepository = ownedCharacterRepository;
         this.ownedSkillRepository = ownedSkillRepository;
         this.ownedEchoRepository = ownedEchoRepository;
         this.characterSkillRepository = characterSkillRepository;
         this.gameCharacterRepository = gameCharacterRepository;
+        this.echoRepository = echoRepository;
         this.userRepository = userRepository;
         this.rules = rules;
         this.gameRules = gameRules;
@@ -65,9 +71,9 @@ public class BuildService {
         List<SkillLevels> skills = skillsOf(userId, owned).stream()
                 .map(skill -> new SkillLevels(skill.skillId(), skill.currentLevel(), skill.targetLevel()))
                 .toList();
-        List<EchoGoal> echoes = ownedEchoRepository.findAllOf(userId).stream()
+        List<EchoEntry> echoes = ownedEchoRepository.findAllWithSubstats(userId).stream()
                 .filter(echo -> echo.getOwnedCharacterId().equals(owned.getId()))
-                .map(OwnedEcho::toGoal)
+                .map(OwnedEcho::toEntry)
                 .toList();
         return BuildResponse.of(characterId, owned.getChainNodes(), statsOf(owned), skills, echoes);
     }
@@ -78,15 +84,17 @@ public class BuildService {
         userRepository.lockById(userId).orElseThrow(UnauthorizedException::new);
         OwnedCharacter owned = requireOwned(userId, characterId);
         List<SkillLevels> skills = request.skillLevels();
-        List<EchoGoal> echoes = request.echoGoals().stream().sorted(Comparator.comparingInt(EchoGoal::slot)).toList();
         Map<String, String> problems = new LinkedHashMap<>(
                 rules.skillProblems(skills, nodesOf(characterId), owned.getProgress()));
-        problems.putAll(rules.echoProblems(request.echoGoals()));
+        problems.putAll(echoProblemsOf(request.echoEntries()));
         if (!problems.isEmpty()) {
             throw new FieldValidationException(problems);
         }
 
         Long ownedId = owned.getId();
+        List<EchoEntry> echoes = request.echoEntries().stream()
+                .sorted(Comparator.comparingInt(echo -> echo.goal().slot()))
+                .toList();
         StatValues stats = statsOf(owned);
         owned.changeChainNodes(request.chainNodes());
         // The deletes write the change above first, then empty the persistence context
@@ -95,8 +103,37 @@ public class BuildService {
         ownedSkillRepository.saveAll(skills.stream()
                 .map(skill -> new OwnedSkill(ownedId, skill.skillId(), skill.currentLevel(), skill.targetLevel()))
                 .toList());
-        ownedEchoRepository.saveAll(echoes.stream().map(echo -> new OwnedEcho(ownedId, echo)).toList());
+        ownedEchoRepository.saveAll(echoes.stream()
+                .map(echo -> new OwnedEcho(ownedId, echo.goal(), echo.details()))
+                .toList());
         return BuildResponse.of(characterId, request.chainNodes(), stats, skills, echoes);
+    }
+
+    /** The echoes that can be compared (D156): the ones of which the user wrote which echo they are. */
+    public List<OwnedEchoResponse> listEchoes(Long userId) {
+        if (!userRepository.existsById(userId)) {
+            throw new UnauthorizedException();
+        }
+        Map<Long, String> characterIds = ownedCharacterRepository.findAllByUserIdOrderByIdAsc(userId).stream()
+                .collect(Collectors.toMap(OwnedCharacter::getId, OwnedCharacter::getCharacterId));
+        return ownedEchoRepository.findAllWithSubstats(userId).stream()
+                .filter(echo -> echo.toDetails().echoId() != null)
+                .map(echo -> OwnedEchoResponse.of(characterIds.get(echo.getOwnedCharacterId()), echo.toEntry()))
+                .toList();
+    }
+
+    // What an echo is matters only if its level exists
+    private Map<String, String> echoProblemsOf(List<EchoEntry> entries) {
+        Map<String, String> problems = rules.echoProblems(entries.stream().map(EchoEntry::goal).toList());
+        if (!problems.isEmpty()) {
+            return problems;
+        }
+        Set<String> ids = entries.stream()
+                .map(entry -> entry.details().echoId())
+                .filter(Objects::nonNull)
+                .collect(Collectors.toSet());
+        return rules.echoDetailProblems(entries, echoRepository.findAllByIdIn(ids).stream()
+                .collect(Collectors.toMap(Echo::getId, Function.identity())));
     }
 
     /** Refuses new ranks of a character that its saved skills do not allow; to call with the user locked. */

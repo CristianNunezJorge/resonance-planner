@@ -1,6 +1,8 @@
 package com.resonanceplanner.roster;
 
 import com.resonanceplanner.catalog.CharacterSkill;
+import com.resonanceplanner.catalog.Echo;
+import com.resonanceplanner.catalog.EchoStatCalculator;
 import com.resonanceplanner.catalog.ExpTrack;
 import com.resonanceplanner.catalog.GameRules;
 import com.resonanceplanner.catalog.SkillType;
@@ -25,9 +27,11 @@ public class BuildRules {
     private static final String LOWER_GOAL = "L'obiettivo non può essere più basso della situazione attuale.";
 
     private final GameRules gameRules;
+    private final EchoStatCalculator echoStatCalculator;
 
-    public BuildRules(GameRules gameRules) {
+    public BuildRules(GameRules gameRules, EchoStatCalculator echoStatCalculator) {
         this.gameRules = gameRules;
+        this.echoStatCalculator = echoStatCalculator;
     }
 
     /** Every wrong field of the skills with its message; {@code nodes} are those of the character, by id. */
@@ -119,6 +123,40 @@ public class BuildRules {
             }
             checkEchoLevels(problems, prefix, echo);
         }
+        return problems;
+    }
+
+    /**
+     * Every wrong field of what the user wrote about the echoes (D156), to call when the levels are right.
+     *
+     * @param catalog the echoes of the catalog by id
+     */
+    public Map<String, String> echoDetailProblems(List<EchoEntry> entries, Map<String, Echo> catalog) {
+        Map<String, String> problems = new LinkedHashMap<>();
+        int totalCost = 0;
+        for (int index = 0; index < entries.size(); index++) {
+            EchoDetails details = entries.get(index).details();
+            String prefix = "echoes[" + index + "].";
+            if (details.isWithoutEcho()) {
+                problems.put(prefix + "echoId", "Scegli prima quale eco è.");
+            }
+            if (details.echoId() == null) {
+                continue;
+            }
+            Echo echo = catalog.get(details.echoId());
+            if (echo == null) {
+                problems.put(prefix + "echoId", "Questo eco non è nel catalogo.");
+                continue;
+            }
+            totalCost += echo.getCost();
+            if (details.sonataId() != null
+                    && echo.getSonatas().stream().noneMatch(sonata -> sonata.getId().equals(details.sonataId()))) {
+                problems.put(prefix + "sonataId", "Questo eco non può avere questo set.");
+            }
+            EchoGoal goal = entries.get(index).goal();
+            problems.putAll(echoStatCalculator.problems(prefix, echo, details.at(goal.rarity(), goal.currentLevel())));
+        }
+        echoStatCalculator.costProblem(totalCost).ifPresent(problem -> problems.put("echoes", problem));
         return problems;
     }
 

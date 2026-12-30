@@ -161,8 +161,62 @@ export interface EchoSummary {
   sonatas: SonataRef[]
 }
 
+// The codes of the stats of an echo, like "CRIT_RATE" (D156)
+export type StatCode = string
+
+// Points for HP, ATK and DEF, otherwise percent
+export interface StatValue {
+  stat: StatCode
+  value: number
+}
+
+// What the stats of an echo can be (GET /api/game/echo-stats): the same rules the server checks with
+export interface EchoStatRules {
+  maxTotalCost: number
+  // A new substat every this many levels
+  levelsPerSubstat: number
+  // By rarity, for example { "5": 5 }
+  maxSubstats: Record<string, number>
+  costs: { cost: number; mainStats: StatCode[] }[]
+  // The possible values from the lowest
+  substats: { stat: StatCode; values: number[] }[]
+}
+
+// An echo with its stats, as the server wants it to calculate them
+export interface EchoStatsRequest {
+  echoId: string
+  rarity: number
+  level: number
+  mainStat: StatCode | null
+  substats: StatValue[]
+}
+
+export interface EchoStats {
+  mainStat: StatValue | null
+  secondStat: StatValue
+  // How near each one is to its highest value, in percent
+  substats: (StatValue & { quality: number })[]
+  // The same for all of them together, out of five: the ones that are missing count as zero
+  quality: number
+}
+
+export interface BuildStatsRequest {
+  level: number
+  rank: number
+  weapon: { weaponId: string; level: number; rank: number } | null
+  echoes: EchoStatsRequest[]
+}
+
+export interface BuildStats {
+  stats: EquippedStatValues
+  // Healing and damage bonuses, only the ones the character has
+  bonuses: StatValue[]
+}
+
 // GET /api/game/echoes/{id} (D145): a rarity is missing when its text is not known yet
 export interface EchoDetail extends EchoSummary {
+  // At the highest rarity and level; missing while the previous backend answers
+  stats?: { level: number; mainStats: StatValue[]; secondStat: StatValue }
   skills: { rarity: number; description: string }[]
 }
 

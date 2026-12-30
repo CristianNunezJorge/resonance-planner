@@ -2,6 +2,7 @@ package com.resonanceplanner.common.security;
 
 import com.resonanceplanner.auth.JwtAuthenticationFilter;
 import com.resonanceplanner.auth.JwtService;
+import com.resonanceplanner.catalog.StatsController;
 import com.resonanceplanner.common.config.AppProperties;
 import com.resonanceplanner.notification.NotificationSocketConfig;
 import jakarta.servlet.DispatcherType;
@@ -51,6 +52,8 @@ public class SecurityConfig {
                         // HEAD too, because uptime monitors use it
                         .requestMatchers(HttpMethod.GET, PUBLIC_READ_PATHS).permitAll()
                         .requestMatchers(HttpMethod.HEAD, PUBLIC_READ_PATHS).permitAll()
+                        // They only calculate: nothing is saved (D156)
+                        .requestMatchers(HttpMethod.POST, StatsController.PUBLIC_POST_PATHS).permitAll()
                         // Only these three (the guest of D134 too): a future path under /api/auth must not become
                         // public by accident
                         .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login", "/api/auth/guest")

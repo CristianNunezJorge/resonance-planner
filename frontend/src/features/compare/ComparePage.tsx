@@ -8,11 +8,13 @@ import { fetchCharacters, fetchRules } from '../catalog/catalogSlice'
 import type { OwnedWeapon, RosterEntry } from '../roster/types'
 import { useOwnRoster } from '../roster/useOwnRoster'
 import CharacterComparison from './CharacterComparison'
-import { TAB_PARAM, WEAPONS_TAB } from './paths'
+import EchoTab from './EchoTab'
+import { ECHOES_TAB, TAB_PARAM, WEAPONS_TAB } from './paths'
 import { withValues } from './sideChoice'
 import WeaponTab from './WeaponTab'
 
 const CHARACTERS_TAB = 'personaggi'
+const OTHER_TABS = [WEAPONS_TAB, ECHOES_TAB]
 const NO_ENTRIES: RosterEntry[] = []
 const NO_WEAPONS: OwnedWeapon[] = []
 
@@ -28,7 +30,8 @@ function ComparePage() {
   const isSessionLoading = useAppSelector((state) => state.auth.sessionStatus === 'restoring')
   const roster = useOwnRoster()
   const contentRef = useRef<HTMLDivElement>(null)
-  const activeTab = params.get(TAB_PARAM) === WEAPONS_TAB ? WEAPONS_TAB : CHARACTERS_TAB
+  const wantedTab = params.get(TAB_PARAM) ?? ''
+  const activeTab = OTHER_TABS.includes(wantedTab) ? wantedTab : CHARACTERS_TAB
 
   useEffect(() => {
     void dispatch(fetchCharacters())
@@ -53,12 +56,13 @@ function ComparePage() {
   const isRosterLoading = roster.canUse && (roster.status === 'idle' || roster.status === 'loading')
   const isReady = charactersStatus === 'succeeded' && rules !== null && !isSessionLoading && !isRosterLoading
   const entries = roster.canUse ? roster.entries : NO_ENTRIES
+  const weapons = roster.canUse ? roster.weapons : NO_WEAPONS
   return (
     <div ref={contentRef} tabIndex={-1}>
       <h1>Confronti</h1>
       <p className="text-body-secondary">
-        Due personaggi o due armi fianco a fianco, dal catalogo o tuoi, ai livelli che vuoi tu. Le prove che fai qui non
-        cambiano il roster.
+        Due personaggi, due armi o due eco fianco a fianco, dal catalogo o tuoi, ai livelli che vuoi tu. Le prove che fai
+        qui non cambiano il roster.
       </p>
       {isCatalogFailed && (
         <ErrorState message={charactersError ?? rulesError ?? 'Impossibile caricare i dati.'} onRetry={retry} />
@@ -69,7 +73,7 @@ function ComparePage() {
           {roster.canUse && roster.status === 'failed' && (
             <p>Il tuo roster non si può leggere in questo momento: qui c'è solo il catalogo.</p>
           )}
-          {/* Only the open tab is drawn, so the other one asks the server for nothing */}
+          {/* Only the open tab is drawn, so the other ones ask the server for nothing */}
           <Tabs
             label="Cosa confrontare"
             activeId={activeTab}
@@ -86,12 +90,14 @@ function ComparePage() {
                 id: WEAPONS_TAB,
                 label: 'Armi',
                 panel: activeTab === WEAPONS_TAB && (
-                  <WeaponTab
-                    owned={roster.canUse ? roster.weapons : NO_WEAPONS}
-                    characters={characters}
-                    entries={entries}
-                    rules={rules}
-                  />
+                  <WeaponTab owned={weapons} characters={characters} entries={entries} rules={rules} />
+                ),
+              },
+              {
+                id: ECHOES_TAB,
+                label: 'Eco',
+                panel: activeTab === ECHOES_TAB && (
+                  <EchoTab weapons={weapons} characters={characters} entries={entries} rules={rules} />
                 ),
               },
             ]}

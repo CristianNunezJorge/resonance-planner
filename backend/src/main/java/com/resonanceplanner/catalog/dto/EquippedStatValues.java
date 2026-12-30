@@ -1,6 +1,6 @@
 package com.resonanceplanner.catalog.dto;
 
-import com.resonanceplanner.catalog.EquippedStats;
+import com.resonanceplanner.catalog.BuildStats;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.math.BigDecimal;
 
@@ -13,7 +13,7 @@ public record EquippedStatValues(
         @Schema(description = "In percentuale", example = "150.0") BigDecimal critDmg,
         @Schema(description = "In percentuale", example = "100.0") BigDecimal energyRegen) {
 
-    public static EquippedStatValues from(EquippedStats stats) {
+    public static EquippedStatValues from(BuildStats stats) {
         return new EquippedStatValues(stats.hp(), stats.atk(), stats.def(), ShownPercent.of(stats.critRate()),
                 ShownPercent.of(stats.critDmg()), ShownPercent.of(stats.energyRegen()));
     }
