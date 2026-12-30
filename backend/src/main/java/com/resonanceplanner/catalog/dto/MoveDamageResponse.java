@@ -14,7 +14,9 @@ import java.util.List;
 
 /** What a move of a character does to the enemy (D156). */
 public record MoveDamageResponse(
-        @Schema(description = "L'abilità della mossa", example = "RESONANCE_LIBERATION") SkillType skill,
+        @Schema(description = "Per metterla in una rotazione", example = "12") String id,
+        @Schema(description = "L'abilità della mossa; null per l'eco principale", nullable = true,
+                example = "RESONANCE_LIBERATION") SkillType skill,
         @Schema(description = "Il nome nella scheda dell'abilità del gioco", example = "Skill DMG") String name,
         @Schema(description = "NOT_COUNTED = dipende dal combattimento: c'è il moltiplicatore, ma non il valore",
                 example = "DAMAGE") MoveKind kind,
@@ -25,7 +27,7 @@ public record MoveDamageResponse(
         @Schema(description = "null se non fa danni", nullable = true, example = "SPECTRO") Element element,
         @Schema(description = "La statistica che usa: HP, ATK o DEF; null se non è contata", nullable = true,
                 example = "ATK") Stat stat,
-        @Schema(description = "Il livello dell'abilità; null per le Outro Skill, che non ne hanno", nullable = true,
+        @Schema(description = "Il livello dell'abilità; null per le Outro Skill e per gli eco", nullable = true,
                 example = "10") Integer level,
         @Schema(description = "Il moltiplicatore scritto come nel gioco, senza gli aumenti",
                 example = "499.81%+1166.22%") String multiplier,
@@ -57,9 +59,10 @@ public record MoveDamageResponse(
 
     public static MoveDamageResponse from(MoveDamage damage) {
         var move = damage.move();
-        return new MoveDamageResponse(move.skill(), move.name(), move.kind(), move.attack(), move.coordinated(),
-                move.kind() == MoveKind.DAMAGE ? damage.element() : null, move.stat(), damage.level(),
-                damage.multiplier().text(), damage.increases().stream().map(MoveIncreaseResponse::from).toList(),
+        return new MoveDamageResponse(damage.id(), move.skill(), move.name(), move.kind(), damage.attack(),
+                move.coordinated(), move.kind() == MoveKind.DAMAGE ? damage.element() : null, move.stat(),
+                damage.level(), damage.multiplier().text(),
+                damage.increases().stream().map(MoveIncreaseResponse::from).toList(),
                 damage.amount(), damage.crit(), damage.average());
     }
 }

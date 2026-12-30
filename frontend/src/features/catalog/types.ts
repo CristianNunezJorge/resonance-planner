@@ -214,6 +214,18 @@ export interface BuildStatsRequest {
   chainNodes?: number
   // Only to know the damage too; the resistance is in percent
   enemy?: Enemy | null
+  // Null, or without moves: every move that deals damage counts once
+  rotation?: RotationRequest | null
+}
+
+/** The moves to add up, in phases: each one has its own effects on (D156). */
+export interface RotationRequest {
+  phases: {
+    moves: { moveId: string; times: number }[]
+    effects: { effectId: string; stacks: number }[]
+    bonuses: { kind: ModifierKind; stat: StatCode | null; value: number }[]
+  }[]
+  seconds: number | null
 }
 
 export interface Enemy {
@@ -230,13 +242,80 @@ export interface BuildStats {
   sonatas?: WornSonata[]
   // Null without an enemy; missing while the previous backend answers
   damage?: MoveDamage[] | null
+  rotation?: RotationDamage | null
+  effects?: ConditionalEffect[] | null
+}
+
+/** The damage of a rotation, on average between normal and critical hits. */
+export interface RotationDamage {
+  total: number
+  // Null when the rotation has no duration
+  perSecond: number | null
+  phases: PhaseDamage[]
+  // Every move only once, with its part of the total in percent
+  moves: { moveId: string; times: number; total: number; share: number }[]
+}
+
+/** A phase, with the stats of the character while its effects are on. */
+export interface PhaseDamage {
+  total: number
+  stats: EquippedStatValues
+  bonuses: StatValue[]
+  // The average is of one time
+  moves: { moveId: string; times: number; average: number; total: number }[]
+}
+
+/** An effect with a condition: in a rotation who plays switches it on. */
+export interface ConditionalEffect {
+  id: string
+  source: BonusSource
+  name: string | null
+  number: number | null
+  // The text of the game, which also says the condition
+  text: string
+  target: 'SELF' | 'TEAM'
+  // How many times it can count together
+  maxStacks: number
+  // It has no condition: it already counts, and cannot be switched off
+  isAlwaysOn: boolean
+  modifiers: EffectModifier[]
+}
+
+export type ModifierKind =
+  | 'STAT'
+  | 'DAMAGE_BONUS'
+  | 'AMPLIFICATION'
+  | 'DEF_IGNORE'
+  | 'RES_REDUCTION'
+  | 'CRIT_RATE'
+  | 'CRIT_DMG'
+  | 'MULTIPLIER'
+  | 'COUNTS_AS'
+
+/** What an effect changes: the value is for one time. */
+export interface EffectModifier {
+  kind: ModifierKind
+  // Only for STAT
+  stat: StatCode | null
+  // Only for these attacks, this element or some moves; for COUNTS_AS, the type that the move becomes
+  attack: string | null
+  element: GameElement | null
+  isForSomeMoves: boolean
+  // Null for COUNTS_AS
+  value: number | null
+  // The stat that makes the value grow up to its highest one, null when it is always the same
+  growsWith: StatCode | null
+  max: number | null
 }
 
 export type MoveKind = 'DAMAGE' | 'HEALING' | 'SHIELD' | 'NOT_COUNTED'
 
 /** What a move of a character does (D156): the values are already with its stats and bonuses. */
 export interface MoveDamage {
-  skill: SkillType
+  // To put it in a rotation; missing while the previous backend answers
+  id?: string
+  // Null for the main echo
+  skill: SkillType | null
   name: string
   // NOT_COUNTED: it depends on the fight, so there is only the multiplier
   kind: MoveKind
@@ -245,7 +324,7 @@ export interface MoveDamage {
   coordinated: boolean
   element: GameElement | null
   stat: string | null
-  // Null for the Outro Skills, which have no levels
+  // Null for the Outro Skills and the echoes, which have no levels here
   level: number | null
   // Written like in the game: "9.79%*4+39.15%"
   multiplier: string
@@ -264,7 +343,14 @@ export interface MoveIncrease {
   points: number | null
 }
 
-export type BonusSource = 'WEAPON' | 'SONATA' | 'MAIN_ECHO' | 'INHERENT_SKILL' | 'STAT_BONUS' | 'CHAIN_NODE'
+export type BonusSource =
+  | 'WEAPON'
+  | 'SONATA'
+  | 'MAIN_ECHO'
+  | 'MAIN_SKILL'
+  | 'INHERENT_SKILL'
+  | 'STAT_BONUS'
+  | 'CHAIN_NODE'
 
 export interface CountedBonus {
   source: BonusSource

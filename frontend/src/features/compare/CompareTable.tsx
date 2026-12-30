@@ -43,10 +43,13 @@ interface NumberRowProps {
   notes?: [string | undefined, string | undefined]
   // The numbers are on their way: the row waits for both, so it never says which is higher too early
   isLoading?: boolean
+  // False when the two numbers do not count the same thing
+  hasHighest?: boolean
 }
 
 /** A row of numbers with the highest one in evidence. */
-export function CompareNumberRow({ label, values, format, notes, isLoading = false }: NumberRowProps) {
+export function CompareNumberRow(props: NumberRowProps) {
+  const { label, values, format, notes, isLoading = false, hasHighest = true } = props
   if (isLoading) {
     return <CompareRow label={label} cells={['…', '…']} />
   }
@@ -54,7 +57,7 @@ export function CompareNumberRow({ label, values, format, notes, isLoading = fal
     if (value === null) {
       return <NoValue />
     }
-    if (other === null || value <= other) {
+    if (!hasHighest || other === null || value <= other) {
       return format(value)
     }
     return <HighestValue>{format(value)}</HighestValue>

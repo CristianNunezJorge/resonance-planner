@@ -27,15 +27,20 @@ const PERCENT_STATS: Record<StatCode, string> = {
   ECHO_SKILL_DMG: 'Echo Skill DMG Bonus',
   COORDINATED_ATTACK_DMG: 'Coordinated Attack DMG Bonus',
   OUTRO_SKILL_DMG: 'Outro Skill DMG Bonus',
+  ALL_ELEMENTS_DMG: 'All-Attribute DMG Bonus',
 }
 
 export function statName(stat: StatCode): string {
   return POINT_STATS[stat] ?? PERCENT_STATS[stat] ?? stat
 }
 
+export function isPointStat(stat: StatCode): boolean {
+  return stat in POINT_STATS
+}
+
 /** 150 → "150" for the stats in points, 22 → "22,0%" for the others. */
 export function formatStat({ stat, value }: StatValue): string {
-  return stat in POINT_STATS ? formatNumber(value) : formatPercent(value)
+  return isPointStat(stat) ? formatNumber(value) : formatPercent(value)
 }
 
 export function mainStatsOf(rules: EchoStatRules, cost: number): StatCode[] {

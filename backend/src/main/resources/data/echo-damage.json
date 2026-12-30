@@ -1,0 +1,348 @@
+{
+  "echoes": {
+    "jue": [{
+      "element": "SPECTRO",
+      "multipliers": ["34.96%+13.98%*5+34.96%*2", "39.52%+15.81%*5+39.52%*2", "44.08%+17.63%*5+44.08%*2", "48.64%+19.46%*5+48.64%*2"]
+    }, {
+      "name": "Blessing of Time (each second)",
+      "element": "SPECTRO",
+      "attack": "RESONANCE_SKILL",
+      "multipliers": ["16.00%", "16.00%", "16.00%", "16.00%"]
+    }],
+    "bell-borne-geochelone": [{"element": "GLACIO", "stat": "DEF", "multipliers": ["104.88%", "118.56%", "132.24%", "145.92%"]}],
+    "dreamless": [{
+      "element": "HAVOC",
+      "multipliers": ["38.87%*5+194.35%", "43.94%*5+219.70%", "49.01%*5+245.05%", "54.08%*5+270.40%"]
+    }],
+    "crownless": [{
+      "element": "HAVOC",
+      "multipliers": ["96.37%*2+72.28%*2+48.19%*3", "108.94%*2+81.71%*2+54.47%*3", "121.51%*2+91.13%*2+60.76%*3", "134.08%*2+100.56%*2+67.04%*3"]
+    }],
+    "feilian-beringal": [{
+      "element": "AERO",
+      "multipliers": ["166.64%+203.67%", "188.37%+230.23%", "210.11%+256.80%", "231.84%+283.36%"]
+    }],
+    "impermanence-heron": [{"element": "HAVOC", "multipliers": ["223.22%", "252.33%", "281.45%", "310.56%"]}, {"name": "Hold (each hit)", "element": "HAVOC", "multipliers": ["40.05%", "45.28%", "50.50%", "55.73%"]}],
+    "inferno-rider": [{
+      "element": "FUSION",
+      "multipliers": ["174.23%+203.26%+203.26%", "196.95%+229.78%+229.78%", "219.68%+256.29%+256.29%", "242.40%+282.80%+282.80%"]
+    }, {
+      "name": "Exiting Riding Mode",
+      "element": "FUSION",
+      "multipliers": ["203.26%", "229.78%", "256.29%", "282.80%"]
+    }],
+    "lampylumen-myriad": [{
+      "element": "GLACIO",
+      "multipliers": ["143.86%+143.86%+191.82%", "162.63%+162.63%+216.84%", "181.39%+181.39%+241.86%", "200.16%+200.16%+266.88%"]
+    }],
+    "tempest-mephis": [{
+      "name": "Lightning Strike (each hit)",
+      "element": "ELECTRO",
+      "multipliers": ["73.65%", "83.26%", "92.87%", "102.48%"]
+    }, {
+      "name": "Claw Attack",
+      "element": "ELECTRO",
+      "multipliers": ["126.27%", "142.74%", "159.21%", "175.68%"]
+    }],
+    "hoochief": [{"element": "AERO", "multipliers": ["178.80%", "208.60%", "238.40%", "268.20%"]}],
+    "tick-tack": [{
+      "element": "HAVOC",
+      "multipliers": ["49.22%+73.83%", "55.64%+83.46%", "62.06%+93.09%", "68.48%+102.72%"]
+    }],
+    "whiff-whaff": [{
+      "element": "AERO",
+      "multipliers": ["36.92%+14.35%*6", "41.73%+16.22%*6", "46.55%+18.10%*6", "51.36%+19.97%*6"]
+    }],
+    "calamity-effigy": [{"element": "AERO", "multipliers": ["270.00%", "315.00%", "360.00%", "405.00%"]}],
+    "dragon-of-dirge": [{
+      "name": "Grief Rift (each hit)",
+      "element": "FUSION",
+      "multipliers": ["24.54%", "28.63%", "32.72%", "36.81%"]
+    }],
+    "fallacy-of-no-return": [{"element": "SPECTRO", "stat": "HP", "multipliers": ["11.40%", "12.88%", "14.37%", "15.86%"]}, {
+      "name": "Hold (each hit)",
+      "element": "SPECTRO",
+      "stat": "HP",
+      "multipliers": ["1.14%", "1.29%", "1.44%", "1.58%"]
+    }, {
+      "name": "Release",
+      "element": "SPECTRO",
+      "stat": "HP",
+      "multipliers": ["14.25%", "16.11%", "17.97%", "19.82%"]
+    }],
+    "hecate": [{
+      "name": "Crescent Servant (each hit)",
+      "element": "HAVOC",
+      "multipliers": ["30.40%", "35.46%", "40.53%", "45.59%"]
+    }],
+    "hyvatia": [{"element": "SPECTRO", "multipliers": ["18.24%*10", "21.28%*10", "24.32%*10", "27.36%*10"]}],
+    "lady-of-the-sea": [{
+      "element": "AERO",
+      "multipliers": ["9.12%*10+109.44%", "10.64%*10+127.68%", "12.16%*10+145.92%", "13.68%*10+164.16%"]
+    }],
+    "lioness-of-glory": [{
+      "element": "FUSION",
+      "multipliers": ["54.72%+127.68%", "63.84%+148.96%", "72.96%+170.24%", "82.08%+191.52%"]
+    }],
+    "lorelei": [{"element": "HAVOC", "multipliers": ["270%", "315%", "360%", "405%"]}],
+    "mech-abomination": [{
+      "element": "ELECTRO",
+      "multipliers": ["34.96%+230.00%+115.00%", "39.52%+260.00%+130.00%", "44.08%+290.00%+145.00%", "48.64%+320.00%+160.00%"]
+    }],
+    "mourning-aix": [{
+      "element": "SPECTRO",
+      "multipliers": ["113.16%+169.74%", "127.92%+191.88%", "142.68%+214.02%", "157.44%+236.16%"]
+    }],
+    "myriad-snare-rustfire-chassis": [{
+      "element": "FUSION",
+      "stat": "HP",
+      "multipliers": ["6.80%+0.24%*19", "7.93%+0.29%*19", "9.07%+0.33%*19", "10.20%+0.37%*19"]
+    }],
+    "nameless-explorer": [{"element": "AERO", "multipliers": ["182.40%", "212.80%", "243.20%", "273.60%"]}],
+    "nightmare-crownless": [{"element": "HAVOC", "multipliers": ["270.00%", "315.00%", "360.00%", "405.00%"]}],
+    "nightmare-feilian-beringal": [{"element": "AERO", "multipliers": ["164.16%+21.89%*5"]}],
+    "nightmare-hecate": [{"element": "HAVOC", "multipliers": ["101.59%*3", "118.52%*3", "135.46%*3", "152.39%*3"]}],
+    "nightmare-inferno-rider": [{"element": "FUSION", "multipliers": ["270.00%", "315.00%", "360.00%", "405.00%"]}, {
+      "name": "Exiting Riding Mode",
+      "element": "FUSION",
+      "multipliers": ["189.00%", "220.50%", "252.00%", "283.50%"]
+    }],
+    "nightmare-kelpie": [{"element": "GLACIO", "multipliers": ["270.00%", "315.00%", "360.00%", "405.00%"]}, {"name": "Outro Skill", "element": "AERO", "multipliers": ["270.00%", "315.00%", "360.00%", "405.00%"]}],
+    "nightmare-mourning-aix": [{"element": "SPECTRO", "multipliers": ["182.40%", "212.80%", "243.20%", "273.60%"]}],
+    "reactor-husk": [{"element": "FUSION", "multipliers": ["234.00%", "273.00%", "312.00%", "351.00%"]}],
+    "reminiscence-denia": [{"element": "FUSION", "multipliers": ["182.40%", "212.80%", "243.20%", "273.60%"]}],
+    "reminiscence-fenrico": [{"element": "AERO", "multipliers": ["182.40%", "212.80%", "243.20%", "273.60%"]}],
+    "reminiscence-fleurdelys": [{
+      "element": "AERO",
+      "multipliers": ["18.24%*8+91.20%", "21.28%*8+106.40%", "24.32%*8+121.60%", "27.36%*8+136.80%"]
+    }],
+    "reminiscence-nightmare-adam-smasher": [{"element": "SPECTRO", "onlyFor": "lucy", "multipliers": ["182.40%", "212.80%", "243.20%", "273.60%"]}, {
+      "element": "ELECTRO",
+      "onlyFor": "rebecca",
+      "multipliers": ["11.40%*16", "13.30%*16", "15.20%*16", "17.10%*16"]
+    }],
+    "reminiscence-suhsin-the-inevitable": [{
+      "element": "ELECTRO",
+      "notFor": "hsin",
+      "multipliers": ["18.24%*4+109.44%", "21.28%*4+127.68%", "24.32%*4+145.92%", "27.36%*4+164.16%"]
+    }, {
+      "element": "ELECTRO",
+      "onlyFor": "hsin",
+      "multipliers": ["5.47%*5+155.04%", "6.38%*5+180.88%", "7.29%*5+206.72%", "8.20%*5+232.56%"]
+    }],
+    "reminiscence-threnodian-leviathan": [{"element": "HAVOC", "multipliers": ["87.36%*2", "101.92%*2", "116.48%*2", "131.04%*2"]}, {
+      "name": "Core of Collapse",
+      "element": "HAVOC",
+      "multipliers": ["24.57%*8", "24.57%*8", "24.57%*8", "24.57%*8"]
+    }],
+    "reminiscence-threnodian-voidborne-construct": [{
+      "element": "GLACIO",
+      "multipliers": ["14.59%*5+109.44%", "17.02%*5+127.68%", "19.45%*5+145.92%", "21.88%*5+164.16%"]
+    }],
+    "sentry-construct": [{"element": "GLACIO", "multipliers": ["270.00%", "315.00%", "360.00%", "405.00%"]}, {
+      "name": "Strike Capacitor",
+      "element": "GLACIO",
+      "multipliers": ["270.00%", "315.00%", "360.00%", "405.00%"]
+    }],
+    "sigillum": [{
+      "element": "FUSION",
+      "multipliers": ["45.60%+136.80%", "53.20%+159.60%", "60.80%+182.40%", "68.40%+205.20%"]
+    }],
+    "the-false-sovereign": [{"element": "ELECTRO", "multipliers": ["36.90%*4", "43.05%*4", "49.20%*4", "55.35%*4"]}, {
+      "name": "Intro Skill",
+      "element": "ELECTRO",
+      "multipliers": ["270.00%", "315.00%", "360.00%", "405.00%"]
+    }],
+    "thousand-puppet-pavilion": [{"element": "HAVOC", "multipliers": ["72.96%", "85.12%", "97.28%", "109.44%"]}],
+    "thundering-mephis": [{
+      "element": "ELECTRO",
+      "multipliers": ["95.31%*5+136.16%+22.69%", "107.74%*5+153.92%+25.65%", "120.18%*5+171.68%+28.61%", "132.61%*5+189.44%+31.57%"]
+    }],
+    "abyssal-gladius": [{"element": "GLACIO", "multipliers": ["178.80%", "208.60%", "238.40%", "268.20%"]}, {
+      "name": "Hold",
+      "element": "GLACIO",
+      "multipliers": ["178.80%+447.00%", "208.60%+521.50%", "238.40%+596.00%", "268.20%+670.50%"]
+    }],
+    "abyssal-mercator": [{"element": "GLACIO", "multipliers": ["59.59%*3", "69.52%*3", "79.46%*3", "89.39%*3"]}],
+    "abyssal-patricius": [{"element": "GLACIO", "multipliers": ["178.80%", "208.60%", "238.40%", "268.20%"]}],
+    "autopuppet-scout": [{"element": "GLACIO", "multipliers": ["195.50%", "221.00%", "246.50%", "272.00%"]}],
+    "capitaneus": [{
+      "element": "SPECTRO",
+      "multipliers": ["79.20%+39.60%*4", "92.40%+46.20%*4", "105.60%+52.80%*4", "118.80%+59.40%*4"]
+    }],
+    "carapace": [{
+      "element": "AERO",
+      "multipliers": ["80.50%+120.75%", "91.00%+136.50%", "101.50%+152.25%", "112.00%+168.00%"]
+    }],
+    "chasm-guardian": [{"element": "HAVOC", "multipliers": ["196.65%", "222.30%", "247.95%", "273.60%"]}],
+    "chop-chop": [{
+      "element": "FUSION",
+      "multipliers": ["12.84%*6+51.36%", "14.98%*6+59.92%", "17.12%*6+68.48%", "19.26%*6+77.04%"]
+    }],
+    "corrosaurus": [{"element": "FUSION", "multipliers": ["182.40%", "212.80%", "243.20%", "273.60%"]}],
+    "cyan-feathered-heron": [{"element": "AERO", "multipliers": ["170.20%", "192.40%", "214.60%", "236.80%"]}],
+    "diurnus-knight": [{"element": "SPECTRO", "multipliers": ["178.80%", "208.60%", "238.40%", "268.20%"]}],
+    "flautist": [{"element": "ELECTRO", "multipliers": ["38.29%*10", "43.29%*10", "48.28%*10", "53.28%*10"]}],
+    "flora-reindeer": [{"element": "AERO", "multipliers": ["128.4%", "149.8%", "171.2%", "192.6%"]}],
+    "fog-lionarch": [{"element": "FUSION", "multipliers": ["22.62%*7", "26.39%*7", "30.16%*7", "33.93%*7"]}],
+    "forbidden-bastion": [{"element": "GLACIO", "multipliers": ["158.40%", "184.80%", "211.20%", "237.60%"]}],
+    "formrender": [{"element": "FUSION", "multipliers": ["182.40%", "212.80%", "243.20%", "273.60%"]}],
+    "frostbite-coleoid": [{"element": "GLACIO", "multipliers": ["128.40%", "149.80%", "171.20%", "192.60%"]}],
+    "glacio-dreadmane": [{"element": "GLACIO", "multipliers": ["154.10%", "174.20%", "194.30%", "214.40%"]}, {"name": "Icicles", "element": "GLACIO", "multipliers": ["23.00%*6", "26.00%*6", "29.00%*6", "32.00%*6"]}],
+    "glommoth": [{"element": "GLACIO", "multipliers": ["182.40%", "212.80%", "243.20%", "273.60%"]}],
+    "havoc-dreadmane": [{
+      "element": "HAVOC",
+      "multipliers": ["83.84%*2+55.89%*2", "94.77%*2+63.18%*2", "105.71%*2+70.47%*2", "116.64%*2+77.76%*2"]
+    }],
+    "hurriclaw": [{
+      "element": "AERO",
+      "multipliers": ["104.40%+104.40%", "121.80%+121.80%", "139.20%+139.20%", "156.60%+156.60%"]
+    }],
+    "ironhoof": [{
+      "element": "FUSION",
+      "multipliers": ["35.76%+8.94%*3+116.22%", "41.72%+10.43%*3+135.59%", "47.68%+11.92%*3+154.96%", "53.64%+13.41%*3+174.33%"]
+    }],
+    "kerasaur": [{"element": "AERO", "multipliers": ["178.80%", "208.60%", "238.40%", "268.20%"]}, {"name": "Second Charge", "element": "AERO", "multipliers": ["178.80%", "208.60%", "238.40%", "268.20%"]}],
+    "lightcrusher": [{
+      "element": "SPECTRO",
+      "multipliers": ["97.29%+10.81%*6", "109.98%+12.22%*6", "122.67%+13.63%*6", "135.36%+15.04%*6"]
+    }],
+    "lumiscale-construct": [{"element": "GLACIO", "multipliers": ["397.90%", "449.80%", "501.70%", "553.60%"]}, {
+      "name": "Counterattack",
+      "element": "GLACIO",
+      "multipliers": ["397.90%+198.95%", "449.80%+224.90%", "501.70%+250.85%", "553.60%+276.80%"]
+    }],
+    "mining-reindeer": [{"element": "ELECTRO", "multipliers": ["158.4%", "184.8%", "211.2%", "237.6%"]}],
+    "nightmare-cyan-feathered-heron": [{"element": "AERO", "multipliers": ["170.20%", "192.40%", "214.60%", "236.80%"]}],
+    "nightmare-roseshroom": [{"element": "HAVOC", "multipliers": ["41.02%*3", "46.37%*3", "51.72%*3", "57.07%*3"]}],
+    "nightmare-tambourinist": [{"element": "HAVOC", "multipliers": ["10.35%*10", "11.70%*10", "13.05%*10", "14.40%*10"]}],
+    "nightmare-violet-feathered-heron": [{"element": "ELECTRO", "multipliers": ["207.00%", "234.00%", "261.00%", "288.00%"]}],
+    "nightmare-viridblaze-saurian": [{"element": "FUSION", "multipliers": ["12.31%*10", "13.91%*10", "15.52%*10", "17.12%*10"]}],
+    "nocturnus-knight": [{"element": "HAVOC", "multipliers": ["178.80%", "208.60%", "238.40%", "268.20%"]}],
+    "pilgrims-shell": [{"element": "AERO", "multipliers": ["178.80%", "208.60%", "238.40%", "268.20%"]}],
+    "questless-knight": [{"element": "ELECTRO", "multipliers": ["208.80%", "243.60%", "278.40%", "313.20%"]}],
+    "rage-against-the-statue": [{"element": "SPECTRO", "multipliers": ["208.80%", "243.60%", "278.40%", "313.20%"]}, {"name": "Hold", "element": "SPECTRO", "multipliers": ["313.20%", "365.40%", "417.60%", "469.80%"]}],
+    "rocksteady-guardian": [{
+      "element": "SPECTRO",
+      "stat": "HP",
+      "multipliers": ["5.96%+5.96%", "6.73%+6.73%", "7.51%+7.51%", "8.29%+8.29%"]
+    }, {
+      "name": "Special Skill Counterattack",
+      "element": "SPECTRO",
+      "stat": "HP",
+      "multipliers": ["3.97%*2+3.31%*3", "4.49%*2+3.74%*3", "5.01%*2+4.17%*3", "5.52%*2+4.59%*3"]
+    }],
+    "roseshroom": [{"element": "HAVOC", "multipliers": ["41.01%*3", "46.36%*3", "51.71%*3", "57.06%*3"]}],
+    "sabercat-prowler": [{"element": "HAVOC", "multipliers": ["128.40%", "149.80%", "171.20%", "192.60%"]}],
+    "sabercat-reaver": [{"element": "FUSION", "multipliers": ["128.40%", "149.80%", "171.20%", "192.60%"]}],
+    "skywatch-lancer": [{"element": "AERO", "multipliers": ["21.39%*6", "24.96%*6", "28.52%*6", "32.09%*6"]}],
+    "soulfrayer": [{"element": "ELECTRO", "multipliers": ["60.79%*3", "70.92%*3", "81.05%*3", "91.18%*3"]}],
+    "tambourinist": [{"element": "HAVOC", "multipliers": ["10.35%*10", "11.70%*10", "13.05%*10", "14.40%*10"]}],
+    "twin-nova-collapsar-blade": [{"name": "Each Hit", "element": "ELECTRO", "multipliers": ["1.34%", "1.56%", "1.79%", "2.01%"]}],
+    "twin-nova-nebulous-cannon": [{"element": "SPECTRO", "multipliers": ["53.67%*2", "62.62%*2", "71.56%*2", "80.51%*2"]}],
+    "violet-feathered-heron": [{"element": "ELECTRO", "multipliers": ["216.00%", "252.00%", "288.00%", "324.00%"]}],
+    "viridblaze-saurian": [{"element": "FUSION", "multipliers": ["12.30%*10", "13.91%*10", "15.51%*10", "17.12%*10"]}],
+    "vitreum-dancer": [{"element": "ELECTRO", "multipliers": ["208.80%", "243.60%", "278.40%", "313.20%"]}],
+    "voidwing-moth": [{"element": "SPECTRO", "multipliers": ["270.00%", "315.00%", "360.00%", "405.00%"]}, {
+      "name": "Hold",
+      "element": "SPECTRO",
+      "multipliers": ["32.89%*12", "38.37%*12", "43.85%*12", "49.33%*12"]
+    }],
+    "windlash-coleoid": [{"element": "AERO", "multipliers": ["178.80%", "208.60%", "238.40%", "268.20%"]}],
+    "aero-drake": [{"element": "AERO", "multipliers": ["86.40%*3", "100.80%*3", "115.20%*3", "129.60%*3"]}],
+    "aero-predator": [{"name": "Each Hit", "element": "AERO", "multipliers": ["20.70%", "23.40%", "26.10%", "28.80%"]}],
+    "aero-prism": [{"element": "AERO", "multipliers": ["12.84%", "14.98%", "17.12%", "19.26%"]}],
+    "aureate-picket": [{"element": "AERO", "multipliers": ["102.60%", "119.70%", "136.80%", "153.90%"]}],
+    "baby-roseshroom": [{"element": "HAVOC", "multipliers": ["23.00%+46", "26.00%+52", "29.00%+58", "32.00%+64"]}],
+    "bloomburst-puppet": [{
+      "element": "GLACIO",
+      "multipliers": ["17.28%+8.64%*2+51.84%", "20.16%+10.08%*2+60.48%", "23.04%+11.52%*2+69.12%", "25.92%+12.96%*2+77.76%"]
+    }],
+    "chest-mimic": [{"element": "SPECTRO", "multipliers": ["42.80%*3", "49.93%*3", "57.06%*3", "64.20%*3"]}],
+    "chirpuff": [{"element": "AERO", "multipliers": ["27.60%*3", "31.20%*3", "34.80%*3", "38.40%*3"]}],
+    "chop-chop-headless": [{"element": "FUSION", "multipliers": ["86.40%", "100.80%", "115.20%", "129.60%"]}],
+    "chop-chop-leftless": [{"element": "SPECTRO", "multipliers": ["86.40%", "100.80%", "115.20%", "129.60%"]}],
+    "chop-chop-rightless": [{"element": "HAVOC", "multipliers": ["86.40%", "100.80%", "115.20%", "129.60%"]}],
+    "clang-bang": [{"element": "GLACIO", "multipliers": ["23.00%+46", "26.00%+52", "29.00%+58", "32.00%+64"]}],
+    "devotees-flesh": [{"element": "AERO", "multipliers": ["28.80%*3", "33.60%*3", "38.40%*3", "43.20%*3"]}],
+    "electro-drake": [{"element": "ELECTRO", "multipliers": ["28.80%*3", "33.60%*3", "38.40%*3", "43.20%*3"]}],
+    "electro-predator": [{
+      "element": "ELECTRO",
+      "multipliers": ["12.42%*4+33.12%", "14.04%*4+37.44%", "15.66%*4+41.76%", "17.28%*4+46.08%"]
+    }],
+    "fae-ignis": [{"element": "HAVOC", "multipliers": ["86.40%", "100.80%", "115.20%", "129.60%"]}],
+    "flora-drone": [{"element": "AERO", "multipliers": ["43.20%", "50.40%", "57.60%", "64.80%"]}],
+    "fog-lionarch-body": [{"element": "FUSION", "multipliers": ["128.40%", "149.80%", "171.20%", "192.60%"]}],
+    "fog-lionarch-head": [{"element": "FUSION", "multipliers": ["86.40%", "100.80%", "115.20%", "129.60%"]}],
+    "frostscourge-stalker": [{"element": "GLACIO", "multipliers": ["86.40%", "100.80%", "115.20%", "129.60%"]}],
+    "fusion-drake": [{"element": "FUSION", "multipliers": ["17.28%*3", "20.16%*3", "23.04%*3", "25.92%*3"]}],
+    "fusion-dreadmane": [{"element": "FUSION", "multipliers": ["23.00%+46", "26.00%+52", "29.00%+58", "32.00%+64"]}],
+    "fusion-prism": [{"element": "FUSION", "multipliers": ["23.00%+46", "26.00%+52", "29.00%+58", "32.00%+64"]}],
+    "fusion-warrior": [{"element": "FUSION", "multipliers": ["207.00%", "234.00%", "261.00%", "288.00%"]}],
+    "geospider-s4": [{
+      "element": "SPECTRO",
+      "multipliers": ["34.56%+51.84%", "40.32%+60.48%", "46.08%+69.12%", "51.84%+77.76%"]
+    }],
+    "glacio-drake": [{"element": "GLACIO", "multipliers": ["17.28%*5", "20.16%*5", "23.04%*5", "25.92%*5"]}],
+    "glacio-predator": [{
+      "element": "GLACIO",
+      "multipliers": ["33.12%+3.31%*10+16.56%", "37.44%+3.74%*10+18.72%", "41.76%+4.17%*10+20.88%", "46.08%+4.61%*10+23.04%"]
+    }],
+    "glacio-prism": [{"element": "GLACIO", "multipliers": ["27.60%*3", "31.20%*3", "34.80%*3", "38.40%*3"]}],
+    "golden-junrock": [{"element": "SPECTRO", "multipliers": ["86.40%", "100.80%", "115.20%", "129.60%"]}],
+    "gulpuff": [{"element": "GLACIO", "multipliers": ["16.56%*5", "18.72%*5", "20.88%*5", "23.04%*5"]}],
+    "havoc-drake": [{"element": "HAVOC", "multipliers": ["86.40%*3", "100.80%*3", "115.20%*3", "129.60%*3"]}],
+    "havoc-prism": [{"element": "HAVOC", "multipliers": ["16.56%*5", "18.72%*5", "20.88%*5", "23.04%*5"]}],
+    "havoc-warrior": [{"element": "HAVOC", "multipliers": ["123.43%*3", "139.53%*3", "155.63%*3", "171.73%*3"]}],
+    "hocus-pocus": [{"element": "HAVOC", "multipliers": ["28.80%*3", "33.60%*3", "38.40%*3", "43.20%*3"]}],
+    "hooscamp": [{"element": "AERO", "multipliers": ["34.50%+69", "39.00%+78", "43.50%+87", "48.00%+96"]}],
+    "iceglint-dancer": [{"element": "GLACIO", "multipliers": ["136.80%", "159.60%", "182.40%", "205.20%"]}],
+    "jade-nether-serpent": [{
+      "element": "FUSION",
+      "multipliers": ["8.64%*5+43.20%", "10.08%*5+50.40%", "11.52%*5+57.60%", "12.96%*5+64.80%"]
+    }],
+    "kernel-puppet-anger": [{"element": "FUSION", "multipliers": ["86.40%", "100.80%", "115.20%", "129.60%"]}],
+    "kernel-puppet-fright": [{"element": "HAVOC", "multipliers": ["34.56%+51.84%", "40.32%+60.48%", "46.08%+69.12%", "51.84%+77.76%"]}],
+    "kernel-puppet-grief": [{"element": "SPECTRO", "multipliers": ["86.40%", "100.80%", "115.20%", "129.60%"]}],
+    "kernel-puppet-reflection": [{"element": "ELECTRO", "multipliers": ["43.20%", "50.40%", "57.60%", "64.80%"]}],
+    "kernel-puppet-worry": [{"element": "GLACIO", "multipliers": ["43.20%", "50.40%", "57.60%", "64.80%"]}],
+    "lava-larva": [{"name": "Each Hit", "element": "FUSION", "multipliers": ["27.60%", "31.20%", "34.80%", "38.40%"]}],
+    "lottie-lost": [{"element": "SPECTRO", "multipliers": ["86.40%", "100.80%", "115.20%", "129.60%"]}],
+    "mining-drone": [{"element": "HAVOC", "multipliers": ["68.40%*2", "79.80%*2", "91.20%*2", "102.60%*2"]}],
+    "nightmare-aero-predator": [{"name": "Each Hit", "element": "AERO", "multipliers": ["20.70%", "23.40%", "26.10%", "28.80%"]}],
+    "nightmare-baby-roseshroom": [{"element": "HAVOC", "multipliers": ["23.00%+46", "26.00%+52", "29.00%+58", "32.00%+64"]}],
+    "nightmare-chirpuff": [{"element": "AERO", "multipliers": ["27.60%*3", "31.20%*3", "34.80%*3", "38.40%*3"]}],
+    "nightmare-electro-predator": [{
+      "element": "ELECTRO",
+      "multipliers": ["12.42%*4+33.12%", "14.04%*4+37.44%", "15.66%*4+41.76%", "17.28%*4+46.08%"]
+    }],
+    "nightmare-glacio-predator": [{
+      "element": "GLACIO",
+      "multipliers": ["33.12%+3.31%*10+16.56%", "37.44%+3.74%*10+18.72%", "41.76%+4.17%*10+20.88%", "46.08%+4.61%*10+23.04%"]
+    }],
+    "nightmare-gulpuff": [{"element": "GLACIO", "multipliers": ["16.56%*5", "18.72%*5", "20.88%*5", "23.04%*5"]}],
+    "nightmare-havoc-warrior": [{"element": "HAVOC", "multipliers": ["123.43%*3", "139.53%*3", "155.63%*3", "171.73%*3"]}],
+    "nightmare-tick-tack": [{
+      "element": "HAVOC",
+      "multipliers": ["49.22%+73.83%", "55.64%+83.46%", "62.06%+93.09%", "68.48%+102.72%"]
+    }],
+    "porcelain-picket": [{
+      "element": "AERO",
+      "multipliers": ["12.96%*2+8.64%*7", "15.12%*2+10.08%*7", "17.28%*2+11.52%*7", "19.44%*2+12.96%*7"]
+    }],
+    "sacerdos": [{"element": "AERO", "multipliers": ["64.80%*2"]}],
+    "smiter": [{
+      "element": "SPECTRO",
+      "multipliers": ["12.84%*7+38.52%", "14.98%*7+44.94%", "17.12%*7+51.36%", "19.26%*7+57.78%"]
+    }],
+    "smolder": [{"element": "FUSION", "multipliers": ["128.40%", "149.80%", "171.20%", "192.60%"]}, {"name": "Explosion", "element": "FUSION", "multipliers": ["128.40%", "149.80%", "171.20%", "192.60%"]}],
+    "snip-snap": [{"element": "FUSION", "multipliers": ["23.00%+46", "26.00%+52", "29.00%+58", "32.00%+64"]}],
+    "spectro-drake": [{"element": "SPECTRO", "multipliers": ["28.80%*3", "33.60%*3", "38.40%*3", "43.20%*3"]}],
+    "spectro-prism": [{"element": "SPECTRO", "multipliers": ["10.35%*8", "11.70%*8", "13.05%*8", "14.40%*8"]}],
+    "stone-picket": [{"element": "AERO", "multipliers": ["86.40%", "100.80%", "115.20%", "129.60%"]}],
+    "tremor-warrior": [{"element": "ELECTRO", "multipliers": ["136.80%", "159.60%", "182.40%", "205.20%"]}],
+    "voltscourge-stalker": [{"element": "ELECTRO", "multipliers": ["28.80%*3", "33.60%*3", "38.40%*3", "43.20%*3"]}],
+    "zig-zag": [{"element": "SPECTRO", "multipliers": ["34.50%+69", "39.00%+78", "43.50%+87", "48.00%+96"]}],
+    "zip-zap": [{"element": "ELECTRO", "multipliers": ["17.28%*5", "20.16%*5", "23.04%*5", "25.92%*5"]}]
+  }
+}

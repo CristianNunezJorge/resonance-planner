@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import ErrorState from '../../../components/ErrorState'
 import LoadingState from '../../../components/LoadingState'
 import { groupsOf } from '../characterChoices'
+import { readEnemy, writeEnemy } from '../enemy'
 import type { TeamKey } from '../sideChoice'
 import SideFields from '../SideFields'
 import { hasFailed } from '../useCompareSide'
@@ -82,6 +83,8 @@ function TeamComparison(props: ComparisonProps) {
             second={teams.b.map(({ side }) => side)}
             sources={gearState.status === 'ready' ? gearState.sources : null}
             isLoading={isLoading}
+            enemy={readEnemy(params)}
+            onEnemyChange={(enemy) => context.onUpdate((previous) => writeEnemy(previous, enemy))}
           />
         )}
       </div>

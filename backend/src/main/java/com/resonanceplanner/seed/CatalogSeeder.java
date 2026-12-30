@@ -1,5 +1,6 @@
 package com.resonanceplanner.seed;
 
+import com.resonanceplanner.catalog.ConditionalEffectsCheck;
 import com.resonanceplanner.catalog.FarmingSource;
 import com.resonanceplanner.catalog.FarmingSourceRepository;
 import com.resonanceplanner.catalog.FixedBonuses;
@@ -49,11 +50,13 @@ public class CatalogSeeder {
     private final ProgressionSeeder progressionSeeder;
     private final FixedBonuses fixedBonuses;
     private final SkillDamage skillDamage;
+    private final ConditionalEffectsCheck conditionalEffectsCheck;
 
     public CatalogSeeder(SeedLock seedLock, CatalogFingerprint fingerprint, MaterialRepository materialRepository,
             FarmingSourceRepository farmingSourceRepository, GameCharacterRepository gameCharacterRepository,
             FarmingSourceSeeder farmingSourceSeeder, SkillSeeder skillSeeder, EquipmentSeeder equipmentSeeder,
-            ProgressionSeeder progressionSeeder, FixedBonuses fixedBonuses, SkillDamage skillDamage) {
+            ProgressionSeeder progressionSeeder, FixedBonuses fixedBonuses, SkillDamage skillDamage,
+            ConditionalEffectsCheck conditionalEffectsCheck) {
         this.seedLock = seedLock;
         this.fingerprint = fingerprint;
         this.materialRepository = materialRepository;
@@ -65,6 +68,7 @@ public class CatalogSeeder {
         this.progressionSeeder = progressionSeeder;
         this.fixedBonuses = fixedBonuses;
         this.skillDamage = skillDamage;
+        this.conditionalEffectsCheck = conditionalEffectsCheck;
     }
 
     /** True when the catalog in the database is the one of this version: a quick look, without reading the files. */
@@ -83,6 +87,7 @@ public class CatalogSeeder {
         }
         requireFixedBonusesOf(data);
         requireSkillDamageOf(data);
+        requireConditionalEffectsOf(data);
         MaterialIndex materials = seedMaterials(data.materials());
         farmingSourceSeeder.seed(data.farmingSources(), data.farmingRewards(), materials);
         Map<String, GameCharacter> characters = seedCharacters(data.characters());
@@ -114,6 +119,18 @@ public class CatalogSeeder {
         Set<String> wrong = skillDamage.idsOutOf(data.characters().stream().map(CharacterData::id).toList());
         if (!wrong.isEmpty()) {
             throw new IllegalStateException("skill-damage.json does not fit the catalog: " + wrong);
+        }
+    }
+
+    // The same for conditional-effects.json and echo-damage.json, which also name the moves of the characters
+    private void requireConditionalEffectsOf(SeedData data) {
+        Set<String> wrong = conditionalEffectsCheck.wrongNames(
+                data.characters().stream().map(CharacterData::id).toList(),
+                data.weapons().stream().map(WeaponData::id).toList(),
+                data.sonatas().stream().map(SonataData::id).toList(),
+                data.echoes().stream().map(EchoData::id).toList());
+        if (!wrong.isEmpty()) {
+            throw new IllegalStateException("The effects with a condition do not fit the catalog: " + wrong);
         }
     }
 

@@ -1,15 +1,17 @@
 package com.resonanceplanner.catalog.dto;
 
+import com.resonanceplanner.catalog.AvailableEffect;
 import com.resonanceplanner.catalog.BonusSource;
 import com.resonanceplanner.catalog.BuildStats;
 import com.resonanceplanner.catalog.CountedBonus;
 import com.resonanceplanner.catalog.MoveDamage;
 import com.resonanceplanner.catalog.Sonata;
-import com.resonanceplanner.catalog.StatBonus;
+import com.resonanceplanner.catalog.RotationDamage;
 import com.resonanceplanner.catalog.dto.SonataResponse.SonataEffectResponse;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 /** The stats of a character with what it wears and unlocked, and which bonuses are in them (D156). */
 public record BuildStatsResponse(
@@ -18,8 +20,13 @@ public record BuildStatsResponse(
         @Schema(description = "I bonus sempre attivi già contati, oltre alle statistiche di arma ed eco")
         List<CountedBonusResponse> counted,
         @Schema(description = "I set degli eco") List<WornSonataResponse> sonatas,
-        @Schema(description = "I danni, le cure e gli scudi delle mosse contro il nemico; null se non c'è un nemico",
-                nullable = true) List<MoveDamageResponse> damage) {
+        @Schema(description = "I danni, le cure e gli scudi delle mosse contro il nemico, senza effetti accesi; null "
+                + "se non c'è un nemico", nullable = true) List<MoveDamageResponse> damage,
+        @Schema(description = "Il danno di tutta la rotazione; null se non c'è un nemico", nullable = true,
+                types = {"object", "null"}) RotationResponse rotation,
+        @Schema(description = "Gli effetti con una condizione che si possono accendere nella rotazione, più quelli "
+                + "sempre attivi di alcune mosse; null se non c'è un nemico", nullable = true)
+        List<EffectResponse> effects) {
 
     public record CountedBonusResponse(
             @Schema(example = "INHERENT_SKILL") BonusSource source,
@@ -53,17 +60,19 @@ public record BuildStatsResponse(
         }
     }
 
-    /** The damage is null when nobody asked for it. */
+    /** What the character does against an enemy, with the effects that it can switch on. */
+    public record Fight(List<MoveDamage> damage, RotationDamage rotation, List<AvailableEffect> effects) {}
+
+    /** The fight is empty when nobody asked for it. */
     public static BuildStatsResponse of(BuildStats stats, List<CountedBonus> counted, Map<Sonata, Integer> sonatas,
-            List<MoveDamage> damage) {
-        return new BuildStatsResponse(EquippedStatValues.from(stats),
-                stats.bonuses().entrySet().stream()
-                        .map(bonus -> StatValue.from(new StatBonus(bonus.getKey(), bonus.getValue())))
-                        .toList(),
+            Optional<Fight> fight) {
+        return new BuildStatsResponse(EquippedStatValues.from(stats), RotationResponse.bonusesOf(stats),
                 counted.stream().map(CountedBonusResponse::from).toList(),
                 sonatas.entrySet().stream()
                         .map(sonata -> WornSonataResponse.of(sonata.getKey(), sonata.getValue()))
                         .toList(),
-                damage == null ? null : damage.stream().map(MoveDamageResponse::from).toList());
+                fight.map(item -> item.damage().stream().map(MoveDamageResponse::from).toList()).orElse(null),
+                fight.map(item -> RotationResponse.from(item.rotation())).orElse(null),
+                fight.map(item -> item.effects().stream().map(EffectResponse::from).toList()).orElse(null));
     }
 }
