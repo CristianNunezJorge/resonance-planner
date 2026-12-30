@@ -18,6 +18,8 @@ export function contentSecurityPolicy(apiOrigin: string): string {
     // The backend twice: its requests, and the WebSocket of the real-time notifications (D135)
     `connect-src 'self' ${apiOrigin} ${webSocketOriginOf(apiOrigin)}`,
     "font-src 'self'",
+    // The official videos of the characters, after a click (D155)
+    'frame-src https://www.youtube-nocookie.com',
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

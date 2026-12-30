@@ -118,6 +118,7 @@ export type EchoClass = 'COMMON' | 'ELITE' | 'OVERLORD' | 'CALAMITY'
 export interface SonataRef {
   id: string
   name: string
+  icon: string | null
 }
 
 export interface EchoSummary {
@@ -128,6 +129,7 @@ export interface EchoSummary {
   echoClass: EchoClass
   minRarity: number
   maxRarity: number
+  icon: string | null
   sonatas: SonataRef[]
 }
 
@@ -140,6 +142,7 @@ export interface EchoDetail extends EchoSummary {
 export interface Sonata {
   id: string
   name: string
+  icon: string | null
   effects: { pieces: number; description: string }[]
 }
 

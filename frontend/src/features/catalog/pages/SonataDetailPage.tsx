@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useParams } from 'react-router'
 import { useAppDispatch, useAppSelector } from '../../../app/hooks'
+import ItemIcon from '../../../components/ItemIcon'
 import CatalogDetailPage from '../CatalogDetailPage'
 import { fetchEchoes, fetchSonatas } from '../catalogSlice'
 import EchoGrid from '../EchoGrid'
@@ -58,7 +59,10 @@ function SonataDetailPage() {
     >
       {({ sonata, echoes }) => (
         <>
-          <SonataEffects effects={sonata.effects} />
+          <div className="d-flex align-items-start gap-3">
+            <ItemIcon icon={sonata.icon} />
+            <SonataEffects effects={sonata.effects} />
+          </div>
           <section className="mt-4" aria-labelledby="echoes-title">
             <h2 id="echoes-title" className="h4 terminal-section-title">
               Eco del set

@@ -1,12 +1,15 @@
 import { useLocation, useParams, useSearchParams } from 'react-router'
 import CharacterAvatar from '../../../components/CharacterAvatar'
+import ItemIcon from '../../../components/ItemIcon'
 import Tabs from '../../../components/Tabs'
 import CatalogRosterLink from '../../roster/CatalogRosterLink'
 import { getCharacter } from '../catalogApi'
 import CatalogDetailPage from '../CatalogDetailPage'
 import CharacterMaterials from '../CharacterMaterials'
+import CharacterVideoCard from '../CharacterVideoCard'
 import { formatGameTerm } from '../format'
 import GameText from '../GameText'
+import { chainIcon, skillIcon } from '../icons'
 import { CATALOG_PATH } from '../paths'
 import Stars from '../Stars'
 import type { CharacterDetail } from '../types'
@@ -14,6 +17,9 @@ import { useCatalogDetail } from '../useCatalogDetail'
 
 const TAB_PARAM = 'scheda'
 const FIRST_TAB = 'abilita'
+const CHAIN_TAB = 'catena'
+const MATERIALS_TAB = 'materiali'
+const TAB_IDS = [FIRST_TAB, CHAIN_TAB, MATERIALS_TAB]
 // About ten lines of a card: the rest of a longer skill opens on request
 const SKILL_TEXT_LIMIT = 600
 
@@ -64,18 +70,19 @@ function Summary({ character }: { character: CharacterDetail }) {
 function CharacterTabs({ character }: { character: CharacterDetail }) {
   const [params, setParams] = useSearchParams()
   const { state } = useLocation()
-  const tabs = [
-    { id: FIRST_TAB, label: 'Abilità', panel: <Skills character={character} /> },
-    { id: 'catena', label: 'Catena', panel: <ResonanceChain character={character} /> },
-    { id: 'materiali', label: 'Materiali', panel: <CharacterMaterials character={character} /> },
-  ]
   const wanted = params.get(TAB_PARAM)
+  const activeId = TAB_IDS.find((id) => id === wanted) ?? FIRST_TAB
+  const tabs = [
+    { id: FIRST_TAB, label: 'Abilità', panel: <Skills character={character} isActive={activeId === FIRST_TAB} /> },
+    { id: CHAIN_TAB, label: 'Catena', panel: <ResonanceChain character={character} /> },
+    { id: MATERIALS_TAB, label: 'Materiali', panel: <CharacterMaterials character={character} /> },
+  ]
 
   return (
     <Tabs
       label={`Scheda di ${character.name}`}
       tabs={tabs}
-      activeId={tabs.find((tab) => tab.id === wanted)?.id ?? FIRST_TAB}
+      activeId={activeId}
       onActivate={(id) =>
         setParams(id === FIRST_TAB ? {} : { [TAB_PARAM]: id }, { replace: true, preventScrollReset: true, state })
       }
@@ -83,21 +90,28 @@ function CharacterTabs({ character }: { character: CharacterDetail }) {
   )
 }
 
-// The stat bonuses have no text (D145): they are only in the materials
-function Skills({ character }: { character: CharacterDetail }) {
+// The stat bonuses have no text (D145): they are only in the materials.
+// A closed tab stays in the page, hidden: the video leaves it, or it would go on playing (D155)
+function Skills({ character, isActive }: { character: CharacterDetail; isActive: boolean }) {
   return (
     <div className="info-grid">
+      {isActive && <CharacterVideoCard characterId={character.id} characterName={character.name} />}
       {character.skills
         .filter((skill) => skill.name !== null)
         .map((skill) => (
           <section key={skill.id} className="info-card" aria-labelledby={skill.id}>
-            <p className="info-card-kind">
-              <span lang="en">{formatGameTerm(skill.type)}</span>
-              {skill.maxLevel !== null && skill.maxLevel > 1 && ` · fino al livello ${skill.maxLevel}`}
-            </p>
-            <h2 id={skill.id} className="h5" lang="en">
-              {skill.name}
-            </h2>
+            <div className="info-card-header">
+              <ItemIcon icon={skillIcon(skill, character.weaponType)} />
+              <div>
+                <p className="info-card-kind">
+                  <span lang="en">{formatGameTerm(skill.type)}</span>
+                  {skill.maxLevel !== null && skill.maxLevel > 1 && ` · fino al livello ${skill.maxLevel}`}
+                </p>
+                <h2 id={skill.id} className="h5 mb-0" lang="en">
+                  {skill.name}
+                </h2>
+              </div>
+            </div>
             <GameText text={skill.description ?? ''} limit={SKILL_TEXT_LIMIT} />
           </section>
         ))}
@@ -110,8 +124,9 @@ function ResonanceChain({ character }: { character: CharacterDetail }) {
     <ol className="info-grid list-unstyled">
       {character.resonanceChain.map((node) => (
         <li key={node.position} className="info-card chain-card">
-          <span className="chain-position" aria-hidden="true">
-            {node.position}
+          <span className="badged-icon" aria-hidden="true">
+            <ItemIcon icon={chainIcon(character.id, node.position)} />
+            <span className="icon-badge">{node.position}</span>
           </span>
           <div>
             <h2 className="h5" lang="en">

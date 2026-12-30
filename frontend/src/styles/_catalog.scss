@@ -60,22 +60,6 @@
   font-weight: 700;
 }
 
-// The cost of an echo, in the place of an icon
-.echo-cost {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 3rem;
-  height: 3rem;
-  border: 1px solid $border-tech;
-  border-radius: $border-radius;
-  background-color: $module-raised;
-  font-family: $font-terminal;
-  font-weight: 700;
-  font-size: 1.25rem;
-}
-
 .cost-step {
   padding: 0.5rem 0;
   border-top: 1px solid $border-tech;
@@ -162,18 +146,74 @@
   }
 }
 
-.chain-position {
+.info-card-header {
   display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+
+  > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+// An icon with a number on its corner: the place of a node, the cost of an echo (D155). Without the icon the number
+// stays on an empty box
+.badged-icon {
+  position: relative;
   flex-shrink: 0;
+  align-self: flex-start;
+
+  .item-icon {
+    display: block;
+  }
+}
+
+.icon-badge {
+  position: absolute;
+  right: -0.5rem;
+  bottom: -0.5rem;
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
   border: 1px solid $primary;
   border-radius: 50%;
+  background-color: $module;
   color: $primary;
   font-weight: 700;
+  font-size: 0.875rem;
   font-family: $font-terminal;
+}
+
+// The official video, above the skills and as wide as the page (D155)
+.video-card {
+  grid-column: 1 / -1;
+}
+
+.video-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.video-player {
+  display: block;
+  width: 100%;
+  max-width: 60rem;
+  aspect-ratio: 16 / 9;
+  margin: 1rem auto 0;
+  border: 0;
+  border-radius: $border-radius;
+
+  &:focus-visible {
+    outline: 3px solid $neon-cyan-light;
+    outline-offset: 2px;
+  }
 }
 
 .game-text {
