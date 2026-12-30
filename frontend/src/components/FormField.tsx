@@ -7,7 +7,7 @@ interface FormFieldProps {
   onChange: (value: string) => void
   type?: 'text' | 'email' | 'password' | 'date'
   // The keyboard a phone shows: numbers without the "number" type, which changes the value with the mouse wheel
-  inputMode?: 'text' | 'numeric'
+  inputMode?: 'text' | 'numeric' | 'decimal'
   autoComplete?: string
   // Tells the user, and the screen reader, that the field must be filled. The server checks it anyway (forms have noValidate).
   required?: boolean

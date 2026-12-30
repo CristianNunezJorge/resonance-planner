@@ -2,12 +2,15 @@ import { formatStat, statName } from '../catalog/echoStats'
 import { formatNumber, formatPercent } from '../catalog/format'
 import type { BuildStats, EquippedStatValues } from '../catalog/types'
 
+/** The stats of a character, also while the effects of a rotation are on. */
+type Equipped = Pick<BuildStats, 'stats' | 'bonuses'>
+
 /** A stat of a character with what it wears, one row of a table. */
 export interface StatRow {
   id: string
   // The name of the game (D71)
   label: string
-  valueOf: (build: BuildStats) => number
+  valueOf: (build: Equipped) => number
   format: (value: number) => string
 }
 
@@ -21,7 +24,7 @@ const EQUIPPED_ROWS = [
 ]
 
 /** The rows for these characters: the stats that everyone has, and the bonuses that at least one has. */
-export function statRowsOf(builds: (BuildStats | null)[]): StatRow[] {
+export function statRowsOf(builds: (Equipped | null)[]): StatRow[] {
   const stats = new Set(builds.flatMap((build) => build?.bonuses.map(({ stat }) => stat) ?? []))
   return [...EQUIPPED_ROWS, ...[...stats].map(bonusRow)]
 }

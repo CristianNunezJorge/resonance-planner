@@ -35,7 +35,10 @@ public record BuildStatsRequest(
         Integer chainNodes,
         @Schema(description = "Il nemico, per calcolare i danni delle mosse. null = senza danni", nullable = true,
                 types = {"object", "null"})
-        @Valid EnemyTarget enemy) {
+        @Valid EnemyTarget enemy,
+        @Schema(description = "Le mosse da sommare contro il nemico. null o senza mosse = ogni mossa di danno una "
+                + "volta", nullable = true, types = {"object", "null"})
+        @Valid RotationRequest rotation) {
 
     private static final int MAX_ECHOES = 5;
     // Eleven have levels: five main skills, two inherent skills and four stat bonuses

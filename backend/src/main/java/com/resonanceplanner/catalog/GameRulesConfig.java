@@ -33,6 +33,16 @@ public class GameRulesConfig {
         return read(dataFileReader, "skill-damage.json", new TypeReference<SkillDamage>() {});
     }
 
+    @Bean
+    public ConditionalEffects conditionalEffects(DataFileReader dataFileReader) {
+        return read(dataFileReader, "conditional-effects.json", new TypeReference<ConditionalEffects>() {});
+    }
+
+    @Bean
+    public EchoDamage echoDamage(DataFileReader dataFileReader) {
+        return read(dataFileReader, "echo-damage.json", new TypeReference<EchoDamage>() {});
+    }
+
     private static <T> T read(DataFileReader dataFileReader, String fileName, TypeReference<T> type) {
         T rules = dataFileReader.read(fileName, type);
         try (var factory = Validation.buildDefaultValidatorFactory()) {

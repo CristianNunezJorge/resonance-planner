@@ -24,8 +24,9 @@ public record SkillDamage(@NotEmpty Map<String, @NotEmpty List<@NotNull @Valid M
     private static final int SKILL_LEVELS = 10;
 
     /**
-     * A move of a character.
+     * A move of a character, or of its main echo.
      *
+     * @param skill null for the ones of an echo, which are in EchoDamage
      * @param stat HP, ATK or DEF: the one that the multiplier is a part of; null when it is not counted
      * @param attack the type of its damage, null for the moves that deal none
      * @param coordinated true for the coordinated attacks, which have a bonus of their own
@@ -59,7 +60,7 @@ public record SkillDamage(@NotEmpty Map<String, @NotEmpty List<@NotNull @Valid M
         }
 
         boolean hasLevels() {
-            return skill != SkillType.OUTRO_SKILL;
+            return skill != null && skill != SkillType.OUTRO_SKILL;
         }
 
         MoveMultiplier multiplierAt(int level) {

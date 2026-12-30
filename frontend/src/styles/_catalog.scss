@@ -389,6 +389,77 @@
   }
 }
 
+// A phase of a rotation (D156), inside the panel of its character
+.rotation-phase {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid $border-tech;
+  border-radius: $border-radius;
+}
+
+.rotation-phase-header {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+
+  > .game-value {
+    margin-left: auto;
+  }
+}
+
+.rotation-moves,
+.rotation-effects {
+  padding: 0;
+  list-style: none;
+}
+
+.rotation-moves > li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid $border-tech;
+
+  .number-field {
+    width: 4rem;
+  }
+}
+
+.rotation-move-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rotation-add {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-end;
+
+  > :first-child {
+    flex: 1;
+    min-width: 0;
+  }
+
+  // On a phone the button goes under the list, that needs the room for the names
+  @include media-breakpoint-down(sm) {
+    flex-direction: column;
+    gap: 0;
+    align-items: stretch;
+  }
+}
+
+.rotation-effects {
+  display: grid;
+  gap: 1rem;
+  margin: 0.75rem 0 0;
+
+  .number-field {
+    margin-block: 0.5rem;
+  }
+}
+
 // Up to three characters next to the names of the rows: on a phone everything is a bit smaller
 .team-table {
   @include media-breakpoint-down(sm) {

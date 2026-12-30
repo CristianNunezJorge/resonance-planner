@@ -20,9 +20,13 @@ export interface SideMoves {
   areMovesLoading: boolean
 }
 
-/** The skills that have moves for at least one of these characters. */
-export function skillsOf(moves: MoveDamage[]): SkillType[] {
-  return SKILLS_WITH_MOVES.filter((skill) => moves.some((move) => move.skill === skill))
+/** The skills that have moves for at least one of these characters; null is the main echo. */
+export function skillsOf(moves: MoveDamage[]): (SkillType | null)[] {
+  return [...SKILLS_WITH_MOVES, null].filter((skill) => moves.some((move) => move.skill === skill))
+}
+
+export function skillTitle(skill: SkillType | null): string {
+  return skill ? formatGameTerm(skill) : 'Eco principale'
 }
 
 /** What to compare: the average for the damage, the only value for healing and shields. */

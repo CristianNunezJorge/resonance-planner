@@ -2,7 +2,7 @@ import type { MemberKey, TeamKey } from '../sideChoice'
 import type { EquippedSide, GearSources } from '../sideGear'
 import { useEquippedSide } from '../useEquippedSide'
 import type { SideSources } from '../useEquippedSide'
-import { useSideBuild } from '../useSideBuild'
+import { useSideBuild, type Fight } from '../useSideBuild'
 import { candidatesOf, membersOf, type TeamMember } from './team'
 
 /** The three places of a team as the address describes them, with who can take each one. */
@@ -21,11 +21,12 @@ export function useTeam(team: TeamKey, params: URLSearchParams, sources: SideSou
 export function useTeamBuilds(
   [first, second, third]: (EquippedSide | null)[],
   sources: GearSources | null,
+  fight: Fight,
 ): TeamMember[] {
   const places = [
-    { side: first, ...useSideBuild(first, sources) },
-    { side: second, ...useSideBuild(second, sources) },
-    { side: third, ...useSideBuild(third, sources) },
+    { side: first, ...useSideBuild(first, sources, fight) },
+    { side: second, ...useSideBuild(second, sources, fight) },
+    { side: third, ...useSideBuild(third, sources, fight) },
   ]
   return places.flatMap(({ side, ...build }) => (side ? [{ side, ...build }] : []))
 }

@@ -4,6 +4,7 @@ import LoadingState from '../../components/LoadingState'
 import { groupsOf } from './characterChoices'
 import CharacterResult from './CharacterResult'
 import { readEnemy, writeEnemy } from './enemy'
+import { readRotation, writeRotation } from './rotation/rotation'
 import SideFields from './SideFields'
 import { hasFailed } from './useCompareSide'
 import { useEquippedSide } from './useEquippedSide'
@@ -63,6 +64,8 @@ function CharacterComparison(props: ComparisonProps) {
             areBaseStatsLoading={states.some((state) => state.status === 'ready' && state.statsStatus === 'loading')}
             enemy={readEnemy(params)}
             onEnemyChange={(enemy) => context.onUpdate((previous) => writeEnemy(previous, enemy))}
+            rotations={{ a: readRotation(params, 'a'), b: readRotation(params, 'b') }}
+            onRotationChange={(key, rotation) => context.onUpdate((previous) => writeRotation(previous, key, rotation))}
           />
         )}
       </div>

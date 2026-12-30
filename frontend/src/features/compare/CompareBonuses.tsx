@@ -1,7 +1,6 @@
-import type { ReactNode } from 'react'
 import LoadingState from '../../components/LoadingState'
 import { formatStat, statName } from '../catalog/echoStats'
-import type { CountedBonus } from '../catalog/types'
+import BonusSourceLabel from './BonusSourceLabel'
 import { sideLabel } from './compare'
 import type { EquippedSide } from './sideGear'
 import type { SideBuild } from './useSideBuild'
@@ -17,7 +16,7 @@ function CompareBonuses({ left, right }: { left: Side; right: Side }) {
       </h2>
       <p>
         Oltre alle statistiche di arma ed eco, nei numeri ci sono questi bonus, che sono sempre attivi. Gli effetti con
-        una condizione, come "dopo la Resonance Skill", non ci sono: dipendono da come giochi.
+        una condizione, come "dopo la Resonance Skill", non ci sono: si accendono nella rotazione, più sotto.
       </p>
       <div className="info-grid">
         <Bonuses {...left} />
@@ -39,7 +38,9 @@ function Bonuses({ side, build, isLoading }: Side) {
         <ul className="list-unstyled mb-0">
           {counted.map((bonus) => (
             <li key={`${bonus.source}-${bonus.name}-${bonus.number}`} className="mb-2">
-              <span className="info-card-kind d-block">{sourceOf(bonus)}</span>
+              <span className="info-card-kind d-block">
+                <BonusSourceLabel {...bonus} />
+              </span>
               {bonus.bonuses.map(({ stat, value }) => (
                 <span key={stat} className="d-block">
                   <span lang="en">{statName(stat)}</span>{' '}
@@ -54,32 +55,6 @@ function Bonuses({ side, build, isLoading }: Side) {
         (isLoading ? <LoadingState size="compact" /> : <p className="mb-0">{build ? 'Nessuno.' : 'Non disponibili.'}</p>)}
     </div>
   )
-}
-
-function sourceOf({ source, name, number }: CountedBonus): ReactNode {
-  const label = <span lang="en">{name}</span>
-  switch (source) {
-    case 'WEAPON':
-      return <>Arma · {label}</>
-    case 'SONATA':
-      return (
-        <>
-          Set · {label}, {number} pezzi
-        </>
-      )
-    case 'MAIN_ECHO':
-      return <>Eco principale · {label}</>
-    case 'INHERENT_SKILL':
-      return <>Abilità · {label}</>
-    case 'STAT_BONUS':
-      return 'Bonus alle statistiche'
-    case 'CHAIN_NODE':
-      return (
-        <>
-          Nodo {number} della catena · {label}
-        </>
-      )
-  }
 }
 
 export default CompareBonuses

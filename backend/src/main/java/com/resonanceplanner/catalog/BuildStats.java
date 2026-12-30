@@ -33,6 +33,19 @@ public record BuildStats(int hp, int atk, int def, BigDecimal critRate, BigDecim
                 bonuses);
     }
 
+    /** A stat in points or in percent, zero for a bonus that the character does not have. */
+    public BigDecimal valueOf(Stat stat) {
+        return switch (stat) {
+            case HP -> BigDecimal.valueOf(hp);
+            case ATK -> BigDecimal.valueOf(atk);
+            case DEF -> BigDecimal.valueOf(def);
+            case CRIT_RATE -> critRate;
+            case CRIT_DMG -> critDmg;
+            case ENERGY_REGEN -> energyRegen;
+            default -> bonuses.getOrDefault(stat, BigDecimal.ZERO);
+        };
+    }
+
     // Without decimals, like in the game
     private static int total(int base, Map<Stat, BigDecimal> totals, Stat percent, Stat points) {
         BigDecimal increase = PERCENT.add(totals.getOrDefault(percent, BigDecimal.ZERO));

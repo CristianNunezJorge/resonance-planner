@@ -1,8 +1,10 @@
 import { useRef, type ReactNode } from 'react'
 import ErrorState from '../../../components/ErrorState'
+import type { Enemy } from '../../catalog/types'
 import type { EquippedSide, GearSources } from '../sideGear'
 import TooExpensive from '../TooExpensive'
 import { TEAM_TITLES, type TeamMember } from './team'
+import TeamDamage from './TeamDamage'
 import TeamEffects from './TeamEffects'
 import TeamStats from './TeamStats'
 import { useTeamBuilds } from './useTeam'
@@ -15,14 +17,17 @@ interface TeamResultProps {
   sources: GearSources | null
   // Someone else is on the way
   isLoading: boolean
+  enemy: Enemy
+  onEnemyChange: (enemy: Enemy) => void
 }
 
 // Everything that the comparison says of the two teams
-function TeamResult({ first, second, sources, isLoading }: TeamResultProps) {
+function TeamResult({ first, second, sources, isLoading, enemy, onEnemyChange }: TeamResultProps) {
   const statsRef = useRef<HTMLDivElement>(null)
+  const fight = { enemy, rotation: null }
   const teams = [
-    { title: TEAM_TITLES.a, members: useTeamBuilds(first, sources) },
-    { title: TEAM_TITLES.b, members: useTeamBuilds(second, sources) },
+    { title: TEAM_TITLES.a, members: useTeamBuilds(first, sources, fight) },
+    { title: TEAM_TITLES.b, members: useTeamBuilds(second, sources, fight) },
   ]
   const everyone = teams.flatMap(({ members }) => members)
   const failed = everyone.filter(({ hasFailed }) => hasFailed)
@@ -72,6 +77,13 @@ function TeamResult({ first, second, sources, isLoading }: TeamResultProps) {
           </p>
         </div>
       </section>
+      <TeamDamage
+        first={teams[0].members}
+        second={teams[1].members}
+        isLoading={isLoading}
+        enemy={enemy}
+        onEnemyChange={onEnemyChange}
+      />
       <section className="mb-4" aria-labelledby="team-effects">
         <h2 id="team-effects" className="h4 terminal-section-title">
           Effetti per la squadra

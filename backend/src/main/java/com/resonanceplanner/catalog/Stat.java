@@ -25,7 +25,7 @@ public enum Stat {
     ECHO_SKILL_DMG,
     COORDINATED_ATTACK_DMG,
     OUTRO_SKILL_DMG,
-    // Only in fixed-bonuses.json: the calculation makes it the one of the character (FixedBonusCalculator)
+    // Only in the data files and in what the user writes: the calculation makes it the one of the character
     ALL_ELEMENTS_DMG;
 
     /** True for the stats counted in points: the game shows them without decimals. */
