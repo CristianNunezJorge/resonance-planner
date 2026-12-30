@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import { toastShown } from '../../app/toastSlice'
 import EmptyState from '../../components/EmptyState'
@@ -6,6 +7,7 @@ import { idsSharingLevels } from '../catalog/levelGroup'
 import type { CharacterSummary, GameRules } from '../catalog/types'
 import { draftOf, usualGoalOf } from '../progress/levels'
 import FarmingSummary from './FarmingSummary'
+import { ADD_PARAM } from './paths'
 import ProgressForm from './ProgressForm'
 import RosterCard from './RosterCard'
 import { addCharacter } from './rosterSlice'
@@ -22,13 +24,16 @@ function CharactersPanel({ characters, rules }: CharactersPanelProps) {
   const entries = useAppSelector((state) => state.roster.entries)
   const plan = useAppSelector((state) => state.roster.plan)
   const unionLevel = useAppSelector((state) => state.auth.user?.unionLevel ?? null)
-  const [isAdding, setIsAdding] = useState(false)
+  const [params, setParams] = useSearchParams()
   const headingRef = useRef<HTMLHeadingElement>(null)
   const addButtonRef = useRef<HTMLButtonElement>(null)
   const returnFocusRef = useRef(false)
 
   const inRoster = new Set(entries.map((entry) => entry.characterId))
   const choices = characters.filter((character) => !inRoster.has(character.id))
+  // From "Aggiungi al roster" in the catalog the form is already open on that character (D154)
+  const requestedId = choices.find((character) => character.id === params.get(ADD_PARAM))?.id ?? ''
+  const [isAdding, setIsAdding] = useState(requestedId !== '')
   const byId = new Map(characters.map((character) => [character.id, character]))
 
   const sharedLevelsOf = (characterId: string) => {
@@ -54,6 +59,8 @@ function CharactersPanel({ characters, rules }: CharactersPanelProps) {
   const closeForm = () => {
     returnFocusRef.current = true
     setIsAdding(false)
+    // The request in the address is over: a reload does not open the form again
+    setParams({}, { replace: true, preventScrollReset: true })
   }
 
   const add = async (entry: RosterEntry) => {
@@ -87,7 +94,7 @@ function CharactersPanel({ characters, rules }: CharactersPanelProps) {
           idPrefix="add"
           rules={rules}
           choices={choices}
-          characterId=""
+          characterId={requestedId}
           sharedLevelsOf={sharedLevelsOf}
           // The usual goal, as in the guided setup: from level 1 to the maximum, or as far as the Union Level allows
           current={{ level: 1, ascended: false }}

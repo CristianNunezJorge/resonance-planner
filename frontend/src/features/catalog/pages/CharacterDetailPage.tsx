@@ -1,20 +1,23 @@
-import { useParams } from 'react-router'
+import { useLocation, useParams, useSearchParams } from 'react-router'
 import CharacterAvatar from '../../../components/CharacterAvatar'
+import Tabs from '../../../components/Tabs'
+import CatalogRosterLink from '../../roster/CatalogRosterLink'
 import { getCharacter } from '../catalogApi'
 import CatalogDetailPage from '../CatalogDetailPage'
-import CostSteps from '../CostSteps'
+import CharacterMaterials from '../CharacterMaterials'
 import { formatGameTerm } from '../format'
+import GameText from '../GameText'
 import { CATALOG_PATH } from '../paths'
 import Stars from '../Stars'
-import type { CharacterDetail, SkillTrack } from '../types'
+import type { CharacterDetail } from '../types'
 import { useCatalogDetail } from '../useCatalogDetail'
 
-const SKILL_COSTS: { track: SkillTrack; title: string; stepLabel: string }[] = [
-  { track: 'MAIN_SKILL', title: 'Una abilità principale', stepLabel: 'Livello' },
-  { track: 'INHERENT_SKILL', title: 'Le abilità innate', stepLabel: 'Innata' },
-  { track: 'STAT_BONUS', title: 'Un bonus alle statistiche', stepLabel: 'Gradino' },
-]
+const TAB_PARAM = 'scheda'
+const FIRST_TAB = 'abilita'
+// About ten lines of a card: the rest of a longer skill opens on request
+const SKILL_TEXT_LIMIT = 600
 
+// The page of a character of the public catalog: who it is at the top, then one tab for each subject (D154)
 function CharacterDetailPage() {
   const { characterId = '' } = useParams()
   const { state, retry } = useCatalogDetail(characterId, getCharacter)
@@ -27,95 +30,99 @@ function CharacterDetailPage() {
       placeholder="Personaggio"
       missingMessage="Questo personaggio non è nel catalogo."
       nameOf={(character) => character.name}
+      hero={{
+        className: (character) => `catalog-hero showcase--${character.element.toLowerCase()}`,
+        portrait: (character) => <CharacterAvatar character={character} />,
+        summary: (character) => <Summary character={character} />,
+      }}
     >
-      {(character) => (
-        <>
-          <div className="d-flex flex-wrap align-items-center gap-3 mb-4">
-            <CharacterAvatar character={character} />
-            <div>
-              <p className="mb-1">
-                <span className={`badge element-${character.element.toLowerCase()}`}>
-                  {formatGameTerm(character.element)}
-                </span>{' '}
-                {formatGameTerm(character.weaponType)}
-              </p>
-              <p className="mb-0">
-                <Stars rarity={character.rarity} />{' '}
-                <span lang="en" className="text-body-secondary">
-                  {character.role}
-                </span>
-              </p>
-            </div>
-          </div>
-          <Skills character={character} />
-          <ResonanceChain character={character} />
-          <Materials character={character} />
-        </>
-      )}
+      {(character) => <CharacterTabs key={character.id} character={character} />}
     </CatalogDetailPage>
   )
 }
 
-// The texts can be very long: each one opens on request. The stat bonuses have no text (D145)
+function Summary({ character }: { character: CharacterDetail }) {
+  return (
+    <>
+      <p className="mb-1">
+        <span className={`badge element-${character.element.toLowerCase()}`}>{formatGameTerm(character.element)}</span>{' '}
+        {formatGameTerm(character.weaponType)}
+      </p>
+      <p>
+        <Stars rarity={character.rarity} />{' '}
+        <span lang="en" className="text-body-secondary">
+          {character.role}
+        </span>
+      </p>
+      <CatalogRosterLink characterId={character.id} />
+    </>
+  )
+}
+
+// The open tab is in the address ("?scheda=catena"), so a link can lead right to it. It is not a new entry of the
+// history: Back always returns to the list, with its filter (listSearch, in the state of the entry)
+function CharacterTabs({ character }: { character: CharacterDetail }) {
+  const [params, setParams] = useSearchParams()
+  const { state } = useLocation()
+  const tabs = [
+    { id: FIRST_TAB, label: 'Abilità', panel: <Skills character={character} /> },
+    { id: 'catena', label: 'Catena', panel: <ResonanceChain character={character} /> },
+    { id: 'materiali', label: 'Materiali', panel: <CharacterMaterials character={character} /> },
+  ]
+  const wanted = params.get(TAB_PARAM)
+
+  return (
+    <Tabs
+      label={`Scheda di ${character.name}`}
+      tabs={tabs}
+      activeId={tabs.find((tab) => tab.id === wanted)?.id ?? FIRST_TAB}
+      onActivate={(id) =>
+        setParams(id === FIRST_TAB ? {} : { [TAB_PARAM]: id }, { replace: true, preventScrollReset: true, state })
+      }
+    />
+  )
+}
+
+// The stat bonuses have no text (D145): they are only in the materials
 function Skills({ character }: { character: CharacterDetail }) {
   return (
-    <section className="mb-4" aria-labelledby="skills-title">
-      <h2 id="skills-title" className="h4 terminal-section-title">
-        Abilità
-      </h2>
+    <div className="info-grid">
       {character.skills
         .filter((skill) => skill.name !== null)
         .map((skill) => (
-          <details key={skill.id} className="catalog-details" lang="en">
-            <summary>
-              {skill.name} <span className="small text-body-secondary">· {formatGameTerm(skill.type)}</span>
-            </summary>
-            <p className="text-pre-line mb-0">{skill.description}</p>
-          </details>
+          <section key={skill.id} className="info-card" aria-labelledby={skill.id}>
+            <p className="info-card-kind">
+              <span lang="en">{formatGameTerm(skill.type)}</span>
+              {skill.maxLevel !== null && skill.maxLevel > 1 && ` · fino al livello ${skill.maxLevel}`}
+            </p>
+            <h2 id={skill.id} className="h5" lang="en">
+              {skill.name}
+            </h2>
+            <GameText text={skill.description ?? ''} limit={SKILL_TEXT_LIMIT} />
+          </section>
         ))}
-    </section>
+    </div>
   )
 }
 
 function ResonanceChain({ character }: { character: CharacterDetail }) {
   return (
-    <section className="mb-4" aria-labelledby="chain-title">
-      <h2 id="chain-title" className="h4 terminal-section-title">
-        Catena di risonanza
-      </h2>
-      <ol lang="en">
-        {character.resonanceChain.map((node) => (
-          <li key={node.position} className="mb-2">
-            <strong>{node.name}</strong>
-            <p className="text-pre-line mb-0">{node.description}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
-  )
-}
-
-function Materials({ character }: { character: CharacterDetail }) {
-  return (
-    <section aria-labelledby="materials-title">
-      <h2 id="materials-title" className="h4 terminal-section-title">
-        Materiali
-      </h2>
-      <h3 className="h5">Ascensioni</h3>
-      <CostSteps
-        steps={character.ascensions.map((step) => ({ label: `Al livello ${step.atLevel}`, costs: step.costs }))}
-      />
-      {SKILL_COSTS.map(({ track, title, stepLabel }) => (
-        <div key={track}>
-          <h3 className="h5">{title}</h3>
-          <CostSteps
-            steps={character.skillCosts
-              .filter((step) => step.track === track)
-              .map((step) => ({ label: `${stepLabel} ${step.step}`, costs: step.costs }))}
-          />
-        </div>
+    <ol className="info-grid list-unstyled">
+      {character.resonanceChain.map((node) => (
+        <li key={node.position} className="info-card chain-card">
+          <span className="chain-position" aria-hidden="true">
+            {node.position}
+          </span>
+          <div>
+            <h2 className="h5" lang="en">
+              <span className="visually-hidden">{node.position}. </span>
+              {node.name}
+            </h2>
+            <GameText text={node.description} />
+          </div>
+        </li>
       ))}
-    </section>
+    </ol>
   )
 }
 

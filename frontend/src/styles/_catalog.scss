@@ -1,4 +1,4 @@
-// The public catalog (D149): lists of links with an icon, texts that open on request and the materials of each step
+// The public catalog (D149): lists of links with an icon, cards with the texts and the materials of each step
 
 // The whole card of a character is a link: the texts keep the colours they have on the card
 .showcase-link {
@@ -76,24 +76,6 @@
   font-size: 1.25rem;
 }
 
-// A native <details>: it opens with the keyboard and is found by the search of the browser, with no code
-.catalog-details {
-  margin-bottom: 0.5rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid $border-tech;
-  border-radius: $border-radius;
-  background-color: $module;
-
-  summary {
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  &[open] summary {
-    margin-bottom: 0.75rem;
-  }
-}
-
 .cost-step {
   padding: 0.5rem 0;
   border-top: 1px solid $border-tech;
@@ -111,4 +93,133 @@
 
 .catalog-choice {
   max-width: 12rem;
+}
+
+// The top of the page of a character (D154): the drawing of the element behind the icon and the name. The text stands
+// on the dark side of the gradient, so it stays AA with every element
+.catalog-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--element-color) 35%, #{$border-tech});
+  border-radius: $border-radius-lg;
+  background:
+    linear-gradient(90deg, rgba($module, 0.55), rgba($module, 0.92) 12rem, rgba($module, 0.8)),
+    var(--element-art) right center / auto 150% no-repeat,
+    linear-gradient(120deg, color-mix(in srgb, var(--element-color) 45%, #{$module}), #{$module} 70%);
+
+  h1 {
+    margin-bottom: 0.5rem;
+  }
+
+  .character-avatar {
+    border-color: color-mix(in srgb, var(--element-color) 70%, #fff);
+    box-shadow:
+      0 10px 24px rgba(0, 0, 0, 0.55),
+      0 0 22px color-mix(in srgb, var(--element-color) 45%, transparent);
+  }
+}
+
+// As high as a button, also before the roster arrives
+.roster-link {
+  min-height: 2.5rem;
+}
+
+// The cards of the skills and of the chain: two columns, each card as high as its text
+.info-grid {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.info-card {
+  min-width: 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid $border-tech;
+  border-radius: $border-radius-lg;
+  background-color: $module;
+}
+
+.info-card-kind {
+  margin-bottom: 0.25rem;
+  color: $text-muted;
+  font-size: 0.875rem;
+}
+
+.chain-card {
+  display: flex;
+  gap: 1rem;
+
+  > div {
+    min-width: 0;
+  }
+}
+
+.chain-position {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid $primary;
+  border-radius: 50%;
+  color: $primary;
+  font-weight: 700;
+  font-family: $font-terminal;
+}
+
+.game-text {
+  overflow-wrap: anywhere;
+
+  p,
+  ul {
+    margin-bottom: 0.5rem;
+  }
+
+  ul {
+    padding-left: 1.25rem;
+  }
+}
+
+.game-text-title {
+  margin-top: 0.75rem;
+  font-weight: 700;
+}
+
+// The numbers a player looks for in a text or in a cost
+.game-value {
+  color: $neon-cyan-light;
+  font-weight: 700;
+}
+
+.game-text-more summary {
+  color: $primary;
+  cursor: pointer;
+}
+
+.cost-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0;
+  padding-left: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.75rem;
+    border: 1px solid $border-tech;
+    border-radius: $border-radius;
+    background-color: $module;
+  }
 }

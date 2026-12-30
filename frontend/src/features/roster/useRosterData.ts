@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import { fetchCharacters, fetchMaterials, fetchRules } from '../catalog/catalogSlice'
 import type { CharacterSummary, GameRules } from '../catalog/types'
@@ -19,6 +19,7 @@ export function useRosterData(): RosterPageData {
   const catalog = useAppSelector((state) => state.catalog)
   const rosterStatus = useAppSelector((state) => state.roster.status)
   const rosterError = useAppSelector((state) => state.roster.error)
+  const [hadFailed] = useState(rosterStatus === 'failed')
 
   // The thunks of the catalog ask again only what failed: what arrived is kept
   const loadCatalog = useCallback(() => {
@@ -39,6 +40,13 @@ export function useRosterData(): RosterPageData {
       void dispatch(loadRoster())
     }
   }, [rosterStatus, dispatch])
+
+  // The catalog asks for the roster too (D154): if that failed, opening the page tries again
+  useEffect(() => {
+    if (hadFailed) {
+      void dispatch(loadRoster())
+    }
+  }, [hadFailed, dispatch])
 
   const retry = () => {
     loadCatalog()

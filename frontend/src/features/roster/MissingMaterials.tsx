@@ -1,5 +1,6 @@
 import MaterialList from '../catalog/MaterialList'
-import { formatNeed, iconMaterialOf } from './format'
+import { iconMaterialOf } from '../catalog/needs'
+import { formatNeed } from './format'
 import type { MaterialNeed } from './types'
 
 interface MissingMaterialsProps {

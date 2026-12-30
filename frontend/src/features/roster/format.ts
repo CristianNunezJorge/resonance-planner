@@ -1,27 +1,14 @@
 import type { GameRules } from '../catalog/types'
 import { formatNumber } from '../catalog/format'
+import { EXP_LINE } from '../catalog/needs'
 import { draftOf } from '../progress/levels'
 import type { MaterialNeed, Progress } from './types'
 
 // Texts of the roster page. The numbers come from the server (D3): here they are only written
 
-const EXP_LINE = 'character-exp'
-
 /** "3 Elegy Tacet Core"; the EXP is a sum of potions, written in points: "208.800 EXP" (D112). */
 export function formatNeed({ materialId, name, missing }: Pick<MaterialNeed, 'materialId' | 'name' | 'missing'>): string {
   return materialId === EXP_LINE ? `${formatNumber(missing)} EXP` : `${formatNumber(missing)} ${name}`
-}
-
-// The EXP lines are not materials: each has the icon of one of the materials that give it (D150)
-const EXP_ICONS = new Map([
-  [EXP_LINE, 'premium-resonance-potion'],
-  ['weapon-exp', 'premium-energy-core'],
-  ['echo-exp', 'premium-sealed-tube'],
-])
-
-/** The material of the catalog whose icon stands for this line of a need. */
-export function iconMaterialOf(materialId: string): string {
-  return EXP_ICONS.get(materialId) ?? materialId
 }
 
 export function formatDays(days: number): string {

@@ -1,5 +1,6 @@
 import { apiRequest } from '../../api/client'
 import type {
+  CharacterCost,
   CharacterDetail,
   CharacterSummary,
   EchoDetail,
@@ -18,6 +19,11 @@ export function getCharacters(signal?: AbortSignal): Promise<CharacterSummary[]>
 
 export function getCharacter(characterId: string, signal?: AbortSignal): Promise<CharacterDetail> {
   return apiRequest<CharacterDetail>(`/api/game/characters/${encodeURIComponent(characterId)}`, { signal })
+}
+
+/** Everything a character needs from level 1 to the maximum (D154). */
+export function getCharacterCost(characterId: string, signal?: AbortSignal): Promise<CharacterCost> {
+  return apiRequest<CharacterCost>(`/api/game/characters/${encodeURIComponent(characterId)}/cost`, { signal })
 }
 
 export function getMaterials(signal?: AbortSignal): Promise<MaterialSummary[]> {

@@ -21,7 +21,10 @@ function RootLayout() {
   useEffect(() => {
     if (previousPathname.current !== pathname) {
       previousPathname.current = pathname
-      mainRef.current?.focus({ preventScroll: true })
+      // A form of the new page that opened with the focus on its first field keeps it
+      if (!mainRef.current?.contains(document.activeElement)) {
+        mainRef.current?.focus({ preventScroll: true })
+      }
     }
   }, [pathname])
 

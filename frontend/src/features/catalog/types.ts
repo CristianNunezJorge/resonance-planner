@@ -91,6 +91,21 @@ export interface CharacterDetail extends Omit<CharacterSummary, 'levelGroup'> {
   resonanceChain: ResonanceChainNode[]
 }
 
+// A line of a cost: a material, or the EXP in points
+export interface CostLine {
+  materialId: string
+  name: string
+  category: MaterialCategory
+  quantity: number
+}
+
+// GET /api/game/characters/{id}/cost (D154): from level 1 to the maximum, levels and skills, together and apart
+export interface CharacterCost {
+  total: CostLine[]
+  levels: CostLine[]
+  skills: CostLine[]
+}
+
 // GET /api/game/weapons/{id} (D145)
 export interface WeaponDetail extends WeaponSummary {
   effectName: string
