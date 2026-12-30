@@ -1,6 +1,7 @@
 import type {
   BuildStats,
   BuildStatsRequest,
+  CompanionRequest,
   Enemy,
   MoveDamage,
   RotationDamage,
@@ -28,10 +29,11 @@ export interface SideBuild {
   retry: () => void
 }
 
-/** Who gets the damage, and with which moves: null when nobody chose them. */
+/** Who gets the damage, with which moves (null when nobody chose them) and who helps. */
 export interface Fight {
   enemy: Enemy
   rotation: RotationRequest | null
+  companions?: CompanionRequest[]
 }
 
 /**
@@ -43,13 +45,13 @@ export function useSideBuild(
   sources: GearSources | null,
   fight: Fight | null = null,
 ): SideBuild {
-  const maxCost = sources?.echoes.catalog.rules.maxTotalCost ?? Infinity
-  const isTooExpensive = side?.gear ? totalCostOf(side.gear) > maxCost : false
+  const maxCost = maxCostOf(sources)
+  const isTooExpensive = side !== null && costsTooMuch(side, sources)
   const request = side && !isTooExpensive ? { ...buildRequestOf(side, sources), ...fight } : null
   const { state, latest, retry } = useBuildStats(side?.detail.id ?? '', request)
   const isLoading = state.status === 'loading'
   const previous = request && latest?.characterId === side?.detail.id ? latest : null
-  // Another enemy or rotation does not change the stats: they stay on the page while the damage arrives
+  // Another enemy, rotation or companion does not change the stats: they stay on the page while the damage arrives
   const isSameBuild = previous !== null && request !== null && withoutFight(previous.build) === withoutFight(request)
   const shown = state.status === 'ready' || isLoading ? previous?.stats : null
   return {
@@ -66,6 +68,15 @@ export function useSideBuild(
   }
 }
 
+/** Whether its echoes are more than the game allows: the server refuses them. */
+export function costsTooMuch({ gear }: EquippedSide, sources: GearSources | null): boolean {
+  return gear !== null && totalCostOf(gear) > maxCostOf(sources)
+}
+
+function maxCostOf(sources: GearSources | null): number {
+  return sources?.echoes.catalog.rules.maxTotalCost ?? Infinity
+}
+
 function withoutFight(build: BuildStatsRequest): string {
-  return JSON.stringify({ ...build, enemy: null, rotation: null })
+  return JSON.stringify({ ...build, enemy: null, rotation: null, companions: null })
 }

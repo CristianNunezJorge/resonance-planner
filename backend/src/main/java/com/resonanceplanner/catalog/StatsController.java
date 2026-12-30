@@ -62,7 +62,7 @@ public class StatsController {
     }
 
     @PostMapping("/characters/{id}/build-stats")
-    @Operation(summary = "Statistiche complete", description = "Le statistiche di un personaggio con arma, eco, set, abilità e catena che scrivi, tutti facoltativi. Dei loro effetti conta solo la parte sempre attiva, elencata nella risposta: quella con una condizione no. Con un nemico calcola anche i danni, le cure e gli scudi di ogni mossa, al livello delle abilità scritte (1 se mancano), e il danno totale di una rotazione divisa in fasi, dove si accendono anche gli effetti con una condizione. Non salva niente. 400 con i campi sbagliati, 404 se un identificativo non esiste.")
+    @Operation(summary = "Statistiche complete", description = "Le statistiche di un personaggio con arma, eco, set, abilità e catena che scrivi, tutti facoltativi. Dei loro effetti conta solo la parte sempre attiva, elencata nella risposta: quella con una condizione no. Con un nemico calcola anche i danni, le cure e gli scudi di ogni mossa, al livello delle abilità scritte (1 se mancano), e il danno totale di una rotazione divisa in fasi, dove si accendono anche gli effetti con una condizione. Con i compagni ci sono anche quelli che loro danno al personaggio. Non salva niente. 400 con i campi sbagliati, 404 se un identificativo non esiste.")
     public ApiResponse<BuildStatsResponse> getBuildStats(
             @Parameter(description = "Identificativo del personaggio", example = "jinhsi") @PathVariable String id,
             @Valid @RequestBody BuildStatsRequest request) {

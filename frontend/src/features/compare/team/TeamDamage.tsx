@@ -1,77 +1,63 @@
-import type { ReactNode } from 'react'
-import { formatNumber } from '../../catalog/format'
 import type { Enemy } from '../../catalog/types'
-import { CompareRow, NoValue } from '../CompareTable'
-import DamageTotals from '../DamageTotals'
 import EnemyFields from '../EnemyFields'
-import { TEAM_TITLES, type TeamMember } from './team'
+import type { TeamKey } from '../sideChoice'
+import { TEAM_TITLES, type Team } from './team'
+import type { RotationChanges } from './teamRotation'
+import TeamRotations from './TeamRotations'
+import TeamTotals from './TeamTotals'
 
 interface TeamDamageProps {
-  first: TeamMember[]
-  second: TeamMember[]
+  teams: Record<TeamKey, Team>
   // Someone else is on the way
   isLoading: boolean
   enemy: Enemy
   onEnemyChange: (enemy: Enemy) => void
+  onRotationsChange: (changes: RotationChanges) => void
+  onSecondsChange: (team: TeamKey, seconds: number | null) => void
 }
 
-// How much damage the two teams do: the total of each one, and then who it comes from (D156)
-function TeamDamage({ first, second, isLoading, enemy, onEnemyChange }: TeamDamageProps) {
-  const isWaiting = isLoading || [...first, ...second].some(({ areMovesLoading }) => areMovesLoading)
-  const rows = Array.from({ length: Math.max(first.length, second.length) }, (_, index) => index)
+// How much damage the two teams do (D156): the total of each one, who it comes from, and then the rotations
+function TeamDamage(props: TeamDamageProps) {
+  const { teams, isLoading, enemy, onEnemyChange, onRotationsChange, onSecondsChange } = props
+
+  const rotationsOf = (team: TeamKey, other: TeamKey) => (
+    <div>
+      <h4 className="h6">{TEAM_TITLES[team]}</h4>
+      {teams[team].members.length > 0 ? (
+        <TeamRotations
+          team={team}
+          members={teams[team].members}
+          others={teams[other].members}
+          seconds={teams[team].seconds}
+          onChange={onRotationsChange}
+          onSecondsChange={(seconds) => onSecondsChange(team, seconds)}
+        />
+      ) : (
+        <p>Nessun personaggio.</p>
+      )}
+    </div>
+  )
+
   return (
     <section className="mb-4" aria-labelledby="team-damage">
       <h2 id="team-damage" className="h4 terminal-section-title">
         Danni
       </h2>
       <EnemyFields enemy={enemy} onChange={onEnemyChange} />
-      <DamageTotals
-        caption="Danno totale delle due squadre"
-        heads={[TEAM_TITLES.a, TEAM_TITLES.b]}
-        label="Totale della squadra"
-        totals={[totalOf(first), totalOf(second)]}
-        isLoading={isWaiting}
-      >
-        {rows.map((index) => (
-          <CompareRow
-            key={index}
-            label={`Personaggio ${index + 1}`}
-            cells={[<Member key="a" member={first[index]} />, <Member key="b" member={second[index]} />]}
-          />
-        ))}
-      </DamageTotals>
-      <p className="small text-body-secondary">
-        Ogni personaggio fa una volta sola tutte le sue mosse di danno, in media tra critici e no. È un'indicazione: non
-        ci sono gli aiuti che i tre si danno tra loro, e chi ha più mosse ha un totale più alto. Per contare le mosse
-        che fai davvero, costruisci la rotazione di un personaggio nella linguetta Personaggi.
+      <TeamTotals teams={teams} isLoading={isLoading} />
+      <h3 className="h5">Le rotazioni</h3>
+      <p>
+        Ognuno ha la sua: le mosse che fa quando è in campo, quante volte, e gli effetti accesi in quel momento, anche
+        quelli che gli danno gli altri. Il pulsante accende in ogni fase gli effetti per la squadra, quante più volte
+        possibile: poi spegni quelli che nella tua non succedono. Gli effetti per chi entra dopo li riceve chi è nel
+        posto seguente; dopo l'ultimo viene il primo.
       </p>
+      <div className="info-grid">
+        {rotationsOf('a', 'b')}
+        {rotationsOf('b', 'a')}
+      </div>
     </section>
   )
-}
-
-function Member({ member }: { member: TeamMember | undefined }): ReactNode {
-  if (!member) {
-    return 'Nessuno'
-  }
-  const { side, rotation, areMovesLoading } = member
-  return (
-    <>
-      {side.detail.name}
-      <span className="d-block game-value">
-        {areMovesLoading ? '…' : rotation ? formatNumber(rotation.total) : <NoValue />}
-      </span>
-    </>
-  )
-}
-
-// Null when someone is missing: a part of the team would look like all of it
-function totalOf(members: TeamMember[]): number | null {
-  return members.length === 0
-    ? null
-    : members.reduce<number | null>(
-        (total, { rotation }) => (total === null || !rotation ? null : total + rotation.total),
-        0,
-      )
 }
 
 export default TeamDamage

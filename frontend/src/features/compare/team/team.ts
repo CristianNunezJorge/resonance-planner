@@ -1,17 +1,29 @@
 import { idsSharingLevels } from '../../catalog/levelGroup'
 import type { CharacterSummary } from '../../catalog/types'
 import { parseSideId } from '../compare'
+import type { Rotation } from '../rotation/rotation'
 import type { MemberKey, TeamKey } from '../sideChoice'
 import type { EquippedSide } from '../sideGear'
 import type { SideBuild } from '../useSideBuild'
 
-/** A character of a team, with its stats. */
-export type TeamMember = SideBuild & { side: EquippedSide }
+/** A character of a team, with its stats and the rotation that the user built for it. */
+export type TeamMember = SideBuild & { place: MemberKey; side: EquippedSide; chosen: Rotation }
+
+/** A team as the page shows it: who is in it, and how long its rotations last. */
+export interface Team {
+  members: TeamMember[]
+  seconds: number | null
+}
 
 export const TEAM_TITLES: Record<TeamKey, string> = { a: 'Prima squadra', b: 'Seconda squadra' }
 
 export function membersOf(team: TeamKey): [MemberKey, MemberKey, MemberKey] {
   return [`${team}1`, `${team}2`, `${team}3`]
+}
+
+/** Where the address keeps how long the rotations of a team last: they are done together. */
+export function secondsParamOf(team: TeamKey): string {
+  return `squadra-${team}-durata`
 }
 
 /**
@@ -38,12 +50,13 @@ export function candidatesOf(
 export function copyTeam(params: URLSearchParams, to: TeamKey): URLSearchParams {
   const from = to === 'a' ? 'b' : 'a'
   const all = [...params]
-  const copied = all.filter(([name]) => isOf(from, name)).map(([name, value]) => [to + name.slice(1), value])
+  const nameOn = (name: string) => (name === secondsParamOf(from) ? secondsParamOf(to) : to + name.slice(1))
+  const copied = all.filter(([name]) => isOf(from, name)).map(([name, value]) => [nameOn(name), value])
   return new URLSearchParams([...all.filter(([name]) => !isOf(to, name)), ...copied])
 }
 
 function isOf(team: TeamKey, name: string): boolean {
-  return membersOf(team).some((key) => name === key || name.startsWith(`${key}-`))
+  return name === secondsParamOf(team) || membersOf(team).some((key) => name === key || name.startsWith(`${key}-`))
 }
 
 // "Resonators" are always more than one, except in "Resonators with this Echo", that means who has it

@@ -61,8 +61,9 @@ public class RotationCalculator {
         Map<String, MoveTotal> totals = new LinkedHashMap<>();
         List<PhaseDamage> phases = new ArrayList<>();
         BigDecimal total = BigDecimal.ZERO;
+        BuildStats withoutConditions = performer.withoutConditions().stats();
         for (Phase phase : rotation.phases()) {
-            Fighter fighter = fighterOf(phase, performer);
+            Fighter fighter = fighterOf(phase, performer, withoutConditions);
             Map<String, MoveDamage> damage = damageCalculator.damageOf(performer.attacker(), fighter, enemy).stream()
                     .filter(move -> move.exactAverage() != null)
                     .collect(Collectors.toMap(MoveDamage::id, Function.identity()));
@@ -93,13 +94,22 @@ public class RotationCalculator {
         }
     }
 
-    private static Fighter fighterOf(Phase phase, Performer performer) {
+    private static Fighter fighterOf(Phase phase, Performer performer, BuildStats withoutConditions) {
         List<ActiveEffect> active = new ArrayList<>(performer.alwaysOn());
         performer.effects().stream()
                 .filter(effect -> !effect.isAlwaysOn() && phase.stacksByEffect().containsKey(effect.id()))
                 .map(effect -> effect.withStacks(phase.stacksByEffect().get(effect.id())))
                 .forEach(active::add);
-        return performer.loadout().with(active, phase.writtenModifiers(), phase.writtenStats());
+        return performer.loadout().with(strongestOfEachGroup(active, withoutConditions), phase.writtenModifiers(),
+                phase.writtenStats());
+    }
+
+    // Only the strongest of the effects of a group counts, whoever gives them
+    private static List<ActiveEffect> strongestOfEachGroup(List<ActiveEffect> active, BuildStats stats) {
+        Map<String, ActiveEffect> strongest = new LinkedHashMap<>();
+        active.forEach(effect -> strongest.merge(effect.effect().group(), effect, (first, second) ->
+                second.strengthWith(stats).compareTo(first.strengthWith(stats)) > 0 ? second : first));
+        return List.copyOf(strongest.values());
     }
 
     private static List<MoveShare> sharesOf(Map<String, MoveTotal> totals, BigDecimal total) {

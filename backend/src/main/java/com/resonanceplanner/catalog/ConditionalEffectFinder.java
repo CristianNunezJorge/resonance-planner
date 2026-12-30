@@ -10,7 +10,10 @@ import java.util.Map;
 import java.util.function.ToIntFunction;
 import org.springframework.stereotype.Component;
 
-/** Which effects with a condition a character can have on, with what it wears and unlocked (D156). No database. */
+/**
+ * Which effects with a condition a character has with what it wears and unlocked, for itself and for its companions
+ * (D156). No database.
+ */
 @Component
 public class ConditionalEffectFinder {
 
@@ -89,7 +92,7 @@ public class ConditionalEffectFinder {
         return rules.characters().getOrDefault(owner.characterId(), NO_EFFECTS);
     }
 
-    // The position of an effect in the file is part of its id, so the ones that do not count are skipped only here
+    // The position of an effect in the file is part of its id, so the ones it does not have are skipped only here
     private static List<AvailableEffect> available(List<Effect> effects, Origin origin, Owner owner,
             ToIntFunction<List<?>> choice) {
         if (effects == null) {
@@ -98,18 +101,28 @@ public class ConditionalEffectFinder {
         List<AvailableEffect> found = new ArrayList<>();
         for (int index = 0; index < effects.size(); index++) {
             Effect effect = effects.get(index);
-            if (!effect.target().includesOwner() || !effect.isFor(owner.characterId(), owner.chainNodes())) {
+            if (!effect.isFor(owner.characterId(), owner.chainNodes())) {
                 continue;
             }
             List<ModifierValue> modifiers = effect.modifiers().stream()
                     .map(modifier -> new ModifierValue(modifier,
                             modifier.values().isEmpty() ? null : chosen(modifier.values(), choice)))
                     .toList();
-            found.add(new AvailableEffect(origin.id() + "." + (index + 1), origin.source(), origin.name(),
-                    origin.number(), chosen(effect.texts(), choice), effect.target(),
-                    effect.maxStacksWith(owner.chainNodes()), effect.always(), modifiers));
+            String id = origin.id() + "." + (index + 1);
+            found.add(new AvailableEffect(id, origin.source(), origin.name(), origin.number(),
+                    chosen(effect.texts(), choice), effect.maxStacksWith(owner.chainNodes()), modifiers, effect,
+                    groupOf(id, effect, origin.source(), owner), null));
         }
         return found;
+    }
+
+    // The same weapon, set or echo on two characters counts once. The game says it for most weapons and some sets
+    // ("Effects of the same name cannot be stacked"); for the others it is our assumption (data/README.md)
+    private static String groupOf(String id, Effect effect, BonusSource source, Owner owner) {
+        if (effect.state() != null) {
+            return effect.state();
+        }
+        return source.isWorn() ? id : owner.characterId() + "." + id;
     }
 
     private static <T> T chosen(List<T> values, ToIntFunction<List<?>> choice) {

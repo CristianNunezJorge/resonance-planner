@@ -1,6 +1,6 @@
 package com.resonanceplanner.catalog;
 
-/** Who gets an effect of the game (D156): only SELF and TEAM count for the character that has it. */
+/** Who gets an effect of the game (D156): the character that has it, its companions or both. */
 public enum EffectTarget {
     // OTHERS: everyone but the character; NEXT: only who comes on the field after it
     SELF, TEAM, OTHERS, NEXT;

@@ -24,8 +24,8 @@ public record BuildStatsResponse(
                 + "se non c'è un nemico", nullable = true) List<MoveDamageResponse> damage,
         @Schema(description = "Il danno di tutta la rotazione; null se non c'è un nemico", nullable = true,
                 types = {"object", "null"}) RotationResponse rotation,
-        @Schema(description = "Gli effetti con una condizione che si possono accendere nella rotazione, più quelli "
-                + "sempre attivi di alcune mosse; null se non c'è un nemico", nullable = true)
+        @Schema(description = "Gli effetti con una condizione che si possono accendere nella rotazione, anche quelli "
+                + "dei compagni, più quelli sempre attivi di alcune mosse; null se non c'è un nemico", nullable = true)
         List<EffectResponse> effects) {
 
     public record CountedBonusResponse(
@@ -73,6 +73,6 @@ public record BuildStatsResponse(
                         .toList(),
                 fight.map(item -> item.damage().stream().map(MoveDamageResponse::from).toList()).orElse(null),
                 fight.map(item -> RotationResponse.from(item.rotation())).orElse(null),
-                fight.map(item -> item.effects().stream().map(EffectResponse::from).toList()).orElse(null));
+                fight.map(item -> EffectResponse.from(item.effects())).orElse(null));
     }
 }

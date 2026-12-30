@@ -3,17 +3,18 @@ package com.resonanceplanner.catalog;
 import com.resonanceplanner.catalog.ConditionalEffectFinder.Owner;
 import com.resonanceplanner.catalog.DamageCalculator.Attacker;
 import com.resonanceplanner.catalog.DamageCalculator.Enemy;
+import com.resonanceplanner.catalog.Equipment.EquippedWeapon;
 import com.resonanceplanner.catalog.Loadout.Fighter;
 import com.resonanceplanner.catalog.RotationCalculator.Performer;
 import com.resonanceplanner.catalog.SkillDamage.Move;
 import com.resonanceplanner.catalog.dto.BuildStatsRequest;
-import com.resonanceplanner.catalog.dto.BuildStatsRequest.SkillLevel;
-import com.resonanceplanner.catalog.dto.BuildStatsRequest.WornEcho;
-import com.resonanceplanner.catalog.dto.BuildStatsRequest.WornWeapon;
 import com.resonanceplanner.catalog.dto.BuildStatsResponse;
 import com.resonanceplanner.catalog.dto.BuildStatsResponse.Fight;
+import com.resonanceplanner.catalog.dto.CompanionRequest;
+import com.resonanceplanner.catalog.dto.RotationRequest;
 import com.resonanceplanner.common.error.FieldValidationException;
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.HashSet;
@@ -23,7 +24,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -31,17 +31,13 @@ import org.springframework.transaction.annotation.Transactional;
 /**
  * The stats of a character with everything it wears and unlocked (D156): weapon, echoes, sets, skills and chain. Only
  * the bonuses that are always on are counted. With an enemy also the damage of the moves and of a rotation, where who
- * plays switches on the effects with a condition. It never saves anything.
+ * plays switches on the effects with a condition, also the ones that its companions give. It never saves anything.
  */
 @Service
 @Transactional(readOnly = true)
 public class BuildStatsService {
 
-    private static final int MAIN_SLOT = 1;
-
-    private final StatsLookup statsLookup;
-    private final CharacterSkillRepository characterSkillRepository;
-    private final ResonanceChainNodeRepository resonanceChainNodeRepository;
+    private final EquipmentReader equipmentReader;
     private final GameRules gameRules;
     private final EchoStatCalculator echoStatCalculator;
     private final FixedBonusCalculator fixedBonusCalculator;
@@ -50,14 +46,14 @@ public class BuildStatsService {
     private final DamageCalculator damageCalculator;
     private final RotationCalculator rotationCalculator;
 
-    public BuildStatsService(StatsLookup statsLookup, CharacterSkillRepository characterSkillRepository,
-            ResonanceChainNodeRepository resonanceChainNodeRepository, GameRules gameRules,
+    /** Another character of the team; "before" is right before the one that is calculated. */
+    private record Companion(Equipment equipment, boolean entersBefore) {}
+
+    public BuildStatsService(EquipmentReader equipmentReader, GameRules gameRules,
             EchoStatCalculator echoStatCalculator, FixedBonusCalculator fixedBonusCalculator,
             ConditionalEffectFinder conditionalEffectFinder, EchoDamage echoDamage, DamageCalculator damageCalculator,
             RotationCalculator rotationCalculator) {
-        this.statsLookup = statsLookup;
-        this.characterSkillRepository = characterSkillRepository;
-        this.resonanceChainNodeRepository = resonanceChainNodeRepository;
+        this.equipmentReader = equipmentReader;
         this.gameRules = gameRules;
         this.echoStatCalculator = echoStatCalculator;
         this.fixedBonusCalculator = fixedBonusCalculator;
@@ -67,55 +63,24 @@ public class BuildStatsService {
         this.rotationCalculator = rotationCalculator;
     }
 
-    // What the request says, with the rows of the catalog next to it
-    private record EquippedWeapon(Weapon weapon, WeaponStats stats, Integer refinement) {}
-
-    private record EquippedEcho(Echo echo, WornEcho worn) {}
-
-    /** Everything that the character has on, with the levels of its skills and the active nodes of its chain. */
-    private record Equipment(Optional<EquippedWeapon> weapon, List<EquippedEcho> echoes, Map<Sonata, Integer> pieces,
-            List<CharacterSkill> skills, Map<CharacterSkill, Integer> skillLevels, List<ResonanceChainNode> nodes) {
-
-        Optional<EquippedEcho> mainEcho() {
-            return echoes.stream()
-                    .filter(item -> Integer.valueOf(MAIN_SLOT).equals(item.worn().slot()))
-                    .findFirst();
-        }
-
-        /** The weapon, only when its refinement says how much its effect is worth. */
-        Optional<EquippedWeapon> weaponWithEffect() {
-            return weapon.filter(item -> item.refinement() != null);
-        }
-    }
-
     public BuildStatsResponse getBuildStats(String characterId, BuildStatsRequest request) {
-        GameCharacter character = statsLookup.findCharacter(characterId);
-        BaseStats base = statsLookup.baseStatsAt(character, request.level(), request.rank());
-        Equipment equipment = equip(character, request);
+        Equipment equipment = equipmentReader.read(characterId, request);
         if (request.rotation() != null) {
-            requireNoProblems(request.rotation().problems());
+            FieldValidationException.throwIfAny(request.rotation().problems());
         }
-
-        List<CountedBonus> fixed = fixedBonusesOf(character, equipment);
-        Performer performer = new Performer(attackerOf(character, request, equipment),
-                loadoutOf(character, base, equipment, fixed), effectsOf(character, request, equipment));
+        List<CountedBonus> fixed = fixedBonusesOf(equipment);
+        Performer performer = new Performer(attackerOf(equipment), loadoutOf(equipment, fixed),
+                effectsInTeam(equipment, request.companions()));
         Fighter fighter = performer.withoutConditions();
         Optional<Fight> fight = Optional.ofNullable(request.enemy())
                 .map(enemy -> new Enemy(enemy.level(), enemy.resistance()))
-                .map(enemy -> fightOf(performer, fighter, enemy, request));
+                .map(enemy -> fightOf(performer, fighter, enemy, request.rotation()));
         return BuildStatsResponse.of(fighter.stats(), withAlwaysOn(fixed, performer, fighter.stats()),
                 equipment.pieces(), fight);
     }
 
-    private Equipment equip(GameCharacter character, BuildStatsRequest request) {
-        Optional<EquippedWeapon> weapon = Optional.ofNullable(request.weapon()).map(worn -> equip(character, worn));
-        List<EquippedEcho> echoes = equip(request.echoes());
-        List<CharacterSkill> skills = characterSkillRepository.findByCharacterId(character.getId());
-        return new Equipment(weapon, echoes, piecesOf(echoes), skills, skillLevelsOf(skills, request),
-                activeNodesOf(character.getId(), request));
-    }
-
-    private List<CountedBonus> fixedBonusesOf(GameCharacter character, Equipment equipment) {
+    private List<CountedBonus> fixedBonusesOf(Equipment equipment) {
+        GameCharacter character = equipment.character();
         return Stream.of(
                         equipment.weaponWithEffect().flatMap(item -> fixedBonusCalculator.ofWeapon(item.weapon(),
                                 item.refinement(), character.getElement())).stream(),
@@ -123,13 +88,12 @@ public class BuildStatsService {
                         equipment.mainEcho().flatMap(item ->
                                 fixedBonusCalculator.ofMainEcho(item.echo(), character.getId())).stream(),
                         fixedBonusCalculator.ofSkills(character.getId(), equipment.skillLevels()).stream(),
-                        fixedBonusCalculator.ofChain(character.getId(), equipment.nodes()).stream())
+                        fixedBonusCalculator.ofChain(character.getId(), equipment.activeNodes()).stream())
                 .flatMap(Function.identity())
                 .toList();
     }
 
-    private Loadout loadoutOf(GameCharacter character, BaseStats base, Equipment equipment,
-            List<CountedBonus> fixed) {
+    private Loadout loadoutOf(Equipment equipment, List<CountedBonus> fixed) {
         List<StatBonus> gains = Stream.of(
                         equipment.weapon().map(BuildStatsService::secondaryOf).stream(),
                         equipment.echoes().stream().flatMap(item ->
@@ -141,13 +105,88 @@ public class BuildStatsService {
         BigDecimal allElementsBonus = equipment.weaponWithEffect()
                 .map(item -> fixedBonusCalculator.allElementsBonusOf(item.weapon(), item.refinement()))
                 .orElse(BigDecimal.ZERO);
-        return new Loadout(base, gameRules.characterPercents(), weaponAtk, gains, character.getElement(),
-                allElementsBonus);
+        return new Loadout(equipment.base(), gameRules.characterPercents(), weaponAtk, gains,
+                equipment.character().getElement(), allElementsBonus);
     }
 
-    private List<AvailableEffect> effectsOf(GameCharacter character, BuildStatsRequest request,
-            Equipment equipment) {
-        Owner owner = new Owner(character.getId(), request.chainNodes());
+    /** The effects that are also for the character that has them. */
+    private List<AvailableEffect> ownEffectsOf(Equipment equipment) {
+        return effectsOf(equipment).stream().filter(effect -> effect.target().includesOwner()).toList();
+    }
+
+    /** The effects of the character, and the ones that its companions give to it. */
+    private List<AvailableEffect> effectsInTeam(Equipment equipment, List<CompanionRequest> requests) {
+        List<AvailableEffect> own = ownEffectsOf(equipment);
+        // Out of a team nobody knows who else is there, so an effect that needs someone stays
+        if (requests == null) {
+            return own;
+        }
+        List<Companion> companions = companionsOf(equipment.character().getId(), requests);
+        List<AvailableEffect> effects = new ArrayList<>(possibleIn(own, elementsOf(companions)));
+        for (Companion companion : companions) {
+            List<Element> others = Stream.concat(Stream.of(equipment.character().getElement()),
+                    elementsOf(companions.stream().filter(other -> other != companion).toList()).stream()).toList();
+            effects.addAll(possibleIn(givenTo(equipment.character().getId(), companion), others));
+        }
+        return effects;
+    }
+
+    private static List<AvailableEffect> possibleIn(List<AvailableEffect> effects, List<Element> others) {
+        return effects.stream().flatMap(effect -> effect.inTeamWith(others).stream()).toList();
+    }
+
+    private static List<Element> elementsOf(List<Companion> companions) {
+        return companions.stream().map(companion -> companion.equipment().character().getElement()).toList();
+    }
+
+    private List<Companion> companionsOf(String characterId, List<CompanionRequest> requests) {
+        requireTeam(characterId, requests);
+        List<Companion> companions = new ArrayList<>();
+        for (int index = 0; index < requests.size(); index++) {
+            CompanionRequest request = requests.get(index);
+            try {
+                companions.add(new Companion(equipmentReader.read(request.characterId(), request),
+                        request.entersBefore()));
+            } catch (FieldValidationException exception) {
+                throw exception.inside("companions[" + index + "].");
+            }
+        }
+        return companions;
+    }
+
+    // What grows with a stat of the companion reads it with only its bonuses that are always on
+    private List<AvailableEffect> givenTo(String characterId, Companion companion) {
+        Equipment equipment = companion.equipment();
+        Performer giver = new Performer(attackerOf(equipment), loadoutOf(equipment, fixedBonusesOf(equipment)),
+                ownEffectsOf(equipment));
+        BuildStats stats = giver.withoutConditions().stats();
+        return effectsOf(equipment).stream()
+                .filter(effect -> effect.rule().isGivenTo(characterId, companion.entersBefore()))
+                .map(effect -> effect.givenBy(equipment.character().getId(), stats))
+                .toList();
+    }
+
+    // A character is in a team once, and enters the field after one person
+    private static void requireTeam(String characterId, List<CompanionRequest> companions) {
+        Set<String> team = new HashSet<>(Set.of(characterId));
+        Map<String, String> problems = new LinkedHashMap<>();
+        boolean isAfterSomeone = false;
+        for (int index = 0; index < companions.size(); index++) {
+            CompanionRequest companion = companions.get(index);
+            if (!team.add(companion.characterId())) {
+                problems.put("companions[" + index + "].characterId", "Questo personaggio è già nella squadra.");
+            }
+            if (isAfterSomeone && companion.entersBefore()) {
+                problems.put("companions[" + index + "].entersBefore", "Si entra in campo dopo una persona sola.");
+            }
+            isAfterSomeone |= companion.entersBefore();
+        }
+        FieldValidationException.throwIfAny(problems);
+    }
+
+    /** Every effect that the character has, for itself or for its companions. */
+    private List<AvailableEffect> effectsOf(Equipment equipment) {
+        Owner owner = new Owner(equipment.character().getId(), equipment.chainNodes());
         return Stream.of(
                         equipment.weaponWithEffect().map(item -> conditionalEffectFinder.ofWeapon(item.weapon(),
                                 item.refinement(), owner)).orElse(List.of()),
@@ -155,12 +194,13 @@ public class BuildStatsService {
                         equipment.mainEcho().map(item -> conditionalEffectFinder.ofMainEcho(item.echo(),
                                 item.worn().rarity(), owner)).orElse(List.of()),
                         conditionalEffectFinder.ofSkills(equipment.skills(), equipment.skillLevels(), owner),
-                        conditionalEffectFinder.ofChain(equipment.nodes(), owner))
+                        conditionalEffectFinder.ofChain(equipment.activeNodes(), owner))
                 .flatMap(List::stream)
                 .toList();
     }
 
-    private Attacker attackerOf(GameCharacter character, BuildStatsRequest request, Equipment equipment) {
+    private Attacker attackerOf(Equipment equipment) {
+        GameCharacter character = equipment.character();
         Map<SkillType, Integer> mainSkills = new EnumMap<>(SkillType.class);
         Set<Integer> inherentSkills = new HashSet<>();
         equipment.skillLevels().forEach((skill, level) -> {
@@ -175,13 +215,13 @@ public class BuildStatsService {
         List<Move> echoMoves = equipment.mainEcho()
                 .map(item -> echoDamage.movesOf(item.echo(), item.worn().rarity(), character.getId()))
                 .orElse(List.of());
-        return new Attacker(character.getId(), character.getElement(), request.level(), mainSkills, inherentSkills,
-                request.chainNodes(), echoMoves);
+        return new Attacker(character.getId(), character.getElement(), equipment.level(), mainSkills, inherentSkills,
+                equipment.chainNodes(), echoMoves);
     }
 
-    private Fight fightOf(Performer performer, Fighter fighter, Enemy enemy, BuildStatsRequest request) {
+    private Fight fightOf(Performer performer, Fighter fighter, Enemy enemy, RotationRequest request) {
         List<MoveDamage> damage = damageCalculator.damageOf(performer.attacker(), fighter, enemy);
-        Rotation written = request.rotation() == null ? Rotation.EMPTY : request.rotation().toRotation();
+        Rotation written = request == null ? Rotation.EMPTY : request.toRotation();
         Rotation rotation = written.orWith(RotationCalculator.everyMoveOnce(damage));
         return new Fight(damage, rotationCalculator.damageOf(rotation, performer, enemy), performer.effects());
     }
@@ -196,99 +236,7 @@ public class BuildStatsService {
         return Stream.concat(fixed.stream(), alwaysOn).sorted(Comparator.comparing(CountedBonus::source)).toList();
     }
 
-    private EquippedWeapon equip(GameCharacter character, WornWeapon worn) {
-        Weapon weapon = statsLookup.findWeapon(worn.weaponId());
-        if (weapon.getWeaponType() != character.getWeaponType()) {
-            throw new FieldValidationException("weapon.weaponId", "Questo personaggio non usa questo tipo di arma.");
-        }
-        WeaponStats stats = statsLookup.weaponStatsAt(weapon, worn.level(), worn.rank(), "weapon.level");
-        return new EquippedWeapon(weapon, stats, worn.refinement());
-    }
-
     private static StatBonus secondaryOf(EquippedWeapon item) {
         return new StatBonus(WeaponStat.ofLabel(item.weapon().getSecondaryStat()).stat(), item.stats().secondary());
-    }
-
-    private List<EquippedEcho> equip(List<WornEcho> worn) {
-        Map<String, Echo> catalog = statsLookup.findEchoes(worn.stream().map(WornEcho::echoId).toList());
-        List<EquippedEcho> echoes = worn.stream()
-                .map(item -> new EquippedEcho(catalog.get(item.echoId()), item))
-                .toList();
-        requireNoProblems(problemsOf(echoes));
-        return echoes;
-    }
-
-    private Map<String, String> problemsOf(List<EquippedEcho> echoes) {
-        Map<String, String> problems = new LinkedHashMap<>();
-        Set<Integer> slots = new HashSet<>();
-        int totalCost = 0;
-        for (int index = 0; index < echoes.size(); index++) {
-            Echo echo = echoes.get(index).echo();
-            WornEcho worn = echoes.get(index).worn();
-            String prefix = "echoes[" + index + "].";
-            totalCost += echo.getCost();
-            problems.putAll(statsLookup.echoProblems(prefix, echo, worn.toBuild()));
-            if (worn.slot() != null && !slots.add(worn.slot())) {
-                problems.put(prefix + "slot", "C'è già un eco in questo posto.");
-            }
-            if (worn.sonataId() != null && !echo.canHave(worn.sonataId())) {
-                problems.put(prefix + "sonataId", "Questo eco non può avere questo set.");
-            }
-        }
-        echoStatCalculator.costProblem(totalCost).ifPresent(problem -> problems.put("echoes", problem));
-        return problems;
-    }
-
-    /** How many different echoes there are of each set: the same echo twice counts once, it is a rule of the game. */
-    private static Map<Sonata, Integer> piecesOf(List<EquippedEcho> echoes) {
-        Map<Sonata, Set<String>> idsBySonata = new LinkedHashMap<>();
-        for (EquippedEcho item : echoes) {
-            item.echo().getSonatas().stream()
-                    .filter(sonata -> sonata.getId().equals(item.worn().sonataId()))
-                    .forEach(sonata -> idsBySonata.computeIfAbsent(sonata, key -> new HashSet<>())
-                            .add(item.echo().getId()));
-        }
-        Map<Sonata, Integer> pieces = new LinkedHashMap<>();
-        idsBySonata.forEach((sonata, ids) -> pieces.put(sonata, ids.size()));
-        return pieces;
-    }
-
-    private Map<CharacterSkill, Integer> skillLevelsOf(List<CharacterSkill> ofCharacter, BuildStatsRequest request) {
-        Map<String, CharacterSkill> skills = ofCharacter.stream()
-                .collect(Collectors.toMap(CharacterSkill::getId, Function.identity()));
-        Map<String, String> problems = new LinkedHashMap<>();
-        Map<CharacterSkill, Integer> levels = new LinkedHashMap<>();
-        for (int index = 0; index < request.skills().size(); index++) {
-            SkillLevel wanted = request.skills().get(index);
-            CharacterSkill skill = skills.get(wanted.skillId());
-            String prefix = "skills[" + index + "].";
-            if (skill == null || !gameRules.hasLevels(skill.getType())) {
-                problems.put(prefix + "skillId", "Questo personaggio non ha questa abilità, o non ha livelli.");
-                continue;
-            }
-            int lowest = gameRules.lowestSkillLevel(skill.getType());
-            int highest = gameRules.highestSkillLevel(skill.getType(), skill.getPosition(), request.rank());
-            if (wanted.level() < lowest || wanted.level() > highest) {
-                problems.put(prefix + "level", "Con questo grado di ascensione il livello va da " + lowest + " a "
-                        + highest + ".");
-            } else if (levels.put(skill, wanted.level()) != null) {
-                problems.put(prefix + "skillId", "Questa abilità c'è due volte.");
-            }
-        }
-        requireNoProblems(problems);
-        return levels;
-    }
-
-    private List<ResonanceChainNode> activeNodesOf(String characterId, BuildStatsRequest request) {
-        return request.chainNodes() == 0 ? List.of()
-                : resonanceChainNodeRepository.findByCharacterIdOrderByPositionAsc(characterId).stream()
-                        .filter(node -> node.getPosition() <= request.chainNodes())
-                        .toList();
-    }
-
-    private static void requireNoProblems(Map<String, String> problems) {
-        if (!problems.isEmpty()) {
-            throw new FieldValidationException(problems);
-        }
     }
 }

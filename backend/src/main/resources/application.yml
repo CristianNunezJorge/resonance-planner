@@ -42,9 +42,10 @@ spring:
           max-string-length: 20000
           # The same for the whole body: @Size on a list runs only after Jackson created every element, so without these
           # two limits a body of a few MB (millions of empty elements) could fill the 512 MB of the free server. A real
-          # request is a few KB: the biggest, the guided setup, is about 7 KB with all the 61 characters
+          # request is a few KB: the guided setup is about 7 KB with all the 61 characters. The biggest one is a rotation
+          # with everything that the page allows, about 6,300 tokens and 50 KB
           max-document-length: 100000
-          max-token-count: 5000
+          max-token-count: 7000
   # No spring.datasource here: the DataSource is built from app.database by DatabaseConfig
   jpa:
     # Flyway owns the schema; Hibernate only checks that the entities match it (D38)

@@ -7,6 +7,7 @@ import com.resonanceplanner.catalog.SkillDamage.Move;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.stream.Stream;
@@ -39,8 +40,9 @@ public class ConditionalEffectsCheck {
         addUnknown(wrong, effects.mainEchoes().keySet(), echoIds);
         addUnknown(wrong, echoDamage.echoes().keySet(), echoIds);
         addUnknown(wrong, echoDamage.characterIds(), characterIds);
-        allEffects().filter(effect -> effect.onlyFor() != null)
-                .forEach(effect -> addUnknown(wrong, effect.onlyFor(), characterIds));
+        allEffects().flatMap(effect -> Stream.of(effect.onlyFor(), effect.onlyTo()))
+                .filter(Objects::nonNull)
+                .forEach(named -> addUnknown(wrong, named, characterIds));
         effects.characters().forEach((id, own) -> effectsOf(own)
                 .flatMap(effect -> effect.modifiers().stream())
                 .flatMap(modifier -> modifier.moves().stream())

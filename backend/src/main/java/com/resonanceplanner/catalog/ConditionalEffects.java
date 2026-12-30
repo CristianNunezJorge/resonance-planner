@@ -43,15 +43,21 @@ public record ConditionalEffects(
      * An effect of the game.
      *
      * @param texts one for each refinement of a weapon or rarity of an echo, otherwise a single one
+     * @param onlyTo the companions that get it, null for all of them
+     * @param needs who else must be in the team, null when anyone will do
+     * @param mode when the character has two that exclude each other, the one that gives it, with the name of the game
+     * @param state the same for every effect that is a level of the same thing: only the strongest one counts
      * @param stacksWithNode when a node of the chain gives more stacks
      * @param always true when it has no condition, but {@link FixedBonuses} cannot hold it
      * @param replacedByChainNode the node that gives a stronger version of it
-     * @param onlyFor the characters that get it, null for everyone
+     * @param onlyFor the characters that have it, null for everyone
      */
     public record Effect(
-            @NotEmpty List<@NotBlank String> texts, EffectTarget target, @Positive Integer maxStacks,
-            @Valid NodeStacks stacksWithNode, Boolean always, @Min(1) @Max(6) Integer replacedByChainNode,
-            List<@NotBlank String> onlyFor, @NotEmpty List<@NotNull @Valid Modifier> modifiers) {
+            @NotEmpty List<@NotBlank String> texts, EffectTarget target, List<@NotBlank String> onlyTo,
+            @Valid TeamNeed needs, String mode, String state, @Positive Integer maxStacks,
+            @Valid NodeStacks stacksWithNode, Boolean always,
+            @Min(1) @Max(6) Integer replacedByChainNode, List<@NotBlank String> onlyFor,
+            @NotEmpty List<@NotNull @Valid Modifier> modifiers) {
 
         public Effect {
             target = Objects.requireNonNullElse(target, EffectTarget.SELF);
@@ -65,6 +71,21 @@ public record ConditionalEffects(
                     || modifier.values().size() == texts.size());
         }
 
+        @AssertTrue(message = "needs companions to be only for some of them")
+        public boolean isForSomeCompanionsOnlyWhenItIsShared() {
+            return onlyTo == null || target != EffectTarget.SELF;
+        }
+
+        /**
+         * True when this companion gets it from the character that has it.
+         *
+         * @param isNext whether the companion enters the field right after that character
+         */
+        boolean isGivenTo(String companionId, boolean isNext) {
+            return target != EffectTarget.SELF && (target != EffectTarget.NEXT || isNext)
+                    && (onlyTo == null || onlyTo.contains(companionId));
+        }
+
         boolean isFor(String characterId, int chainNodes) {
             return (onlyFor == null || onlyFor.contains(characterId))
                     && (replacedByChainNode == null || chainNodes < replacedByChainNode);
@@ -73,6 +94,19 @@ public record ConditionalEffects(
         int maxStacksWith(int chainNodes) {
             return stacksWithNode != null && chainNodes >= stacksWithNode.chainNode()
                     ? stacksWithNode.maxStacks() : maxStacks;
+        }
+    }
+
+    /**
+     * How many of the others in the team, beside who gives the effect, must have this element. An effect with more
+     * stacks has one for each of them.
+     */
+    public record TeamNeed(@NotNull Element element, @NotNull @Min(1) @Max(2) Integer others) {
+
+        /** How many of these stacks it has with these others in the team, none when someone is missing. */
+        int stacksWith(List<Element> team, int maxStacks) {
+            int count = Math.toIntExact(team.stream().filter(element::equals).count());
+            return count < others ? 0 : Math.min(maxStacks, count);
         }
     }
 
@@ -101,6 +135,10 @@ public record ConditionalEffects(
             boolean isWithScope = attack != null || element != null || coordinated || !moves.isEmpty();
             return (kind == ModifierKind.STAT) == (stat != null) && (kind != ModifierKind.STAT || !isWithScope)
                     && (kind != ModifierKind.COUNTS_AS || attack != null && !moves.isEmpty());
+        }
+
+        Modifier withoutScaling() {
+            return new Modifier(kind, stat, attack, element, coordinated, moves, values, null);
         }
     }
 

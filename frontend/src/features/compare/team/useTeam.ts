@@ -1,9 +1,12 @@
+import type { Enemy } from '../../catalog/types'
+import { rotationRequestOf } from '../rotation/rotation'
 import type { MemberKey, TeamKey } from '../sideChoice'
-import type { EquippedSide, GearSources } from '../sideGear'
+import { buildRequestOf, type EquippedSide, type GearSources } from '../sideGear'
 import { useEquippedSide } from '../useEquippedSide'
 import type { SideSources } from '../useEquippedSide'
-import { useSideBuild, type Fight } from '../useSideBuild'
+import { costsTooMuch, useSideBuild } from '../useSideBuild'
 import { candidatesOf, membersOf, type TeamMember } from './team'
+import type { TeamRotation } from './teamRotation'
 
 /** The three places of a team as the address describes them, with who can take each one. */
 export function useTeam(team: TeamKey, params: URLSearchParams, sources: SideSources) {
@@ -17,16 +20,32 @@ export function useTeam(team: TeamKey, params: URLSearchParams, sources: SideSou
   }
 }
 
-/** The stats of a team: one request for each character, and none for an empty place. */
+/** The stats and the damage of a team: one request for each character, and none for an empty place. */
 export function useTeamBuilds(
-  [first, second, third]: (EquippedSide | null)[],
+  team: TeamKey,
+  sides: (EquippedSide | null)[],
   sources: GearSources | null,
-  fight: Fight,
+  enemy: Enemy,
+  { rotations }: TeamRotation,
 ): TeamMember[] {
-  const places = [
-    { side: first, ...useSideBuild(first, sources, fight) },
-    { side: second, ...useSideBuild(second, sources, fight) },
-    { side: third, ...useSideBuild(third, sources, fight) },
-  ]
-  return places.flatMap(({ side, ...build }) => (side ? [{ side, ...build }] : []))
+  // Who wears echoes that cost too much cannot be calculated: the server would refuse the others too
+  const helpers = sides.flatMap((side) =>
+    side && !costsTooMuch(side, sources) ? [{ characterId: side.detail.id, ...buildRequestOf(side, sources) }] : [],
+  )
+  // Who enters the field after who is in the order of the places; after the last one comes the first
+  const order = sides.flatMap((side) => (side ? [side.detail.id] : []))
+  const places = [useMember(0), useMember(1), useMember(2)]
+  return places.flatMap(({ side, ...member }) => (side ? [{ side, ...member }] : []))
+
+  function useMember(index: number) {
+    const side = sides[index]
+    const chosen = rotations[index]
+    const id = side?.detail.id
+    const previousId = id && order.at(order.indexOf(id) - 1)
+    const companions = helpers
+      .filter(({ characterId }) => characterId !== id)
+      .map((helper) => ({ ...helper, entersBefore: helper.characterId === previousId }))
+    const build = useSideBuild(side, sources, { enemy, rotation: rotationRequestOf(chosen), companions })
+    return { place: membersOf(team)[index], side, chosen, ...build }
+  }
 }

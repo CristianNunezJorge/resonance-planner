@@ -304,7 +304,7 @@
     "aemeath": {
       "skills": {
         "OUTRO_SKILL": [{
-          "texts": ["- In Resonance Mode - Tune Rupture: all Resonators in the team except Aemeath gain 10% All-DMG Amplification for 20s. The All-DMG Amplification effect is increased to 20% for Resonators who inflict Tune Rupture - Shifting."],
+          "texts": ["- In Resonance Mode - Tune Rupture: all Resonators in the team except Aemeath gain 10% All-DMG Amplification for 20s. The All-DMG Amplification effect is increased to 20% for Resonators who inflict Tune Rupture - Shifting.\n- In Resonance Mode - Fusion Burst: all Resonators in the team except Aemeath gain 10% All-DMG Amplification for 20s. The All-DMG Amplification effect is increased to 20% for Resonators who inflict Fusion Burst."],
           "target": "OTHERS",
           "maxStacks": 2,
           "modifiers": [
@@ -537,12 +537,14 @@
         "FORTE_CIRCUIT": [{
           "texts": ["- Thunder Spell - Yin and Yang grants 10% Resonance Skill DMG Bonus to all active Resonators in the team."],
           "target": "TEAM",
+          "state": "thunder-spell",
           "modifiers": [
             {"kind": "STAT", "stat": "RESONANCE_SKILL_DMG", "values": [10]}
           ]
         }, {
           "texts": ["- Thunder Spell - Heaven, Earth, Mind grants 25% Resonance Skill DMG Bonus to all active Resonators in the team."],
           "target": "TEAM",
+          "state": "thunder-spell",
           "replacedByChainNode": 6,
           "modifiers": [
             {"kind": "STAT", "stat": "RESONANCE_SKILL_DMG", "values": [25]}
@@ -567,6 +569,7 @@
         "6": [{
           "texts": ["The Thunder Spell - Heaven, Earth, Mind state now grants 50% Resonance Skill DMG Bonus to the active Resonator in the team."],
           "target": "TEAM",
+          "state": "thunder-spell",
           "modifiers": [
             {"kind": "STAT", "stat": "RESONANCE_SKILL_DMG", "values": [50]}
           ]
@@ -925,12 +928,16 @@
         "OUTRO_SKILL": [{
           "texts": ["When in Resonance Mode - Tune Strain, the incoming Resonator has their All DMG Amplified by 15% for 16s."],
           "target": "NEXT",
+          "mode": "Resonance Mode - Tune Strain",
+          "state": "denia-tune-strain",
           "modifiers": [
             {"kind": "AMPLIFICATION", "values": [15]}
           ]
         }, {
           "texts": ["After this Resonator under this effect inflicts Tune Strain - Shifting, they gain 40% DMG Amplification instead."],
           "target": "NEXT",
+          "mode": "Resonance Mode - Tune Strain",
+          "state": "denia-tune-strain",
           "modifiers": [
             {"kind": "AMPLIFICATION", "values": [40]}
           ]
@@ -954,6 +961,7 @@
         "2": [{
           "texts": ["- Resonance Mode - Fusion Burst: All Resonators in the team gain 30% Fusion DMG Bonus."],
           "target": "TEAM",
+          "mode": "Resonance Mode - Fusion Burst",
           "modifiers": [
             {"kind": "STAT", "stat": "FUSION_DMG", "values": [30]}
           ]
@@ -963,6 +971,7 @@
         "2": [{
           "texts": ["When Denia is in Resonance Mode - Fusion Burst, after a Resonator in the team inflicts Fusion Burst on the target, they gain 50% Fusion DMG Bonus for 15s."],
           "target": "TEAM",
+          "mode": "Resonance Mode - Fusion Burst",
           "modifiers": [
             {"kind": "STAT", "stat": "FUSION_DMG", "values": [50]}
           ]
@@ -1142,7 +1151,9 @@
         "FORTE_CIRCUIT": [{
           "texts": ["Each stack of Unison Boon increases the total DMG dealt by Resonators who can trigger Unison Response in the team by 3%, stacking up to 2 times."],
           "target": "TEAM",
+          "mode": "Resonance Mode - Unison",
           "maxStacks": 2,
+          "state": "unison-boon",
           "modifiers": [
             {"kind": "STAT", "stat": "ALL_ELEMENTS_DMG", "values": [3]}
           ]
@@ -1150,12 +1161,14 @@
         "OUTRO_SKILL": [{
           "texts": ["After Hsin casts Outro Skill, Resonators with Shared Light gain 20% All DMG Amplification for 30s."],
           "target": "OTHERS",
+          "mode": "Resonance Mode - Unison",
           "modifiers": [
             {"kind": "AMPLIFICATION", "values": [20]}
           ]
         }, {
           "texts": ["- While in Resonance Mode - Electro Flare, Resonators in the team other than Hsin gain 20% Electro DMG Amplification for 20s."],
           "target": "OTHERS",
+          "mode": "Resonance Mode - Electro Flare",
           "modifiers": [
             {"kind": "AMPLIFICATION", "element": "ELECTRO", "values": [20]}
           ]
@@ -1172,6 +1185,19 @@
           "maxStacks": 2,
           "modifiers": [
             {"kind": "STAT", "stat": "ELECTRO_DMG", "values": [25]}
+          ]
+        }, {
+          "texts": ["In addition, if Rover: Electro is in the same team, when Rover: Electro casts Intro Skill - Thunderous Fury, both Hsin and Rover: Electro gain 20% Electro DMG Bonus for 30s."],
+          "modifiers": [
+            {"kind": "STAT", "stat": "ELECTRO_DMG", "values": [20]}
+          ]
+        }, {
+          "texts": ["In addition, if Rover: Electro is in the same team, when Rover: Electro casts Intro Skill - Thunderous Fury, both Hsin and Rover: Electro gain 20% Electro DMG Bonus for 30s."],
+          "target": "OTHERS",
+          "onlyTo": ["rover-electro"],
+          "mode": "Resonance Mode - Electro Flare",
+          "modifiers": [
+            {"kind": "STAT", "stat": "ELECTRO_DMG", "values": [20]}
           ]
         }, {
           "texts": ["In addition, if Rover: Electro is in the same team, when Rover: Electro casts Intro Skill - Thunderous Fury, both Hsin and Rover: Electro gain 20% Electro DMG Bonus for 30s."],
@@ -1467,6 +1493,7 @@
         "FORTE_CIRCUIT": [{
           "texts": ["Each stack of Zoom increases the Crit. DMG of the active Resonator's Echo Skill by 10%."],
           "target": "TEAM",
+          "mode": "Resonance Mode - Echo",
           "maxStacks": 4,
           "modifiers": [
             {"kind": "CRIT_DMG", "attack": "ECHO_SKILL", "values": [10]}
@@ -1475,6 +1502,7 @@
         "OUTRO_SKILL": [{
           "texts": ["When in Resonance Mode - Echo, grant 50% Echo Skill DMG Amplification to the incoming Resonator for 14s."],
           "target": "NEXT",
+          "mode": "Resonance Mode - Echo",
           "modifiers": [
             {"kind": "AMPLIFICATION", "attack": "ECHO_SKILL", "values": [50]}
           ]
@@ -1495,12 +1523,14 @@
         "1": [{
           "texts": ["- When in Resonance Mode - Glacio Chafe, Glacio RES of targets within a certain range around the active Resonator is reduced by 8% for 30s."],
           "target": "TEAM",
+          "mode": "Resonance Mode - Glacio Chafe",
           "modifiers": [
             {"kind": "RES_REDUCTION", "element": "GLACIO", "values": [8]}
           ]
         }, {
           "texts": ["- When in Resonance Mode - Echo, Resonators in the team gain 25% Echo Skill DMG Bonus for 30s."],
           "target": "TEAM",
+          "mode": "Resonance Mode - Echo",
           "modifiers": [
             {"kind": "STAT", "stat": "ECHO_SKILL_DMG", "values": [25]}
           ]
@@ -1516,6 +1546,7 @@
         "2": [{
           "texts": ["- When in Resonance Mode - Echo, grant 40% Echo Skill DMG Bonus to Resonators in the team."],
           "target": "TEAM",
+          "mode": "Resonance Mode - Echo",
           "modifiers": [
             {"kind": "STAT", "stat": "ECHO_SKILL_DMG", "values": [40]}
           ]
@@ -1698,6 +1729,7 @@
         }, {
           "texts": ["If there are 3 Fusion Resonators in the team, the Fusion DMG Bonus against Overlord Class or Calamity Class targets additionally increases by 10%."],
           "target": "TEAM",
+          "needs": {"element": "FUSION", "others": 2},
           "modifiers": [
             {"kind": "STAT", "stat": "FUSION_DMG", "values": [10]}
           ]
@@ -1726,6 +1758,7 @@
         }, {
           "texts": ["For each Fusion Resonator in the team other than Lupa, this effect increases by 3%, up to the maximum of 9%."],
           "target": "TEAM",
+          "needs": {"element": "FUSION", "others": 1},
           "maxStacks": 2,
           "modifiers": [
             {"kind": "RES_REDUCTION", "element": "FUSION", "values": [3]}
@@ -1733,6 +1766,7 @@
         }, {
           "texts": ["When there are 3 Fusion Resonators in the team, Resonators' attacks further ignore 6% Fusion RES."],
           "target": "TEAM",
+          "needs": {"element": "FUSION", "others": 2},
           "modifiers": [
             {"kind": "RES_REDUCTION", "element": "FUSION", "values": [6]}
           ]
@@ -2727,13 +2761,13 @@
       "skills": {
         "OUTRO_SKILL": [{
           "texts": ["For every 1% of Suisui's Energy Regen over 200%, the resonator deals 0.2% more DMG, up to 12%."],
-          "target": "NEXT",
+          "target": "OTHERS",
           "modifiers": [
             {"kind": "STAT", "stat": "ALL_ELEMENTS_DMG", "values": [0.2], "scaling": {"stat": "ENERGY_REGEN", "above": 200, "step": 1, "max": 12}}
           ]
         }, {
           "texts": ["When Resonators with Undulating Mist consume Negative Status or Electro Rage stacks on the target, they gain an ATK increase: For every 0.12% of Suisui's Energy Regen over 200%, the Resonator's ATK is increased by 0.1% for 6s, up to 50%."],
-          "target": "NEXT",
+          "target": "OTHERS",
           "modifiers": [
             {"kind": "STAT", "stat": "ATK_PERCENT", "values": [0.1], "scaling": {"stat": "ENERGY_REGEN", "above": 200, "step": 0.12, "max": 50}}
           ]
@@ -2786,6 +2820,8 @@
           "texts": ["Each stack of Unison Boon increases the total DMG dealt by Resonators in the team who can trigger Unison Response by 3%, up to 2 stacks."],
           "target": "TEAM",
           "maxStacks": 2,
+          "state": "unison-boon",
+          "replacedByChainNode": 6,
           "modifiers": [
             {"kind": "STAT", "stat": "ALL_ELEMENTS_DMG", "values": [3]}
           ]
@@ -2857,6 +2893,14 @@
           "texts": ["When Suoming has Seal Master, her Crit. DMG is further increased by 200%."],
           "modifiers": [
             {"kind": "STAT", "stat": "CRIT_DMG", "values": [200]}
+          ]
+        }, {
+          "texts": ["The effect of each stack of Unison Boon on all Resonators in the team is increased by 50%, up to 4 stacks of Unison Boon."],
+          "target": "TEAM",
+          "maxStacks": 4,
+          "state": "unison-boon",
+          "modifiers": [
+            {"kind": "STAT", "stat": "ALL_ELEMENTS_DMG", "values": [4.5]}
           ]
         }]
       }
@@ -4956,6 +5000,16 @@
         ]
       }]
     },
+    "halo-of-starry-radiance": {
+      "5": [{
+        "texts": ["When healing a Resonator in the team, every 1% of Off-Tune Buildup Rate grants a 0.2% ATK increase to all Resonators in the team for 4s, up to 25%."],
+        "target": "TEAM",
+        "maxStacks": 125,
+        "modifiers": [
+          {"kind": "STAT", "stat": "ATK_PERCENT", "values": [0.2]}
+        ]
+      }]
+    },
     "havoc-eclipse": {
       "5": [{
         "texts": ["Havoc DMG +7.5% after releasing Basic Attack or Heavy Attack."],
@@ -5094,6 +5148,12 @@
           {"kind": "STAT", "stat": "CRIT_RATE", "values": [20]},
           {"kind": "STAT", "stat": "HEAVY_ATTACK_DMG", "values": [35]}
         ]
+      }, {
+        "texts": ["Upon inflicting Glacio Chafe, gain Chongming's Feather, which grants a 0.1% increase in ATK to Resonators in the team for every 1% of the Resonator's Energy Regen, up to 25%, lasting 10s."],
+        "target": "TEAM",
+        "modifiers": [
+          {"kind": "STAT", "stat": "ATK_PERCENT", "values": [0.1], "scaling": {"stat": "ENERGY_REGEN", "above": 0, "step": 1, "max": 25}}
+        ]
       }]
     },
     "sound-of-true-name": {
@@ -5179,6 +5239,18 @@
       ],
       "modifiers": [
         {"kind": "STAT", "stat": "RESONANCE_SKILL_DMG", "values": [16, 16, 16, 16]}
+      ]
+    }],
+    "bell-borne-geochelone": [{
+      "texts": [
+        "The Bell-Borne Shield provides 50.00% DMG Reduction and 10.00% DMG Boost for the current team members, and disappears after the current character is hit for 3 times.",
+        "The Bell-Borne Shield provides 50.00% DMG Reduction and 10.00% DMG Boost for the current team members, and disappears after the current character is hit for 3 times.",
+        "The Bell-Borne Shield provides 50.00% DMG Reduction and 10.00% DMG Boost for the current team members, and disappears after the current character is hit for 3 times.",
+        "The Bell-Borne Shield provides 50.00% DMG Reduction and 10.00% DMG Boost for the current team members, and disappears after the current character is hit for 3 times."
+      ],
+      "target": "TEAM",
+      "modifiers": [
+        {"kind": "STAT", "stat": "ALL_ELEMENTS_DMG", "values": [10, 10, 10, 10]}
       ]
     }],
     "crownless": [{
