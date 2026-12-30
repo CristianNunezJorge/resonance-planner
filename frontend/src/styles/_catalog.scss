@@ -107,9 +107,31 @@
   }
 }
 
-// As high as a button, also before the roster arrives
+// While the character loads: the same box, still without an element
+.catalog-hero--loading {
+  --element-color: #{$border-tech};
+  --element-art: none;
+
+  // The height of the name, its two lines and a row of buttons, as from a tablet up: there the text
+  // is next to the icon and in the middle
+  .catalog-hero-text {
+    min-height: 10.4rem;
+  }
+}
+
+// On a phone it always goes under the icon, whatever the length of the text: so the name stays in its place
+.catalog-hero-text {
+  flex: 1 1 15rem;
+}
+
+// As high as a button, also before the roster arrives. Up to a tablet it has a row of its own: next to "Confronta" it
+// could go to a new line only when it arrives, and push down the page
 .roster-link {
   min-height: 2.5rem;
+
+  @include media-breakpoint-down(md) {
+    flex-basis: 100%;
+  }
 }
 
 // The cards of the skills and of the chain: two columns, each card as high as its text

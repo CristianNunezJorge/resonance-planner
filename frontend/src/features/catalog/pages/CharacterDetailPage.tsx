@@ -64,8 +64,8 @@ function Summary({ character }: { character: CharacterDetail }) {
         </span>
       </p>
       <div className="d-flex flex-wrap gap-2">
-        <CatalogRosterLink characterId={character.id} />
         <CompareLink characterId={character.id} />
+        <CatalogRosterLink characterId={character.id} />
       </div>
     </>
   )

@@ -14,7 +14,8 @@ interface CatalogDetailPageProps<T> {
   placeholder: string
   missingMessage: string
   nameOf: (detail: T) => string
-  // What stands around the name when the item is ready, in a coloured box; without it the name is alone
+  // What stands around the name, in a coloured box; without it the name is alone. The box is there also while the
+  // item loads, without its colour and its content, so the name does not move when the data arrive
   hero?: {
     className: (detail: T) => string
     portrait: (detail: T) => ReactNode
@@ -32,6 +33,8 @@ function CatalogDetailPage<T>(props: CatalogDetailPageProps<T>) {
   const name = state.status === 'ready' ? nameOf(state.detail) : null
   const title = name ?? (state.status === 'missing' ? 'Pagina non trovata' : placeholder)
   usePageTitle(`${title} · Catalogo`)
+  const isHeroLoading = hero !== undefined && state.status === 'loading'
+  const heroClass = isHeroLoading ? 'catalog-hero catalog-hero--loading' : undefined
 
   // The "Riprova" button disappears with the error: the focus moves to the title (WCAG 2.4.3)
   const retry = () => {
@@ -47,9 +50,10 @@ function CatalogDetailPage<T>(props: CatalogDetailPageProps<T>) {
           {back.label}
         </Link>
       </p>
-      <header className={state.status === 'ready' ? hero?.className(state.detail) : undefined}>
+      <header className={state.status === 'ready' ? hero?.className(state.detail) : heroClass}>
+        {isHeroLoading && <span className="character-avatar" aria-hidden="true" />}
         {state.status === 'ready' && hero?.portrait(state.detail)}
-        <div>
+        <div className={hero && 'catalog-hero-text'}>
           {/* The names of the game are in English */}
           <h1 ref={headingRef} tabIndex={-1} lang={name === null ? undefined : 'en'}>
             {title}
