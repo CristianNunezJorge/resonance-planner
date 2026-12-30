@@ -8,6 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -21,6 +22,7 @@ public record GameRules(
         @Valid @NotNull Regeneration waveplateCrystals,
         @NotEmpty List<Integer> ascensionLevels,
         @Positive int maxLevel,
+        @NotEmpty List<@Valid @NotNull StatGrowthPoint> characterStatGrowth,
         @NotEmpty Map<Integer, @NotNull @Positive Integer> weaponMaxLevels,
         @NotEmpty Map<Integer, @NotNull @Positive Integer> echoMaxLevels,
         @NotEmpty Map<ExpTrack, @NotNull @Positive BigDecimal> shellCreditPerExp,
@@ -42,6 +44,7 @@ public record GameRules(
     // Read-only copies; a missing list stays null so that the validation can report it
     public GameRules {
         ascensionLevels = ascensionLevels == null ? null : List.copyOf(ascensionLevels);
+        characterStatGrowth = characterStatGrowth == null ? null : List.copyOf(characterStatGrowth);
         playTimeOptionsMinutes = playTimeOptionsMinutes == null ? null : List.copyOf(playTimeOptionsMinutes);
         minUnionLevelByRank = minUnionLevelByRank == null ? null : List.copyOf(minUnionLevelByRank);
         skillMaxLevels = skillMaxLevels == null ? null : Map.copyOf(skillMaxLevels);
@@ -66,6 +69,17 @@ public record GameRules(
             return defaultSol3Phase;
         }
         return (int) minUnionLevelBySol3Phase.stream().filter(level -> level <= unionLevel).count();
+    }
+
+    /** The stats of a character at the maximum level (D154). */
+    public BaseStats statsAtMaxLevel(BaseStats levelOne) {
+        return statsAt(levelOne, maxLevel, ascensionLevels.size());
+    }
+
+    /** The stats of a character at a level that its ascension rank allows (D154). */
+    public BaseStats statsAt(BaseStats levelOne, int level, int rank) {
+        List<StatGrowthPoint> ends = characterStatGrowth.stream().filter(point -> point.rank() == rank).toList();
+        return ends.getFirst().statsAt(levelOne, level, ends.getLast());
     }
 
     /** The highest level of a character, or of a weapon or an echo of this rarity (D145). */
@@ -130,6 +144,25 @@ public record GameRules(
             }
         }
         return minUnionLevelByRank.getLast() <= maxUnionLevel;
+    }
+
+    /**
+     * The growth of the stats has the lowest and the highest level of every rank, in order. Only for the validation,
+     * never read from the file.
+     */
+    @JsonIgnore
+    @AssertTrue(message = "deve avere in characterStatGrowth il primo e l'ultimo livello di ogni grado, in ordine")
+    public boolean isStatGrowthComplete() {
+        if (characterStatGrowth == null || ascensionLevels == null) {
+            return true; // @NotEmpty reports the missing list
+        }
+        List<List<Integer>> expected = new ArrayList<>();
+        for (int rank = 0; rank <= ascensionLevels.size(); rank++) {
+            expected.add(List.of(rank, rank == 0 ? 1 : ascensionLevels.get(rank - 1)));
+            expected.add(List.of(rank, rank == ascensionLevels.size() ? maxLevel : ascensionLevels.get(rank)));
+        }
+        return characterStatGrowth.stream().map(point -> List.of(point.rank(), point.level())).toList()
+                .equals(expected);
     }
 
     /**

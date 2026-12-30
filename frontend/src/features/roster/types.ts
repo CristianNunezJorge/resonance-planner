@@ -1,4 +1,4 @@
-import type { MaterialCategory } from '../catalog/types'
+import type { MaterialCategory, StatValues } from '../catalog/types'
 
 // Shapes of the roster, inventory and farming APIs (docs/05-api.md, D104, D108, D112)
 
@@ -76,6 +76,11 @@ export interface CharacterBuild {
   chainNodes: number
   skills: SkillProgress[]
   echoes: EchoProgress[]
+}
+
+// What the server answers: also the base stats at the level of now (D154); missing while the previous backend answers
+export interface SavedBuild extends CharacterBuild {
+  stats?: StatValues | null
 }
 
 // What the user chooses about a weapon: who uses it (null = nobody), refinement, level and goal (D145)

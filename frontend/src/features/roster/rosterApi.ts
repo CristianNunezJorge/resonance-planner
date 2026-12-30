@@ -8,6 +8,7 @@ import type {
   OwnedWeapon,
   Progress,
   RosterEntry,
+  SavedBuild,
   WeaponProgress,
 } from './types'
 
@@ -34,8 +35,8 @@ export function removeFromRoster(token: string, characterId: string): Promise<vo
   return apiRequest<void>(`/api/me/roster/${encodeURIComponent(characterId)}`, { method: 'DELETE', token })
 }
 
-export function getBuild(token: string, characterId: string, signal?: AbortSignal): Promise<CharacterBuild> {
-  return apiRequest<CharacterBuild>(`/api/me/roster/${encodeURIComponent(characterId)}/build`, { token, signal })
+export function getBuild(token: string, characterId: string, signal?: AbortSignal): Promise<SavedBuild> {
+  return apiRequest<SavedBuild>(`/api/me/roster/${encodeURIComponent(characterId)}/build`, { token, signal })
 }
 
 /** Replaces skills, echoes and chain of the character: what is not in the build is forgotten (D145). */

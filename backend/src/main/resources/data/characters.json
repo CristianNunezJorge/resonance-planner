@@ -7,6 +7,7 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/jinhsi.webp",
+    "baseStats": { "hp": 866, "atk": 33, "def": 103 },
     "materials": {
       "boss": "elegy-tacet-core",
       "localSpecialty": "loongs-pearl",
@@ -23,6 +24,7 @@
     "rarity": 5,
     "role": "Concerto Efficiency",
     "icon": "characters/yinlin.webp",
+    "baseStats": { "hp": 880, "atk": 32, "def": 105 },
     "materials": {
       "boss": "group-abomination-tacet-core",
       "localSpecialty": "coriolus",
@@ -39,6 +41,7 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/changli.webp",
+    "baseStats": { "hp": 831, "atk": 37, "def": 90 },
     "materials": {
       "boss": "rage-tacet-core",
       "localSpecialty": "pavo-plum",
@@ -55,6 +58,7 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/lingyang.webp",
+    "baseStats": { "hp": 831, "atk": 35, "def": 99 },
     "materials": {
       "boss": "sound-keeping-tacet-core",
       "localSpecialty": "coriolus",
@@ -71,6 +75,7 @@
     "rarity": 4,
     "role": "Concerto Efficiency",
     "icon": "characters/danjin.webp",
+    "baseStats": { "hp": 755, "atk": 21, "def": 94 },
     "materials": {
       "boss": "strife-tacet-core",
       "localSpecialty": "belle-poppy",
@@ -87,6 +92,7 @@
     "rarity": 4,
     "role": "Concerto Efficiency",
     "icon": "characters/aalto.webp",
+    "baseStats": { "hp": 788, "atk": 21, "def": 88 },
     "materials": {
       "boss": "roaring-rock-fist",
       "localSpecialty": "wintry-bell",
@@ -103,6 +109,7 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/aemeath.webp",
+    "baseStats": { "hp": 882, "atk": 34, "def": 94 },
     "materials": {
       "boss": "our-choice",
       "localSpecialty": "moss-amber",
@@ -119,6 +126,7 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/augusta.webp",
+    "baseStats": { "hp": 824, "atk": 37, "def": 91 },
     "materials": {
       "boss": "blighted-crown-of-puppet-king",
       "localSpecialty": "luminous-calendula",
@@ -135,6 +143,7 @@
     "rarity": 4,
     "role": "Support and Healer",
     "icon": "characters/baizhi.webp",
+    "baseStats": { "hp": 1025, "atk": 17, "def": 82 },
     "materials": {
       "boss": "sound-keeping-tacet-core",
       "localSpecialty": "lanternberry",
@@ -151,6 +160,7 @@
     "rarity": 5,
     "role": "Support and Healer",
     "icon": "characters/brant.webp",
+    "baseStats": { "hp": 934, "atk": 30, "def": 107 },
     "materials": {
       "boss": "blazing-bone",
       "localSpecialty": "golden-fleece",
@@ -167,6 +177,7 @@
     "rarity": 4,
     "role": "Support and Healer",
     "icon": "characters/buling.webp",
+    "baseStats": { "hp": 850, "atk": 18, "def": 103 },
     "materials": {
       "boss": "blighted-crown-of-puppet-king",
       "localSpecialty": "pecok-flower",
@@ -183,6 +194,7 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/calcharo.webp",
+    "baseStats": { "hp": 840, "atk": 35, "def": 97 },
     "materials": {
       "boss": "thundering-tacet-core",
       "localSpecialty": "iris",
@@ -199,6 +211,7 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/camellya.webp",
+    "baseStats": { "hp": 826, "atk": 36, "def": 95 },
     "materials": {
       "boss": "topological-confinement",
       "localSpecialty": "nova",
@@ -215,6 +228,7 @@
     "rarity": 5,
     "role": "Support and Healer",
     "icon": "characters/cantarella.webp",
+    "baseStats": { "hp": 928, "atk": 32, "def": 90 },
     "materials": {
       "boss": "cleansing-conch",
       "localSpecialty": "seaside-cendrelis",
@@ -231,6 +245,7 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/carlotta.webp",
+    "baseStats": { "hp": 996, "atk": 37, "def": 98 },
     "materials": {
       "boss": "platinum-core",
       "localSpecialty": "sword-acorus",
@@ -247,6 +262,7 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/cartethyia.webp",
+    "baseStats": { "hp": 1184, "atk": 25, "def": 50 },
     "materials": {
       "boss": "unfading-glory",
       "localSpecialty": "bamboo-iris",
@@ -263,6 +279,7 @@
     "rarity": 5,
     "role": "Support and Healer",
     "icon": "characters/chisa.webp",
+    "baseStats": { "hp": 862, "atk": 35, "def": 93 },
     "materials": {
       "boss": "abyssal-husk",
       "localSpecialty": "summer-flower",
@@ -279,6 +296,7 @@
     "rarity": 4,
     "role": "Main Damage Dealer",
     "icon": "characters/chixia.webp",
+    "baseStats": { "hp": 727, "atk": 24, "def": 78 },
     "materials": {
       "boss": "rage-tacet-core",
       "localSpecialty": "belle-poppy",
@@ -295,6 +313,7 @@
     "rarity": 5,
     "role": "Concerto Efficiency",
     "icon": "characters/ciaccona.webp",
+    "baseStats": { "hp": 979, "atk": 30, "def": 98 },
     "materials": {
       "boss": "blazing-bone",
       "localSpecialty": "golden-fleece",
@@ -311,6 +330,7 @@
     "rarity": 5,
     "role": "Concerto Efficiency",
     "icon": "characters/denia.webp",
+    "baseStats": { "hp": 882, "atk": 34, "def": 94 },
     "materials": {
       "boss": "burning-judgment",
       "localSpecialty": "dream-of-stars",
@@ -327,6 +347,7 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/encore.webp",
+    "baseStats": { "hp": 841, "atk": 34, "def": 102 },
     "materials": {
       "boss": "rage-tacet-core",
       "localSpecialty": "pecok-flower",
@@ -343,6 +364,7 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/galbrena.webp",
+    "baseStats": { "hp": 824, "atk": 37, "def": 91 },
     "materials": {
       "boss": "blighted-crown-of-puppet-king",
       "localSpecialty": "stone-rose",
@@ -359,6 +381,7 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/hiyuki.webp",
+    "baseStats": { "hp": 824, "atk": 37, "def": 91 },
     "materials": {
       "boss": "our-choice",
       "localSpecialty": "redbell",
@@ -375,6 +398,7 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/hsin.webp",
+    "baseStats": { "hp": 824, "atk": 37, "def": 91 },
     "materials": {
       "boss": "solidaritys-loneflame",
       "localSpecialty": "bloom-of-hearkening",
@@ -391,6 +415,7 @@
     "rarity": 5,
     "role": "Support and Healer",
     "icon": "characters/iuno.webp",
+    "baseStats": { "hp": 842, "atk": 36, "def": 92 },
     "materials": {
       "boss": "abyssal-husk",
       "localSpecialty": "sliverglow-bloom",
@@ -407,6 +432,7 @@
     "rarity": 5,
     "role": "Support and Healer",
     "icon": "characters/jianxin.webp",
+    "baseStats": { "hp": 1129, "atk": 27, "def": 92 },
     "materials": {
       "boss": "roaring-rock-fist",
       "localSpecialty": "lanternberry",
@@ -423,6 +449,7 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/jingran.webp",
+    "baseStats": { "hp": 1230, "atk": 25, "def": 0 },
     "materials": {
       "boss": "forged-empyreans-sigh",
       "localSpecialty": "cloudperch-seed",
@@ -439,6 +466,7 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/jiyan.webp",
+    "baseStats": { "hp": 839, "atk": 35, "def": 97 },
     "materials": {
       "boss": "roaring-rock-fist",
       "localSpecialty": "pecok-flower",
@@ -455,6 +483,7 @@
     "rarity": 5,
     "role": "Support and Healer",
     "icon": "characters/lily.webp",
+    "baseStats": { "hp": 1337, "atk": 23, "def": 90 },
     "materials": {
       "boss": "suncoveters-reach",
       "localSpecialty": "reverie-lily",
@@ -471,6 +500,7 @@
     "rarity": 5,
     "role": "Concerto Efficiency",
     "icon": "characters/lucilla.webp",
+    "baseStats": { "hp": 979, "atk": 30, "def": 98 },
     "materials": {
       "boss": "suncoveters-reach",
       "localSpecialty": "forget-me-not",
@@ -487,6 +517,7 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/lucy.webp",
+    "baseStats": { "hp": 882, "atk": 34, "def": 94 },
     "materials": {
       "boss": "nightmare-flashdrive",
       "localSpecialty": "past-reveries",
@@ -503,6 +534,7 @@
     "rarity": 4,
     "role": "Main Damage Dealer",
     "icon": "characters/lumi.webp",
+    "baseStats": { "hp": 680, "atk": 27, "def": 72 },
     "materials": {
       "boss": "thundering-tacet-core",
       "localSpecialty": "terraspawn-fungus",
@@ -519,6 +551,7 @@
     "rarity": 5,
     "role": "Concerto Efficiency",
     "icon": "characters/lupa.webp",
+    "baseStats": { "hp": 953, "atk": 31, "def": 97 },
     "materials": {
       "boss": "unfading-glory",
       "localSpecialty": "bloodleaf-viburnum",
@@ -535,6 +568,7 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/luuk-herssen.webp",
+    "baseStats": { "hp": 824, "atk": 37, "def": 91 },
     "materials": {
       "boss": "suncoveters-reach",
       "localSpecialty": "edelschnee",
@@ -551,6 +585,7 @@
     "rarity": 5,
     "role": "Concerto Efficiency",
     "icon": "characters/lynae.webp",
+    "baseStats": { "hp": 979, "atk": 30, "def": 98 },
     "materials": {
       "boss": "suncoveters-reach",
       "localSpecialty": "rimewisp",
@@ -567,6 +602,7 @@
     "rarity": 5,
     "role": "Support and Healer",
     "icon": "characters/mornye.webp",
+    "baseStats": { "hp": 1230, "atk": 23, "def": 111 },
     "materials": {
       "boss": "burning-judgment",
       "localSpecialty": "gemini-spore",
@@ -583,6 +619,7 @@
     "rarity": 4,
     "role": "Concerto Efficiency",
     "icon": "characters/mortefi.webp",
+    "baseStats": { "hp": 802, "atk": 20, "def": 93 },
     "materials": {
       "boss": "rage-tacet-core",
       "localSpecialty": "coriolus",
@@ -599,6 +636,7 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/phoebe.webp",
+    "baseStats": { "hp": 866, "atk": 33, "def": 103 },
     "materials": {
       "boss": "cleansing-conch",
       "localSpecialty": "firecracker-jewelweed",
@@ -615,6 +653,7 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/phrolova.webp",
+    "baseStats": { "hp": 862, "atk": 35, "def": 93 },
     "materials": {
       "boss": "truth-in-lies",
       "localSpecialty": "afterlife",
@@ -631,6 +670,7 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/qingxiao.webp",
+    "baseStats": { "hp": 824, "atk": 37, "def": 91 },
     "materials": {
       "boss": "forged-empyreans-sigh",
       "localSpecialty": "blade-blossom",
@@ -647,6 +687,7 @@
     "rarity": 5,
     "role": "Concerto Efficiency",
     "icon": "characters/qiuyuan.webp",
+    "baseStats": { "hp": 979, "atk": 30, "def": 98 },
     "materials": {
       "boss": "truth-in-lies",
       "localSpecialty": "wintry-bell",
@@ -663,6 +704,7 @@
     "rarity": 5,
     "role": "Concerto Efficiency",
     "icon": "characters/rebecca.webp",
+    "baseStats": { "hp": 928, "atk": 32, "def": 96 },
     "materials": {
       "boss": "nightmare-flashdrive",
       "localSpecialty": "past-reveries",
@@ -679,6 +721,7 @@
     "rarity": 5,
     "role": "Concerto Efficiency",
     "icon": "characters/roccia.webp",
+    "baseStats": { "hp": 980, "atk": 30, "def": 98 },
     "materials": {
       "boss": "cleansing-conch",
       "localSpecialty": "firecracker-jewelweed",
@@ -696,6 +739,7 @@
     "role": "Support and Healer",
     "levelGroup": "rover",
     "icon": "characters/rover-aero.webp",
+    "baseStats": { "hp": 862, "atk": 35, "def": 93 },
     "materials": {
       "boss": "mysterious-code",
       "localSpecialty": "pecok-flower",
@@ -715,6 +759,7 @@
     "role": "Concerto Efficiency",
     "levelGroup": "rover",
     "icon": "characters/rover-electro.webp",
+    "baseStats": { "hp": 862, "atk": 35, "def": 93 },
     "materials": {
       "boss": "mysterious-code",
       "localSpecialty": "pecok-flower",
@@ -733,6 +778,7 @@
     "role": "Main Damage Dealer",
     "levelGroup": "rover",
     "icon": "characters/rover-havoc.webp",
+    "baseStats": { "hp": 866, "atk": 33, "def": 103 },
     "materials": {
       "boss": "mysterious-code",
       "localSpecialty": "pecok-flower",
@@ -751,6 +797,7 @@
     "role": "Concerto Efficiency",
     "levelGroup": "rover",
     "icon": "characters/rover-spectro.webp",
+    "baseStats": { "hp": 912, "atk": 30, "def": 112 },
     "materials": {
       "boss": "mysterious-code",
       "localSpecialty": "pecok-flower",
@@ -768,6 +815,7 @@
     "rarity": 4,
     "role": "Concerto Efficiency",
     "icon": "characters/sanhua.webp",
+    "baseStats": { "hp": 805, "atk": 22, "def": 77 },
     "materials": {
       "boss": "sound-keeping-tacet-core",
       "localSpecialty": "wintry-bell",
@@ -784,6 +832,7 @@
     "rarity": 5,
     "role": "Support and Healer",
     "icon": "characters/shorekeeper.webp",
+    "baseStats": { "hp": 1337, "atk": 23, "def": 90 },
     "materials": {
       "boss": "topological-confinement",
       "localSpecialty": "nova",
@@ -800,6 +849,7 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/sigrika.webp",
+    "baseStats": { "hp": 862, "atk": 35, "def": 93 },
     "materials": {
       "boss": "our-choice",
       "localSpecialty": "arithmetic-shell",
@@ -816,6 +866,7 @@
     "rarity": 5,
     "role": "Support and Healer",
     "icon": "characters/suisui.webp",
+    "baseStats": { "hp": 1337, "atk": 23, "def": 90 },
     "materials": {
       "boss": "solidaritys-loneflame",
       "localSpecialty": "flowborne-dream",
@@ -832,6 +883,7 @@
     "rarity": 5,
     "role": "Concerto Efficiency",
     "icon": "characters/suoming.webp",
+    "baseStats": { "hp": 824, "atk": 37, "def": 91 },
     "materials": {
       "boss": "forged-empyreans-sigh",
       "localSpecialty": "miasmic-branch",
@@ -848,6 +900,7 @@
     "rarity": 4,
     "role": "Support and Healer",
     "icon": "characters/taoqi.webp",
+    "baseStats": { "hp": 716, "atk": 18, "def": 128 },
     "materials": {
       "boss": "gold-dissolving-feather",
       "localSpecialty": "iris",
@@ -864,6 +917,7 @@
     "rarity": 5,
     "role": "Support and Healer",
     "icon": "characters/verina.webp",
+    "baseStats": { "hp": 1139, "atk": 27, "def": 90 },
     "materials": {
       "boss": "elegy-tacet-core",
       "localSpecialty": "belle-poppy",
@@ -880,6 +934,7 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/xiangli-yao.webp",
+    "baseStats": { "hp": 850, "atk": 34, "def": 100 },
     "materials": {
       "boss": "hidden-thunder-tacet-core",
       "localSpecialty": "violet-coral",
@@ -896,6 +951,7 @@
     "rarity": 4,
     "role": "Concerto Efficiency",
     "icon": "characters/yangyang.webp",
+    "baseStats": { "hp": 816, "atk": 20, "def": 90 },
     "materials": {
       "boss": "roaring-rock-fist",
       "localSpecialty": "wintry-bell",
@@ -912,6 +968,7 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/yangyang-xuanling.webp",
+    "baseStats": { "hp": 882, "atk": 34, "def": 94 },
     "materials": {
       "boss": "solidaritys-loneflame",
       "localSpecialty": "cloudperch-seed",
@@ -928,6 +985,7 @@
     "rarity": 4,
     "role": "Support and Healer",
     "icon": "characters/youhu.webp",
+    "baseStats": { "hp": 798, "atk": 21, "def": 86 },
     "materials": {
       "boss": "topological-confinement",
       "localSpecialty": "violet-coral",
@@ -944,6 +1002,7 @@
     "rarity": 4,
     "role": "Concerto Efficiency",
     "icon": "characters/yuanwu.webp",
+    "baseStats": { "hp": 682, "atk": 18, "def": 134 },
     "materials": {
       "boss": "hidden-thunder-tacet-core",
       "localSpecialty": "terraspawn-fungus",
@@ -960,6 +1019,7 @@
     "rarity": 5,
     "role": "Main Damage Dealer",
     "icon": "characters/zani.webp",
+    "baseStats": { "hp": 862, "atk": 35, "def": 93 },
     "materials": {
       "boss": "platinum-core",
       "localSpecialty": "sword-acorus",
@@ -976,6 +1036,7 @@
     "rarity": 5,
     "role": "Concerto Efficiency",
     "icon": "characters/zhezhi.webp",
+    "baseStats": { "hp": 980, "atk": 30, "def": 98 },
     "materials": {
       "boss": "sound-keeping-tacet-core",
       "localSpecialty": "lanternberry",

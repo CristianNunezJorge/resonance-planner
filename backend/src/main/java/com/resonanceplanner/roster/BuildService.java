@@ -2,6 +2,10 @@ package com.resonanceplanner.roster;
 
 import com.resonanceplanner.catalog.CharacterSkill;
 import com.resonanceplanner.catalog.CharacterSkillRepository;
+import com.resonanceplanner.catalog.GameCharacter;
+import com.resonanceplanner.catalog.GameCharacterRepository;
+import com.resonanceplanner.catalog.GameRules;
+import com.resonanceplanner.catalog.dto.StatValues;
 import com.resonanceplanner.common.error.FieldValidationException;
 import com.resonanceplanner.common.error.NotFoundException;
 import com.resonanceplanner.common.error.UnauthorizedException;
@@ -34,18 +38,23 @@ public class BuildService {
     private final OwnedSkillRepository ownedSkillRepository;
     private final OwnedEchoRepository ownedEchoRepository;
     private final CharacterSkillRepository characterSkillRepository;
+    private final GameCharacterRepository gameCharacterRepository;
     private final UserRepository userRepository;
     private final BuildRules rules;
+    private final GameRules gameRules;
 
     public BuildService(OwnedCharacterRepository ownedCharacterRepository, OwnedSkillRepository ownedSkillRepository,
             OwnedEchoRepository ownedEchoRepository, CharacterSkillRepository characterSkillRepository,
-            UserRepository userRepository, BuildRules rules) {
+            GameCharacterRepository gameCharacterRepository, UserRepository userRepository, BuildRules rules,
+            GameRules gameRules) {
         this.ownedCharacterRepository = ownedCharacterRepository;
         this.ownedSkillRepository = ownedSkillRepository;
         this.ownedEchoRepository = ownedEchoRepository;
         this.characterSkillRepository = characterSkillRepository;
+        this.gameCharacterRepository = gameCharacterRepository;
         this.userRepository = userRepository;
         this.rules = rules;
+        this.gameRules = gameRules;
     }
 
     public BuildResponse get(Long userId, String characterId) {
@@ -60,7 +69,7 @@ public class BuildService {
                 .filter(echo -> echo.getOwnedCharacterId().equals(owned.getId()))
                 .map(OwnedEcho::toGoal)
                 .toList();
-        return BuildResponse.of(characterId, owned.getChainNodes(), skills, echoes);
+        return BuildResponse.of(characterId, owned.getChainNodes(), statsOf(owned), skills, echoes);
     }
 
     /** Replaces the build. The user is locked (D118): the ranks checked here cannot change until the end. */
@@ -78,6 +87,7 @@ public class BuildService {
         }
 
         Long ownedId = owned.getId();
+        StatValues stats = statsOf(owned);
         owned.changeChainNodes(request.chainNodes());
         // The deletes write the change above first, then empty the persistence context
         ownedSkillRepository.deleteAllOf(ownedId);
@@ -86,7 +96,7 @@ public class BuildService {
                 .map(skill -> new OwnedSkill(ownedId, skill.skillId(), skill.currentLevel(), skill.targetLevel()))
                 .toList());
         ownedEchoRepository.saveAll(echoes.stream().map(echo -> new OwnedEcho(ownedId, echo)).toList());
-        return BuildResponse.of(characterId, request.chainNodes(), skills, echoes);
+        return BuildResponse.of(characterId, request.chainNodes(), stats, skills, echoes);
     }
 
     /** Refuses new ranks of a character that its saved skills do not allow; to call with the user locked. */
@@ -115,6 +125,16 @@ public class BuildService {
     private Map<String, CharacterSkill> nodesOf(String characterId) {
         return characterSkillRepository.findByCharacterId(characterId).stream()
                 .collect(Collectors.toMap(CharacterSkill::getId, Function.identity()));
+    }
+
+    // Null only for a character that is no longer in the files of the catalog
+    private StatValues statsOf(OwnedCharacter owned) {
+        Progress progress = owned.getProgress();
+        return gameCharacterRepository.findById(owned.getCharacterId())
+                .map(GameCharacter::getBaseStats)
+                .map(base -> StatValues.of(progress.currentLevel(),
+                        gameRules.statsAt(base, progress.currentLevel(), progress.currentRank())))
+                .orElse(null);
     }
 
     private OwnedCharacter requireOwned(Long userId, String characterId) {

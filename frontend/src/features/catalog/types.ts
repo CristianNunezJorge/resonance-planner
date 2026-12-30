@@ -82,8 +82,17 @@ export interface ResonanceChainNode {
   description: string
 }
 
+export interface StatValues {
+  level: number
+  hp: number
+  atk: number
+  def: number
+}
+
 // GET /api/game/characters/{id} (D145)
 export interface CharacterDetail extends Omit<CharacterSummary, 'levelGroup'> {
+  // Without weapon and echoes (D154); missing while the previous backend answers
+  stats?: { levelOne: StatValues; maxLevel: StatValues } | null
   ascensions: Ascension[]
   skillCosts: SkillStep[]
   // In the order of the game, the stat bonuses at the end
