@@ -39,10 +39,15 @@ interface NumberRowProps {
   // Null when it is not known
   values: [number | null, number | null]
   format: (value: number) => string
+  // The numbers are on their way: the row waits for both, so it never says which is higher too early
+  isLoading?: boolean
 }
 
 /** A row of numbers with the highest one in evidence. */
-export function CompareNumberRow({ label, values, format }: NumberRowProps) {
+export function CompareNumberRow({ label, values, format, isLoading = false }: NumberRowProps) {
+  if (isLoading) {
+    return <CompareRow label={label} cells={['…', '…']} />
+  }
   const cellOf = (value: number | null, other: number | null) => {
     if (value === null) {
       return <NoValue />

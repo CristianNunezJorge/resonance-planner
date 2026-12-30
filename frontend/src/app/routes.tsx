@@ -15,6 +15,7 @@ import SonataDetailPage from '../features/catalog/pages/SonataDetailPage'
 import SonatasCatalogPage from '../features/catalog/pages/SonatasCatalogPage'
 import WeaponDetailPage from '../features/catalog/pages/WeaponDetailPage'
 import WeaponsCatalogPage from '../features/catalog/pages/WeaponsCatalogPage'
+import LazyComparePage from '../features/compare/LazyComparePage'
 import LandingPage from '../features/landing/LandingPage'
 import OnboardingPage from '../features/onboarding/OnboardingPage'
 import ProfilePage from '../features/profile/ProfilePage'
@@ -45,6 +46,7 @@ export const routes: RouteObject[] = [
           { path: 'set/:sonataId', element: <SonataDetailPage /> },
         ],
       },
+      { path: 'confronti', element: <LazyComparePage /> },
       {
         // Visitors only: someone already logged in goes to the calendar or to the setup
         element: <GuestOnly />,

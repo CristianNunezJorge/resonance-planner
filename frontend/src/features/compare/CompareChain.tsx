@@ -1,6 +1,6 @@
-import ChainNodeCard from './ChainNodeCard'
-import { activeNodesOf, isSameCharacter, type ComparePair, type CompareSide } from './compare'
-import type { ResonanceChainNode } from './types'
+import ChainNodeCard from '../catalog/ChainNodeCard'
+import { isSameCharacter, type ComparePair, type CompareSide } from './compare'
+import type { ResonanceChainNode } from '../catalog/types'
 
 const TEXT_LIMIT = 240
 
@@ -18,7 +18,7 @@ function CompareChain(pair: ComparePair) {
 }
 
 function Difference({ left, right }: ComparePair) {
-  const counts = [activeNodesOf(left), activeNodesOf(right)]
+  const counts = [left.chainNodes, right.chainNodes]
   const fewer = Math.min(...counts)
   const more = Math.max(...counts)
   if (fewer === more) {
@@ -53,7 +53,7 @@ function AllNodes({ left, right }: ComparePair) {
 }
 
 function NodeCell({ side, node }: { side: CompareSide; node: ResonanceChainNode }) {
-  const isActive = node.position <= activeNodesOf(side)
+  const isActive = node.position <= side.chainNodes
   return (
     <ChainNodeCard
       characterId={side.detail.id}

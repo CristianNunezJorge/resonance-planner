@@ -1,12 +1,12 @@
 import { useRef } from 'react'
 import ErrorState from '../../components/ErrorState'
 import LoadingState from '../../components/LoadingState'
-import { getCharacterCost } from './catalogApi'
-import { formatNumber } from './format'
-import MaterialList from './MaterialList'
-import { iconMaterialOf } from './needs'
-import type { CharacterDetail, CostLine } from './types'
-import { useCatalogDetail } from './useCatalogDetail'
+import { getCharacterCost } from '../catalog/catalogApi'
+import { formatNumber } from '../catalog/format'
+import MaterialList from '../catalog/MaterialList'
+import { iconMaterialOf } from '../catalog/needs'
+import type { CharacterDetail, CostLine } from '../catalog/types'
+import { useCatalogDetail } from '../catalog/useCatalogDetail'
 
 // What the two need from level 1 to the maximum: first the materials they share, then the others. The totals come from
 // the server (D3)

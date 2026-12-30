@@ -1,41 +1,41 @@
 import { useEffect } from 'react'
-import { Link, useLocation } from 'react-router'
+import { Link } from 'react-router'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import CharacterAvatar from '../../components/CharacterAvatar'
 import { useOwnRoster } from '../roster/useOwnRoster'
-import { fetchWeapons } from './catalogSlice'
-import { activeNodesOf, isSameCharacter, sideLabel, statsOf, type ComparePair, type CompareSide } from './compare'
+import { fetchWeapons } from '../catalog/catalogSlice'
+import { isSameCharacter, sideLabel, type ComparePair, type CompareSide } from './compare'
 import CompareTable, { CompareNumberRow, CompareRow, NoValue } from './CompareTable'
-import { formatGameTerm, formatNumber } from './format'
-import { catalogCharacterPath } from './paths'
-import { STATS } from './stats'
-import Stars from './Stars'
+import { formatGameTerm, formatNumber } from '../catalog/format'
+import { catalogCharacterPath } from '../catalog/paths'
+import { STATS } from '../catalog/stats'
+import Stars from '../catalog/Stars'
 
 // Who the two are, their level, base stats and chain; weapon and echoes only when one of the two is of the user
-function CompareStats({ left, right }: ComparePair) {
+function CompareStats({ left, right, areStatsLoading }: ComparePair & { areStatsLoading: boolean }) {
   const isSame = isSameCharacter({ left, right })
-  const stats = [statsOf(left), statsOf(right)] as const
   return (
     <CompareTable
       caption={`${left.detail.name} e ${right.detail.name} a confronto`}
-      heads={[<Head side={left} />, <Head side={right} isLink={!isSame} />]}
+      heads={[<Head side={left} />, <Head side={right} />]}
     >
       <CompareNumberRow
         label="Livello"
-        values={[stats[0]?.level ?? null, stats[1]?.level ?? null]}
+        values={[left.level.level, right.level.level]}
         format={formatNumber}
       />
       {STATS.map(({ key, label }) => (
         <CompareNumberRow
           key={key}
           label={label}
-          values={[stats[0]?.[key] ?? null, stats[1]?.[key] ?? null]}
+          values={[left.stats?.[key] ?? null, right.stats?.[key] ?? null]}
           format={formatNumber}
+          isLoading={areStatsLoading}
         />
       ))}
       <CompareNumberRow
         label="Catena"
-        values={[activeNodesOf(left), activeNodesOf(right)]}
+        values={[left.chainNodes, right.chainNodes]}
         format={(nodes) => `${nodes} di ${left.detail.resonanceChain.length}`}
       />
       {(left.own || right.own) && (
@@ -65,20 +65,12 @@ function CompareStats({ left, right }: ComparePair) {
   )
 }
 
-function Head({ side, isLink = false }: { side: CompareSide; isLink?: boolean }) {
-  // The state has the filter of the list: "Torna ai personaggi" finds it also from the page of the other one
-  const { state } = useLocation()
+function Head({ side }: { side: CompareSide }) {
   const { detail } = side
   return (
     <>
       <CharacterAvatar character={detail} />
-      {isLink ? (
-        <Link to={catalogCharacterPath(detail.id)} state={state}>
-          {detail.name}
-        </Link>
-      ) : (
-        detail.name
-      )}
+      <Link to={catalogCharacterPath(detail.id)}>{detail.name}</Link>
       <span className="compare-side">{sideLabel(side)}</span>
     </>
   )

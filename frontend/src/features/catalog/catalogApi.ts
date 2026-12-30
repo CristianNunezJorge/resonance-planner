@@ -8,6 +8,7 @@ import type {
   GameRules,
   MaterialSummary,
   Sonata,
+  StatValues,
   WeaponDetail,
   WeaponSummary,
 } from './types'
@@ -19,6 +20,17 @@ export function getCharacters(signal?: AbortSignal): Promise<CharacterSummary[]>
 
 export function getCharacter(characterId: string, signal?: AbortSignal): Promise<CharacterDetail> {
   return apiRequest<CharacterDetail>(`/api/game/characters/${encodeURIComponent(characterId)}`, { signal })
+}
+
+/** The base stats at a level, with its ascension rank (D156). */
+export function getCharacterStats(
+  characterId: string,
+  level: number,
+  rank: number,
+  signal?: AbortSignal,
+): Promise<StatValues> {
+  const query = new URLSearchParams({ level: String(level), rank: String(rank) })
+  return apiRequest<StatValues>(`/api/game/characters/${encodeURIComponent(characterId)}/stats?${query}`, { signal })
 }
 
 /** Everything a character needs from level 1 to the maximum (D154). */

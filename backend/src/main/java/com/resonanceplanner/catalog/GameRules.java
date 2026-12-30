@@ -82,6 +82,12 @@ public record GameRules(
         return ends.getFirst().statsAt(levelOne, level, ends.getLast());
     }
 
+    /** True when a character of this ascension rank can be at this level: rank 1 goes from 20 to 40 (D34). */
+    public boolean isLevelOfRank(int level, int rank) {
+        List<StatGrowthPoint> ends = characterStatGrowth.stream().filter(point -> point.rank() == rank).toList();
+        return !ends.isEmpty() && level >= ends.getFirst().level() && level <= ends.getLast().level();
+    }
+
     /** The highest level of a character, or of a weapon or an echo of this rarity (D145). */
     public int maxLevel(ExpTrack track, Integer rarity) {
         if (track == ExpTrack.CHARACTER) {
