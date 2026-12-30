@@ -383,6 +383,86 @@
         }]
       }
     },
+    "anna": {
+      "skills": {
+        "FORTE_CIRCUIT": [{
+          "texts": ["Each stack of Bloodthirst consumed grants them 1% DMG Bonus, up to 40%."],
+          "target": "NEXT",
+          "maxStacks": 40,
+          "modifiers": [
+            {"kind": "STAT", "stat": "ALL_ELEMENTS_DMG", "values": [1]}
+          ]
+        }, {
+          "texts": ["- Casting Resonance Skill - Voracity: Eclipse consumes up to 100 stacks of Bloodthirst, and each stack of Bloodthirst consumed grants that skill 2% DMG Bonus."],
+          "maxStacks": 100,
+          "modifiers": [
+            {"kind": "DAMAGE_BONUS", "moves": [{"skill": "FORTE_CIRCUIT", "names": ["Resonance Skill - Voracity: Eclipse DMG"]}], "values": [2]}
+          ]
+        }],
+        "OUTRO_SKILL": [{
+          "texts": ["While in Resonance Mode - Tune Concord, the incoming Resonator gains 15% All DMG Amplification and 25% Basic Attack DMG Amplification for 16s."],
+          "target": "NEXT",
+          "mode": "Resonance Mode - Tune Concord",
+          "modifiers": [
+            {"kind": "AMPLIFICATION", "values": [15]},
+            {"kind": "AMPLIFICATION", "attack": "BASIC_ATTACK", "values": [25]}
+          ]
+        }, {
+          "texts": ["While in Resonance Mode - Tune Rupture, the incoming Resonator gains 15% All DMG Amplification for 16s."],
+          "target": "NEXT",
+          "mode": "Resonance Mode - Tune Rupture",
+          "state": "anna-tune-rupture",
+          "modifiers": [
+            {"kind": "AMPLIFICATION", "values": [15]}
+          ]
+        }, {
+          "texts": ["While this effect is active, after that Resonator inflicts Tune Rupture - Shifting, the All DMG Amplification gained is increased to 40%."],
+          "target": "NEXT",
+          "mode": "Resonance Mode - Tune Rupture",
+          "state": "anna-tune-rupture",
+          "modifiers": [
+            {"kind": "AMPLIFICATION", "values": [40]}
+          ]
+        }]
+      },
+      "inherentSkills": {
+        "1": [{
+          "texts": ["When Anna casts Resonance Liberation - Moonlit Kiss:\n- If Anna is in the Rosed Silverthorn form and enters the Eclipse Phantom form for the first time within 8s, she gains 40 Tune Break Boost for 30s and 40% Basic Attack DMG Bonus for 8s. This effect ends immediately if Anna is switched out.\n- If Anna is in the Eclipse Phantom form, she gains 40 Tune Break Boost for 30s and 40% Basic Attack DMG Bonus for 8s."],
+          "modifiers": [
+            {"kind": "STAT", "stat": "BASIC_ATTACK_DMG", "values": [40]}
+          ]
+        }]
+      },
+      "chain": {
+        "2": [{
+          "texts": ["- While Anna is in Resonance Mode - Tune Rupture, for every 1 stack of Bloodthirst consumed by casting Basic Attack - Crescent Moon Waltz Stage 4, they gain an additional 1% DMG Bonus, up to 40%."],
+          "target": "NEXT",
+          "mode": "Resonance Mode - Tune Rupture",
+          "maxStacks": 40,
+          "modifiers": [
+            {"kind": "STAT", "stat": "ALL_ELEMENTS_DMG", "values": [1]}
+          ]
+        }],
+        "6": [{
+          "texts": ["When Anna casts Outro Skill and grants Bloodbathed to the incoming Resonator, that Resonator gains 25% All DMG Amplification for 16s."],
+          "target": "NEXT",
+          "modifiers": [
+            {"kind": "AMPLIFICATION", "values": [25]}
+          ]
+        }, {
+          "texts": ["For every 1 stack of Bloodthirst consumed when casting Resonance Skill - Voracity: Eclipse, the skill gains an additional 2% DMG Bonus."],
+          "maxStacks": 100,
+          "modifiers": [
+            {"kind": "DAMAGE_BONUS", "moves": [{"skill": "FORTE_CIRCUIT", "names": ["Resonance Skill - Voracity: Eclipse DMG"]}], "values": [2]}
+          ]
+        }, {
+          "texts": ["For 8s, the Crit. DMG of Basic Attack - Crescent Moon Waltz and Resonance Skill - Voracity: Eclipse is increased by 300%."],
+          "modifiers": [
+            {"kind": "CRIT_DMG", "moves": [{"skill": "NORMAL_ATTACK", "names": ["Basic Attack - Crescent Moon Waltz Stage 1 DMG", "Basic Attack - Crescent Moon Waltz Stage 2 DMG", "Basic Attack - Crescent Moon Waltz Stage 3 DMG", "Basic Attack - Crescent Moon Waltz Stage 4 DMG", "Basic Attack - Crescent Moon Waltz: Overture DMG", "Basic Attack - Crescent Moon Waltz: Finale DMG"]}, {"skill": "FORTE_CIRCUIT", "names": ["Resonance Skill - Voracity: Eclipse DMG"]}], "values": [300]}
+          ]
+        }]
+      }
+    },
     "augusta": {
       "skills": {
         "OUTRO_SKILL": [{
@@ -1484,6 +1564,70 @@
           "always": true,
           "modifiers": [
             {"kind": "DAMAGE_BONUS", "moves": [{"skill": "INTRO_SKILL", "names": ["Intro Skill - Eternal Bloom DMG"]}], "values": [700]}
+          ]
+        }]
+      }
+    },
+    "lucielle": {
+      "skills": {
+        "FORTE_CIRCUIT": [{
+          "texts": ["Heartforge - Synchrony: Lasts for 30s. When the Resonator has Reel-In Ready, their ATK is increased by 0.1% for every 0.8% of Lucielle's Energy Regen exceeding 100%, up to 20%."],
+          "target": "TEAM",
+          "modifiers": [
+            {"kind": "STAT", "stat": "ATK_PERCENT", "values": [0.1], "scaling": {"stat": "ENERGY_REGEN", "above": 100, "step": 0.8, "max": 20}}
+          ]
+        }, {
+          "texts": ["Heartforge - Pursuit: Lasts for 30s. When the Resonator has Reel-In Ready, their ATK is increased by 0.1% for every 0.8% of Lucielle's Energy Regen exceeding 100%, up to 20%."],
+          "target": "OTHERS",
+          "replacedByChainNode": 1,
+          "modifiers": [
+            {"kind": "STAT", "stat": "ATK_PERCENT", "values": [0.1], "scaling": {"stat": "ENERGY_REGEN", "above": 100, "step": 0.8, "max": 20}}
+          ]
+        }],
+        "OUTRO_SKILL": [{
+          "texts": ["Grant all Resonators in the team 25% All DMG Amplification for 30s."],
+          "target": "TEAM",
+          "modifiers": [
+            {"kind": "AMPLIFICATION", "values": [25]}
+          ]
+        }],
+        "RESONANCE_LIBERATION": [{
+          "texts": ["For every 1% of Lucielle's Energy Regen exceeding 100%, this skill gains 0.5% Crit. Rate, up to 80%, and increases its Spectro DMG by 0.75%, up to 120%."],
+          "always": true,
+          "modifiers": [
+            {"kind": "CRIT_RATE", "moves": [{"skill": "RESONANCE_LIBERATION"}], "values": [0.5], "scaling": {"stat": "ENERGY_REGEN", "above": 100, "step": 1, "max": 80}},
+            {"kind": "DAMAGE_BONUS", "moves": [{"skill": "RESONANCE_LIBERATION"}], "values": [0.75], "scaling": {"stat": "ENERGY_REGEN", "above": 100, "step": 1, "max": 120}}
+          ]
+        }]
+      },
+      "chain": {
+        "1": [{
+          "texts": ["When Lucielle casts Resonance Liberation - Reel in the Big One, she grants Heartforge - Synchrony and Heartforge - Pursuit to all nearby Resonators in the team."],
+          "target": "TEAM",
+          "modifiers": [
+            {"kind": "STAT", "stat": "ATK_PERCENT", "values": [0.1], "scaling": {"stat": "ENERGY_REGEN", "above": 100, "step": 0.8, "max": 20}}
+          ]
+        }],
+        "2": [{
+          "texts": ["When a Resonator has both Reel-In Ready and Heartforge - Ambush, their Off-Tune Buildup Rate is increased by 20%, and their Crit. DMG is increased by 0.25% for every 1% of Lucielle's Energy Regen exceeding 100%, up to 40%."],
+          "target": "TEAM",
+          "modifiers": [
+            {"kind": "STAT", "stat": "CRIT_DMG", "values": [0.25], "scaling": {"stat": "ENERGY_REGEN", "above": 100, "step": 1, "max": 40}}
+          ]
+        }],
+        "5": [{
+          "texts": ["Every 1% of Lucielle's Energy Regen exceeding 100% increases the Crit. Rate of Basic Attack - Wave Chaser by 0.5%, up to 80%, and increases the skill's Spectro DMG by 0.25%, up to 40%."],
+          "always": true,
+          "modifiers": [
+            {"kind": "CRIT_RATE", "moves": [{"skill": "FORTE_CIRCUIT", "names": ["Basic Attack - Wave Chaser Stage 1 DMG", "Basic Attack - Wave Chaser Stage 2 DMG", "Basic Attack - Wave Chaser Stage 3 DMG"]}], "values": [0.5], "scaling": {"stat": "ENERGY_REGEN", "above": 100, "step": 1, "max": 80}},
+            {"kind": "DAMAGE_BONUS", "moves": [{"skill": "FORTE_CIRCUIT", "names": ["Basic Attack - Wave Chaser Stage 1 DMG", "Basic Attack - Wave Chaser Stage 2 DMG", "Basic Attack - Wave Chaser Stage 3 DMG"]}], "values": [0.25], "scaling": {"stat": "ENERGY_REGEN", "above": 100, "step": 1, "max": 40}}
+          ]
+        }],
+        "6": [{
+          "texts": ["The Crit. DMG of Resonance Liberation - Reel in the Big One is increased by 3.125% for every 1% of Lucielle's Energy Regen exceeding 100%, up to 500%."],
+          "always": true,
+          "modifiers": [
+            {"kind": "CRIT_DMG", "moves": [{"skill": "RESONANCE_LIBERATION"}], "values": [3.125], "scaling": {"stat": "ENERGY_REGEN", "above": 100, "step": 1, "max": 500}}
           ]
         }]
       }
@@ -3830,6 +3974,19 @@
         {"kind": "DEF_IGNORE", "values": [8, 10, 12, 14, 16]}
       ]
     }],
+    "meow": [{
+      "texts": [
+        "At 3 stacks of Final Blaze, consume all stacks of Final Blaze to increase the ATK of all nearby Resonators in the team by 20% for 30s.",
+        "At 3 stacks of Final Blaze, consume all stacks of Final Blaze to increase the ATK of all nearby Resonators in the team by 25% for 30s.",
+        "At 3 stacks of Final Blaze, consume all stacks of Final Blaze to increase the ATK of all nearby Resonators in the team by 30% for 30s.",
+        "At 3 stacks of Final Blaze, consume all stacks of Final Blaze to increase the ATK of all nearby Resonators in the team by 35% for 30s.",
+        "At 3 stacks of Final Blaze, consume all stacks of Final Blaze to increase the ATK of all nearby Resonators in the team by 40% for 30s."
+      ],
+      "target": "TEAM",
+      "modifiers": [
+        {"kind": "STAT", "stat": "ATK_PERCENT", "values": [20, 25, 30, 35, 40]}
+      ]
+    }],
     "moongazers-sigil": [{
       "texts": [
         "Casting Intro Skill or Resonance Liberation increases Resonance Liberation DMG by 20% for 15s.",
@@ -3852,6 +4009,41 @@
       "maxStacks": 5,
       "modifiers": [
         {"kind": "DEF_IGNORE", "attack": "RESONANCE_LIBERATION", "values": [7.2, 8.4, 9.6, 10.8, 12]}
+      ]
+    }],
+    "nightmares-desire": [{
+      "texts": [
+        "Casting Resonance Skill grants the wielder 12% Basic Attack DMG Bonus for 8s.",
+        "Casting Resonance Skill grants the wielder 15% Basic Attack DMG Bonus for 8s.",
+        "Casting Resonance Skill grants the wielder 18% Basic Attack DMG Bonus for 8s.",
+        "Casting Resonance Skill grants the wielder 21% Basic Attack DMG Bonus for 8s.",
+        "Casting Resonance Skill grants the wielder 24% Basic Attack DMG Bonus for 8s."
+      ],
+      "modifiers": [
+        {"kind": "STAT", "stat": "BASIC_ATTACK_DMG", "values": [12, 15, 18, 21, 24]}
+      ]
+    }, {
+      "texts": [
+        "After the wielder inflicts Tune Concord - Shifting or Tune Rupture - Shifting on a target, they gain 24% Fusion DMG Bonus, and Resonators in the team deal 24% more DMG.",
+        "After the wielder inflicts Tune Concord - Shifting or Tune Rupture - Shifting on a target, they gain 30% Fusion DMG Bonus, and Resonators in the team deal 30% more DMG.",
+        "After the wielder inflicts Tune Concord - Shifting or Tune Rupture - Shifting on a target, they gain 36% Fusion DMG Bonus, and Resonators in the team deal 36% more DMG.",
+        "After the wielder inflicts Tune Concord - Shifting or Tune Rupture - Shifting on a target, they gain 42% Fusion DMG Bonus, and Resonators in the team deal 42% more DMG.",
+        "After the wielder inflicts Tune Concord - Shifting or Tune Rupture - Shifting on a target, they gain 48% Fusion DMG Bonus, and Resonators in the team deal 48% more DMG."
+      ],
+      "modifiers": [
+        {"kind": "STAT", "stat": "FUSION_DMG", "values": [24, 30, 36, 42, 48]}
+      ]
+    }, {
+      "texts": [
+        "After the wielder inflicts Tune Concord - Shifting or Tune Rupture - Shifting on a target, they gain 24% Fusion DMG Bonus, and Resonators in the team deal 24% more DMG.",
+        "After the wielder inflicts Tune Concord - Shifting or Tune Rupture - Shifting on a target, they gain 30% Fusion DMG Bonus, and Resonators in the team deal 30% more DMG.",
+        "After the wielder inflicts Tune Concord - Shifting or Tune Rupture - Shifting on a target, they gain 36% Fusion DMG Bonus, and Resonators in the team deal 36% more DMG.",
+        "After the wielder inflicts Tune Concord - Shifting or Tune Rupture - Shifting on a target, they gain 42% Fusion DMG Bonus, and Resonators in the team deal 42% more DMG.",
+        "After the wielder inflicts Tune Concord - Shifting or Tune Rupture - Shifting on a target, they gain 48% Fusion DMG Bonus, and Resonators in the team deal 48% more DMG."
+      ],
+      "target": "TEAM",
+      "modifiers": [
+        {"kind": "STAT", "stat": "ALL_ELEMENTS_DMG", "values": [24, 30, 36, 42, 48]}
       ]
     }],
     "phasic-homogenizer": [{
@@ -4615,6 +4807,32 @@
         {"kind": "STAT", "stat": "SPECTRO_DMG", "values": [6, 7, 8, 9, 10]}
       ]
     }],
+    "old-fang": [{
+      "texts": [
+        "- After he deals Resonance Liberation DMG, his Resonance Liberation Crit. DMG is increased by 12% for 30s, triggered 1 time every 0.5s, stacking up to 3 times.",
+        "- After he deals Resonance Liberation DMG, his Resonance Liberation Crit. DMG is increased by 15% for 30s, triggered 1 time every 0.5s, stacking up to 3 times.",
+        "- After he deals Resonance Liberation DMG, his Resonance Liberation Crit. DMG is increased by 18% for 30s, triggered 1 time every 0.5s, stacking up to 3 times.",
+        "- After he deals Resonance Liberation DMG, his Resonance Liberation Crit. DMG is increased by 21% for 30s, triggered 1 time every 0.5s, stacking up to 3 times.",
+        "- After he deals Resonance Liberation DMG, his Resonance Liberation Crit. DMG is increased by 24% for 30s, triggered 1 time every 0.5s, stacking up to 3 times."
+      ],
+      "maxStacks": 3,
+      "onlyFor": ["calcharo"],
+      "modifiers": [
+        {"kind": "CRIT_DMG", "attack": "RESONANCE_LIBERATION", "values": [12, 15, 18, 21, 24]}
+      ]
+    }, {
+      "texts": [
+        "- While in the Lawless Zone, Calcharo's Crit. Rate is increased by 100%.",
+        "- While in the Lawless Zone, Calcharo's Crit. Rate is increased by 100%.",
+        "- While in the Lawless Zone, Calcharo's Crit. Rate is increased by 100%.",
+        "- While in the Lawless Zone, Calcharo's Crit. Rate is increased by 100%.",
+        "- While in the Lawless Zone, Calcharo's Crit. Rate is increased by 100%."
+      ],
+      "onlyFor": ["calcharo"],
+      "modifiers": [
+        {"kind": "STAT", "stat": "CRIT_RATE", "values": [100, 100, 100, 100, 100]}
+      ]
+    }],
     "pistols-26": [{
       "texts": [
         "When the Resonator takes no damage, increases ATK by 6% every 5s, stacking up to 2 time(s).",
@@ -5165,6 +5383,15 @@
         ]
       }]
     },
+    "thorns-of-ambition": {
+      "5": [{
+        "texts": ["When the Resonator has both Truce and Compulsion, casting Outro Skill removes both Truce and Compulsion and increases the ATK of the incoming Resonator switched in with an Intro Skill by 40% for 15s or until they are switched out."],
+        "target": "NEXT",
+        "modifiers": [
+          {"kind": "STAT", "stat": "ATK_PERCENT", "values": [40]}
+        ]
+      }]
+    },
     "thread-of-severed-fate": {
       "3": [{
         "texts": ["Inflicting Havoc Bane increases the Resonator's ATK by 20% and grants 30% Resonance Liberation DMG Bonus for 5s."],
@@ -5197,6 +5424,15 @@
         "maxStacks": 2,
         "modifiers": [
           {"kind": "STAT", "stat": "ELECTRO_DMG", "values": [15]}
+        ]
+      }]
+    },
+    "vow-for-tomorrow": {
+      "5": [{
+        "texts": ["When they have both Dusk and Dawn, both are removed, and all the nearby Resonators in the team gain 0.01% All-Attribute DMG Bonus for every 0.1% Energy Regen the Resonator has, up to 25%."],
+        "target": "TEAM",
+        "modifiers": [
+          {"kind": "STAT", "stat": "ALL_ELEMENTS_DMG", "values": [0.01], "scaling": {"stat": "ENERGY_REGEN", "above": 0, "step": 0.1, "max": 25}}
         ]
       }]
     },
@@ -5381,6 +5617,18 @@
       "modifiers": [
         {"kind": "STAT", "stat": "SPECTRO_DMG", "values": [12, 12, 12, 12]},
         {"kind": "STAT", "stat": "RESONANCE_LIBERATION_DMG", "values": [12, 12, 12, 12]}
+      ]
+    }],
+    "polemos": [{
+      "texts": [
+        "Casting Outro Skill within 15s after summoning Polemos increases the incoming Resonator's ATK by 10.00% for 15s.",
+        "Casting Outro Skill within 15s after summoning Polemos increases the incoming Resonator's ATK by 10.00% for 15s.",
+        "Casting Outro Skill within 15s after summoning Polemos increases the incoming Resonator's ATK by 10.00% for 15s.",
+        "Casting Outro Skill within 15s after summoning Polemos increases the incoming Resonator's ATK by 10.00% for 15s."
+      ],
+      "target": "NEXT",
+      "modifiers": [
+        {"kind": "STAT", "stat": "ATK_PERCENT", "values": [10, 10, 10, 10]}
       ]
     }],
     "reminiscence-denia": [{

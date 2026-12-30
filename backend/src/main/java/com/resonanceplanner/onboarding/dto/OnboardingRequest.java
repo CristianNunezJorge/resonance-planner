@@ -33,7 +33,7 @@ public record OnboardingRequest(
         Integer unionLevel) {
 
     /**
-     * More than this can only be a mistake or an attack: a character can be chosen only once and the catalog has 61
+     * More than this can only be a mistake or an attack: a character can be chosen only once and the catalog has 63
      * (D147). The limit runs after the list was built; the size of the whole body is limited before, by the
      * limits of Jackson in application.yml.
      */

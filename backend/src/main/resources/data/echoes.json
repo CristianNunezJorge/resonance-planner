@@ -208,6 +208,22 @@
     ]
   },
   {
+    "id": "ceto",
+    "name": "Ceto",
+    "cost": 4,
+    "echoClass": "OVERLORD",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["vow-for-tomorrow"],
+    "icon": "echoes/ceto.webp",
+    "skills": [
+      { "rarity": 2, "description": "Summon Ceto to attack enemies, dealing 182.40% Spectro DMG.\nThe Resonator with this Echo equipped in their main slot gains 12.00% Spectro DMG Bonus." },
+      { "rarity": 3, "description": "Summon Ceto to attack enemies, dealing 212.80% Spectro DMG.\nThe Resonator with this Echo equipped in their main slot gains 12.00% Spectro DMG Bonus." },
+      { "rarity": 4, "description": "Summon Ceto to attack enemies, dealing 243.20% Spectro DMG.\nThe Resonator with this Echo equipped in their main slot gains 12.00% Spectro DMG Bonus." },
+      { "rarity": 5, "description": "Summon Ceto to attack enemies, dealing 273.60% Spectro DMG.\nThe Resonator with this Echo equipped in their main slot gains 12.00% Spectro DMG Bonus." }
+    ]
+  },
+  {
     "id": "dragon-of-dirge",
     "name": "Dragon of Dirge",
     "cost": 4,
@@ -521,6 +537,22 @@
     "skills": []
   },
   {
+    "id": "polemos",
+    "name": "Polemos",
+    "cost": 4,
+    "echoClass": "OVERLORD",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["thorns-of-ambition"],
+    "icon": "echoes/polemos.webp",
+    "skills": [
+      { "rarity": 2, "description": "Summon Polemos to attack enemies from the air, dealing 1 instance of 27.36% and 6 instances of 6.07% Fusion DMG, and then dive down to deal 118.56% Fusion DMG.\nCasting Outro Skill within 15s after summoning Polemos increases the incoming Resonator's ATK by 10.00% for 15s." },
+      { "rarity": 3, "description": "Summon Polemos to attack enemies from the air, dealing 1 instance of 31.92% and 6 instances of 7.08% Fusion DMG, and then dive down to deal 138.32% Fusion DMG.\nCasting Outro Skill within 15s after summoning Polemos increases the incoming Resonator's ATK by 10.00% for 15s." },
+      { "rarity": 4, "description": "Summon Polemos to attack enemies from the air, dealing 1 instance of 36.48% and 6 instances of 8.09% Fusion DMG, and then dive down to deal 158.08% Fusion DMG.\nCasting Outro Skill within 15s after summoning Polemos increases the incoming Resonator's ATK by 10.00% for 15s." },
+      { "rarity": 5, "description": "Summon Polemos to attack enemies from the air, dealing 1 instance of 41.04% and 6 instances of 9.12% Fusion DMG, and then dive down to deal 177.84% Fusion DMG.\nCasting Outro Skill within 15s after summoning Polemos increases the incoming Resonator's ATK by 10.00% for 15s." }
+    ]
+  },
+  {
     "id": "reactor-husk",
     "name": "Reactor Husk",
     "cost": 4,
@@ -598,6 +630,22 @@
       { "rarity": 3, "description": "Cast Echo Skill to deal 16 instances of Physical DMG equal to 7.98% of ATK to the enemies within the range.\nWhen Lucy or Rebecca has this Echo equipped in the main slot, their Crit. Rate is increased by 15% and they unlock special Echo Skills.\n\nIf equipped by Lucy:\n- Press the Echo Skill button to deal Spectro DMG equal to 212.80% of ATK to nearby enemies.\n- Hold the Echo Skill button to deal Spectro DMG equal to 212.80% of ATK to nearby enemies and enter a special moving state, increasing Lucy's movement speed while slowing nearby enemies.\n\nIf equipped by Rebecca:\n- Cast Echo Skill to fire missiles, dealing 16 instances of Electro DMG equal to 13.30% of ATK to the enemies." },
       { "rarity": 4, "description": "Cast Echo Skill to deal 16 instances of Physical DMG equal to 9.12% of ATK to the enemies within the range.\nWhen Lucy or Rebecca has this Echo equipped in the main slot, their Crit. Rate is increased by 15% and they unlock special Echo Skills.\n\nIf equipped by Lucy:\n- Press the Echo Skill button to deal Spectro DMG equal to 243.20% of ATK to nearby enemies.\n- Hold the Echo Skill button to deal Spectro DMG equal to 243.20% of ATK to nearby enemies and enter a special moving state, increasing Lucy's movement speed while slowing nearby enemies.\n\nIf equipped by Rebecca:\n- Cast Echo Skill to fire missiles, dealing 16 instances of Electro DMG equal to 15.20% of ATK to the enemies." },
       { "rarity": 5, "description": "Cast Echo Skill to deal 16 instances of Physical DMG equal to 10.26% of ATK to the enemies within the range.\nWhen Lucy or Rebecca has this Echo equipped in the main slot, their Crit. Rate is increased by 15% and they unlock special Echo Skills.\n\nIf equipped by Lucy:\n- Press the Echo Skill button to deal Spectro DMG equal to 273.60% of ATK to nearby enemies.\n- Hold the Echo Skill button to deal Spectro DMG equal to 273.60% of ATK to nearby enemies and enter a special moving state, increasing Lucy's movement speed while slowing nearby enemies.\n\nIf equipped by Rebecca:\n- Cast Echo Skill to fire missiles, dealing 16 instances of Electro DMG equal to 17.10% of ATK to the enemies." }
+    ]
+  },
+  {
+    "id": "reminiscence-satoris",
+    "name": "Reminiscence: Satoris",
+    "cost": 4,
+    "echoClass": "CALAMITY",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["vow-for-tomorrow"],
+    "icon": "echoes/reminiscence-satoris.webp",
+    "skills": [
+      { "rarity": 2, "description": "Cast Echo Skill to deal Spectro DMG equal to 6.27% of the Resonator's Max HP and summon 6 thunderbolts, each dealing Spectro DMG equal to 0.85% of the Resonator's Max HP.\nThe Resonator with this Echo equipped in their main slot gains 10.00% Energy Regen." },
+      { "rarity": 3, "description": "Cast Echo Skill to deal Spectro DMG equal to 7.31% of the Resonator's Max HP and summon 6 thunderbolts, each dealing Spectro DMG equal to 0.99% of the Resonator's Max HP.\nThe Resonator with this Echo equipped in their main slot gains 10.00% Energy Regen." },
+      { "rarity": 4, "description": "Cast Echo Skill to deal Spectro DMG equal to 8.36% of the Resonator's Max HP and summon 6 thunderbolts, each dealing Spectro DMG equal to 1.14% of the Resonator's Max HP.\nThe Resonator with this Echo equipped in their main slot gains 10.00% Energy Regen." },
+      { "rarity": 5, "description": "Cast Echo Skill to deal Spectro DMG equal to 9.40% of the Resonator's Max HP and summon 6 thunderbolts, each dealing Spectro DMG equal to 1.28% of the Resonator's Max HP.\nThe Resonator with this Echo equipped in their main slot gains 10.00% Energy Regen." }
     ]
   },
   {
@@ -1081,6 +1129,70 @@
     ]
   },
   {
+    "id": "ibar-v2-blast",
+    "name": "Ibar V2: Blast",
+    "cost": 3,
+    "echoClass": "ELITE",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["thorns-of-ambition"],
+    "icon": "echoes/ibar-v2-blast.webp",
+    "skills": [
+      { "rarity": 2, "description": "Summon an Ibar V2: Blast to slam heavily into enemies, dealing 158.40% Electro DMG." },
+      { "rarity": 3, "description": "Summon an Ibar V2: Blast to slam heavily into enemies, dealing 184.80% Electro DMG." },
+      { "rarity": 4, "description": "Summon an Ibar V2: Blast to slam heavily into enemies, dealing 211.20% Electro DMG." },
+      { "rarity": 5, "description": "Summon an Ibar V2: Blast to slam heavily into enemies, dealing 237.60% Electro DMG." }
+    ]
+  },
+  {
+    "id": "ibar-v2-laser",
+    "name": "Ibar V2: Laser",
+    "cost": 3,
+    "echoClass": "ELITE",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["vow-for-tomorrow"],
+    "icon": "echoes/ibar-v2-laser.webp",
+    "skills": [
+      { "rarity": 2, "description": "Summon an Ibar V2: Laser to strafe all enemies ahead, dealing 158.40% Electro DMG." },
+      { "rarity": 3, "description": "Summon an Ibar V2: Laser to strafe all enemies ahead, dealing 184.80% Electro DMG." },
+      { "rarity": 4, "description": "Summon an Ibar V2: Laser to strafe all enemies ahead, dealing 211.20% Electro DMG." },
+      { "rarity": 5, "description": "Summon an Ibar V2: Laser to strafe all enemies ahead, dealing 237.60% Electro DMG." }
+    ]
+  },
+  {
+    "id": "iron-roar",
+    "name": "Iron Roar",
+    "cost": 3,
+    "echoClass": "ELITE",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["thorns-of-ambition"],
+    "icon": "echoes/iron-roar.webp",
+    "skills": [
+      { "rarity": 2, "description": "Summon an Iron Roar to deal 1 instance of 51.36% and 1 instance of 77.04% Spectro DMG to enemies." },
+      { "rarity": 3, "description": "Summon an Iron Roar to deal 1 instance of 59.92% and 1 instance of 89.88% Spectro DMG to enemies." },
+      { "rarity": 4, "description": "Summon an Iron Roar to deal 1 instance of 68.48% and 1 instance of 102.72% Spectro DMG to enemies." },
+      { "rarity": 5, "description": "Summon an Iron Roar to deal 1 instance of 77.04% and 1 instance of 115.56% Spectro DMG to enemies." }
+    ]
+  },
+  {
+    "id": "iron-roar-fractured",
+    "name": "Iron Roar: Fractured",
+    "cost": 3,
+    "echoClass": "ELITE",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["vow-for-tomorrow"],
+    "icon": "echoes/iron-roar-fractured.webp",
+    "skills": [
+      { "rarity": 2, "description": "Transform into an Iron Roar: Fractured and slam heavily into enemies, dealing 178.80% Spectro DMG." },
+      { "rarity": 3, "description": "Transform into an Iron Roar: Fractured and slam heavily into enemies, dealing 208.60% Spectro DMG." },
+      { "rarity": 4, "description": "Transform into an Iron Roar: Fractured and slam heavily into enemies, dealing 238.40% Spectro DMG." },
+      { "rarity": 5, "description": "Transform into an Iron Roar: Fractured and slam heavily into enemies, dealing 268.20% Spectro DMG." }
+    ]
+  },
+  {
     "id": "ironhoof",
     "name": "Ironhoof",
     "cost": 3,
@@ -1455,6 +1567,22 @@
     ]
   },
   {
+    "id": "spiny-saucer",
+    "name": "Spiny Saucer",
+    "cost": 3,
+    "echoClass": "ELITE",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["vow-for-tomorrow"],
+    "icon": "echoes/spiny-saucer.webp",
+    "skills": [
+      { "rarity": 2, "description": "Summon a Spiny Saucer to attack enemies, dealing 128.40% Spectro DMG." },
+      { "rarity": 3, "description": "Summon a Spiny Saucer to attack enemies, dealing 149.80% Spectro DMG." },
+      { "rarity": 4, "description": "Summon a Spiny Saucer to attack enemies, dealing 171.20% Spectro DMG." },
+      { "rarity": 5, "description": "Summon a Spiny Saucer to attack enemies, dealing 192.60% Spectro DMG." }
+    ]
+  },
+  {
     "id": "stonewall-bracer",
     "name": "Stonewall Bracer",
     "cost": 3,
@@ -1599,6 +1727,86 @@
     ]
   },
   {
+    "id": "wreck-shark",
+    "name": "Wreck Shark",
+    "cost": 3,
+    "echoClass": "ELITE",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["vow-for-tomorrow"],
+    "icon": "echoes/wreck-shark.webp",
+    "skills": [
+      { "rarity": 2, "description": "Summon a Wreck Shark to attack enemies from a distance, dealing up to 8 instances of 16.04% Fusion DMG, and then dive at enemies to deal 30.01% Fusion DMG." },
+      { "rarity": 3, "description": "Summon a Wreck Shark to attack enemies from a distance, dealing up to 8 instances of 18.71% Fusion DMG, and then dive at enemies to deal 35.01% Fusion DMG." },
+      { "rarity": 4, "description": "Summon a Wreck Shark to attack enemies from a distance, dealing up to 8 instances of 21.39% Fusion DMG, and then dive at enemies to deal 40.01% Fusion DMG." },
+      { "rarity": 5, "description": "Summon a Wreck Shark to attack enemies from a distance, dealing up to 8 instances of 24.06% Fusion DMG, and then dive at enemies to deal 45.01% Fusion DMG." }
+    ]
+  },
+  {
+    "id": "wreck-shark-blast",
+    "name": "Wreck Shark: Blast",
+    "cost": 3,
+    "echoClass": "ELITE",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["thorns-of-ambition"],
+    "icon": "echoes/wreck-shark-blast.webp",
+    "skills": [
+      { "rarity": 2, "description": "Summon a Wreck Shark: Blast to attack enemies from a distance, dealing up to 8 instances of 16.04% Fusion DMG." },
+      { "rarity": 3, "description": "Summon a Wreck Shark: Blast to attack enemies from a distance, dealing up to 8 instances of 18.71% Fusion DMG." },
+      { "rarity": 4, "description": "Summon a Wreck Shark: Blast to attack enemies from a distance, dealing up to 8 instances of 21.39% Fusion DMG." },
+      { "rarity": 5, "description": "Summon a Wreck Shark: Blast to attack enemies from a distance, dealing up to 8 instances of 24.06% Fusion DMG." }
+    ]
+  },
+  {
+    "id": "wreck-shark-swift",
+    "name": "Wreck Shark: Swift",
+    "cost": 3,
+    "echoClass": "ELITE",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["thorns-of-ambition"],
+    "icon": "echoes/wreck-shark-swift.webp",
+    "skills": [
+      { "rarity": 2, "description": "Transform into a Wreck Shark: Swift to burst out of the ground, dealing 71.52% Fusion DMG, and then plunge to deal 3 instances of 35.76% Fusion DMG to enemies." },
+      { "rarity": 3, "description": "Transform into a Wreck Shark: Swift to burst out of the ground, dealing 83.44% Fusion DMG, and then plunge to deal 3 instances of 41.72% Fusion DMG to enemies." },
+      { "rarity": 4, "description": "Transform into a Wreck Shark: Swift to burst out of the ground, dealing 95.36% Fusion DMG, and then plunge to deal 3 instances of 47.68% Fusion DMG to enemies." },
+      { "rarity": 5, "description": "Transform into a Wreck Shark: Swift to burst out of the ground, dealing 107.28% Fusion DMG, and then plunge to deal 3 instances of 53.64% Fusion DMG to enemies." }
+    ]
+  },
+  {
+    "id": "wreckborn-siren",
+    "name": "Wreckborn Siren",
+    "cost": 3,
+    "echoClass": "ELITE",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["thorns-of-ambition"],
+    "icon": "echoes/wreckborn-siren.webp",
+    "skills": [
+      { "rarity": 2, "description": "Summon a Wreckborn Siren to attack enemies, dealing 145.92% Aero DMG.\nThe Resonator with this Echo equipped in their main slot gains 12.00% Aero DMG Bonus and 12.00% Basic Attack DMG Bonus. Entering the field with an Intro Skill also summons the Wreckborn Siren, dealing 36.48% Aero DMG to enemies." },
+      { "rarity": 3, "description": "Summon a Wreckborn Siren to attack enemies, dealing 170.24% Aero DMG.\nThe Resonator with this Echo equipped in their main slot gains 12.00% Aero DMG Bonus and 12.00% Basic Attack DMG Bonus. Entering the field with an Intro Skill also summons the Wreckborn Siren, dealing 42.56% Aero DMG to enemies." },
+      { "rarity": 4, "description": "Summon a Wreckborn Siren to attack enemies, dealing 194.56% Aero DMG.\nThe Resonator with this Echo equipped in their main slot gains 12.00% Aero DMG Bonus and 12.00% Basic Attack DMG Bonus. Entering the field with an Intro Skill also summons the Wreckborn Siren, dealing 48.64% Aero DMG to enemies." },
+      { "rarity": 5, "description": "Summon a Wreckborn Siren to attack enemies, dealing 218.88% Aero DMG.\nThe Resonator with this Echo equipped in their main slot gains 12.00% Aero DMG Bonus and 12.00% Basic Attack DMG Bonus. Entering the field with an Intro Skill also summons the Wreckborn Siren, dealing 54.72% Aero DMG to enemies." }
+    ]
+  },
+  {
+    "id": "wreckborn-siren-fractured",
+    "name": "Wreckborn Siren: Fractured",
+    "cost": 3,
+    "echoClass": "ELITE",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["vow-for-tomorrow"],
+    "icon": "echoes/wreckborn-siren-fractured.webp",
+    "skills": [
+      { "rarity": 2, "description": "Summon a Wreckborn Siren: Fractured to attack enemies, dealing 145.92% Aero DMG.\nThe Resonator with this Echo equipped in their main slot gains 12.00% Aero DMG Bonus and 12.00% Basic Attack DMG Bonus. Entering the field with an Intro Skill also summons the Wreckborn Siren: Fractured, dealing 36.48% Aero DMG to enemies." },
+      { "rarity": 3, "description": "Summon a Wreckborn Siren: Fractured to attack enemies, dealing 170.24% Aero DMG.\nThe Resonator with this Echo equipped in their main slot gains 12.00% Aero DMG Bonus and 12.00% Basic Attack DMG Bonus. Entering the field with an Intro Skill also summons the Wreckborn Siren: Fractured, dealing 42.56% Aero DMG to enemies." },
+      { "rarity": 4, "description": "Summon a Wreckborn Siren: Fractured to attack enemies, dealing 194.56% Aero DMG.\nThe Resonator with this Echo equipped in their main slot gains 12.00% Aero DMG Bonus and 12.00% Basic Attack DMG Bonus. Entering the field with an Intro Skill also summons the Wreckborn Siren: Fractured, dealing 48.64% Aero DMG to enemies." },
+      { "rarity": 5, "description": "Summon a Wreckborn Siren: Fractured to attack enemies, dealing 218.88% Aero DMG.\nThe Resonator with this Echo equipped in their main slot gains 12.00% Aero DMG Bonus and 12.00% Basic Attack DMG Bonus. Entering the field with an Intro Skill also summons the Wreckborn Siren: Fractured, dealing 54.72% Aero DMG to enemies." }
+    ]
+  },
+  {
     "id": "aero-drake",
     "name": "Aero Drake",
     "cost": 1,
@@ -1708,6 +1916,38 @@
       { "rarity": 3, "description": "Summon a Bloomburst Puppet to startle the target, dealing 1 instance of 20.16% Glacio DMG, followed by 2 instances of 10.08% Glacio DMG and 1 instance of 60.48% Glacio DMG." },
       { "rarity": 4, "description": "Summon a Bloomburst Puppet to startle the target, dealing 1 instance of 23.04% Glacio DMG, followed by 2 instances of 11.52% Glacio DMG and 1 instance of 69.12% Glacio DMG." },
       { "rarity": 5, "description": "Summon a Bloomburst Puppet to startle the target, dealing 1 instance of 25.92% Glacio DMG, followed by 2 instances of 12.96% Glacio DMG and 1 instance of 77.76% Glacio DMG." }
+    ]
+  },
+  {
+    "id": "boomie-zoomie",
+    "name": "Boomie Zoomie",
+    "cost": 1,
+    "echoClass": "COMMON",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["thorns-of-ambition"],
+    "icon": "echoes/boomie-zoomie.webp",
+    "skills": [
+      { "rarity": 2, "description": "Summon a Boomie Zoomie to ram enemies, dealing 82.17% Fusion DMG, followed by 6 instances of 7.70% Fusion DMG." },
+      { "rarity": 3, "description": "Summon a Boomie Zoomie to ram enemies, dealing 95.87% Fusion DMG, followed by 6 instances of 8.98% Fusion DMG." },
+      { "rarity": 4, "description": "Summon a Boomie Zoomie to ram enemies, dealing 109.56% Fusion DMG, followed by 6 instances of 10.27% Fusion DMG." },
+      { "rarity": 5, "description": "Summon a Boomie Zoomie to ram enemies, dealing 123.26% Fusion DMG, followed by 6 instances of 11.55% Fusion DMG." }
+    ]
+  },
+  {
+    "id": "boomie-zoomie-fractured",
+    "name": "Boomie Zoomie: Fractured",
+    "cost": 1,
+    "echoClass": "COMMON",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["vow-for-tomorrow"],
+    "icon": "echoes/boomie-zoomie-fractured.webp",
+    "skills": [
+      { "rarity": 2, "description": "Summon a Boomie Zoomie: Fractured to ram enemies, dealing 82.17% Fusion DMG, followed by 6 instances of 7.70% Fusion DMG." },
+      { "rarity": 3, "description": "Summon a Boomie Zoomie: Fractured to ram enemies, dealing 95.87% Fusion DMG, followed by 6 instances of 8.98% Fusion DMG." },
+      { "rarity": 4, "description": "Summon a Boomie Zoomie: Fractured to ram enemies, dealing 109.56% Fusion DMG, followed by 6 instances of 10.27% Fusion DMG." },
+      { "rarity": 5, "description": "Summon a Boomie Zoomie: Fractured to ram enemies, dealing 123.26% Fusion DMG, followed by 6 instances of 11.55% Fusion DMG." }
     ]
   },
   {
@@ -1836,6 +2076,22 @@
       { "rarity": 3, "description": "Summon a Cruisewing that restores HP for all current team characters by 1.40% of their Max HPs plus an additional 80 points of HP, up to 4 times." },
       { "rarity": 4, "description": "Summon a Cruisewing that restores HP for all current team characters by 1.60% of their Max HPs plus an additional 80 points of HP, up to 4 times." },
       { "rarity": 5, "description": "Summon a Cruisewing that restores HP for all current team characters by 1.80% of their Max HPs plus an additional 80 points of HP, up to 4 times." }
+    ]
+  },
+  {
+    "id": "deep-digger",
+    "name": "Deep Digger",
+    "cost": 1,
+    "echoClass": "COMMON",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["vow-for-tomorrow"],
+    "icon": "echoes/deep-digger.webp",
+    "skills": [
+      { "rarity": 2, "description": "Transform into a Deep Digger and charge at enemies, dealing 136.80% Glacio DMG. Directions can be adjusted while charging." },
+      { "rarity": 3, "description": "Transform into a Deep Digger and charge at enemies, dealing 159.60% Glacio DMG. Directions can be adjusted while charging." },
+      { "rarity": 4, "description": "Transform into a Deep Digger and charge at enemies, dealing 182.40% Glacio DMG. Directions can be adjusted while charging." },
+      { "rarity": 5, "description": "Transform into a Deep Digger and charge at enemies, dealing 205.20% Glacio DMG. Directions can be adjusted while charging." }
     ]
   },
   {
@@ -2506,6 +2762,38 @@
     ]
   },
   {
+    "id": "mirabelle-mbd-01",
+    "name": "Mirabelle MBD-01",
+    "cost": 1,
+    "echoClass": "COMMON",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["thorns-of-ambition"],
+    "icon": "echoes/mirabelle-mbd-01.webp",
+    "skills": [
+      { "rarity": 2, "description": "Summon a Mirabelle MBD-01 to continuously attack enemies, dealing up to 2 instances of 25.68% and 4 instances of 19.26% Spectro DMG." },
+      { "rarity": 3, "description": "Summon a Mirabelle MBD-01 to continuously attack enemies, dealing up to 2 instances of 29.96% and 4 instances of 22.47% Spectro DMG." },
+      { "rarity": 4, "description": "Summon a Mirabelle MBD-01 to continuously attack enemies, dealing up to 2 instances of 34.24% and 4 instances of 25.68% Spectro DMG." },
+      { "rarity": 5, "description": "Summon a Mirabelle MBD-01 to continuously attack enemies, dealing up to 2 instances of 38.52% and 4 instances of 28.89% Spectro DMG." }
+    ]
+  },
+  {
+    "id": "mirabelle-mbd-01-fractured",
+    "name": "Mirabelle MBD-01: Fractured",
+    "cost": 1,
+    "echoClass": "COMMON",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["thorns-of-ambition"],
+    "icon": "echoes/mirabelle-mbd-01-fractured.webp",
+    "skills": [
+      { "rarity": 2, "description": "Summon a Mirabelle MBD-01: Fractured to continuously attack enemies, dealing up to 2 instances of 25.68% and 4 instances of 19.26% Spectro DMG." },
+      { "rarity": 3, "description": "Summon a Mirabelle MBD-01: Fractured to continuously attack enemies, dealing up to 2 instances of 29.96% and 4 instances of 22.47% Spectro DMG." },
+      { "rarity": 4, "description": "Summon a Mirabelle MBD-01: Fractured to continuously attack enemies, dealing up to 2 instances of 34.24% and 4 instances of 25.68% Spectro DMG." },
+      { "rarity": 5, "description": "Summon a Mirabelle MBD-01: Fractured to continuously attack enemies, dealing up to 2 instances of 38.52% and 4 instances of 28.89% Spectro DMG." }
+    ]
+  },
+  {
     "id": "nightmare-aero-predator",
     "name": "Nightmare: Aero Predator",
     "cost": 1,
@@ -2698,6 +2986,38 @@
     ]
   },
   {
+    "id": "r8-dio-ldr600",
+    "name": "R8-DIO LDR600",
+    "cost": 1,
+    "echoClass": "COMMON",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["vow-for-tomorrow"],
+    "icon": "echoes/r8-dio-ldr600.webp",
+    "skills": [
+      { "rarity": 2, "description": "Transform into a R8-DIO LDR600 and ram enemies, dealing 2 instances of 68.40% Electro DMG." },
+      { "rarity": 3, "description": "Transform into a R8-DIO LDR600 and ram enemies, dealing 2 instances of 79.80% Electro DMG." },
+      { "rarity": 4, "description": "Transform into a R8-DIO LDR600 and ram enemies, dealing 2 instances of 91.20% Electro DMG." },
+      { "rarity": 5, "description": "Transform into a R8-DIO LDR600 and ram enemies, dealing 2 instances of 102.60% Electro DMG." }
+    ]
+  },
+  {
+    "id": "r8-dio-ldr600-fractured",
+    "name": "R8-DIO LDR600: Fractured",
+    "cost": 1,
+    "echoClass": "COMMON",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["thorns-of-ambition"],
+    "icon": "echoes/r8-dio-ldr600-fractured.webp",
+    "skills": [
+      { "rarity": 2, "description": "Summon a R8-DIO LDR600: Fractured to attack enemies, dealing 1 instance of 34.56% and 1 instance of 51.84% Electro DMG." },
+      { "rarity": 3, "description": "Summon a R8-DIO LDR600: Fractured to attack enemies, dealing 1 instance of 40.32% and 1 instance of 60.48% Electro DMG." },
+      { "rarity": 4, "description": "Summon a R8-DIO LDR600: Fractured to attack enemies, dealing 1 instance of 46.08% and 1 instance of 69.12% Electro DMG." },
+      { "rarity": 5, "description": "Summon a R8-DIO LDR600: Fractured to attack enemies, dealing 1 instance of 51.84% and 1 instance of 77.76% Electro DMG." }
+    ]
+  },
+  {
     "id": "sabyr-boar",
     "name": "Sabyr Boar",
     "cost": 1,
@@ -2736,6 +3056,38 @@
     "sonatas": ["gusts-of-welkin", "eternal-radiance", "flaming-clawprint"],
     "icon": "echoes/sagittario.webp",
     "skills": []
+  },
+  {
+    "id": "scavenging-miner",
+    "name": "Scavenging Miner",
+    "cost": 1,
+    "echoClass": "COMMON",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["vow-for-tomorrow"],
+    "icon": "echoes/scavenging-miner.webp",
+    "skills": [
+      { "rarity": 2, "description": "Summon a Scavenging Miner to hurl objects at enemies, dealing 86.40% Aero DMG." },
+      { "rarity": 3, "description": "Summon a Scavenging Miner to hurl objects at enemies, dealing 100.80% Aero DMG." },
+      { "rarity": 4, "description": "Summon a Scavenging Miner to hurl objects at enemies, dealing 115.20% Aero DMG." },
+      { "rarity": 5, "description": "Summon a Scavenging Miner to hurl objects at enemies, dealing 129.60% Aero DMG." }
+    ]
+  },
+  {
+    "id": "scavenging-miner-fractured",
+    "name": "Scavenging Miner: Fractured",
+    "cost": 1,
+    "echoClass": "COMMON",
+    "minRarity": 2,
+    "maxRarity": 5,
+    "sonatas": ["thorns-of-ambition"],
+    "icon": "echoes/scavenging-miner-fractured.webp",
+    "skills": [
+      { "rarity": 2, "description": "Transform into a Scavenging Miner: Fractured and charge into enemies, dealing 1 instance of 27.36% and 1 instance of 109.44% Aero DMG." },
+      { "rarity": 3, "description": "Transform into a Scavenging Miner: Fractured and charge into enemies, dealing 1 instance of 31.92% and 1 instance of 127.68% Aero DMG." },
+      { "rarity": 4, "description": "Transform into a Scavenging Miner: Fractured and charge into enemies, dealing 1 instance of 36.48% and 1 instance of 145.92% Aero DMG." },
+      { "rarity": 5, "description": "Transform into a Scavenging Miner: Fractured and charge into enemies, dealing 1 instance of 41.04% and 1 instance of 164.16% Aero DMG." }
+    ]
   },
   {
     "id": "shadow-stepper",

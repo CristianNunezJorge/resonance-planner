@@ -576,6 +576,24 @@
     ]
   },
   {
+    "id": "meow",
+    "name": "Meow",
+    "weaponType": "PISTOLS",
+    "rarity": 5,
+    "secondaryStat": "Energy Regen",
+    "baseStats": { "atk": 33, "secondary": 17.12 },
+    "effectName": "Old Dreams, New Light",
+    "icon": "weapons/meow.webp",
+    "materials": { "enemySeries": "artificial-core", "forgerySeries": "shell" },
+    "refinements": [
+      { "refinement": 1, "description": "Max HP is increased by 12%. Casting Resonance Liberation restores 8 points of Concerto Energy for the wielder, triggered once every 20s. Each time the wielder loses HP equal to at least 10% of their Max HP through their own skills or effects, they gain 1 stack of Final Blaze for 10s, stacking up to 3 times. At 3 stacks of Final Blaze, consume all stacks of Final Blaze to increase the ATK of all nearby Resonators in the team by 20% for 30s. Effects of the same name do not stack." },
+      { "refinement": 2, "description": "Max HP is increased by 15%. Casting Resonance Liberation restores 10 points of Concerto Energy for the wielder, triggered once every 20s. Each time the wielder loses HP equal to at least 10% of their Max HP through their own skills or effects, they gain 1 stack of Final Blaze for 10s, stacking up to 3 times. At 3 stacks of Final Blaze, consume all stacks of Final Blaze to increase the ATK of all nearby Resonators in the team by 25% for 30s. Effects of the same name do not stack." },
+      { "refinement": 3, "description": "Max HP is increased by 18%. Casting Resonance Liberation restores 12 points of Concerto Energy for the wielder, triggered once every 20s. Each time the wielder loses HP equal to at least 10% of their Max HP through their own skills or effects, they gain 1 stack of Final Blaze for 10s, stacking up to 3 times. At 3 stacks of Final Blaze, consume all stacks of Final Blaze to increase the ATK of all nearby Resonators in the team by 30% for 30s. Effects of the same name do not stack." },
+      { "refinement": 4, "description": "Max HP is increased by 21%. Casting Resonance Liberation restores 14 points of Concerto Energy for the wielder, triggered once every 20s. Each time the wielder loses HP equal to at least 10% of their Max HP through their own skills or effects, they gain 1 stack of Final Blaze for 10s, stacking up to 3 times. At 3 stacks of Final Blaze, consume all stacks of Final Blaze to increase the ATK of all nearby Resonators in the team by 35% for 30s. Effects of the same name do not stack." },
+      { "refinement": 5, "description": "Max HP is increased by 24%. Casting Resonance Liberation restores 16 points of Concerto Energy for the wielder, triggered once every 20s. Each time the wielder loses HP equal to at least 10% of their Max HP through their own skills or effects, they gain 1 stack of Final Blaze for 10s, stacking up to 3 times. At 3 stacks of Final Blaze, consume all stacks of Final Blaze to increase the ATK of all nearby Resonators in the team by 40% for 30s. Effects of the same name do not stack." }
+    ]
+  },
+  {
     "id": "moongazers-sigil",
     "name": "Moongazer's Sigil",
     "weaponType": "GAUNTLETS",
@@ -591,6 +609,24 @@
       { "refinement": 3, "description": "Increases ATK by 18%. Casting Intro Skill or Resonance Liberation increases Resonance Liberation DMG by 30% for 15s. Obtaining Shield allows Resonance Liberation DMG to ignore 9.6% of the target's DEF for 7s, stacking up to 5 times. This effect is triggered once every 0.5s. Upon casting Intro Skill, this effect reaches max stacks immediately, lasting for 3s." },
       { "refinement": 4, "description": "Increases ATK by 21%. Casting Intro Skill or Resonance Liberation increases Resonance Liberation DMG by 35% for 15s. Obtaining Shield allows Resonance Liberation DMG to ignore 10.8% of the target's DEF for 7s, stacking up to 5 times. This effect is triggered once every 0.5s. Upon casting Intro Skill, this effect reaches max stacks immediately, lasting for 3s." },
       { "refinement": 5, "description": "Increases ATK by 24%. Casting Intro Skill or Resonance Liberation increases Resonance Liberation DMG by 40% for 15s. Obtaining Shield allows Resonance Liberation DMG to ignore 12% of the target's DEF for 7s, stacking up to 5 times. This effect is triggered once every 0.5s. Upon casting Intro Skill, this effect reaches max stacks immediately, lasting for 3s." }
+    ]
+  },
+  {
+    "id": "nightmares-desire",
+    "name": "Nightmare's Desire",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "secondaryStat": "Crit. Rate",
+    "baseStats": { "atk": 47, "secondary": 5.4 },
+    "effectName": "Blooming Desires",
+    "icon": "weapons/nightmares-desire.webp",
+    "materials": { "enemySeries": "artificial-core", "forgerySeries": "etched-stone" },
+    "refinements": [
+      { "refinement": 1, "description": "ATK is increased by 12%. Casting Resonance Skill grants the wielder 12% Basic Attack DMG Bonus for 8s. After the wielder inflicts Tune Concord - Shifting or Tune Rupture - Shifting on a target, they gain 24% Fusion DMG Bonus, and Resonators in the team deal 24% more DMG. Both effects last for 30s. Effects of the same name do not stack." },
+      { "refinement": 2, "description": "ATK is increased by 15%. Casting Resonance Skill grants the wielder 15% Basic Attack DMG Bonus for 8s. After the wielder inflicts Tune Concord - Shifting or Tune Rupture - Shifting on a target, they gain 30% Fusion DMG Bonus, and Resonators in the team deal 30% more DMG. Both effects last for 30s. Effects of the same name do not stack." },
+      { "refinement": 3, "description": "ATK is increased by 18%. Casting Resonance Skill grants the wielder 18% Basic Attack DMG Bonus for 8s. After the wielder inflicts Tune Concord - Shifting or Tune Rupture - Shifting on a target, they gain 36% Fusion DMG Bonus, and Resonators in the team deal 36% more DMG. Both effects last for 30s. Effects of the same name do not stack." },
+      { "refinement": 4, "description": "ATK is increased by 21%. Casting Resonance Skill grants the wielder 21% Basic Attack DMG Bonus for 8s. After the wielder inflicts Tune Concord - Shifting or Tune Rupture - Shifting on a target, they gain 42% Fusion DMG Bonus, and Resonators in the team deal 42% more DMG. Both effects last for 30s. Effects of the same name do not stack." },
+      { "refinement": 5, "description": "ATK is increased by 24%. Casting Resonance Skill grants the wielder 24% Basic Attack DMG Bonus for 8s. After the wielder inflicts Tune Concord - Shifting or Tune Rupture - Shifting on a target, they gain 48% Fusion DMG Bonus, and Resonators in the team deal 48% more DMG. Both effects last for 30s. Effects of the same name do not stack." }
     ]
   },
   {
@@ -1473,6 +1509,24 @@
       { "refinement": 3, "description": "Dealing DMG to enemies with Spectro Frazzle increases the wielder's Spectro DMG by 8%, gaining 1 stack per second for 6s, stacking up to 4 stacks." },
       { "refinement": 4, "description": "Dealing DMG to enemies with Spectro Frazzle increases the wielder's Spectro DMG by 9%, gaining 1 stack per second for 6s, stacking up to 4 stacks." },
       { "refinement": 5, "description": "Dealing DMG to enemies with Spectro Frazzle increases the wielder's Spectro DMG by 10%, gaining 1 stack per second for 6s, stacking up to 4 stacks." }
+    ]
+  },
+  {
+    "id": "old-fang",
+    "name": "Old Fang",
+    "weaponType": "BROADBLADE",
+    "rarity": 4,
+    "secondaryStat": "Crit. Rate",
+    "baseStats": { "atk": 37, "secondary": 2.7 },
+    "effectName": "Bone Grip",
+    "icon": "weapons/old-fang.webp",
+    "materials": { "enemySeries": "warborn-core", "forgerySeries": "plume" },
+    "refinements": [
+      { "refinement": 1, "description": "Grants 12% Resonance Liberation DMG Bonus.\nWhen Calcharo is the wielder:\n- After he deals Resonance Liberation DMG, his Resonance Liberation Crit. DMG is increased by 12% for 30s, triggered 1 time every 0.5s, stacking up to 3 times.\n- While in the Lawless Zone, Calcharo's Crit. Rate is increased by 100%." },
+      { "refinement": 2, "description": "Grants 15% Resonance Liberation DMG Bonus.\nWhen Calcharo is the wielder:\n- After he deals Resonance Liberation DMG, his Resonance Liberation Crit. DMG is increased by 15% for 30s, triggered 1 time every 0.5s, stacking up to 3 times.\n- While in the Lawless Zone, Calcharo's Crit. Rate is increased by 100%." },
+      { "refinement": 3, "description": "Grants 18% Resonance Liberation DMG Bonus.\nWhen Calcharo is the wielder:\n- After he deals Resonance Liberation DMG, his Resonance Liberation Crit. DMG is increased by 18% for 30s, triggered 1 time every 0.5s, stacking up to 3 times.\n- While in the Lawless Zone, Calcharo's Crit. Rate is increased by 100%." },
+      { "refinement": 4, "description": "Grants 21% Resonance Liberation DMG Bonus.\nWhen Calcharo is the wielder:\n- After he deals Resonance Liberation DMG, his Resonance Liberation Crit. DMG is increased by 21% for 30s, triggered 1 time every 0.5s, stacking up to 3 times.\n- While in the Lawless Zone, Calcharo's Crit. Rate is increased by 100%." },
+      { "refinement": 5, "description": "Grants 24% Resonance Liberation DMG Bonus.\nWhen Calcharo is the wielder:\n- After he deals Resonance Liberation DMG, his Resonance Liberation Crit. DMG is increased by 24% for 30s, triggered 1 time every 0.5s, stacking up to 3 times.\n- While in the Lawless Zone, Calcharo's Crit. Rate is increased by 100%." }
     ]
   },
   {

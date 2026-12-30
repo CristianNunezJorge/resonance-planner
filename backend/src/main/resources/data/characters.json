@@ -119,6 +119,23 @@
     }
   },
   {
+    "id": "anna",
+    "name": "Anna",
+    "element": "FUSION",
+    "weaponType": "RECTIFIER",
+    "rarity": 5,
+    "role": "Concerto Efficiency",
+    "icon": "characters/anna.webp",
+    "baseStats": { "hp": 979, "atk": 30, "def": 98 },
+    "materials": {
+      "boss": "cagebreakers-slough",
+      "localSpecialty": "blood-and-marrow",
+      "weeklyBoss": "to-tomorrow",
+      "enemySeries": "warborn-core",
+      "forgerySeries": "etched-stone"
+    }
+  },
+  {
     "id": "augusta",
     "name": "Augusta",
     "element": "ELECTRO",
@@ -490,6 +507,23 @@
       "weeklyBoss": "gold-in-memory",
       "enemySeries": "exoswarm-core",
       "forgerySeries": "combustor"
+    }
+  },
+  {
+    "id": "lucielle",
+    "name": "Lucielle",
+    "element": "SPECTRO",
+    "weaponType": "PISTOLS",
+    "rarity": 5,
+    "role": "Support and Healer",
+    "icon": "characters/lucielle.webp",
+    "baseStats": { "hp": 1337, "atk": 23, "def": 90 },
+    "materials": {
+      "boss": "silent-iron-heart",
+      "localSpecialty": "lucky-gold",
+      "weeklyBoss": "to-tomorrow",
+      "enemySeries": "storm-core",
+      "forgerySeries": "shell"
     }
   },
   {
