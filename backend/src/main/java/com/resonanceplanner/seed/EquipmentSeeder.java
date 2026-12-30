@@ -68,6 +68,7 @@ public class EquipmentSeeder {
             Weapon weapon = weaponRepository.findById(item.id()).orElseGet(() -> new Weapon(item.id(), GAME));
             weapon.update(item.name(), item.weaponType(), item.rarity(), item.secondaryStat(), item.effectName(),
                     item.icon());
+            weapon.changeBaseStats(item.baseStats());
             weaponRepository.save(weapon);
             item.refinements().forEach(refinement -> refinements.add(
                     new Object[] {item.id(), refinement.refinement(), refinement.description()}));

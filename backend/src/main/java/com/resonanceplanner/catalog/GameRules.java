@@ -23,6 +23,8 @@ public record GameRules(
         @NotEmpty List<Integer> ascensionLevels,
         @Positive int maxLevel,
         @NotEmpty List<@Valid @NotNull StatGrowthPoint> characterStatGrowth,
+        @Valid @NotNull CharacterPercents characterPercents,
+        @Valid @NotNull SecondaryStatGrowth weaponSecondaryStatGrowth,
         @NotEmpty Map<Integer, @NotNull @Positive Integer> weaponMaxLevels,
         @NotEmpty Map<Integer, @NotNull @Positive Integer> echoMaxLevels,
         @NotEmpty Map<ExpTrack, @NotNull @Positive BigDecimal> shellCreditPerExp,
@@ -86,6 +88,23 @@ public record GameRules(
     public boolean isLevelOfRank(int level, int rank) {
         List<StatGrowthPoint> ends = characterStatGrowth.stream().filter(point -> point.rank() == rank).toList();
         return !ends.isEmpty() && level >= ends.getFirst().level() && level <= ends.getLast().level();
+    }
+
+    /** The stats of a weapon at a level that its ascension rank allows (D156). */
+    public WeaponStats weaponStatsAt(WeaponStats levelOne, int level, int rank) {
+        List<StatGrowthPoint> ends = characterStatGrowth.stream().filter(point -> point.rank() == rank).toList();
+        BigDecimal secondary = levelOne.secondary().multiply(weaponSecondaryStatGrowth.at(level));
+        return new WeaponStats(ends.getFirst().weaponAtkAt(levelOne.atk(), level, ends.getLast()), secondary);
+    }
+
+    /** The stats of a weapon at the maximum level of its rarity, after its last ascension (D156). */
+    public WeaponStats weaponStatsAtMaxLevel(WeaponStats levelOne, int rarity) {
+        return weaponStatsAt(levelOne, maxLevel(ExpTrack.WEAPON, rarity), stepsOf(UpgradeTrack.WEAPON_ASCENSION, rarity));
+    }
+
+    /** True when a weapon of this rarity can be at this level with this rank: the ones with 1 and 2 stars stop at 70. */
+    public boolean isLevelOfWeaponRank(int level, int rank, int rarity) {
+        return rank <= stepsOf(UpgradeTrack.WEAPON_ASCENSION, rarity) && isLevelOfRank(level, rank);
     }
 
     /** The highest level of a character, or of a weapon or an echo of this rarity (D145). */

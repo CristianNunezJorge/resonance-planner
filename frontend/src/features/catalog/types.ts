@@ -115,8 +115,27 @@ export interface CharacterCost {
   skills: CostLine[]
 }
 
+/** The stats of a weapon at a level (D156): the secondary one is in percent. */
+export interface WeaponStatValues {
+  level: number
+  atk: number
+  secondary: number
+}
+
+/** The stats of a character with a weapon, without echoes (D156): the last three are in percent. */
+export interface EquippedStatValues {
+  hp: number
+  atk: number
+  def: number
+  critRate: number
+  critDmg: number
+  energyRegen: number
+}
+
 // GET /api/game/weapons/{id} (D145)
 export interface WeaponDetail extends WeaponSummary {
+  // Null only if the server does not have them; missing while the previous backend answers
+  stats?: { levelOne: WeaponStatValues; maxLevel: WeaponStatValues } | null
   effectName: string
   refinements: { refinement: number; description: string }[]
   ascensions: Ascension[]

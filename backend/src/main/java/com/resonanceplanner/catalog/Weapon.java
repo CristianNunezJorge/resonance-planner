@@ -1,6 +1,7 @@
 package com.resonanceplanner.catalog;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -13,8 +14,8 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * A weapon of the catalog (D145). Its effect has a name and a text for each refinement from 1 to 5. Base stats are not
- * stored: the planner does not need them.
+ * A weapon of the catalog (D145). Its effect has a name and a text for each refinement from 1 to 5. Its stats are
+ * the ones of level 1: GameRules knows the others (D156).
  */
 @Entity
 @Table(name = "weapon")
@@ -39,6 +40,10 @@ public class Weapon {
 
     // As the game writes it, for example "Crit. Rate"
     private String secondaryStat;
+
+    // Null only for a weapon that is no longer in the files
+    @Embedded
+    private WeaponStats baseStats;
 
     @Column(nullable = false)
     private String effectName;
@@ -68,6 +73,15 @@ public class Weapon {
         this.secondaryStat = secondaryStat;
         this.effectName = effectName;
         this.icon = icon;
+    }
+
+    /** The stats at level 1 (D156). */
+    public void changeBaseStats(WeaponStats baseStats) {
+        this.baseStats = baseStats;
+    }
+
+    public WeaponStats getBaseStats() {
+        return baseStats;
     }
 
     public String getId() {

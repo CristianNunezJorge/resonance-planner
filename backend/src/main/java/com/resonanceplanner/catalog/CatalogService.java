@@ -4,12 +4,14 @@ import com.resonanceplanner.catalog.dto.CharacterDetailResponse;
 import com.resonanceplanner.catalog.dto.CharacterSummaryResponse;
 import com.resonanceplanner.catalog.dto.EchoDetailResponse;
 import com.resonanceplanner.catalog.dto.EchoSummaryResponse;
+import com.resonanceplanner.catalog.dto.EquippedStatValues;
 import com.resonanceplanner.catalog.dto.FarmingSourceResponse;
 import com.resonanceplanner.catalog.dto.GameRulesResponse;
 import com.resonanceplanner.catalog.dto.MaterialResponse;
 import com.resonanceplanner.catalog.dto.SonataResponse;
 import com.resonanceplanner.catalog.dto.StatValues;
 import com.resonanceplanner.catalog.dto.WeaponDetailResponse;
+import com.resonanceplanner.catalog.dto.WeaponStatValues;
 import com.resonanceplanner.catalog.dto.WeaponSummaryResponse;
 import com.resonanceplanner.common.error.FieldValidationException;
 import com.resonanceplanner.common.error.NotFoundException;
@@ -84,15 +86,35 @@ public class CatalogService {
 
     /** The base stats at any level (D156). A level and a rank that cannot be together are refused. */
     public StatValues getCharacterStats(String id, int level, int rank) {
-        GameCharacter character = gameCharacterRepository.findById(id)
+        return StatValues.of(level, baseStatsAt(findCharacter(id), level, rank));
+    }
+
+    /** The stats of a character at a level with a weapon at another (D156). The weapon must be of its type. */
+    public EquippedStatValues getEquippedStats(String characterId, int level, int rank, String weaponId,
+            int weaponLevel, int weaponRank) {
+        GameCharacter character = findCharacter(characterId);
+        Weapon weapon = findWeapon(weaponId);
+        if (weapon.getWeaponType() != character.getWeaponType()) {
+            throw new FieldValidationException("weaponId", "Questo personaggio non usa questo tipo di arma.");
+        }
+        return EquippedStatValues.from(EquippedStats.of(baseStatsAt(character, level, rank),
+                gameRules.characterPercents(), weaponStatsAt(weapon, weaponLevel, weaponRank, "weaponLevel"),
+                WeaponStat.ofLabel(weapon.getSecondaryStat())));
+    }
+
+    private GameCharacter findCharacter(String id) {
+        return gameCharacterRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Personaggio non trovato."));
+    }
+
+    private BaseStats baseStatsAt(GameCharacter character, int level, int rank) {
         if (!gameRules.isLevelOfRank(level, rank)) {
             throw new FieldValidationException("level", "Questo livello non esiste con questo grado di ascensione.");
         }
         if (character.getBaseStats() == null) {
             throw new NotFoundException("Le statistiche di questo personaggio non sono disponibili.");
         }
-        return StatValues.of(level, gameRules.statsAt(character.getBaseStats(), level, rank));
+        return gameRules.statsAt(character.getBaseStats(), level, rank);
     }
 
     public List<WeaponSummaryResponse> listWeapons() {
@@ -106,6 +128,27 @@ public class CatalogService {
                 .map(weapon -> WeaponDetailResponse.from(weapon,
                         upgradeCostRepository.findAllByWeaponIdOrderByIdAsc(id), gameRules))
                 .orElseThrow(() -> new NotFoundException("Arma non trovata."));
+    }
+
+    /** The stats of a weapon at any level (D156). A level and a rank that cannot be together are refused. */
+    public WeaponStatValues getWeaponStats(String id, int level, int rank) {
+        return WeaponStatValues.of(level, weaponStatsAt(findWeapon(id), level, rank, "level"));
+    }
+
+    private Weapon findWeapon(String id) {
+        return weaponRepository.findById(id).orElseThrow(() -> new NotFoundException("Arma non trovata."));
+    }
+
+    // levelField is the name of the level in the request, for the message of the error
+    private WeaponStats weaponStatsAt(Weapon weapon, int level, int rank, String levelField) {
+        if (!gameRules.isLevelOfWeaponRank(level, rank, weapon.getRarity())) {
+            throw new FieldValidationException(levelField,
+                    "Questa arma non ha questo livello con questo grado di ascensione.");
+        }
+        if (weapon.getBaseStats() == null) {
+            throw new NotFoundException("Le statistiche di questa arma non sono disponibili.");
+        }
+        return gameRules.weaponStatsAt(weapon.getBaseStats(), level, rank);
     }
 
     public List<SonataResponse> listSonatas() {

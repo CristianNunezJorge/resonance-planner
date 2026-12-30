@@ -320,6 +320,11 @@
     vertical-align: top;
   }
 
+  thead .item-icon {
+    display: flex;
+    margin-bottom: 0.5rem;
+  }
+
   thead .character-avatar {
     display: flex;
     margin-bottom: 0.5rem;

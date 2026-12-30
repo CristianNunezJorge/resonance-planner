@@ -14,6 +14,13 @@ export function formatNumber(value: number): string {
   return numberFormat.format(value)
 }
 
+const percentFormat = new Intl.NumberFormat('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+
+/** 24.3 → "24,3%". */
+export function formatPercent(value: number): string {
+  return `${percentFormat.format(value)}%`
+}
+
 /** "5 stelle", "1 stella". */
 export function formatStars(rarity: number): string {
   return rarity === 1 ? '1 stella' : `${rarity} stelle`

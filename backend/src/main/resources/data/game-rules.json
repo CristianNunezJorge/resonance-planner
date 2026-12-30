@@ -19,6 +19,8 @@
     { "level": 80, "rank": 6, "hp": 11.657303, "atk": 11.657303, "def": 11.398252 },
     { "level": 90, "rank": 6, "hp": 12.5, "atk": 12.5, "def": 12.222222 }
   ],
+  "characterPercents": { "critRate": 5, "critDmg": 150, "energyRegen": 100 },
+  "weaponSecondaryStatGrowth": { "everyLevels": 5, "steps": 18, "total": 3.5 },
   "weaponMaxLevels": { "1": 70, "2": 70, "3": 90, "4": 90, "5": 90 },
   "echoMaxLevels": { "2": 10, "3": 15, "4": 20, "5": 25 },
   "shellCreditPerExp": { "CHARACTER": 0.35, "WEAPON": 0.4, "ECHO": 0.1 },
