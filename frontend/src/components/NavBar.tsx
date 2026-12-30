@@ -4,6 +4,7 @@ import { useAppSelector } from '../app/hooks'
 import type { User } from '../features/auth/types'
 import { useLogout } from '../features/auth/useLogout'
 import { CATALOG_PATH } from '../features/catalog/paths'
+import { COMPARE_PATH } from '../features/compare/paths'
 
 const MENU_ID = 'main-menu'
 
@@ -13,11 +14,14 @@ interface MenuLink {
 }
 
 // The pages of the menu, in order (D73): the guided setup until it is done, the admin area only for an admin. The
-// catalog is public, so a visitor has it too (D149)
+// catalog and the comparisons are public, so a visitor has them too (D149, D156)
 function menuLinks(user: User | null): MenuLink[] {
-  const catalog = { to: CATALOG_PATH, label: 'Catalogo' }
+  const catalog = [
+    { to: CATALOG_PATH, label: 'Catalogo' },
+    { to: COMPARE_PATH, label: 'Confronti' },
+  ]
   if (!user) {
-    return [catalog]
+    return catalog
   }
   const home = user.onboardingCompleted
     ? [
@@ -26,10 +30,10 @@ function menuLinks(user: User | null): MenuLink[] {
       ]
     : [{ to: '/configurazione', label: 'Configurazione' }]
   const admin = user.role === 'ADMIN' ? [{ to: '/admin/eventi', label: 'Eventi' }] : []
-  return [...home, catalog, ...admin, { to: '/profilo', label: 'Profilo' }]
+  return [...home, ...catalog, ...admin, { to: '/profilo', label: 'Profilo' }]
 }
 
-// Navigation bar of every page (docs/07-schermate.md). Under 1200 px it collapses into a menu: with five entries (an
+// Navigation bar of every page (docs/07-schermate.md). Under 1400 px it collapses into a menu: with six entries (an
 // admin), the logo and the username it needs all that room.
 function NavBar() {
   const logout = useLogout()
@@ -57,7 +61,7 @@ function NavBar() {
 
   return (
     <header>
-      <nav className="navbar navbar-expand-xl terminal-navbar" data-bs-theme="dark" aria-label="Navigazione principale">
+      <nav className="navbar navbar-expand-xxl terminal-navbar" data-bs-theme="dark" aria-label="Navigazione principale">
         <div className="container">
           {/* The logo of the terminal (D139): the name is the only text a screen reader reads */}
           <Link className="navbar-brand terminal-brand" to="/">

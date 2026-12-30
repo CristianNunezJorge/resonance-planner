@@ -2,11 +2,11 @@ import { useLocation, useParams, useSearchParams } from 'react-router'
 import CharacterAvatar from '../../../components/CharacterAvatar'
 import ItemIcon from '../../../components/ItemIcon'
 import Tabs from '../../../components/Tabs'
+import CompareLink from '../../compare/CompareLink'
 import CatalogRosterLink from '../../roster/CatalogRosterLink'
 import { getCharacter } from '../catalogApi'
 import CatalogDetailPage from '../CatalogDetailPage'
 import ChainNodeCard from '../ChainNodeCard'
-import CharacterCompare from '../CharacterCompare'
 import CharacterMaterials from '../CharacterMaterials'
 import CharacterStats from '../CharacterStats'
 import CharacterVideoCard from '../CharacterVideoCard'
@@ -22,12 +22,7 @@ const TAB_PARAM = 'scheda'
 const FIRST_TAB = 'abilita'
 const CHAIN_TAB = 'catena'
 const MATERIALS_TAB = 'materiali'
-const COMPARE_TAB = 'confronta'
-const TAB_IDS = [FIRST_TAB, CHAIN_TAB, MATERIALS_TAB, COMPARE_TAB]
-// The two sides of the comparison: they stay in the address when the tab changes
-const OTHER_PARAM = 'con'
-const VERSION_PARAM = 'versione'
-const CATALOG_VERSION = 'catalogo'
+const TAB_IDS = [FIRST_TAB, CHAIN_TAB, MATERIALS_TAB]
 // About ten lines of a card: the rest of a longer skill opens on request
 const SKILL_TEXT_LIMIT = 600
 
@@ -68,7 +63,10 @@ function Summary({ character }: { character: CharacterDetail }) {
           {character.role}
         </span>
       </p>
-      <CatalogRosterLink characterId={character.id} />
+      <div className="d-flex flex-wrap gap-2">
+        <CatalogRosterLink characterId={character.id} />
+        <CompareLink characterId={character.id} />
+      </div>
     </>
   )
 }
@@ -80,33 +78,12 @@ function CharacterTabs({ character }: { character: CharacterDetail }) {
   const { state } = useLocation()
   const wanted = params.get(TAB_PARAM)
   const activeId = TAB_IDS.find((id) => id === wanted) ?? FIRST_TAB
-  // An empty value leaves the address
-  const changeParams = (changes: Record<string, string>) => {
-    const next = new URLSearchParams(params)
-    Object.entries(changes).forEach(([key, value]) => (value === '' ? next.delete(key) : next.set(key, value)))
-    setParams(next, { replace: true, preventScrollReset: true, state })
-  }
+  const activate = (id: string) =>
+    setParams(id === FIRST_TAB ? {} : { [TAB_PARAM]: id }, { replace: true, preventScrollReset: true, state })
   const tabs = [
     { id: FIRST_TAB, label: 'Abilità', panel: <Skills character={character} isActive={activeId === FIRST_TAB} /> },
     { id: CHAIN_TAB, label: 'Catena', panel: <ResonanceChain character={character} /> },
     { id: MATERIALS_TAB, label: 'Materiali', panel: <CharacterMaterials character={character} /> },
-    {
-      id: COMPARE_TAB,
-      label: 'Confronta',
-      // Only while it is open: it asks for the list and for the other character
-      panel: activeId === COMPARE_TAB && (
-        <CharacterCompare
-          character={character}
-          choice={{
-            isCatalogWanted: params.get(VERSION_PARAM) === CATALOG_VERSION,
-            otherId: params.get(OTHER_PARAM) ?? '',
-          }}
-          onChange={({ isCatalogWanted, otherId }) =>
-            changeParams({ [VERSION_PARAM]: isCatalogWanted ? CATALOG_VERSION : '', [OTHER_PARAM]: otherId })
-          }
-        />
-      ),
-    },
   ]
 
   return (
@@ -116,7 +93,7 @@ function CharacterTabs({ character }: { character: CharacterDetail }) {
         label={`Scheda di ${character.name}`}
         tabs={tabs}
         activeId={activeId}
-        onActivate={(id) => changeParams({ [TAB_PARAM]: id === FIRST_TAB ? '' : id })}
+        onActivate={activate}
       />
     </>
   )

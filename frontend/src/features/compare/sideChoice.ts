@@ -1,0 +1,62 @@
+import type { GameRules } from '../catalog/types'
+import { isAscensionCap } from '../progress/levels'
+import type { LevelDraft } from '../progress/types'
+
+/** What the user chose for a side; null = as in the roster, or at the maximum for the catalog. */
+export interface SideChoice {
+  // "changli" or "mio-changli" (sideIdOf), empty when nobody is chosen yet
+  sideId: string
+  level: LevelDraft | null
+  chainNodes: number | null
+  // One level for each skill that has levels, in the order of the character
+  skillLevels: number[] | null
+}
+
+/** The two sides, as the address names them: "?a=jinhsi&a-livello=78&b=mio-jinhsi". */
+export type SideKey = 'a' | 'b'
+
+const ASCENDED = 'asceso'
+const WHOLE_NUMBER = /^\d{1,3}$/
+
+/** The choice in the address: it can be written by hand, so what is not possible counts as not chosen. */
+export function readSide(params: URLSearchParams, key: SideKey, rules: GameRules): SideChoice {
+  const levels = params.get(`${key}-abilita`)?.split(',').map(wholeNumberOf)
+  return {
+    sideId: params.get(key) ?? '',
+    level: levelOf(params.get(`${key}-livello`), rules),
+    chainNodes: wholeNumberOf(params.get(`${key}-catena`)),
+    skillLevels: levels?.every((level) => level !== null) ? levels : null,
+  }
+}
+
+export function writeSide(params: URLSearchParams, key: SideKey, choice: SideChoice): URLSearchParams {
+  const { level } = choice
+  const values = {
+    [key]: choice.sideId,
+    [`${key}-livello`]: level && `${level.level}${level.ascended ? `-${ASCENDED}` : ''}`,
+    [`${key}-catena`]: choice.chainNodes?.toString(),
+    [`${key}-abilita`]: choice.skillLevels?.join(','),
+  }
+  const next = new URLSearchParams(params)
+  Object.entries(values).forEach(([name, value]) => (value ? next.set(name, value) : next.delete(name)))
+  return next
+}
+
+/** A character just chosen, with nothing changed. */
+export function sideOf(sideId: string): SideChoice {
+  return { sideId, level: null, chainNodes: null, skillLevels: null }
+}
+
+function wholeNumberOf(text: string | null): number | null {
+  return text !== null && WHOLE_NUMBER.test(text) ? Number(text) : null
+}
+
+// "78", or "80-asceso" at a level where an ascension is needed and is done
+function levelOf(text: string | null, rules: GameRules): LevelDraft | null {
+  const [number = null, ascended] = text?.split('-') ?? []
+  const level = wholeNumberOf(number)
+  if (level === null || level < 1 || level > rules.maxLevel) {
+    return null
+  }
+  return { level, ascended: ascended === ASCENDED && isAscensionCap(level, rules) }
+}

@@ -8,6 +8,7 @@ import com.resonanceplanner.catalog.dto.FarmingSourceResponse;
 import com.resonanceplanner.catalog.dto.GameRulesResponse;
 import com.resonanceplanner.catalog.dto.MaterialResponse;
 import com.resonanceplanner.catalog.dto.SonataResponse;
+import com.resonanceplanner.catalog.dto.StatValues;
 import com.resonanceplanner.catalog.dto.WeaponDetailResponse;
 import com.resonanceplanner.catalog.dto.WeaponSummaryResponse;
 import com.resonanceplanner.common.api.ApiResponse;
@@ -18,6 +19,7 @@ import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /** Public catalog of the game, readable without login (D49). */
@@ -49,6 +51,15 @@ public class CatalogController {
     public ApiResponse<CharacterDetailResponse> getCharacter(
             @Parameter(description = "Identificativo del personaggio", example = "jinhsi") @PathVariable String id) {
         return ApiResponse.success(catalogService.getCharacter(id));
+    }
+
+    @GetMapping("/characters/{id}/stats")
+    @Operation(summary = "Statistiche a un livello", description = "HP, ATK e DEF di base a un livello, senza arma ed eco. 400 se il livello non esiste con quel grado di ascensione, 404 se l'identificativo non esiste.")
+    public ApiResponse<StatValues> getCharacterStats(
+            @Parameter(description = "Identificativo del personaggio", example = "jinhsi") @PathVariable String id,
+            @Parameter(description = "Livello, da 1 a 90", example = "78") @RequestParam int level,
+            @Parameter(description = "Grado di ascensione, da 0 a 6", example = "5") @RequestParam int rank) {
+        return ApiResponse.success(catalogService.getCharacterStats(id, level, rank));
     }
 
     @GetMapping("/weapons")

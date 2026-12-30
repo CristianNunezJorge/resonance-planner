@@ -1,12 +1,12 @@
 import ItemIcon from '../../components/ItemIcon'
 import { skillNameOf } from '../roster/build'
-import { describeSkillLevel, isSameCharacter, sideLabel, skillLevelOf } from './compare'
+import { describeSkillLevel, isSameCharacter, leveledSkillsOf, sideLabel } from './compare'
 import type { ComparePair, CompareSide } from './compare'
 import CompareTable, { CompareNumberRow } from './CompareTable'
-import { formatGameTerm } from './format'
-import GameText from './GameText'
-import { skillIcon } from './icons'
-import type { CharacterDetail, CharacterSkill } from './types'
+import { formatGameTerm } from '../catalog/format'
+import GameText from '../catalog/GameText'
+import { skillIcon } from '../catalog/icons'
+import type { CharacterDetail, CharacterSkill } from '../catalog/types'
 
 // About four lines of a column: the rest opens on request
 const TEXT_LIMIT = 240
@@ -28,16 +28,14 @@ function CompareSkills(pair: ComparePair) {
 function Levels({ left, right }: ComparePair) {
   return (
     <CompareTable caption="Livelli delle abilità" heads={[sideLabel(left), sideLabel(right)]}>
-      {left.detail.skills
-        .filter((skill) => skillLevelOf(left, skill) !== null)
-        .map((skill) => (
-          <CompareNumberRow
-            key={skill.id}
-            label={skill.name === null ? skillNameOf(skill) : <span lang="en">{skill.name}</span>}
-            values={[skillLevelOf(left, skill), skillLevelOf(right, skill)]}
-            format={(level) => describeSkillLevel(skill, level)}
-          />
-        ))}
+      {leveledSkillsOf(left.detail).map((skill) => (
+        <CompareNumberRow
+          key={skill.id}
+          label={skill.name === null ? skillNameOf(skill) : <span lang="en">{skill.name}</span>}
+          values={[left.skillLevels[skill.id], right.skillLevels[skill.id]]}
+          format={(level) => describeSkillLevel(skill, level)}
+        />
+      ))}
     </CompareTable>
   )
 }
@@ -73,7 +71,8 @@ function SkillCell({ side, skill }: { side: CompareSide; skill?: CharacterSkill 
   if (!skill) {
     return <p className="info-card mb-0 text-body-secondary">{name} non ha questa abilità.</p>
   }
-  const level = skillLevelOf(side, skill)
+  // The skills without levels, like the Outro Skill, are not here
+  const level = side.skillLevels[skill.id]
   return (
     <div className="info-card">
       <div className="info-card-header">
@@ -81,7 +80,7 @@ function SkillCell({ side, skill }: { side: CompareSide; skill?: CharacterSkill 
         <div>
           <p className="info-card-kind">
             {name}
-            {level !== null && ` · ${describeSkillLevel(skill, level)}`}
+            {level !== undefined && ` · ${describeSkillLevel(skill, level)}`}
           </p>
           <h4 className="h6 mb-0" lang="en">
             {skill.name}

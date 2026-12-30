@@ -8,8 +8,10 @@ import com.resonanceplanner.catalog.dto.FarmingSourceResponse;
 import com.resonanceplanner.catalog.dto.GameRulesResponse;
 import com.resonanceplanner.catalog.dto.MaterialResponse;
 import com.resonanceplanner.catalog.dto.SonataResponse;
+import com.resonanceplanner.catalog.dto.StatValues;
 import com.resonanceplanner.catalog.dto.WeaponDetailResponse;
 import com.resonanceplanner.catalog.dto.WeaponSummaryResponse;
+import com.resonanceplanner.common.error.FieldValidationException;
 import com.resonanceplanner.common.error.NotFoundException;
 import java.util.Comparator;
 import java.util.List;
@@ -78,6 +80,19 @@ public class CatalogService {
                 .toList();
         return CharacterDetailResponse.from(character, upgradeCostRepository.findAllByCharacterIdOrderByIdAsc(id), skills,
                 resonanceChainNodeRepository.findByCharacterIdOrderByPositionAsc(id), gameRules);
+    }
+
+    /** The base stats at any level (D156). A level and a rank that cannot be together are refused. */
+    public StatValues getCharacterStats(String id, int level, int rank) {
+        GameCharacter character = gameCharacterRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Personaggio non trovato."));
+        if (!gameRules.isLevelOfRank(level, rank)) {
+            throw new FieldValidationException("level", "Questo livello non esiste con questo grado di ascensione.");
+        }
+        if (character.getBaseStats() == null) {
+            throw new NotFoundException("Le statistiche di questo personaggio non sono disponibili.");
+        }
+        return StatValues.of(level, gameRules.statsAt(character.getBaseStats(), level, rank));
     }
 
     public List<WeaponSummaryResponse> listWeapons() {
