@@ -5,11 +5,13 @@ import type {
   CharacterSummary,
   EchoDetail,
   EchoSummary,
+  EquippedStatValues,
   GameRules,
   MaterialSummary,
   Sonata,
   StatValues,
   WeaponDetail,
+  WeaponStatValues,
   WeaponSummary,
 } from './types'
 
@@ -49,6 +51,42 @@ export function getWeapons(signal?: AbortSignal): Promise<WeaponSummary[]> {
 
 export function getWeapon(weaponId: string, signal?: AbortSignal): Promise<WeaponDetail> {
   return apiRequest<WeaponDetail>(`/api/game/weapons/${encodeURIComponent(weaponId)}`, { signal })
+}
+
+/** ATK and secondary stat at a level, with its ascension rank (D156). */
+export function getWeaponStats(
+  weaponId: string,
+  level: number,
+  rank: number,
+  signal?: AbortSignal,
+): Promise<WeaponStatValues> {
+  const query = new URLSearchParams({ level: String(level), rank: String(rank) })
+  return apiRequest<WeaponStatValues>(`/api/game/weapons/${encodeURIComponent(weaponId)}/stats?${query}`, { signal })
+}
+
+export interface LeveledItem {
+  id: string
+  level: number
+  rank: number
+}
+
+/** The stats of a character with a weapon, each at its level (D156). */
+export function getEquippedStats(
+  character: LeveledItem,
+  weapon: LeveledItem,
+  signal?: AbortSignal,
+): Promise<EquippedStatValues> {
+  const query = new URLSearchParams({
+    level: String(character.level),
+    rank: String(character.rank),
+    weaponId: weapon.id,
+    weaponLevel: String(weapon.level),
+    weaponRank: String(weapon.rank),
+  })
+  return apiRequest<EquippedStatValues>(
+    `/api/game/characters/${encodeURIComponent(character.id)}/equipped-stats?${query}`,
+    { signal },
+  )
 }
 
 export function getEchoes(signal?: AbortSignal): Promise<EchoSummary[]> {

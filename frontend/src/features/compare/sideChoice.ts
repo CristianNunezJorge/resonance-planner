@@ -33,13 +33,23 @@ export function writeSide(params: URLSearchParams, key: SideKey, choice: SideCho
   const { level } = choice
   const values = {
     [key]: choice.sideId,
-    [`${key}-livello`]: level && `${level.level}${level.ascended ? `-${ASCENDED}` : ''}`,
+    [`${key}-livello`]: level && levelText(level),
     [`${key}-catena`]: choice.chainNodes?.toString(),
     [`${key}-abilita`]: choice.skillLevels?.join(','),
   }
+  return withValues(params, values)
+}
+
+/** The address with these values; the ones that are empty leave it. */
+export function withValues(params: URLSearchParams, values: Record<string, string | null | undefined>) {
   const next = new URLSearchParams(params)
   Object.entries(values).forEach(([name, value]) => (value ? next.set(name, value) : next.delete(name)))
   return next
+}
+
+/** The opposite of levelOf. */
+export function levelText({ level, ascended }: LevelDraft): string {
+  return `${level}${ascended ? `-${ASCENDED}` : ''}`
 }
 
 /** A character just chosen, with nothing changed. */
@@ -47,12 +57,12 @@ export function sideOf(sideId: string): SideChoice {
   return { sideId, level: null, chainNodes: null, skillLevels: null }
 }
 
-function wholeNumberOf(text: string | null): number | null {
+export function wholeNumberOf(text: string | null): number | null {
   return text !== null && WHOLE_NUMBER.test(text) ? Number(text) : null
 }
 
 // "78", or "80-asceso" at a level where an ascension is needed and is done
-function levelOf(text: string | null, rules: GameRules): LevelDraft | null {
+export function levelOf(text: string | null, rules: GameRules): LevelDraft | null {
   const [number = null, ascended] = text?.split('-') ?? []
   const level = wholeNumberOf(number)
   if (level === null || level < 1 || level > rules.maxLevel) {

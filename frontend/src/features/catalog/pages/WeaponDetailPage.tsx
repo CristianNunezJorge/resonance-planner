@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { useParams } from 'react-router'
+import { Link, useParams } from 'react-router'
 import ItemIcon from '../../../components/ItemIcon'
 import SelectField from '../../../components/SelectField'
+import { compareWeaponPath } from '../../compare/paths'
 import { getWeapon } from '../catalogApi'
 import CatalogDetailPage from '../CatalogDetailPage'
 import CostSteps from '../CostSteps'
-import { formatGameTerm } from '../format'
+import { formatGameTerm, formatNumber, formatPercent } from '../format'
 import GameText from '../GameText'
 import { WEAPONS_PATH } from '../paths'
 import Stars from '../Stars'
@@ -33,12 +34,12 @@ function WeaponDetailPage() {
               <p className="mb-1">
                 <Stars rarity={weapon.rarity} /> {formatGameTerm(weapon.weaponType)}
               </p>
-              <p className="text-body-secondary mb-0">
-                {weapon.secondaryStat && `Statistica secondaria: ${weapon.secondaryStat} · `}Livello massimo{' '}
-                {weapon.maxLevel}
-              </p>
+              <Link to={compareWeaponPath(weapon.id)} className="btn btn-outline-light btn-sm">
+                Confronta
+              </Link>
             </div>
           </div>
+          <WeaponStats weapon={weapon} />
           {weapon.refinements.length > 0 && <Effect key={weapon.id} weapon={weapon} />}
           <section aria-labelledby="materials-title">
             <h2 id="materials-title" className="h4 terminal-section-title">
@@ -51,6 +52,44 @@ function WeaponDetailPage() {
         </>
       )}
     </CatalogDetailPage>
+  )
+}
+
+function WeaponStats({ weapon }: { weapon: WeaponDetail }) {
+  const { stats } = weapon
+  return (
+    <section className="mb-4" aria-labelledby="stats-title">
+      <h2 id="stats-title" className="h4 terminal-section-title">
+        Statistiche al livello {weapon.maxLevel}
+      </h2>
+      {stats ? (
+        <dl className="stat-tiles">
+          <StatTile
+            label="ATK"
+            value={formatNumber(stats.maxLevel.atk)}
+            start={`${formatNumber(stats.levelOne.atk)} al livello 1`}
+          />
+          <StatTile
+            label={`Secondaria: ${weapon.secondaryStat}`}
+            value={formatPercent(stats.maxLevel.secondary)}
+            start={`${formatPercent(stats.levelOne.secondary)} al livello 1`}
+          />
+        </dl>
+      ) : (
+        <p>Statistiche non disponibili.</p>
+      )}
+    </section>
+  )
+}
+
+function StatTile({ label, value, start }: { label: string; value: string; start: string }) {
+  return (
+    <div>
+      <dt>{label}</dt>
+      <dd>
+        <span className="game-value">{value}</span> <span className="small text-body-secondary">{start}</span>
+      </dd>
+    </div>
   )
 }
 
