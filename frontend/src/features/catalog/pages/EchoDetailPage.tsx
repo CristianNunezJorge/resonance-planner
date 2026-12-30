@@ -4,6 +4,7 @@ import SelectField from '../../../components/SelectField'
 import { getEcho } from '../catalogApi'
 import CatalogDetailPage from '../CatalogDetailPage'
 import { formatGameTerm, formatStars } from '../format'
+import GameText from '../GameText'
 import { ECHOES_PATH, sonataPath } from '../paths'
 import type { EchoDetail } from '../types'
 import { useCatalogDetail } from '../useCatalogDetail'
@@ -78,9 +79,7 @@ function EchoSkill({ skills }: Pick<EchoDetail, 'skills'>) {
           options={fromRarest.map((skill) => ({ value: String(skill.rarity), label: formatStars(skill.rarity) }))}
         />
       </div>
-      <p lang="en" className="text-pre-line">
-        {text}
-      </p>
+      <GameText text={text ?? ''} />
     </>
   )
 }

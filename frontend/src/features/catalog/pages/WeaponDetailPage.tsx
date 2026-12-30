@@ -6,6 +6,7 @@ import { getWeapon } from '../catalogApi'
 import CatalogDetailPage from '../CatalogDetailPage'
 import CostSteps from '../CostSteps'
 import { formatGameTerm } from '../format'
+import GameText from '../GameText'
 import { WEAPONS_PATH } from '../paths'
 import Stars from '../Stars'
 import type { WeaponDetail } from '../types'
@@ -75,9 +76,7 @@ function Effect({ weapon }: { weapon: WeaponDetail }) {
           }))}
         />
       </div>
-      <p lang="en" className="text-pre-line">
-        {text}
-      </p>
+      <GameText text={text ?? ''} />
     </section>
   )
 }

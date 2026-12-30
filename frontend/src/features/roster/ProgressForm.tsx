@@ -17,6 +17,7 @@ interface ProgressFormProps {
   rules: GameRules
   // Only when a character is added: the characters that are not in the roster yet
   choices?: CharacterSummary[]
+  // The one the form starts with; empty when it is still to choose
   characterId: string
   // The levels already in the roster for a character that shares them with another one (D147), or null
   sharedLevelsOf?: (characterId: string) => { current: LevelDraft; target: LevelDraft } | null
@@ -68,8 +69,8 @@ function ProgressForm({
   onCancel,
 }: ProgressFormProps) {
   const [characterId, setCharacterId] = useState(initialCharacterId)
-  const [current, setCurrent] = useState(initialCurrent)
-  const [target, setTarget] = useState(initialTarget)
+  const [current, setCurrent] = useState(() => sharedLevelsOf?.(initialCharacterId)?.current ?? initialCurrent)
+  const [target, setTarget] = useState(() => sharedLevelsOf?.(initialCharacterId)?.target ?? initialTarget)
   const [errors, setErrors] = useState<FormErrors>({})
   const [generalError, setGeneralError] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)

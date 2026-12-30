@@ -11,12 +11,17 @@ interface TabsProps {
   // The name of the group for screen readers
   label: string
   tabs: Tab[]
+  // Both only when the page decides which tab is open, for example from the address; otherwise Tabs remembers it
+  activeId?: string
+  onActivate?: (id: string) => void
 }
 
 // The tabs of WAI-ARIA: the arrows, Home and End move between them, and only the chosen one is in the order of Tab.
 // Every panel stays mounted and only one is shown, so what was typed in a panel is still there when the tab changes.
-function Tabs({ label, tabs }: TabsProps) {
-  const [activeId, setActiveId] = useState(tabs[0].id)
+function Tabs({ label, tabs, activeId: givenId, onActivate }: TabsProps) {
+  const [ownId, setOwnId] = useState(tabs[0].id)
+  const activeId = givenId ?? ownId
+  const activate = onActivate ?? setOwnId
   const buttonRefs = useRef<Record<string, HTMLButtonElement | null>>({})
 
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
@@ -32,7 +37,7 @@ function Tabs({ label, tabs }: TabsProps) {
     }
     event.preventDefault()
     const next = tabs[targets[event.key]].id
-    setActiveId(next)
+    activate(next)
     buttonRefs.current[next]?.focus()
   }
 
@@ -54,7 +59,7 @@ function Tabs({ label, tabs }: TabsProps) {
                 aria-selected={isActive}
                 aria-controls={`panel-${tab.id}`}
                 tabIndex={isActive ? 0 : -1}
-                onClick={() => setActiveId(tab.id)}
+                onClick={() => activate(tab.id)}
                 onKeyDown={handleKeyDown}
               >
                 {tab.label}

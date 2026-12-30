@@ -1,3 +1,4 @@
+import GameText from './GameText'
 import type { Sonata } from './types'
 
 // What a set gives for each number of its echoes
@@ -7,8 +8,8 @@ function SonataEffects({ effects }: Pick<Sonata, 'effects'>) {
       {effects.map((effect) => (
         <div key={effect.pieces}>
           <dt>{effect.pieces === 1 ? '1 eco' : `${effect.pieces} eco`}</dt>
-          <dd lang="en" className="text-pre-line">
-            {effect.description}
+          <dd>
+            <GameText text={effect.description} />
           </dd>
         </div>
       ))}

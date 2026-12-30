@@ -14,12 +14,18 @@ interface CatalogDetailPageProps<T> {
   placeholder: string
   missingMessage: string
   nameOf: (detail: T) => string
+  // What stands around the name when the item is ready, in a coloured box; without it the name is alone
+  hero?: {
+    className: (detail: T) => string
+    portrait: (detail: T) => ReactNode
+    summary: (detail: T) => ReactNode
+  }
   children: (detail: T) => ReactNode
 }
 
 // The frame of a detail page of the public catalog (D149): link to the list, name, loading, error and "not found"
 function CatalogDetailPage<T>(props: CatalogDetailPageProps<T>) {
-  const { state, onRetry, back, placeholder, missingMessage, nameOf, children } = props
+  const { state, onRetry, back, placeholder, missingMessage, nameOf, hero, children } = props
   const location = useLocation()
   const headingRef = useRef<HTMLHeadingElement>(null)
   const listSearch = (location.state as { listSearch?: string } | null)?.listSearch ?? ''
@@ -41,10 +47,16 @@ function CatalogDetailPage<T>(props: CatalogDetailPageProps<T>) {
           {back.label}
         </Link>
       </p>
-      {/* The names of the game are in English */}
-      <h1 ref={headingRef} tabIndex={-1} lang={name === null ? undefined : 'en'}>
-        {title}
-      </h1>
+      <header className={state.status === 'ready' ? hero?.className(state.detail) : undefined}>
+        {state.status === 'ready' && hero?.portrait(state.detail)}
+        <div>
+          {/* The names of the game are in English */}
+          <h1 ref={headingRef} tabIndex={-1} lang={name === null ? undefined : 'en'}>
+            {title}
+          </h1>
+          {state.status === 'ready' && hero?.summary(state.detail)}
+        </div>
+      </header>
       {state.status === 'loading' && <LoadingState size="page" />}
       {state.status === 'failed' && <ErrorState message={state.message} onRetry={retry} />}
       {state.status === 'missing' && <EmptyState message={missingMessage} />}
