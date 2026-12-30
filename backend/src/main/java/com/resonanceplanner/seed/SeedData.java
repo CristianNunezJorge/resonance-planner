@@ -2,6 +2,7 @@ package com.resonanceplanner.seed;
 
 import static com.resonanceplanner.seed.DataChecks.requireOptionalImagePath;
 
+import com.resonanceplanner.catalog.BaseStats;
 import com.resonanceplanner.catalog.Element;
 import com.resonanceplanner.catalog.FarmingSourceType;
 import com.resonanceplanner.catalog.MaterialCategory;
@@ -63,12 +64,20 @@ public record SeedData(
     private static final int MAX_TIER = 4;
 
     public record CharacterData(String id, String name, Element element, WeaponType weaponType, Integer rarity,
-            String role, String levelGroup, String icon, UpgradeMaterialsData materials) {
+            String role, String levelGroup, String icon, BaseStats baseStats, UpgradeMaterialsData materials) {
 
         public CharacterData {
             if (materials == null) {
                 throw new IllegalStateException("Character '" + id + "' needs the materials of its upgrades");
             }
+            if (baseStats == null || !isPositive(baseStats.hp()) || !isPositive(baseStats.atk())
+                    || baseStats.def() == null || baseStats.def() < 0) {
+                throw new IllegalStateException("Character '" + id + "' needs hp and atk over 0 and def from 0 up");
+            }
+        }
+
+        private static boolean isPositive(Integer value) {
+            return value != null && value > 0;
         }
     }
 

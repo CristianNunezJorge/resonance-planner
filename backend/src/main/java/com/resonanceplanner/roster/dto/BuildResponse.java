@@ -1,5 +1,6 @@
 package com.resonanceplanner.roster.dto;
 
+import com.resonanceplanner.catalog.dto.StatValues;
 import com.resonanceplanner.roster.BuildRules.SkillLevels;
 import com.resonanceplanner.roster.RosterGoal.EchoGoal;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -9,6 +10,8 @@ import java.util.List;
 public record BuildResponse(
         @Schema(example = "jinhsi") String characterId,
         @Schema(description = "Nodi attivi della catena di risonanza", example = "2") int chainNodes,
+        @Schema(description = "Le statistiche di base al livello di adesso, senza arma ed eco", nullable = true,
+                types = {"object", "null"}) StatValues stats,
         List<SkillProgress> skills,
         List<EchoProgress> echoes) {
 
@@ -23,9 +26,9 @@ public record BuildResponse(
             @Schema(example = "0") int currentLevel,
             @Schema(example = "25") int targetLevel) {}
 
-    public static BuildResponse of(String characterId, int chainNodes, List<SkillLevels> skills,
-            List<EchoGoal> echoes) {
-        return new BuildResponse(characterId, chainNodes,
+    public static BuildResponse of(String characterId, int chainNodes, StatValues stats,
+            List<SkillLevels> skills, List<EchoGoal> echoes) {
+        return new BuildResponse(characterId, chainNodes, stats,
                 skills.stream()
                         .map(skill -> new SkillProgress(skill.skillId(), skill.currentLevel(), skill.targetLevel()))
                         .toList(),

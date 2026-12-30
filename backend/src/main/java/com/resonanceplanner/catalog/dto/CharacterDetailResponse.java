@@ -1,5 +1,6 @@
 package com.resonanceplanner.catalog.dto;
 
+import com.resonanceplanner.catalog.BaseStats;
 import com.resonanceplanner.catalog.CharacterSkill;
 import com.resonanceplanner.catalog.Element;
 import com.resonanceplanner.catalog.GameCharacter;
@@ -22,10 +23,22 @@ public record CharacterDetailResponse(
         @Schema(description = "Stelle: 4 o 5", example = "5") Integer rarity,
         @Schema(example = "Main Damage Dealer") String role,
         @Schema(description = "Percorso dell'icona nel sito", example = "characters/jinhsi.webp") String icon,
+        @Schema(description = "Le statistiche di base, senza arma ed eco", nullable = true,
+                types = {"object", "null"}) StatsResponse stats,
         List<AscensionResponse> ascensions,
         @Schema(description = "I costi delle abilità, per tipo e per livello") List<SkillCostResponse> skillCosts,
         @Schema(description = "Nell'ordine del gioco, i bonus alle statistiche alla fine") List<SkillResponse> skills,
         @Schema(description = "I sei nodi, dal primo all'ultimo") List<ChainNodeResponse> resonanceChain) {
+
+    /** The stats at the two ends of the levels (D154). */
+    public record StatsResponse(StatValues levelOne, StatValues maxLevel) {
+
+        static StatsResponse of(BaseStats base, GameRules gameRules) {
+            return base == null ? null
+                    : new StatsResponse(StatValues.of(1, base),
+                            StatValues.of(gameRules.maxLevel(), gameRules.statsAtMaxLevel(base)));
+        }
+    }
 
     /**
      * The cost of a step of the skill tree (D145). MAIN_SKILL is the cost of one skill, the same for the five with ten
@@ -80,6 +93,7 @@ public record CharacterDetailResponse(
             List<CharacterSkill> skills, List<ResonanceChainNode> resonanceChain, GameRules gameRules) {
         return new CharacterDetailResponse(character.getId(), character.getName(), character.getElement(),
                 character.getWeaponType(), character.getRarity(), character.getRole(), character.getIcon(),
+                StatsResponse.of(character.getBaseStats(), gameRules),
                 AscensionResponse.listOf(ofTrack(costs, UpgradeTrack.CHARACTER_ASCENSION), gameRules.ascensionLevels()),
                 SkillCostResponse.listOf(costs, gameRules),
                 skills.stream().map(skill -> SkillResponse.from(skill, gameRules)).toList(),

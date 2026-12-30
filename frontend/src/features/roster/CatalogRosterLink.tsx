@@ -1,23 +1,13 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router'
-import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import { addCharacterPath, characterPath } from './paths'
-import { loadRoster } from './rosterSlice'
+import { useOwnRoster } from './useOwnRoster'
 
 // On the page of a character of the public catalog (D154): the way to it in the roster, or to add it. Only for a user
 // who has finished the guided setup; if the roster cannot be read there is no link, and the page works all the same.
 function CatalogRosterLink({ characterId }: { characterId: string }) {
-  const dispatch = useAppDispatch()
-  const canUseRoster = useAppSelector((state) => state.auth.user?.onboardingCompleted === true)
-  const { status, entries } = useAppSelector((state) => state.roster)
+  const { canUse, status, entries } = useOwnRoster()
 
-  useEffect(() => {
-    if (canUseRoster && status === 'idle') {
-      void dispatch(loadRoster())
-    }
-  }, [canUseRoster, status, dispatch])
-
-  if (!canUseRoster) {
+  if (!canUse) {
     return null
   }
   const isOwned = entries.some((entry) => entry.characterId === characterId)

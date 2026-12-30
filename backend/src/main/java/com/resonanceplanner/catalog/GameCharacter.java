@@ -1,6 +1,7 @@
 package com.resonanceplanner.catalog;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -43,6 +44,10 @@ public class GameCharacter {
     @Column(length = 60)
     private String levelGroup;
 
+    // At level 1; null only when the character is no longer in the files (D154)
+    @Embedded
+    private BaseStats baseStats;
+
     protected GameCharacter() {
         // for JPA
     }
@@ -63,6 +68,14 @@ public class GameCharacter {
 
     public void changeLevelGroup(String levelGroup) {
         this.levelGroup = levelGroup;
+    }
+
+    public void changeBaseStats(BaseStats baseStats) {
+        this.baseStats = baseStats;
+    }
+
+    public BaseStats getBaseStats() {
+        return baseStats;
     }
 
     public String getLevelGroup() {

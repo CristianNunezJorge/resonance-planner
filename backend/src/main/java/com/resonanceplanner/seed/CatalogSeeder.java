@@ -125,6 +125,7 @@ public class CatalogSeeder {
             GameCharacter character = gameCharacterRepository.findById(item.id()).orElseGet(() -> new GameCharacter(item.id(), GAME));
             character.update(item.name(), item.element(), item.weaponType(), item.rarity(), item.role(), item.icon());
             character.changeLevelGroup(item.levelGroup());
+            character.changeBaseStats(item.baseStats());
             charactersById.put(item.id(), gameCharacterRepository.save(character));
         }
         return charactersById;
