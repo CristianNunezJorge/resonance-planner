@@ -212,6 +212,13 @@ export interface BuildStatsRequest {
   echoes: (EchoStatsRequest & { slot: number; sonataId: string | null })[]
   skills?: { skillId: string; level: number }[]
   chainNodes?: number
+  // Only to know the damage too; the resistance is in percent
+  enemy?: Enemy | null
+}
+
+export interface Enemy {
+  level: number
+  resistance: number
 }
 
 export interface BuildStats {
@@ -221,6 +228,40 @@ export interface BuildStats {
   // The bonuses that are always on, already in the stats; missing, like the sets, while the previous backend answers
   counted?: CountedBonus[]
   sonatas?: WornSonata[]
+  // Null without an enemy; missing while the previous backend answers
+  damage?: MoveDamage[] | null
+}
+
+export type MoveKind = 'DAMAGE' | 'HEALING' | 'SHIELD' | 'NOT_COUNTED'
+
+/** What a move of a character does (D156): the values are already with its stats and bonuses. */
+export interface MoveDamage {
+  skill: SkillType
+  name: string
+  // NOT_COUNTED: it depends on the fight, so there is only the multiplier
+  kind: MoveKind
+  // The type of attack, which decides the bonus; null, like the element, when it deals no damage
+  attack: string | null
+  coordinated: boolean
+  element: GameElement | null
+  stat: string | null
+  // Null for the Outro Skills, which have no levels
+  level: number | null
+  // Written like in the game: "9.79%*4+39.15%"
+  multiplier: string
+  increases: MoveIncrease[]
+  // Without a critical hit; the only value of healing and shields
+  amount: number | null
+  crit: number | null
+  average: number | null
+}
+
+/** What makes a multiplier bigger: by a part of itself (percent) or by a sum (points). */
+export interface MoveIncrease {
+  source: BonusSource
+  number: number
+  percent: number | null
+  points: number | null
 }
 
 export type BonusSource = 'WEAPON' | 'SONATA' | 'MAIN_ECHO' | 'INHERENT_SKILL' | 'STAT_BONUS' | 'CHAIN_NODE'

@@ -32,7 +32,10 @@ public record BuildStatsRequest(
         List<@NotNull(message = "Questa abilità è vuota.") @Valid SkillLevel> skills,
         @Schema(description = "I nodi attivi della catena, da 0 a 6. null = nessuno", nullable = true, example = "2")
         @Min(value = 0, message = CHAIN_RANGE) @Max(value = MAX_CHAIN_NODES, message = CHAIN_RANGE)
-        Integer chainNodes) {
+        Integer chainNodes,
+        @Schema(description = "Il nemico, per calcolare i danni delle mosse. null = senza danni", nullable = true,
+                types = {"object", "null"})
+        @Valid EnemyTarget enemy) {
 
     private static final int MAX_ECHOES = 5;
     // Eleven have levels: five main skills, two inherent skills and four stat bonuses
@@ -41,6 +44,10 @@ public record BuildStatsRequest(
     private static final int MAX_REFINEMENT = 5;
     private static final String CHAIN_RANGE = "I nodi della catena vanno da 0 a 6.";
     private static final String REFINEMENT_RANGE = "L'affinamento va da 1 a 5.";
+    private static final int MAX_ENEMY_LEVEL = 150;
+    private static final int MAX_RESISTANCE = 100;
+    private static final String ENEMY_LEVEL_RANGE = "Il livello del nemico va da 1 a 150.";
+    private static final String RESISTANCE_RANGE = "La resistenza va da -100 a 100.";
     private static final String SLOT_RANGE = "Il posto va da 1 a 5.";
 
     public BuildStatsRequest {
@@ -83,4 +90,16 @@ public record BuildStatsRequest(
             @Schema(example = "jinhsi-inherent-skill-1") @NotBlank(message = "Scegli un'abilità.") String skillId,
             @Schema(description = "0 = da sbloccare", example = "1")
             @NotNull(message = "Inserisci il livello dell'abilità.") Integer level) {}
+
+    public record EnemyTarget(
+            @Schema(description = "Da 1 a 150", example = "90")
+            @NotNull(message = "Inserisci il livello del nemico.")
+            @Min(value = 1, message = ENEMY_LEVEL_RANGE) @Max(value = MAX_ENEMY_LEVEL, message = ENEMY_LEVEL_RANGE)
+            Integer level,
+            @Schema(description = "La resistenza all'elemento, in percentuale: di solito 10, sotto zero se qualcosa "
+                    + "l'ha abbassata", example = "10")
+            @NotNull(message = "Inserisci la resistenza del nemico.")
+            @Min(value = -MAX_RESISTANCE, message = RESISTANCE_RANGE)
+            @Max(value = MAX_RESISTANCE, message = RESISTANCE_RANGE)
+            Integer resistance) {}
 }

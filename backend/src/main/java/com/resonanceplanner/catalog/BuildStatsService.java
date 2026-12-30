@@ -1,12 +1,15 @@
 package com.resonanceplanner.catalog;
 
+import com.resonanceplanner.catalog.DamageCalculator.Attacker;
+import com.resonanceplanner.catalog.DamageCalculator.Enemy;
 import com.resonanceplanner.catalog.dto.BuildStatsRequest;
 import com.resonanceplanner.catalog.dto.BuildStatsRequest.SkillLevel;
 import com.resonanceplanner.catalog.dto.BuildStatsRequest.WornEcho;
 import com.resonanceplanner.catalog.dto.BuildStatsRequest.WornWeapon;
 import com.resonanceplanner.catalog.dto.BuildStatsResponse;
 import com.resonanceplanner.common.error.FieldValidationException;
-import java.util.ArrayList;
+import java.math.BigDecimal;
+import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -21,7 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 /**
  * The stats of a character with everything it wears and unlocked (D156): weapon, echoes, sets, skills and chain. Only
- * the bonuses that are always on are counted. It never saves anything.
+ * the bonuses that are always on are counted. With an enemy also the damage of the moves. It never saves anything.
  */
 @Service
 @Transactional(readOnly = true)
@@ -35,16 +38,19 @@ public class BuildStatsService {
     private final GameRules gameRules;
     private final EchoStatCalculator echoStatCalculator;
     private final FixedBonusCalculator fixedBonusCalculator;
+    private final DamageCalculator damageCalculator;
 
     public BuildStatsService(StatsLookup statsLookup, CharacterSkillRepository characterSkillRepository,
             ResonanceChainNodeRepository resonanceChainNodeRepository, GameRules gameRules,
-            EchoStatCalculator echoStatCalculator, FixedBonusCalculator fixedBonusCalculator) {
+            EchoStatCalculator echoStatCalculator, FixedBonusCalculator fixedBonusCalculator,
+            DamageCalculator damageCalculator) {
         this.statsLookup = statsLookup;
         this.characterSkillRepository = characterSkillRepository;
         this.resonanceChainNodeRepository = resonanceChainNodeRepository;
         this.gameRules = gameRules;
         this.echoStatCalculator = echoStatCalculator;
         this.fixedBonusCalculator = fixedBonusCalculator;
+        this.damageCalculator = damageCalculator;
     }
 
     // What the request says, with the rows of the catalog next to it
@@ -58,12 +64,13 @@ public class BuildStatsService {
         Optional<EquippedWeapon> weapon = Optional.ofNullable(request.weapon()).map(worn -> equip(character, worn));
         List<EquippedEcho> echoes = equip(request.echoes());
         Map<Sonata, Integer> pieces = piecesOf(echoes);
+        Map<CharacterSkill, Integer> skillLevels = skillLevelsOf(characterId, request);
 
         List<CountedBonus> counted = Stream.of(
                         weapon.flatMap(item -> fixedBonusOf(item, character.getElement())).stream(),
                         fixedBonusCalculator.ofSonatas(pieces).stream(),
                         fixedBonusOfMain(echoes, characterId).stream(),
-                        fixedBonusCalculator.ofSkills(characterId, skillLevelsOf(characterId, request)).stream(),
+                        fixedBonusCalculator.ofSkills(characterId, skillLevels).stream(),
                         fixedBonusCalculator.ofChain(characterId, activeNodesOf(characterId, request)).stream())
                 .flatMap(Function.identity())
                 .toList();
@@ -75,8 +82,32 @@ public class BuildStatsService {
                 .flatMap(Function.identity())
                 .toList();
         int weaponAtk = weapon.map(item -> item.stats().atk()).orElse(0);
-        return BuildStatsResponse.of(BuildStats.of(base, gameRules.characterPercents(), weaponAtk, gains), counted,
-                pieces);
+        BuildStats stats = BuildStats.of(base, gameRules.characterPercents(), weaponAtk, gains);
+        List<MoveDamage> damage = request.enemy() == null ? null
+                : damageOf(character, request, stats, weapon, skillLevels);
+        return BuildStatsResponse.of(stats, counted, pieces, damage);
+    }
+
+    private List<MoveDamage> damageOf(GameCharacter character, BuildStatsRequest request, BuildStats stats,
+            Optional<EquippedWeapon> weapon, Map<CharacterSkill, Integer> skillLevels) {
+        Map<SkillType, Integer> mainSkills = new EnumMap<>(SkillType.class);
+        Set<Integer> inherentSkills = new HashSet<>();
+        skillLevels.forEach((skill, level) -> {
+            if (skill.getType() == SkillType.INHERENT_SKILL) {
+                if (level > 0) {
+                    inherentSkills.add(skill.getPosition());
+                }
+            } else if (skill.getType() != SkillType.STAT_BONUS) {
+                mainSkills.put(skill.getType(), level);
+            }
+        });
+        BigDecimal allElementsBonus = weapon.filter(item -> item.refinement() != null)
+                .map(item -> fixedBonusCalculator.allElementsBonusOf(item.weapon(), item.refinement()))
+                .orElse(BigDecimal.ZERO);
+        return damageCalculator.damageOf(
+                new Attacker(character.getId(), character.getElement(), request.level(), stats, allElementsBonus,
+                        mainSkills, inherentSkills, request.chainNodes()),
+                new Enemy(request.enemy().level(), request.enemy().resistance()));
     }
 
     private EquippedWeapon equip(GameCharacter character, WornWeapon worn) {

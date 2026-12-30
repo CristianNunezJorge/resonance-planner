@@ -32,6 +32,14 @@ public class FixedBonusCalculator {
         return counted(BonusSource.WEAPON, weapon.getName(), null, bonuses);
     }
 
+    /** The part of the bonuses of the weapon that is worth for every element, in percent: only weapons have one. */
+    public BigDecimal allElementsBonusOf(Weapon weapon, int refinement) {
+        return rules.weapons().getOrDefault(weapon.getId(), List.of()).stream()
+                .filter(bonus -> bonus.stat() == Stat.ALL_ELEMENTS_DMG)
+                .map(bonus -> bonus.values().get(refinement - 1))
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
     /** What the sets give, from the number of different echoes of each one. */
     public List<CountedBonus> ofSonatas(Map<Sonata, Integer> pieces) {
         List<CountedBonus> found = new ArrayList<>();
@@ -92,7 +100,7 @@ public class FixedBonusCalculator {
         return rules.characters().getOrDefault(characterId, NO_BONUSES);
     }
 
-    // A character deals damage of its own element only: "All-Attribute" is worth that one
+    // "All-Attribute" is worth the element of the character; the few moves of another one are in DamageCalculator
     private static Stat statFor(Stat stat, Element element) {
         return stat == Stat.ALL_ELEMENTS_DMG ? element.damageBonus() : stat;
     }

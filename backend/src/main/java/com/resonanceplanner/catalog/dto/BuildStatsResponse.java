@@ -3,6 +3,7 @@ package com.resonanceplanner.catalog.dto;
 import com.resonanceplanner.catalog.BonusSource;
 import com.resonanceplanner.catalog.BuildStats;
 import com.resonanceplanner.catalog.CountedBonus;
+import com.resonanceplanner.catalog.MoveDamage;
 import com.resonanceplanner.catalog.Sonata;
 import com.resonanceplanner.catalog.StatBonus;
 import com.resonanceplanner.catalog.dto.SonataResponse.SonataEffectResponse;
@@ -16,7 +17,9 @@ public record BuildStatsResponse(
         @Schema(description = "Bonus alle cure e ai danni, solo quelli che ci sono") List<StatValue> bonuses,
         @Schema(description = "I bonus sempre attivi già contati, oltre alle statistiche di arma ed eco")
         List<CountedBonusResponse> counted,
-        @Schema(description = "I set degli eco") List<WornSonataResponse> sonatas) {
+        @Schema(description = "I set degli eco") List<WornSonataResponse> sonatas,
+        @Schema(description = "I danni, le cure e gli scudi delle mosse contro il nemico; null se non c'è un nemico",
+                nullable = true) List<MoveDamageResponse> damage) {
 
     public record CountedBonusResponse(
             @Schema(example = "INHERENT_SKILL") BonusSource source,
@@ -50,7 +53,9 @@ public record BuildStatsResponse(
         }
     }
 
-    public static BuildStatsResponse of(BuildStats stats, List<CountedBonus> counted, Map<Sonata, Integer> sonatas) {
+    /** The damage is null when nobody asked for it. */
+    public static BuildStatsResponse of(BuildStats stats, List<CountedBonus> counted, Map<Sonata, Integer> sonatas,
+            List<MoveDamage> damage) {
         return new BuildStatsResponse(EquippedStatValues.from(stats),
                 stats.bonuses().entrySet().stream()
                         .map(bonus -> StatValue.from(new StatBonus(bonus.getKey(), bonus.getValue())))
@@ -58,6 +63,7 @@ public record BuildStatsResponse(
                 counted.stream().map(CountedBonusResponse::from).toList(),
                 sonatas.entrySet().stream()
                         .map(sonata -> WornSonataResponse.of(sonata.getKey(), sonata.getValue()))
-                        .toList());
+                        .toList(),
+                damage == null ? null : damage.stream().map(MoveDamageResponse::from).toList());
     }
 }
