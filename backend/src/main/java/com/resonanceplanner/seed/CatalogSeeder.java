@@ -8,6 +8,7 @@ import com.resonanceplanner.catalog.GameCharacterRepository;
 import com.resonanceplanner.catalog.Games;
 import com.resonanceplanner.catalog.Material;
 import com.resonanceplanner.catalog.MaterialRepository;
+import com.resonanceplanner.catalog.SkillDamage;
 import com.resonanceplanner.seed.SeedData.CharacterData;
 import com.resonanceplanner.seed.SeedData.MaterialData;
 import java.util.ArrayList;
@@ -47,11 +48,12 @@ public class CatalogSeeder {
     private final EquipmentSeeder equipmentSeeder;
     private final ProgressionSeeder progressionSeeder;
     private final FixedBonuses fixedBonuses;
+    private final SkillDamage skillDamage;
 
     public CatalogSeeder(SeedLock seedLock, CatalogFingerprint fingerprint, MaterialRepository materialRepository,
             FarmingSourceRepository farmingSourceRepository, GameCharacterRepository gameCharacterRepository,
             FarmingSourceSeeder farmingSourceSeeder, SkillSeeder skillSeeder, EquipmentSeeder equipmentSeeder,
-            ProgressionSeeder progressionSeeder, FixedBonuses fixedBonuses) {
+            ProgressionSeeder progressionSeeder, FixedBonuses fixedBonuses, SkillDamage skillDamage) {
         this.seedLock = seedLock;
         this.fingerprint = fingerprint;
         this.materialRepository = materialRepository;
@@ -62,6 +64,7 @@ public class CatalogSeeder {
         this.equipmentSeeder = equipmentSeeder;
         this.progressionSeeder = progressionSeeder;
         this.fixedBonuses = fixedBonuses;
+        this.skillDamage = skillDamage;
     }
 
     /** True when the catalog in the database is the one of this version: a quick look, without reading the files. */
@@ -79,6 +82,7 @@ public class CatalogSeeder {
             return;
         }
         requireFixedBonusesOf(data);
+        requireSkillDamageOf(data);
         MaterialIndex materials = seedMaterials(data.materials());
         farmingSourceSeeder.seed(data.farmingSources(), data.farmingRewards(), materials);
         Map<String, GameCharacter> characters = seedCharacters(data.characters());
@@ -102,6 +106,14 @@ public class CatalogSeeder {
                 data.echoes().stream().map(EchoData::id).toList());
         if (!wrong.isEmpty()) {
             throw new IllegalStateException("fixed-bonuses.json does not fit the catalog: " + wrong);
+        }
+    }
+
+    // The same for skill-damage.json: a wrong id would only leave a character without its damage
+    private void requireSkillDamageOf(SeedData data) {
+        Set<String> wrong = skillDamage.idsOutOf(data.characters().stream().map(CharacterData::id).toList());
+        if (!wrong.isEmpty()) {
+            throw new IllegalStateException("skill-damage.json does not fit the catalog: " + wrong);
         }
     }
 

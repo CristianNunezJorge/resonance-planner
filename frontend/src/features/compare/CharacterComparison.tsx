@@ -3,6 +3,7 @@ import ErrorState from '../../components/ErrorState'
 import LoadingState from '../../components/LoadingState'
 import { groupsOf } from './characterChoices'
 import CharacterResult from './CharacterResult'
+import { readEnemy, writeEnemy } from './enemy'
 import SideFields from './SideFields'
 import { hasFailed } from './useCompareSide'
 import { useEquippedSide } from './useEquippedSide'
@@ -28,7 +29,10 @@ function CharacterComparison(props: ComparisonProps) {
   const groups = groupsOf(characters, entries)
 
   const panelOf = (equipped: Equipped, other: Equipped, title: string) => (
-    <section className="info-card" aria-labelledby={`${equipped.key}-title`}>
+    <section
+      className={equipped.choice.sideId === '' ? 'info-card' : 'info-card compare-panel'}
+      aria-labelledby={`${equipped.key}-title`}
+    >
       <h2 id={`${equipped.key}-title`} className="h5">
         {title}
       </h2>
@@ -57,6 +61,8 @@ function CharacterComparison(props: ComparisonProps) {
             right={right.side}
             sources={gearState.status === 'ready' ? gearState.sources : null}
             areBaseStatsLoading={states.some((state) => state.status === 'ready' && state.statsStatus === 'loading')}
+            enemy={readEnemy(params)}
+            onEnemyChange={(enemy) => context.onUpdate((previous) => writeEnemy(previous, enemy))}
           />
         )}
       </div>

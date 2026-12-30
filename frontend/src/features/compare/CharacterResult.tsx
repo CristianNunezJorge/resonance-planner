@@ -1,8 +1,10 @@
 import { useRef } from 'react'
 import ErrorState from '../../components/ErrorState'
+import type { Enemy } from '../catalog/types'
 import { isSameCharacter, sideLabel } from './compare'
 import CompareBonuses from './CompareBonuses'
 import CompareChain from './CompareChain'
+import CompareDamage from './CompareDamage'
 import CompareEffects from './CompareEffects'
 import CompareMaterials from './CompareMaterials'
 import CompareSkills from './CompareSkills'
@@ -18,13 +20,16 @@ interface CharacterResultProps {
   sources: GearSources | null
   // The base stats of a level just chosen are on their way
   areBaseStatsLoading: boolean
+  enemy: Enemy
+  onEnemyChange: (enemy: Enemy) => void
 }
 
 // Everything that the comparison says of the two characters
-function CharacterResult({ left, right, sources, areBaseStatsLoading }: CharacterResultProps) {
+function CharacterResult(props: CharacterResultProps) {
+  const { left, right, sources, areBaseStatsLoading, enemy, onEnemyChange } = props
   const statsRef = useRef<HTMLDivElement>(null)
-  const first = useSideBuild(left, sources)
-  const second = useSideBuild(right, sources)
+  const first = useSideBuild(left, sources, enemy)
+  const second = useSideBuild(right, sources, enemy)
   const failed = [first, second].filter(({ hasFailed }) => hasFailed)
 
   // The "Riprova" button disappears with the error: the focus moves to the result (WCAG 2.4.3)
@@ -49,6 +54,12 @@ function CharacterResult({ left, right, sources, areBaseStatsLoading }: Characte
         {second.isTooExpensive && <TooExpensive side={right} maxCost={second.maxCost} />}
       </div>
       <CompareBonuses left={{ side: left, ...first }} right={{ side: right, ...second }} />
+      <CompareDamage
+        left={{ side: left, ...first }}
+        right={{ side: right, ...second }}
+        enemy={enemy}
+        onEnemyChange={onEnemyChange}
+      />
       <CompareEffects left={{ side: left, ...first }} right={{ side: right, ...second }} />
       <CompareChain left={left} right={right} />
       <CompareSkills left={left} right={right} />

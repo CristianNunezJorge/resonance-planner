@@ -39,5 +39,7 @@ export function useCatalogDetail<T>(id: string, load: (id: string, signal: Abort
   }, [])
 
   const state: DetailState<T> = answer?.id === id ? answer.state : { status: 'loading' }
-  return { state, retry }
+  // The last one that arrived, also for another id: who shows it must check whose it is
+  const latest = answer?.state.status === 'ready' ? { id: answer.id, detail: answer.state.detail } : null
+  return { state, latest, retry }
 }

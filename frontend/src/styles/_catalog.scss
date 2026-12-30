@@ -299,6 +299,14 @@
   }
 }
 
+// Where the two panels are side by side, the result is on the first screen: they keep the room of their closed fields
+// while the characters arrive, so nothing under them moves
+.compare-panel {
+  @include media-breakpoint-up(lg) {
+    min-height: 17.875rem;
+  }
+}
+
 .compare-side {
   display: block;
   color: $text-muted;
@@ -338,6 +346,47 @@
 
 .compare-row {
   margin-bottom: 1.25rem;
+}
+
+// The moves of a character with their damage: the name takes the room that the numbers leave
+.move-table {
+  --bs-table-bg: #{$module};
+  margin-bottom: 0;
+  font-variant-numeric: tabular-nums;
+
+  caption {
+    caption-side: top;
+    padding-top: 0;
+    color: $text-muted;
+  }
+
+  tbody th {
+    width: 99%;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+
+  thead th {
+    vertical-align: bottom;
+  }
+
+  td,
+  thead th:not(:first-child) {
+    text-align: right;
+  }
+
+  @include media-breakpoint-down(sm) {
+    font-size: 0.8125rem;
+
+    td,
+    th {
+      padding-inline: 0.375rem;
+    }
+
+    .compare-side {
+      font-size: 0.75rem;
+    }
+  }
 }
 
 // Up to three characters next to the names of the rows: on a phone everything is a bit smaller
