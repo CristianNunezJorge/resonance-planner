@@ -18,7 +18,7 @@ interface EchoTabProps {
 // The tab of the echoes asks for its data by itself: if they do not arrive, the other tabs work all the same (D156)
 function EchoTab({ weapons, characters, entries, rules }: EchoTabProps) {
   const { state, retry } = useEchoCatalog()
-  const own = useOwnEchoes()
+  const { state: own } = useOwnEchoes()
   const contentRef = useRef<HTMLDivElement>(null)
   const hasFailed = state.status === 'failed' || state.status === 'missing'
   const areOwnFailed = own.status === 'failed' || own.status === 'missing'

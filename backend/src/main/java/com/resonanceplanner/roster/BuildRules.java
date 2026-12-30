@@ -5,7 +5,6 @@ import com.resonanceplanner.catalog.Echo;
 import com.resonanceplanner.catalog.EchoStatCalculator;
 import com.resonanceplanner.catalog.ExpTrack;
 import com.resonanceplanner.catalog.GameRules;
-import com.resonanceplanner.catalog.SkillType;
 import com.resonanceplanner.catalog.UpgradeTrack;
 import com.resonanceplanner.roster.RosterGoal.EchoGoal;
 import com.resonanceplanner.roster.RosterGoal.SkillGoal;
@@ -70,13 +69,13 @@ public class BuildRules {
 
     private boolean checkSkillLevel(Map<String, String> problems, String field, int level, CharacterSkill node,
             int rank) {
-        int lowest = lowestLevel(node.getType());
+        int lowest = gameRules.lowestSkillLevel(node.getType());
         int highest = gameRules.skillMaxLevels().get(node.getType());
         if (level < lowest || level > highest) {
             problems.put(field, "Il livello va da " + lowest + " a " + highest + ".");
             return false;
         }
-        int allowed = highestLevel(node.getType(), node.getPosition(), rank);
+        int allowed = gameRules.highestSkillLevel(node.getType(), node.getPosition(), rank);
         if (level > allowed) {
             problems.put(field, "Con le ascensioni del personaggio questa abilità arriva al livello " + allowed + ".");
             return false;
@@ -93,11 +92,13 @@ public class BuildRules {
         Map<String, String> problems = new LinkedHashMap<>();
         for (SkillGoal skill : skills) {
             String name = nameOf(nodes.get(skill.skillId()));
-            if (skill.currentLevel() > highestLevel(skill.type(), skill.position(), progress.currentRank())) {
+            if (skill.currentLevel()
+                    > gameRules.highestSkillLevel(skill.type(), skill.position(), progress.currentRank())) {
                 problems.putIfAbsent("currentRank", "Con questa ascensione " + name + " non può essere al livello "
                         + skill.currentLevel() + ": cambia prima l'abilità.");
             }
-            if (skill.targetLevel() > highestLevel(skill.type(), skill.position(), progress.targetRank())) {
+            if (skill.targetLevel()
+                    > gameRules.highestSkillLevel(skill.type(), skill.position(), progress.targetRank())) {
                 problems.putIfAbsent("targetRank", "Con questo obiettivo " + name + " non può arrivare al livello "
                         + skill.targetLevel() + ": cambia prima l'abilità.");
             }
@@ -150,7 +151,7 @@ public class BuildRules {
             }
             totalCost += echo.getCost();
             if (details.sonataId() != null
-                    && echo.getSonatas().stream().noneMatch(sonata -> sonata.getId().equals(details.sonataId()))) {
+                    && !echo.canHave(details.sonataId())) {
                 problems.put(prefix + "sonataId", "Questo eco non può avere questo set.");
             }
             EchoGoal goal = entries.get(index).goal();
@@ -173,24 +174,6 @@ public class BuildRules {
         } else if (currentOk && echo.targetLevel() < echo.currentLevel()) {
             problems.put(prefix + "targetLevel", LOWER_GOAL);
         }
-    }
-
-    // The five main skills start from level 1; the others are locked, level 0, until the first upgrade
-    private static int lowestLevel(SkillType type) {
-        return UpgradeTrack.of(type) == UpgradeTrack.MAIN_SKILL ? 1 : 0;
-    }
-
-    // The upgrades are in order, each with its minimum rank: the level is as high as the ones the rank allows
-    private int highestLevel(SkillType type, int position, int rank) {
-        UpgradeTrack track = UpgradeTrack.of(type);
-        if (track == UpgradeTrack.INHERENT_SKILL) {
-            return gameRules.minRankOf(track, position) <= rank ? 1 : 0;
-        }
-        int level = lowestLevel(type);
-        while (level < gameRules.skillMaxLevels().get(type) && gameRules.minRankOf(track, level + 1) <= rank) {
-            level++;
-        }
-        return level;
     }
 
     // A stat bonus has no name in the catalog

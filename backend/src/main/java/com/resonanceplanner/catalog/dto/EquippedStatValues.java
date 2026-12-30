@@ -4,7 +4,7 @@ import com.resonanceplanner.catalog.BuildStats;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.math.BigDecimal;
 
-/** The stats of a character with a weapon, without echoes and without the effect of the weapon (D156). */
+/** The stats of a character with what it wears and unlocked (D156). */
 public record EquippedStatValues(
         @Schema(example = "10825") int hp,
         @Schema(description = "ATK del personaggio più quello dell'arma", example = "999") int atk,

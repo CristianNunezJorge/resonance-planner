@@ -1,9 +1,8 @@
 import { useRef } from 'react'
 import SelectField, { type SelectGroup } from '../../components/SelectField'
-import LevelPicker from '../progress/LevelPicker'
-import { REFINEMENTS } from '../roster/weapons'
 import type { SideKey } from './sideChoice'
 import { chosenWeapon, weaponSideId, type WeaponChoiceValues, type WeaponSide } from './weaponChoice'
+import WeaponValueFields from './WeaponValueFields'
 
 interface WeaponPanelProps {
   sideKey: SideKey
@@ -39,28 +38,7 @@ function WeaponPanel({ sideKey, title, weapons, side, onChange }: WeaponPanelPro
       />
       {side && (
         <>
-          <div className="compare-values">
-            <LevelPicker
-              id={id}
-              label="Livello"
-              value={side.level}
-              rules={side.rules}
-              ascensionLabel={(cap) => `Ascensione del livello ${cap} fatta`}
-              onLevel={(level) =>
-                onChange({ sideId, level: { level, ascended: false }, refinement: side.refinement })
-              }
-              onAscension={(ascended) =>
-                onChange({ sideId, level: { ...side.level, ascended }, refinement: side.refinement })
-              }
-            />
-            <SelectField
-              id={`${id}-refinement`}
-              label="Affinamento"
-              value={String(side.refinement)}
-              onChange={(value) => onChange({ sideId, level: side.level, refinement: Number(value) })}
-              options={REFINEMENTS.map((value) => ({ value: String(value), label: String(value) }))}
-            />
-          </div>
+          <WeaponValueFields id={id} side={side} onChange={onChange} />
           {side.isCustom && (
             <button type="button" className="btn btn-outline-light btn-sm mt-3" onClick={reset}>
               {side.own ? 'Torna ai valori del roster' : 'Torna ai valori di partenza'}

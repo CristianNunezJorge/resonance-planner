@@ -51,6 +51,8 @@ export interface CharacterSkill {
   description: string | null
   // Null for the skills without levels, like the Outro Skill
   maxLevel: number | null
+  // What a stat bonus gives at levels 1 and 2, null for the others (D156); missing while the previous backend answers
+  statByLevel?: StatValue[] | null
 }
 
 export interface MaterialCost {
@@ -200,17 +202,41 @@ export interface EchoStats {
   quality: number
 }
 
+// What a character wears and unlocked: what is missing does not count
 export interface BuildStatsRequest {
   level: number
   rank: number
-  weapon: { weaponId: string; level: number; rank: number } | null
-  echoes: EchoStatsRequest[]
+  // Without the refinement, the effect of the weapon does not count
+  weapon: { weaponId: string; level: number; rank: number; refinement: number } | null
+  // The one in slot 1 is the main one
+  echoes: (EchoStatsRequest & { slot: number; sonataId: string | null })[]
+  skills?: { skillId: string; level: number }[]
+  chainNodes?: number
 }
 
 export interface BuildStats {
   stats: EquippedStatValues
   // Healing and damage bonuses, only the ones the character has
   bonuses: StatValue[]
+  // The bonuses that are always on, already in the stats; missing, like the sets, while the previous backend answers
+  counted?: CountedBonus[]
+  sonatas?: WornSonata[]
+}
+
+export type BonusSource = 'WEAPON' | 'SONATA' | 'MAIN_ECHO' | 'INHERENT_SKILL' | 'STAT_BONUS' | 'CHAIN_NODE'
+
+export interface CountedBonus {
+  source: BonusSource
+  // Null for the stat bonuses of the skill tree
+  name: string | null
+  // The pieces of a set, or the number of a node of the chain
+  number: number | null
+  bonuses: StatValue[]
+}
+
+// A set of the echoes that a character wears, only with the effects that they turn on
+export interface WornSonata extends Sonata {
+  pieces: number
 }
 
 // GET /api/game/echoes/{id} (D145): a rarity is missing when its text is not known yet

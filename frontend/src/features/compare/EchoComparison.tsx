@@ -35,8 +35,8 @@ function EchoComparison({ sources, weapons, characters, entries }: EchoCompariso
   const [params, setParams] = useSearchParams()
   const names = new Map(characters.map(({ id, name }) => [id, name]))
   const groups = echoSideGroups(sources, names)
-  const left = readEcho(params, 'a', sources)
-  const right = readEcho(params, 'b', sources)
+  const left = readEcho(params, 'eco-a', sources)
+  const right = readEcho(params, 'eco-b', sources)
 
   const panelOf = (key: SideKey, title: string, side: EchoSide | null) => (
     <EchoPanel
@@ -46,8 +46,8 @@ function EchoComparison({ sources, weapons, characters, entries }: EchoCompariso
       side={side}
       statRules={sources.catalog.rules}
       rules={sources.rules}
-      onChoose={(sideId) => setParams((previous) => chooseEcho(previous, key, sideId), REPLACE)}
-      onChange={(values: EchoValues) => setParams((previous) => changeEcho(previous, key, values), REPLACE)}
+      onChoose={(sideId) => setParams((previous) => chooseEcho(previous, `eco-${key}`, sideId), REPLACE)}
+      onChange={(values: EchoValues) => setParams((previous) => changeEcho(previous, `eco-${key}`, values), REPLACE)}
     />
   )
 

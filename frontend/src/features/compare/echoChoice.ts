@@ -4,7 +4,7 @@ import type { EchoStatRules, EchoStatsRequest, EchoSummary, GameRules, StatCode,
 import type { EchoCatalog } from '../catalog/useEchoCatalog'
 import type { OwnedEcho } from '../roster/types'
 import { ownEchoId } from './paths'
-import { wholeNumberOf, withValues, type SideKey } from './sideChoice'
+import { wholeNumberOf, withValues } from './sideChoice'
 
 /** The values of an echo that can be changed in the comparison (D156). */
 export interface EchoValues {
@@ -39,10 +39,20 @@ export function maxLevelOf(rules: GameRules, rarity: number): number {
   return rules.echoMaxLevels?.[rarity] ?? 0
 }
 
-/** The echo in the address, or null when there is none or it does not exist: it can be written by hand. */
-export function readEcho(params: URLSearchParams, key: SideKey, sources: EchoSources): EchoSide | null {
+/**
+ * The echo in the address, or null when there is none or it does not exist: it can be written by hand.
+ *
+ * @param name the name of its parameter, like "eco-a": the ones of its values start with it
+ * @param startId the echo when the address says nothing
+ */
+export function readEcho(
+  params: URLSearchParams,
+  name: string,
+  sources: EchoSources,
+  startId = '',
+): EchoSide | null {
   const { catalog, owned, rules } = sources
-  const text = params.get(`eco-${key}`) ?? ''
+  const text = params.get(name) ?? startId
   const own = owned.find((item) => ownEchoId(item) === text) ?? null
   const echoId = OWN_ECHO.exec(text)?.[3] ?? text
   const echo = catalog.echoes.find(({ id }) => id === echoId)
@@ -50,16 +60,16 @@ export function readEcho(params: URLSearchParams, key: SideKey, sources: EchoSou
     return null
   }
   const start = startOf(echo, own, rules)
-  const wantedRarity = wholeNumberOf(params.get(`eco-${key}-rarita`))
+  const wantedRarity = wholeNumberOf(params.get(`${name}-rarita`))
   const rarity = wantedRarity !== null && raritiesOf(echo).includes(wantedRarity) ? wantedRarity : start.rarity
-  const wantedLevel = wholeNumberOf(params.get(`eco-${key}-livello`)) ?? start.level
+  const wantedLevel = wholeNumberOf(params.get(`${name}-livello`)) ?? start.level
   const values = {
     rarity,
     level: Math.min(wantedLevel, maxLevelOf(rules, rarity)),
-    mainStat: mainStatOf(params.get(`eco-${key}-principale`), echo, catalog.rules) ?? start.mainStat,
-    substats: substatsOf(params.get(`eco-${key}-secondarie`), catalog.rules) ?? start.substats,
+    mainStat: mainStatOf(params.get(`${name}-principale`), echo, catalog.rules) ?? start.mainStat,
+    substats: substatsOf(params.get(`${name}-secondarie`), catalog.rules) ?? start.substats,
   }
-  if (params.get(`eco-${key}-principale`) === NONE) {
+  if (params.get(`${name}-principale`) === NONE) {
     values.mainStat = null
   }
   return { echo, own, ...values, isCustom: JSON.stringify(values) !== JSON.stringify(start) }
@@ -96,23 +106,23 @@ function substatsOf(text: string | null, rules: EchoStatRules): StatValue[] | nu
 }
 
 /** The address with another echo, as it is in the roster or in the catalog. */
-export function chooseEcho(params: URLSearchParams, key: SideKey, sideId: string): URLSearchParams {
+export function chooseEcho(params: URLSearchParams, name: string, sideId: string): URLSearchParams {
   return withValues(params, {
-    [`eco-${key}`]: sideId,
-    [`eco-${key}-rarita`]: null,
-    [`eco-${key}-livello`]: null,
-    [`eco-${key}-principale`]: null,
-    [`eco-${key}-secondarie`]: null,
+    [name]: sideId,
+    [`${name}-rarita`]: null,
+    [`${name}-livello`]: null,
+    [`${name}-principale`]: null,
+    [`${name}-secondarie`]: null,
   })
 }
 
 /** The address with the same echo and other values. */
-export function changeEcho(params: URLSearchParams, key: SideKey, values: EchoValues): URLSearchParams {
+export function changeEcho(params: URLSearchParams, name: string, values: EchoValues): URLSearchParams {
   return withValues(params, {
-    [`eco-${key}-rarita`]: String(values.rarity),
-    [`eco-${key}-livello`]: String(values.level),
-    [`eco-${key}-principale`]: values.mainStat ?? NONE,
-    [`eco-${key}-secondarie`]: values.substats.map(({ stat, value }) => `${stat}:${value}`).join(',') || NONE,
+    [`${name}-rarita`]: String(values.rarity),
+    [`${name}-livello`]: String(values.level),
+    [`${name}-principale`]: values.mainStat ?? NONE,
+    [`${name}-secondarie`]: values.substats.map(({ stat, value }) => `${stat}:${value}`).join(',') || NONE,
   })
 }
 

@@ -1,10 +1,10 @@
-import { useRef } from 'react'
+import { useRef, type ReactNode } from 'react'
 import SelectField, { type SelectGroup } from '../../components/SelectField'
 import type { CharacterSkill, GameRules } from '../catalog/types'
 import LevelPicker from '../progress/LevelPicker'
 import { highestLevelOf, lowestLevelOf, rangeOf, skillLevelLabel, skillNameOf, trackOf } from '../roster/build'
 import { leveledSkillsOf, type CompareSide } from './compare'
-import { sideOf, type SideChoice, type SideKey } from './sideChoice'
+import type { SideChoice, SideKey } from './sideChoice'
 import type { SideState } from './useCompareSide'
 
 interface SidePanelProps {
@@ -14,17 +14,24 @@ interface SidePanelProps {
   choice: SideChoice
   state: SideState
   rules: GameRules
+  // What the character wears is not as at the start
+  isGearCustom: boolean
+  // The fields of weapon and echoes
+  gear: ReactNode
+  // Another character, or the same one as at the start
+  onChoose: (sideId: string) => void
   onChange: (choice: SideChoice) => void
 }
 
 // The choices of a side: who it is, and then every value that can be changed (D156)
-function SidePanel({ sideKey, title, characters, choice, state, rules, onChange }: SidePanelProps) {
+function SidePanel(props: SidePanelProps) {
+  const { sideKey, title, characters, choice, state, rules, isGearCustom, gear, onChoose, onChange } = props
   const panelRef = useRef<HTMLElement>(null)
 
   // The button disappears when it is pressed: the focus moves to its panel (WCAG 2.4.3)
   const reset = () => {
     panelRef.current?.focus()
-    onChange(sideOf(choice.sideId))
+    onChoose(choice.sideId)
   }
 
   return (
@@ -36,15 +43,16 @@ function SidePanel({ sideKey, title, characters, choice, state, rules, onChange 
         id={`${sideKey}-character`}
         label="Personaggio"
         value={choice.sideId}
-        onChange={(sideId) => onChange(sideOf(sideId))}
+        onChange={onChoose}
         options={[{ value: '', label: 'Scegli un personaggio' }, ...characters]}
       />
       {state.status === 'ready' && (
         <>
           <SideValues sideKey={sideKey} side={state.side} choice={choice} rules={rules} onChange={onChange} />
-          {state.side.isCustom && (
+          {gear}
+          {(state.side.isCustom || isGearCustom) && (
             <button type="button" className="btn btn-outline-light btn-sm mt-3" onClick={reset}>
-              {state.side.own ? 'Torna ai valori del roster' : 'Riporta tutto al massimo'}
+              {state.side.own ? 'Torna ai valori del roster' : 'Torna ai valori di partenza'}
             </button>
           )}
         </>

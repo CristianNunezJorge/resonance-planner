@@ -40,10 +40,10 @@ function WeaponWearer({ left, right, characters, entries, rules }: WeaponWearerP
 }
 
 function Stats({ wearer, left, right }: { wearer: Wearer; left: WeaponSide; right: WeaponSide }) {
-  const buildOf = ({ weapon, level, rank }: WeaponSide) => ({
+  const buildOf = ({ weapon, level, rank, refinement }: WeaponSide) => ({
     level: wearer.level.level,
     rank: wearer.rank,
-    weapon: { weaponId: weapon.id, level: level.level, rank },
+    weapon: { weaponId: weapon.id, level: level.level, rank, refinement },
     echoes: [],
   })
   const first = useBuildStats(wearer.characterId, buildOf(left))
@@ -57,8 +57,8 @@ function Stats({ wearer, left, right }: { wearer: Wearer; left: WeaponSide; righ
         answers={[first, second]}
       />
       <p className="small text-body-secondary">
-        Personaggio e arma da soli: qui non ci sono gli eco, i bonus delle abilità e l'effetto dell'arma, che spesso vale
-        solo in certe condizioni.
+        Personaggio e arma da soli, senza eco e abilità. Dell'effetto dell'arma conta solo la parte sempre attiva: quella
+        con una condizione no. Per il personaggio completo c'è la scheda Personaggi.
       </p>
     </>
   )

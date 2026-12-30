@@ -1,4 +1,4 @@
-import { substatCount } from '../catalog/echoStats'
+import { formatStat, statName, substatCount } from '../catalog/echoStats'
 import type { CharacterDetail, CharacterSkill, EchoSummary, SkillTrack } from '../catalog/types'
 import type { EchoCatalog } from '../catalog/useEchoCatalog'
 import { formatGameTerm } from '../catalog/format'
@@ -45,9 +45,10 @@ export function highestLevelOf(skill: CharacterSkill, rank: number, detail: Char
   return Math.max(lowestLevelOf(skill), ...steps.map((step) => step.step))
 }
 
-/** "Slash of Breaking Dawn"; a stat bonus has only its number. */
+/** "Slash of Breaking Dawn"; a stat bonus has no name, only its number and its stat. */
 export function skillNameOf(skill: CharacterSkill): string {
-  return skill.name ?? `Bonus alle statistiche ${skill.position}`
+  const stat = skill.statByLevel?.[0].stat
+  return skill.name ?? `Bonus alle statistiche ${skill.position}${stat ? ` (${statName(stat)})` : ''}`
 }
 
 /** The kind of the skill next to its name: game terms stay in English (D71). */
@@ -60,8 +61,10 @@ export function skillLevelLabel(skill: CharacterSkill, level: number): string {
   switch (trackOf(skill)) {
     case 'INHERENT_SKILL':
       return level === 0 ? 'Da sbloccare' : 'Sbloccata'
-    case 'STAT_BONUS':
-      return `${level} di ${skill.maxLevel}`
+    case 'STAT_BONUS': {
+      const gain = skill.statByLevel?.[level - 1]
+      return `${level} di ${skill.maxLevel}${gain ? ` (+${formatStat(gain)})` : ''}`
+    }
     default:
       return String(level)
   }

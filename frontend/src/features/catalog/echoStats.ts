@@ -23,6 +23,10 @@ const PERCENT_STATS: Record<StatCode, string> = {
   HEAVY_ATTACK_DMG: 'Heavy Attack DMG Bonus',
   RESONANCE_SKILL_DMG: 'Resonance Skill DMG Bonus',
   RESONANCE_LIBERATION_DMG: 'Resonance Liberation DMG Bonus',
+  // Never on an echo: only from the effects that are always on
+  ECHO_SKILL_DMG: 'Echo Skill DMG Bonus',
+  COORDINATED_ATTACK_DMG: 'Coordinated Attack DMG Bonus',
+  OUTRO_SKILL_DMG: 'Outro Skill DMG Bonus',
 }
 
 export function statName(stat: StatCode): string {

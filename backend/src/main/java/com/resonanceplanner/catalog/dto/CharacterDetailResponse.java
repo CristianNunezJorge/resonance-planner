@@ -3,6 +3,7 @@ package com.resonanceplanner.catalog.dto;
 import com.resonanceplanner.catalog.BaseStats;
 import com.resonanceplanner.catalog.CharacterSkill;
 import com.resonanceplanner.catalog.Element;
+import com.resonanceplanner.catalog.FixedBonusCalculator;
 import com.resonanceplanner.catalog.GameCharacter;
 import com.resonanceplanner.catalog.GameRules;
 import com.resonanceplanner.catalog.ResonanceChainNode;
@@ -70,11 +71,20 @@ public record CharacterDetailResponse(
             @Schema(description = "null per i bonus alle statistiche", nullable = true,
                     example = "Jinhsi's Spectro DMG Bonus is increased by 20%.") String description,
             @Schema(description = "null per le abilità senza livelli, come la Outro Skill", nullable = true,
-                    example = "1") Integer maxLevel) {
+                    example = "1") Integer maxLevel,
+            @Schema(description = "Solo per i bonus alle statistiche: quanto danno ai livelli 1 e 2",
+                    nullable = true) List<StatValue> statByLevel) {
 
-        static SkillResponse from(CharacterSkill skill, GameRules gameRules) {
+        static SkillResponse from(CharacterSkill skill, GameRules gameRules, FixedBonusCalculator fixedBonuses) {
             return new SkillResponse(skill.getId(), skill.getType(), skill.getPosition(), skill.getName(),
-                    skill.getDescription(), gameRules.maxSkillLevel(skill.getType()));
+                    skill.getDescription(), gameRules.maxSkillLevel(skill.getType()),
+                    skill.getType() == SkillType.STAT_BONUS ? statByLevelOf(skill, fixedBonuses) : null);
+        }
+
+        private static List<StatValue> statByLevelOf(CharacterSkill skill, FixedBonusCalculator fixedBonuses) {
+            return fixedBonuses.ofStatNode(skill.getCharacter().getId(), skill.getPosition()).stream()
+                    .map(StatValue::from)
+                    .toList();
         }
     }
 
@@ -90,13 +100,14 @@ public record CharacterDetailResponse(
 
     /** The skills and the nodes must already be in the order to show. */
     public static CharacterDetailResponse from(GameCharacter character, List<UpgradeCost> costs,
-            List<CharacterSkill> skills, List<ResonanceChainNode> resonanceChain, GameRules gameRules) {
+            List<CharacterSkill> skills, List<ResonanceChainNode> resonanceChain, GameRules gameRules,
+            FixedBonusCalculator fixedBonuses) {
         return new CharacterDetailResponse(character.getId(), character.getName(), character.getElement(),
                 character.getWeaponType(), character.getRarity(), character.getRole(), character.getIcon(),
                 StatsResponse.of(character.getBaseStats(), gameRules),
                 AscensionResponse.listOf(ofTrack(costs, UpgradeTrack.CHARACTER_ASCENSION), gameRules.ascensionLevels()),
                 SkillCostResponse.listOf(costs, gameRules),
-                skills.stream().map(skill -> SkillResponse.from(skill, gameRules)).toList(),
+                skills.stream().map(skill -> SkillResponse.from(skill, gameRules, fixedBonuses)).toList(),
                 resonanceChain.stream().map(ChainNodeResponse::from).toList());
     }
 

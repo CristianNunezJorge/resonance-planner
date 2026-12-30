@@ -25,15 +25,15 @@ export interface WeaponComparisonProps {
 function WeaponComparison({ weapons, owned, characters, entries, rules }: WeaponComparisonProps) {
   const [params, setParams] = useSearchParams()
   const resultRef = useRef<HTMLDivElement>(null)
-  const left = readWeapon(params, 'a', weapons, owned, rules)
-  const right = readWeapon(params, 'b', weapons, owned, rules)
+  const left = readWeapon(params, 'arma-a', weapons, owned, rules)
+  const right = readWeapon(params, 'arma-b', weapons, owned, rules)
   const leftData = useWeaponData(left)
   const rightData = useWeaponData(right)
   const data = [leftData, rightData]
   const groups = weaponGroups(weapons, owned)
 
   const change = (key: SideKey, choice: WeaponChoiceValues) =>
-    setParams((previous) => writeWeapon(previous, key, choice), { replace: true, preventScrollReset: true })
+    setParams((previous) => writeWeapon(previous, `arma-${key}`, choice), { replace: true, preventScrollReset: true })
 
   // The "Riprova" button disappears with the error: the focus moves to the result (WCAG 2.4.3)
   const retry = () => {
