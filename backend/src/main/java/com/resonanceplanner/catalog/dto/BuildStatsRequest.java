@@ -17,18 +17,17 @@ import java.util.List;
  */
 public record BuildStatsRequest(
         @Schema(description = "Livello del personaggio", example = "90")
-        @NotNull(message = "Inserisci il livello.") Integer level,
+        @NotNull(message = LEVEL_MISSING) Integer level,
         @Schema(description = "Grado di ascensione del personaggio", example = "6")
-        @NotNull(message = "Inserisci il grado di ascensione.") Integer rank,
+        @NotNull(message = RANK_MISSING) Integer rank,
         @Schema(description = "null = senza arma", nullable = true, types = {"object", "null"})
         @Valid WornWeapon weapon,
         @Schema(description = "Gli eco, al massimo cinque e con costo totale 12")
-        @NotNull(message = "Inserisci gli eco, anche nessuno.")
-        @Size(max = MAX_ECHOES, message = "Un personaggio ha al massimo 5 eco.")
+        @NotNull(message = ECHOES_MISSING) @Size(max = MAX_ECHOES, message = TOO_MANY_ECHOES)
         List<@NotNull(message = "Questo eco è vuoto.") @Valid WornEcho> echoes,
         @Schema(description = "I livelli delle abilità: contano le Inherent Skill e i bonus alle statistiche. "
                 + "null = nessuna", nullable = true)
-        @Size(max = MAX_SKILLS, message = "Queste abilità sono troppe.")
+        @Size(max = MAX_SKILLS, message = TOO_MANY_SKILLS)
         List<@NotNull(message = "Questa abilità è vuota.") @Valid SkillLevel> skills,
         @Schema(description = "I nodi attivi della catena, da 0 a 6. null = nessuno", nullable = true, example = "2")
         @Min(value = 0, message = CHAIN_RANGE) @Max(value = MAX_CHAIN_NODES, message = CHAIN_RANGE)
@@ -38,14 +37,15 @@ public record BuildStatsRequest(
         @Valid EnemyTarget enemy,
         @Schema(description = "Le mosse da sommare contro il nemico. null o senza mosse = ogni mossa di danno una "
                 + "volta", nullable = true, types = {"object", "null"})
-        @Valid RotationRequest rotation) {
+        @Valid RotationRequest rotation,
+        @Schema(description = "Gli altri due della squadra: quello che danno al personaggio si può accendere nella "
+                + "rotazione. Vuoto = una squadra di uno solo; null = non è in una squadra", nullable = true)
+        @Size(max = MAX_COMPANIONS, message = "Un personaggio ha al massimo 2 compagni.")
+        List<@NotNull(message = "Questo compagno è vuoto.") @Valid CompanionRequest> companions)
+        implements EquippedBuild {
 
-    private static final int MAX_ECHOES = 5;
-    // Eleven have levels: five main skills, two inherent skills and four stat bonuses
-    private static final int MAX_SKILLS = 11;
-    private static final int MAX_CHAIN_NODES = 6;
+    private static final int MAX_COMPANIONS = 2;
     private static final int MAX_REFINEMENT = 5;
-    private static final String CHAIN_RANGE = "I nodi della catena vanno da 0 a 6.";
     private static final String REFINEMENT_RANGE = "L'affinamento va da 1 a 5.";
     private static final int MAX_ENEMY_LEVEL = 150;
     private static final int MAX_RESISTANCE = 100;

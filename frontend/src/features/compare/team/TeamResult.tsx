@@ -3,10 +3,12 @@ import ErrorState from '../../../components/ErrorState'
 import type { Enemy } from '../../catalog/types'
 import type { EquippedSide, GearSources } from '../sideGear'
 import TooExpensive from '../TooExpensive'
+import type { TeamKey } from '../sideChoice'
 import { TEAM_TITLES, type TeamMember } from './team'
 import TeamDamage from './TeamDamage'
 import TeamEffects from './TeamEffects'
 import TeamStats from './TeamStats'
+import type { RotationChanges, TeamRotation } from './teamRotation'
 import { useTeamBuilds } from './useTeam'
 
 interface TeamResultProps {
@@ -19,15 +21,18 @@ interface TeamResultProps {
   isLoading: boolean
   enemy: Enemy
   onEnemyChange: (enemy: Enemy) => void
+  rotations: Record<TeamKey, TeamRotation>
+  onRotationsChange: (changes: RotationChanges) => void
+  onSecondsChange: (team: TeamKey, seconds: number | null) => void
 }
 
 // Everything that the comparison says of the two teams
-function TeamResult({ first, second, sources, isLoading, enemy, onEnemyChange }: TeamResultProps) {
+function TeamResult(props: TeamResultProps) {
+  const { first, second, sources, isLoading, enemy, rotations } = props
   const statsRef = useRef<HTMLDivElement>(null)
-  const fight = { enemy, rotation: null }
   const teams = [
-    { title: TEAM_TITLES.a, members: useTeamBuilds(first, sources, fight) },
-    { title: TEAM_TITLES.b, members: useTeamBuilds(second, sources, fight) },
+    { title: TEAM_TITLES.a, members: useTeamBuilds('a', first, sources, enemy, rotations.a) },
+    { title: TEAM_TITLES.b, members: useTeamBuilds('b', second, sources, enemy, rotations.b) },
   ]
   const everyone = teams.flatMap(({ members }) => members)
   const failed = everyone.filter(({ hasFailed }) => hasFailed)
@@ -72,17 +77,21 @@ function TeamResult({ first, second, sources, isLoading, enemy, onEnemyChange }:
             ))}
           </div>
           <p className="small text-body-secondary">
-            ▲ è il valore più alto tra tutti i personaggi delle due squadre. Ogni personaggio è da solo: gli effetti che
-            riceve dagli altri si leggono qui sotto e non sono nei numeri.
+            ▲ è il valore più alto tra tutti i personaggi delle due squadre. Qui ogni personaggio è da solo: gli aiuti
+            degli altri si accendono più sotto, nelle rotazioni.
           </p>
         </div>
       </section>
       <TeamDamage
-        first={teams[0].members}
-        second={teams[1].members}
+        teams={{
+          a: { members: teams[0].members, seconds: rotations.a.seconds },
+          b: { members: teams[1].members, seconds: rotations.b.seconds },
+        }}
         isLoading={isLoading}
         enemy={enemy}
-        onEnemyChange={onEnemyChange}
+        onEnemyChange={props.onEnemyChange}
+        onRotationsChange={props.onRotationsChange}
+        onSecondsChange={props.onSecondsChange}
       />
       <section className="mb-4" aria-labelledby="team-effects">
         <h2 id="team-effects" className="h4 terminal-section-title">

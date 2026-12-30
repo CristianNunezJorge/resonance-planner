@@ -4,7 +4,6 @@ import com.resonanceplanner.catalog.AvailableEffect.ActiveEffect;
 import com.resonanceplanner.catalog.AvailableEffect.ModifierValue;
 import com.resonanceplanner.catalog.ConditionalEffects.Scaling;
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
@@ -32,8 +31,11 @@ public record Loadout(BaseStats base, CharacterPercents percents, int weaponAtk,
      */
     public Fighter with(List<ActiveEffect> effects, List<DamageModifier> written, List<StatBonus> writtenStats) {
         List<StatBonus> direct = new ArrayList<>(writtenStats);
+        // What a companion gives is worth zero when its stat is too low
         valuesOf(effects).filter(item -> item.isStat() && item.scaling() == null)
-                .forEach(item -> direct.add(item.toBonus(null)));
+                .map(item -> item.toBonus(null))
+                .filter(bonus -> bonus.value().signum() > 0)
+                .forEach(direct::add);
         BuildStats before = statsWith(direct);
         List<StatBonus> all = new ArrayList<>(direct);
         valuesOf(effects).filter(item -> item.isStat() && item.scaling() != null)
@@ -96,14 +98,7 @@ public record Loadout(BaseStats base, CharacterPercents percents, int weaponAtk,
         }
 
         private BigDecimal total(BuildStats stats) {
-            return (scaling() == null ? item.value() : scaled(stats)).multiply(stacks);
-        }
-
-        // Only the whole steps count, as the text of the game says: "for every 1% over 150%"
-        private BigDecimal scaled(BuildStats stats) {
-            BigDecimal over = stats.valueOf(scaling().stat()).subtract(scaling().above()).max(BigDecimal.ZERO);
-            BigDecimal steps = over.divide(scaling().step(), 0, RoundingMode.DOWN);
-            return item.value().multiply(steps).min(scaling().max());
+            return item.valueWith(stats).multiply(stacks);
         }
     }
 }

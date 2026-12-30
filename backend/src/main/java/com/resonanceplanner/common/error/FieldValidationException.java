@@ -1,5 +1,6 @@
 package com.resonanceplanner.common.error;
 
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
@@ -15,6 +16,24 @@ public class FieldValidationException extends ApiException {
 
     /** Several fields are wrong at once: the user sees every message together instead of fixing one at a time. */
     public FieldValidationException(Map<String, String> fields) {
-        super(ErrorCode.VALIDATION_ERROR, ErrorCode.VALIDATION_ERROR.defaultMessage(), fields);
+        this(ErrorCode.VALIDATION_ERROR.defaultMessage(), fields);
+    }
+
+    private FieldValidationException(String message, Map<String, String> fields) {
+        super(ErrorCode.VALIDATION_ERROR, message, fields);
+    }
+
+    /** Stops here when there is at least one problem: each one has the path of its field and its message. */
+    public static void throwIfAny(Map<String, String> problems) {
+        if (!problems.isEmpty()) {
+            throw new FieldValidationException(problems);
+        }
+    }
+
+    /** The same error for an object inside the request: the prefix is its path, like "companions[0].". */
+    public FieldValidationException inside(String prefix) {
+        Map<String, String> fields = new LinkedHashMap<>();
+        getFields().forEach((field, message) -> fields.put(prefix + field, message));
+        return new FieldValidationException(getMessage(), fields);
     }
 }

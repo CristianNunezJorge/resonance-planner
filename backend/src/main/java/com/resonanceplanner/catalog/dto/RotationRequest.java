@@ -35,9 +35,10 @@ public record RotationRequest(
         Integer seconds) {
 
     private static final int MAX_PHASES = 8;
-    // A character has at most about 25 effects. All together they must stay under max-token-count of application.yml
+    // A character has at most about 45 effects, 25 of its own and 20 of its companions. All together the moves and the
+    // effects must stay under max-token-count of application.yml
     private static final int MAX_MOVES = 40;
-    private static final int MAX_EFFECTS = 30;
+    private static final int MAX_EFFECTS = 50;
     private static final int MAX_BONUSES = 10;
     private static final int MAX_TIMES = 99;
     private static final int MAX_STACKS = 999;

@@ -1,14 +1,13 @@
 import { useRef, useState } from 'react'
 import LazyDetails from '../../../components/LazyDetails'
-import NumberField from '../../../components/NumberField'
-import type { ConditionalEffect } from '../../catalog/types'
 import { sideLabel } from '../compare'
 import type { SideKey } from '../sideChoice'
 import type { EquippedSide } from '../sideGear'
 import type { SideBuild } from '../useSideBuild'
 import MoveShares from './MoveShares'
 import PhaseFields from './PhaseFields'
-import { hasMoves, isEmpty, MAX_PHASES, MAX_SECONDS, nextPhaseOf, type Phase, type Rotation } from './rotation'
+import { hasMoves, isEmpty, MAX_PHASES, nextPhaseOf, summaryOf, type Phase, type Rotation } from './rotation'
+import SecondsField from './SecondsField'
 
 interface RotationPanelProps {
   sideKey: SideKey
@@ -18,12 +17,20 @@ interface RotationPanelProps {
   onChange: (rotation: Rotation) => void
   // Null when the other side is another character, or has no rotation
   onCopy: (() => void) | null
+  // The others of its team, that give it some effects. A team has a single duration, so there is no field for it here
+  companions?: Companion[]
+}
+
+/** Another character of the same team. */
+export interface Companion {
+  id: string
+  name: string
 }
 
 const EMPTY: Rotation = { phases: [{ moves: [], effects: [], bonuses: [] }], seconds: null }
 
 // The rotation of a character (D156): the moves, the effects that are on while they are done, and what they are worth
-function RotationPanel({ sideKey, side, build, rotation, onChange, onCopy }: RotationPanelProps) {
+function RotationPanel({ sideKey, side, build, rotation, onChange, onCopy, companions }: RotationPanelProps) {
   const panelRef = useRef<HTMLDivElement>(null)
   // The phases have no name of their own, only a place: when one leaves, all of them start again, or the open lists and
   // the half-written fields of a phase would move to the next one
@@ -85,6 +92,7 @@ function RotationPanel({ sideKey, side, build, rotation, onChange, onCopy }: Rot
             element={side.detail.element}
             moves={build.known?.damage ?? null}
             effects={build.known?.effects ?? null}
+            companions={companions}
             result={build.rotation?.phases[index] ?? null}
             isLoading={build.areMovesLoading}
             onChange={(next) => changePhase(index, next)}
@@ -96,16 +104,13 @@ function RotationPanel({ sideKey, side, build, rotation, onChange, onCopy }: Rot
             Aggiungi una fase
           </button>
         )}
-        <NumberField
-          id={`${sideKey}-seconds`}
-          label="Durata in secondi (facoltativa)"
-          value={seconds}
-          min={1}
-          max={MAX_SECONDS}
-          isOptional
-          onChange={(value) => onChange({ ...rotation, seconds: value })}
-          hint="Serve per i danni al secondo."
-        />
+        {!companions && (
+          <SecondsField
+            id={`${sideKey}-seconds`}
+            value={seconds}
+            onChange={(value) => onChange({ ...rotation, seconds: value })}
+          />
+        )}
         <MoveShares moves={build.known?.damage ?? null} rotation={build.rotation} isLoading={build.areMovesLoading} />
         {!isEmpty(rotation) && (
           <button type="button" className="btn btn-outline-light btn-sm mt-3" onClick={clear}>
@@ -115,21 +120,6 @@ function RotationPanel({ sideKey, side, build, rotation, onChange, onCopy }: Rot
       </div>
     </LazyDetails>
   )
-}
-
-// The address can still have an effect of another weapon: once the ones of the character are known, it is left out
-function summaryOf({ phases }: Rotation, available: ConditionalEffect[] | null): string {
-  const count = phases.flatMap(({ moves }) => moves).reduce((total, { times }) => total + times, 0)
-  const moves = count === 0 ? 'ogni mossa una volta' : count === 1 ? '1 mossa' : `${count} mosse`
-  const active = new Set(phases.flatMap((phase) => phase.effects.map(({ effectId }) => effectId)))
-  const effects = available ? available.filter(({ id }) => active.has(id)).length : active.size
-  return [
-    moves,
-    phases.length > 1 && `${phases.length} fasi`,
-    effects > 0 && (effects === 1 ? '1 effetto acceso' : `${effects} effetti accesi`),
-  ]
-    .filter(Boolean)
-    .join(', ')
 }
 
 export default RotationPanel

@@ -7,6 +7,7 @@ import PhaseBonuses from './PhaseBonuses'
 import PhaseEffects from './PhaseEffects'
 import PhaseMoves from './PhaseMoves'
 import { MAX_MOVES, MAX_TIMES, type Phase } from './rotation'
+import type { Companion } from './RotationPanel'
 
 interface PhaseFieldsProps {
   id: string
@@ -17,6 +18,7 @@ interface PhaseFieldsProps {
   // What the character can do and have on, null until it is known
   moves: MoveDamage[] | null
   effects: ConditionalEffect[] | null
+  companions?: Companion[]
   result: PhaseDamage | null
   isLoading: boolean
   onChange: (phase: Phase) => void
@@ -26,7 +28,7 @@ interface PhaseFieldsProps {
 
 // A phase of a rotation: its moves, and what is on while they are done
 function PhaseFields(props: PhaseFieldsProps) {
-  const { id, number, phase, element, moves, effects, result, isLoading, onChange, onRemove } = props
+  const { id, number, phase, element, moves, effects, companions, result, isLoading, onChange, onRemove } = props
   const listRef = useRef<HTMLDivElement>(null)
 
   // The same move again is one more time, not another line
@@ -78,12 +80,14 @@ function PhaseFields(props: PhaseFieldsProps) {
         id={`${id}-add`}
         moves={moves}
         element={element}
+        isLoading={isLoading}
         isFull={phase.moves.length >= MAX_MOVES}
         onAdd={addMove}
       />
       <PhaseEffects
         id={id}
         effects={effects}
+        companions={companions}
         isLoading={isLoading}
         chosen={phase.effects}
         onChange={(next) => onChange({ ...phase, effects: next })}

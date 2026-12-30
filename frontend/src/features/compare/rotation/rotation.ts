@@ -1,4 +1,4 @@
-import type { RotationRequest, StatCode } from '../../catalog/types'
+import type { ConditionalEffect, RotationRequest, StatCode } from '../../catalog/types'
 import { wholeNumberOf, withValues, type SideKey } from '../sideChoice'
 
 // The rotation of a side (D156): its moves in phases, each one with its own effects on. It is in the address like every
@@ -69,7 +69,7 @@ export const MAX_MOVES = 40
 export const MAX_TIMES = 99
 export const MAX_BONUSES = 10
 export const MAX_SECONDS = 600
-const MAX_EFFECTS = 30
+const MAX_EFFECTS = 50
 const MAX_STACKS = 999
 const HIGHEST_BONUS = 10_000
 
@@ -81,7 +81,6 @@ const BONUS_VALUE = /^\d{1,5}(\.\d{1,2})?$/
 /** The rotation in the address, which can be written by hand: what is not possible counts as not chosen. */
 export function readRotation(params: URLSearchParams, key: SideKey): Rotation {
   const count = Math.min(Math.max(wholeNumberOf(params.get(`${key}-fasi`)) ?? 1, 1), MAX_PHASES)
-  const seconds = wholeNumberOf(params.get(`${key}-durata`))
   const numbers = Array.from({ length: count }, (_, index) => index + 1)
   return {
     phases: numbers.map((number) => ({
@@ -93,8 +92,14 @@ export function readRotation(params: URLSearchParams, key: SideKey): Rotation {
         .map(([effectId, stacks]) => ({ effectId, stacks })),
       bonuses: bonusesIn(params.get(`${key}-bonus-${number}`)),
     })),
-    seconds: seconds !== null && seconds >= 1 && seconds <= MAX_SECONDS ? seconds : null,
+    seconds: secondsOf(params.get(`${key}-durata`)),
   }
+}
+
+/** A duration in the address, null when it is not possible. */
+export function secondsOf(text: string | null): number | null {
+  const seconds = wholeNumberOf(text)
+  return seconds !== null && seconds >= 1 && seconds <= MAX_SECONDS ? seconds : null
 }
 
 export function writeRotation(params: URLSearchParams, key: SideKey, { phases, seconds }: Rotation): URLSearchParams {
@@ -124,6 +129,22 @@ export function nextPhaseOf({ phases }: Rotation): Phase {
 
 export function hasMoves({ phases }: Rotation): boolean {
   return phases.some(({ moves }) => moves.length > 0)
+}
+
+/** What it counts, in a few words: "12 mosse, 2 fasi, 3 effetti accesi". The effects are null until they are known. */
+export function summaryOf({ phases }: Rotation, available: ConditionalEffect[] | null): string {
+  const count = phases.flatMap(({ moves }) => moves).reduce((total, { times }) => total + times, 0)
+  const moves = count === 0 ? 'ogni mossa una volta' : count === 1 ? '1 mossa' : `${count} mosse`
+  // The address can still have an effect of another weapon: once the ones of the character are known, it is left out
+  const active = new Set(phases.flatMap((phase) => phase.effects.map(({ effectId }) => effectId)))
+  const effects = available ? available.filter(({ id }) => active.has(id)).length : active.size
+  return [
+    moves,
+    phases.length > 1 && `${phases.length} fasi`,
+    effects > 0 && (effects === 1 ? '1 effetto acceso' : `${effects} effetti accesi`),
+  ]
+    .filter(Boolean)
+    .join(', ')
 }
 
 /** Nothing is chosen yet. */

@@ -216,6 +216,14 @@ export interface BuildStatsRequest {
   enemy?: Enemy | null
   // Null, or without moves: every move that deals damage counts once
   rotation?: RotationRequest | null
+  // The others of the team, to know what they give to this one. Empty for a team of one, null out of a team
+  companions?: CompanionRequest[]
+}
+
+export type CompanionRequest = Omit<BuildStatsRequest, 'enemy' | 'rotation' | 'companions'> & {
+  characterId: string
+  // It leaves the field right before: only so it gives its effects for the next one
+  entersBefore: boolean
 }
 
 /** The moves to add up, in phases: each one has its own effects on (D156). */
@@ -273,7 +281,15 @@ export interface ConditionalEffect {
   number: number | null
   // The text of the game, which also says the condition
   text: string
-  target: 'SELF' | 'TEAM'
+  // For who has it, for the whole team, for everyone else, or only for who enters after
+  target: 'SELF' | 'TEAM' | 'OTHERS' | 'NEXT'
+  // The companion that gives it, null for the ones of the character; missing, like the next two, while the previous
+  // backend answers
+  giverId?: string | null
+  // Who gives it has two modes that exclude each other, and this effect needs this one
+  mode?: string | null
+  // Only the strongest effect of the same group counts, null when it is the only one
+  group?: string | null
   // How many times it can count together
   maxStacks: number
   // It has no condition: it already counts, and cannot be switched off

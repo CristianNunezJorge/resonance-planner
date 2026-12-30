@@ -7,12 +7,13 @@ interface AddMoveProps {
   id: string
   moves: MoveDamage[] | null
   element: GameElement
+  isLoading: boolean
   isFull: boolean
   onAdd: (moveId: string) => void
 }
 
 // The button adds, not the choice: with the keyboard the list changes at every arrow (WCAG 3.2.2)
-function AddMove({ id, moves, element, isFull, onAdd }: AddMoveProps) {
+function AddMove({ id, moves, element, isLoading, isFull, onAdd }: AddMoveProps) {
   const [chosen, setChosen] = useState('')
   const withDamage = moves?.filter(({ kind }) => kind === 'DAMAGE') ?? []
   const isKnown = withDamage.some((move) => move.id === chosen)
@@ -24,7 +25,7 @@ function AddMove({ id, moves, element, isFull, onAdd }: AddMoveProps) {
         value={isKnown ? chosen : ''}
         onChange={setChosen}
         options={[
-          { value: '', label: moves ? 'Scegli una mossa' : 'Mosse in arrivo…' },
+          { value: '', label: moves ? 'Scegli una mossa' : isLoading ? 'Mosse in arrivo…' : 'Mosse non disponibili' },
           ...skillsOf(withDamage).map((skill) => ({
             label: skillTitle(skill),
             options: withDamage

@@ -9,6 +9,7 @@ import { hasFailed } from '../useCompareSide'
 import { useFieldsContext, type ComparisonProps } from '../useFieldsContext'
 import { useRetryFailed } from '../useRetryFailed'
 import { copyTeam, TEAM_TITLES } from './team'
+import { readTeamRotation, writeRotations, writeSeconds } from './teamRotation'
 import TeamResult from './TeamResult'
 import { useTeam } from './useTeam'
 
@@ -85,6 +86,9 @@ function TeamComparison(props: ComparisonProps) {
             isLoading={isLoading}
             enemy={readEnemy(params)}
             onEnemyChange={(enemy) => context.onUpdate((previous) => writeEnemy(previous, enemy))}
+            rotations={{ a: readTeamRotation(params, 'a'), b: readTeamRotation(params, 'b') }}
+            onRotationsChange={(changes) => context.onUpdate((previous) => writeRotations(previous, changes))}
+            onSecondsChange={(team, seconds) => context.onUpdate((previous) => writeSeconds(previous, team, seconds))}
           />
         )}
       </div>
