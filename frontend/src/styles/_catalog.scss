@@ -340,6 +340,28 @@
   margin-bottom: 1.25rem;
 }
 
+// Up to three characters next to the names of the rows: on a phone everything is a bit smaller
+.team-table {
+  @include media-breakpoint-down(sm) {
+    font-size: 0.8125rem;
+
+    td,
+    th {
+      padding: 0.5rem 0.25rem;
+    }
+
+    .compare-side {
+      font-size: 0.75rem;
+    }
+  }
+}
+
+.team-effects {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
 // The echo chosen for a slot of a character, next to its number
 .echo-slot-name {
   display: inline-flex;

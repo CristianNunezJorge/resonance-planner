@@ -1,0 +1,101 @@
+// The selects whose options have an icon (D157): the browser draws its own select with our style, so keyboard, screen
+// readers and forms work as before. Where it cannot (Firefox), this block is ignored: the select has only the text.
+@supports (appearance: base-select) {
+  .select-icons {
+    // The arrow of Bootstrap stays: it is a background of .form-select
+    &,
+    &::picker(select) {
+      appearance: base-select;
+    }
+
+    &::picker-icon {
+      display: none;
+    }
+
+    // The height of a line of text, like the other selects next to it
+    > button .item-icon {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    > button,
+    option {
+      .item-icon {
+        border: 0;
+      }
+    }
+
+    > button {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      width: 100%;
+      min-width: 0;
+
+      .select-label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+
+    &::picker(select) {
+      // As wide as its select, a bit more when that is very narrow: the long names go to a new line
+      max-width: max(anchor-size(width), 16rem);
+      max-height: min(24rem, 60vh);
+      margin-block: 0.25rem;
+      padding: 0.25rem;
+      border: 1px solid $border-field;
+      border-radius: $border-radius;
+      background-color: $module;
+      color: $text-neon;
+      box-shadow: $box-shadow;
+      scrollbar-color: $border-field transparent;
+    }
+
+    option {
+      gap: 0.5rem;
+      align-items: center;
+      min-height: 2.25rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: $border-radius-sm;
+      white-space: normal;
+
+      &:hover,
+      &:focus {
+        background-color: $module-raised;
+      }
+
+      &:focus {
+        outline: 2px solid $primary;
+        outline-offset: -2px;
+      }
+
+      &:checked {
+        color: $primary;
+      }
+
+      // The chosen one is not told only by its colour
+      &::checkmark {
+        order: 1;
+        margin-inline-start: auto;
+      }
+    }
+
+    optgroup {
+      color: $text-muted;
+      font-size: $font-size-sm;
+      font-weight: 700;
+
+      option {
+        color: $text-neon;
+        font-size: $font-size-base;
+        font-weight: 400;
+
+        &:checked {
+          color: $primary;
+        }
+      }
+    }
+  }
+}

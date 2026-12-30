@@ -1,12 +1,10 @@
-import { Link } from 'react-router'
-import CharacterAvatar from '../../components/CharacterAvatar'
 import { formatGameTerm, formatNumber } from '../catalog/format'
-import { catalogCharacterPath } from '../catalog/paths'
 import Stars from '../catalog/Stars'
 import type { BuildStats } from '../catalog/types'
 import BuildStatRows from './BuildStatRows'
-import { isSameCharacter, sideLabel } from './compare'
+import { isSameCharacter } from './compare'
 import CompareTable, { CompareNumberRow, CompareRow } from './CompareTable'
+import { ElementBadge, SideHead, WornEchoes, WornWeapon } from './SideCells'
 import type { EquippedSide } from './sideGear'
 
 interface CompareStatsProps {
@@ -23,7 +21,7 @@ function CompareStats({ left, right, builds, isLoading }: CompareStatsProps) {
   return (
     <CompareTable
       caption={`${left.detail.name} e ${right.detail.name} a confronto`}
-      heads={[<Head side={left} />, <Head side={right} />]}
+      heads={[<SideHead side={left} />, <SideHead side={right} />]}
     >
       <CompareNumberRow
         label="Livello"
@@ -37,8 +35,8 @@ function CompareStats({ left, right, builds, isLoading }: CompareStatsProps) {
       />
       {left.gear && right.gear && (
         <>
-          <CompareRow label="Arma" cells={[<Weapon side={left} />, <Weapon side={right} />]} />
-          <CompareRow label="Eco" cells={[<Echoes side={left} />, <Echoes side={right} />]} />
+          <CompareRow label="Arma" cells={[<WornWeapon side={left} />, <WornWeapon side={right} />]} />
+          <CompareRow label="Eco" cells={[<WornEchoes side={left} />, <WornEchoes side={right} />]} />
         </>
       )}
       <BuildStatRows builds={builds} isLoading={isLoading} base={[left.stats, right.stats]} />
@@ -60,51 +58,6 @@ function CompareStats({ left, right, builds, isLoading }: CompareStatsProps) {
         </>
       )}
     </CompareTable>
-  )
-}
-
-function Head({ side }: { side: EquippedSide }) {
-  const { detail } = side
-  return (
-    <>
-      <CharacterAvatar character={detail} />
-      <Link to={catalogCharacterPath(detail.id)}>{detail.name}</Link>
-      <span className="compare-side">{sideLabel(side)}</span>
-    </>
-  )
-}
-
-function ElementBadge({ side }: { side: EquippedSide }) {
-  const { element } = side.detail
-  return <span className={`badge element-${element.toLowerCase()}`}>{formatGameTerm(element)}</span>
-}
-
-function Weapon({ side: { gear } }: { side: EquippedSide }) {
-  if (!gear?.weapon) {
-    return 'Nessuna'
-  }
-  const { weapon, level, refinement } = gear.weapon
-  return (
-    <>
-      <span lang="en">{weapon.name}</span>
-      <span className="compare-side">
-        Livello {level.level}, affinamento {refinement}
-      </span>
-    </>
-  )
-}
-
-function Echoes({ side: { gear } }: { side: EquippedSide }) {
-  if (!gear || gear.echoes.length === 0) {
-    return 'Nessuno'
-  }
-  return (
-    <>
-      {gear.echoes.length} di 5
-      <span className="compare-side" lang="en">
-        {gear.echoes.map(({ echo }) => echo.name).join(', ')}
-      </span>
-    </>
   )
 }
 

@@ -9,12 +9,13 @@ import type { OwnedWeapon, RosterEntry } from '../roster/types'
 import { useOwnRoster } from '../roster/useOwnRoster'
 import CharacterComparison from './CharacterComparison'
 import EchoTab from './EchoTab'
-import { ECHOES_TAB, TAB_PARAM, WEAPONS_TAB } from './paths'
+import { ECHOES_TAB, TAB_PARAM, TEAMS_TAB, WEAPONS_TAB } from './paths'
 import { withValues } from './sideChoice'
+import TeamComparison from './team/TeamComparison'
 import WeaponTab from './WeaponTab'
 
 const CHARACTERS_TAB = 'personaggi'
-const OTHER_TABS = [WEAPONS_TAB, ECHOES_TAB]
+const OTHER_TABS = [WEAPONS_TAB, ECHOES_TAB, TEAMS_TAB]
 const NO_ENTRIES: RosterEntry[] = []
 const NO_WEAPONS: OwnedWeapon[] = []
 
@@ -61,8 +62,8 @@ function ComparePage() {
     <div ref={contentRef} tabIndex={-1}>
       <h1>Confronti</h1>
       <p className="text-body-secondary">
-        Due personaggi, due armi o due eco fianco a fianco, dal catalogo o tuoi, ai livelli che vuoi tu. Le prove che fai
-        qui non cambiano il roster.
+        Due personaggi, due armi, due eco o due squadre fianco a fianco, dal catalogo o tuoi, ai livelli che vuoi tu. Le
+        prove che fai qui non cambiano il roster.
       </p>
       {isCatalogFailed && (
         <ErrorState message={charactersError ?? rulesError ?? 'Impossibile caricare i dati.'} onRetry={retry} />
@@ -103,6 +104,18 @@ function ComparePage() {
                 label: 'Eco',
                 panel: activeTab === ECHOES_TAB && (
                   <EchoTab weapons={weapons} characters={characters} entries={entries} rules={rules} />
+                ),
+              },
+              {
+                id: TEAMS_TAB,
+                label: 'Squadre',
+                panel: activeTab === TEAMS_TAB && (
+                  <TeamComparison
+                    characters={characters}
+                    entries={entries}
+                    ownWeapons={weapons}
+                    rules={rules}
+                  />
                 ),
               },
             ]}

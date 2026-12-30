@@ -7,8 +7,9 @@ import CompareEffects from './CompareEffects'
 import CompareMaterials from './CompareMaterials'
 import CompareSkills from './CompareSkills'
 import CompareStats from './CompareStats'
-import { buildRequestOf, totalCostOf, type EquippedSide, type GearSources } from './sideGear'
-import { useBuildStats } from './useBuildStats'
+import type { EquippedSide, GearSources } from './sideGear'
+import TooExpensive from './TooExpensive'
+import { useSideBuild } from './useSideBuild'
 
 interface CharacterResultProps {
   left: EquippedSide
@@ -22,24 +23,14 @@ interface CharacterResultProps {
 // Everything that the comparison says of the two characters
 function CharacterResult({ left, right, sources, areBaseStatsLoading }: CharacterResultProps) {
   const statsRef = useRef<HTMLDivElement>(null)
-  const maxCost = sources?.echoes.catalog.rules.maxTotalCost ?? Infinity
-  const isTooExpensive = ({ gear }: EquippedSide) => gear !== null && totalCostOf(gear) > maxCost
-  // The server refuses echoes that cost too much
-  const requestOf = (side: EquippedSide) => (isTooExpensive(side) ? null : buildRequestOf(side, sources))
-  const answers = [
-    useBuildStats(left.detail.id, requestOf(left)),
-    useBuildStats(right.detail.id, requestOf(right)),
-  ]
-  const failed = answers.filter(({ state }) => state.status === 'failed' || state.status === 'missing')
-  const [first, second] = answers.map(({ state }) => ({
-    build: state.status === 'ready' ? state.detail : null,
-    isLoading: state.status === 'loading',
-  }))
+  const first = useSideBuild(left, sources)
+  const second = useSideBuild(right, sources)
+  const failed = [first, second].filter(({ hasFailed }) => hasFailed)
 
   // The "Riprova" button disappears with the error: the focus moves to the result (WCAG 2.4.3)
   const retry = () => {
     statsRef.current?.focus()
-    failed.forEach((answer) => answer.retry())
+    failed.forEach((build) => build.retry())
   }
 
   return (
@@ -54,11 +45,8 @@ function CharacterResult({ left, right, sources, areBaseStatsLoading }: Characte
         />
         <BareNote left={left} right={right} />
         {!sources && <p>Senza arma ed eco: in questo momento non si possono leggere.</p>}
-        {[left, right].filter(isTooExpensive).map((side, index) => (
-          <p key={index} className="text-danger-emphasis">
-            Gli eco di {side.detail.name} costano più di {maxCost}: le sue statistiche non si possono calcolare.
-          </p>
-        ))}
+        {first.isTooExpensive && <TooExpensive side={left} maxCost={first.maxCost} />}
+        {second.isTooExpensive && <TooExpensive side={right} maxCost={second.maxCost} />}
       </div>
       <CompareBonuses left={{ side: left, ...first }} right={{ side: right, ...second }} />
       <CompareEffects left={{ side: left, ...first }} right={{ side: right, ...second }} />

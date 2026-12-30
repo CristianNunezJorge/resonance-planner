@@ -12,8 +12,14 @@ export interface SideChoice {
   skillLevels: number[] | null
 }
 
-/** The two sides, as the address names them: "?a=jinhsi&a-livello=78&b=mio-jinhsi". */
-export type SideKey = 'a' | 'b'
+/** The two teams of the comparison. */
+export type TeamKey = 'a' | 'b'
+
+/** The three members of a team: the first one of the second team is "b1". */
+export type MemberKey = `${TeamKey}${1 | 2 | 3}`
+
+/** The sides, as the address names them: "?a=jinhsi&a-livello=78&b=mio-jinhsi", or "?a1=jinhsi&a2=verina". */
+export type SideKey = 'a' | 'b' | MemberKey
 
 const ASCENDED = 'asceso'
 const WHOLE_NUMBER = /^\d{1,3}$/

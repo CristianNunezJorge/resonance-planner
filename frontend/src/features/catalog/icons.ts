@@ -18,7 +18,11 @@ export function imageUrl(path: string | null): string | null {
  * type of weapon, like in the game.
  */
 export function skillIcon(skill: Pick<CharacterSkill, 'id' | 'type'>, weaponType: WeaponType): string {
-  return skill.type === 'NORMAL_ATTACK' ? `skills/weapon-${weaponType.toLowerCase()}.webp` : `skills/${skill.id}.webp`
+  return skill.type === 'NORMAL_ATTACK' ? weaponTypeIcon(weaponType) : `skills/${skill.id}.webp`
+}
+
+export function weaponTypeIcon(type: WeaponType): string {
+  return `skills/weapon-${type.toLowerCase()}.webp`
 }
 
 export function chainIcon(characterId: string, position: number): string {

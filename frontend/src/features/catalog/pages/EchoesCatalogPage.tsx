@@ -4,7 +4,7 @@ import CatalogListPage from '../CatalogListPage'
 import { fetchEchoes } from '../catalogSlice'
 import EchoGrid from '../EchoGrid'
 import { matchesName } from '../filter'
-import { knownOr } from '../options'
+import { knownOr, namedOptions } from '../options'
 import type { EchoSummary, SonataRef } from '../types'
 import { useUrlFilter } from '../useUrlFilter'
 
@@ -63,7 +63,7 @@ function EchoesCatalogPage() {
             label: 'Set',
             value: sonataId,
             onChange: (set) => change({ set }),
-            options: [{ value: '', label: 'Tutti' }, ...sonatas.map(({ id, name }) => ({ value: id, label: name }))],
+            options: [{ value: '', label: 'Tutti' }, ...namedOptions(sonatas)],
           },
         ]}
         result={`${shown.length} eco ${shown.length === 1 ? 'trovato' : 'trovati'}`}

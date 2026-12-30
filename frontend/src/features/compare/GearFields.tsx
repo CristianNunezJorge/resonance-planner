@@ -1,5 +1,7 @@
 import { Link } from 'react-router'
+import LazyDetails from '../../components/LazyDetails'
 import SelectField from '../../components/SelectField'
+import { namedOptions } from '../catalog/options'
 import { ECHO_SLOTS } from '../roster/build'
 import { echoSideGroups, echoSideId } from './echoChoice'
 import EchoValueFields from './EchoValueFields'
@@ -44,8 +46,7 @@ function GearFields({ sideKey, side, gear, other, sources, characterNames, onUpd
   const copiedThings = [copied.weapon && 'arma', copied.echoes.length > 0 && 'eco'].filter(Boolean).join(' ed ')
 
   return (
-    <details>
-      <summary>Arma ed eco</summary>
+    <LazyDetails summary="Arma ed eco">
       <div className="mt-2">
         <div role="group" aria-label="Arma">
           <SelectField
@@ -87,7 +88,7 @@ function GearFields({ sideKey, side, gear, other, sources, characterNames, onUpd
           </button>
         )}
       </div>
-    </details>
+    </LazyDetails>
   )
 }
 
@@ -103,11 +104,14 @@ interface SlotFieldsProps {
 
 function SlotFields({ id, sideKey, slot, worn, options, sources, onUpdate }: SlotFieldsProps) {
   return (
-    <details>
-      <summary>
-        Eco {slot}
-        {slot === 1 && ', principale'}: {worn ? <span lang="en">{worn.echo.name}</span> : 'nessuno'}
-      </summary>
+    <LazyDetails
+      summary={
+        <>
+          Eco {slot}
+          {slot === 1 && ', principale'}: {worn ? <span lang="en">{worn.echo.name}</span> : 'nessuno'}
+        </>
+      }
+    >
       <div className="mt-2" role="group" aria-label={`Eco ${slot}`}>
         <SelectField
           id={id}
@@ -125,7 +129,7 @@ function SlotFields({ id, sideKey, slot, worn, options, sources, onUpdate }: Slo
               onChange={(sonataId) => onUpdate((params) => changeGearSonata(params, sideKey, slot, sonataId))}
               options={[
                 { value: '', label: 'Non indicato' },
-                ...worn.echo.sonatas.map((sonata) => ({ value: sonata.id, label: sonata.name })),
+                ...namedOptions(worn.echo.sonatas),
               ]}
             />
             <EchoValueFields
@@ -138,7 +142,7 @@ function SlotFields({ id, sideKey, slot, worn, options, sources, onUpdate }: Slo
           </>
         )}
       </div>
-    </details>
+    </LazyDetails>
   )
 }
 

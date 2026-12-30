@@ -4,9 +4,9 @@ import { formatStat, statName } from '../catalog/echoStats'
 import type { CountedBonus } from '../catalog/types'
 import { sideLabel } from './compare'
 import type { EquippedSide } from './sideGear'
-import type { BuildAnswer } from './useBuildStats'
+import type { SideBuild } from './useSideBuild'
 
-type Side = BuildAnswer & { side: EquippedSide }
+type Side = SideBuild & { side: EquippedSide }
 
 // Where the numbers of the stats come from, besides the stats of the weapon and of the echoes (D156)
 function CompareBonuses({ left, right }: { left: Side; right: Side }) {

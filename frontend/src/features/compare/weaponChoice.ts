@@ -94,21 +94,20 @@ export function weaponSideLabel({ own, isCustom }: WeaponSide): string {
 
 /** The weapons to choose from: first the ones of the user, then the catalog by type. */
 export function weaponGroups(weapons: WeaponSummary[], owned: OwnedWeapon[]): SelectGroup[] {
-  const names = new Map(weapons.map(({ id, name }) => [id, name]))
+  const known = new Map(weapons.map((weapon) => [weapon.id, weapon]))
   const own = {
     label: 'Le mie armi',
-    options: owned
-      .filter(({ weaponId }) => names.has(weaponId))
-      .map((item) => ({
-        value: ownWeaponId(item),
-        label: `${names.get(item.weaponId)} (livello ${item.currentLevel}, affinamento ${item.refinement})`,
-      })),
+    options: owned.flatMap((item) => {
+      const weapon = known.get(item.weaponId)
+      const values = `livello ${item.currentLevel}, affinamento ${item.refinement}`
+      return weapon ? [{ value: ownWeaponId(item), label: `${weapon.name} (${values})`, icon: weapon.icon }] : []
+    }),
   }
   const catalog = WEAPON_TYPES.map((type) => ({
     label: formatGameTerm(type),
     options: weapons
       .filter(({ weaponType }) => weaponType === type)
-      .map(({ id, name, rarity }) => ({ value: id, label: `${name} (${formatStars(rarity)})` })),
+      .map(({ id, name, rarity, icon }) => ({ value: id, label: `${name} (${formatStars(rarity)})`, icon })),
   }))
   return own.options.length > 0 ? [own, ...catalog] : catalog
 }

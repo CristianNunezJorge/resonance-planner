@@ -144,6 +144,11 @@ export function copyGear(
   }, withWeapon)
 }
 
+/** The echo that can be summoned: the one in the first slot. */
+export function mainEchoOf({ gear }: EquippedSide): SlotEcho | undefined {
+  return gear?.echoes.find(({ slot }) => slot === 1)
+}
+
 export function totalCostOf({ echoes }: SideGear): number {
   return echoes.reduce((total, { echo }) => total + echo.cost, 0)
 }

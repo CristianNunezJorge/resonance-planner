@@ -1,8 +1,8 @@
 import { useState, type KeyboardEvent } from 'react'
 import IconRadioGroup from '../../components/IconRadioGroup'
 import SelectField from '../../components/SelectField'
-import { formatGameTerm, formatStars } from '../catalog/format'
-import { WEAPON_TYPES } from '../catalog/options'
+import { formatStars } from '../catalog/format'
+import { weaponTypeOptions } from '../catalog/options'
 import type { WeaponSummary, WeaponType } from '../catalog/types'
 import { filterWeapons } from './weapons'
 
@@ -58,10 +58,7 @@ function WeaponChoice({ idPrefix, weapons, weaponType, value, onChange, error }:
               label="Tipo"
               value={chosenType}
               onChange={(type) => setChosenType(type as WeaponType | '')}
-              options={[
-                { value: '', label: 'Tutti' },
-                ...WEAPON_TYPES.map((type) => ({ value: type, label: formatGameTerm(type) })),
-              ]}
+              options={weaponTypeOptions('Tutti')}
             />
           </div>
         )}

@@ -5,6 +5,7 @@ import { useFocusOnFailure } from '../../components/useFocusOnFailure'
 import { useFocusOnOpen } from '../../components/useFocusOnOpen'
 import CharacterFilter from '../catalog/CharacterFilter'
 import { filterCharacters, NO_FILTER } from '../catalog/filter'
+import { namedOptions } from '../catalog/options'
 import type { CharacterSummary, GameRules } from '../catalog/types'
 import LevelPicker from '../progress/LevelPicker'
 import { isLowerThan, rankOf } from '../progress/levels'
@@ -128,9 +129,7 @@ function ProgressForm({
   // The chosen character stays in the list even when the filter leaves it out
   const characterOptions = [
     { value: '', label: 'Scegli un personaggio' },
-    ...(choices ?? [])
-      .filter((character) => character.id === characterId || found.includes(character))
-      .map((character) => ({ value: character.id, label: character.name })),
+    ...namedOptions((choices ?? []).filter((item) => item.id === characterId || found.includes(item))),
   ]
 
   return (

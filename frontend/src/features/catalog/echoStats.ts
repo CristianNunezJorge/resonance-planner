@@ -61,6 +61,6 @@ export function echoGroups(echoes: EchoSummary[]) {
   const costs = [...new Set(echoes.map(({ cost }) => cost))]
   return costs.map((cost) => ({
     label: `Costo ${cost}`,
-    options: echoes.filter((echo) => echo.cost === cost).map(({ id, name }) => ({ value: id, label: name })),
+    options: echoes.filter((echo) => echo.cost === cost).map(({ id, name, icon }) => ({ value: id, label: name, icon })),
   }))
 }

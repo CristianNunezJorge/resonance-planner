@@ -143,15 +143,14 @@ export function requestOf(side: EchoSide, rules: EchoStatRules): EchoStatsReques
 
 /** The echoes to choose from: first the ones of the user, then the catalog by cost. */
 export function echoSideGroups({ catalog, owned }: EchoSources, characterNames: Map<string, string>): SelectGroup[] {
-  const names = new Map(catalog.echoes.map(({ id, name }) => [id, name]))
+  const known = new Map(catalog.echoes.map((echo) => [echo.id, echo]))
   const own = {
     label: 'I miei eco',
-    options: owned
-      .filter(({ echoId }) => names.has(echoId))
-      .map((item) => ({
-        value: ownEchoId(item),
-        label: `${names.get(item.echoId)} (${characterNames.get(item.characterId) ?? item.characterId}, eco ${item.slot})`,
-      })),
+    options: owned.flatMap((item) => {
+      const echo = known.get(item.echoId)
+      const wearer = `${characterNames.get(item.characterId) ?? item.characterId}, eco ${item.slot}`
+      return echo ? [{ value: ownEchoId(item), label: `${echo.name} (${wearer})`, icon: echo.icon }] : []
+    }),
   }
   const groups = echoGroups(catalog.echoes)
   return own.options.length > 0 ? [own, ...groups] : groups

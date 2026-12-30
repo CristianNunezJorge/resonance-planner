@@ -4,7 +4,7 @@ import CatalogListPage from '../CatalogListPage'
 import { fetchWeapons } from '../catalogSlice'
 import { matchesName } from '../filter'
 import { formatStars } from '../format'
-import { knownOr, optionsOf, WEAPON_TYPES } from '../options'
+import { knownOr, WEAPON_TYPES, weaponTypeOptions } from '../options'
 import { useUrlFilter } from '../useUrlFilter'
 import WeaponGrid from '../WeaponGrid'
 
@@ -45,7 +45,7 @@ function WeaponsCatalogPage() {
             label: 'Tipo',
             value: weaponType,
             onChange: (tipo) => change({ tipo }),
-            options: optionsOf('Tutti', WEAPON_TYPES),
+            options: weaponTypeOptions('Tutti'),
           },
           {
             id: 'rarity',

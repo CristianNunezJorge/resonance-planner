@@ -19,8 +19,8 @@ interface IconRadioGroupProps {
   error?: string
 }
 
-// A choice among things of the game shown with their icon (D150), which the options of a select cannot have. The names
-// are the English ones of the game.
+// A choice among things of the game shown with their icon and a detail (D150), all in sight: a select has them in a list
+// that opens (D157). The names are the English ones of the game.
 function IconRadioGroup({ id, legend, value, onChange, options, hint, error }: IconRadioGroupProps) {
   const hintId = `${id}-hint`
   const errorId = `${id}-error`

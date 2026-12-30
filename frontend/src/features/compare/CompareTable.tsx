@@ -57,13 +57,7 @@ export function CompareNumberRow({ label, values, format, notes, isLoading = fal
     if (other === null || value <= other) {
       return format(value)
     }
-    return (
-      <span className="game-value">
-        {format(value)}
-        <span aria-hidden="true"> ▲</span>
-        <span className="visually-hidden"> (più alto)</span>
-      </span>
-    )
+    return <HighestValue>{format(value)}</HighestValue>
   }
   const withNote = (cell: ReactNode, note: string | undefined) => (
     <>
@@ -79,6 +73,17 @@ export function CompareNumberRow({ label, values, format, notes, isLoading = fal
         withNote(cellOf(values[1], values[0]), notes?.[1]),
       ]}
     />
+  )
+}
+
+/** The highest number of a row. */
+export function HighestValue({ children }: { children: ReactNode }) {
+  return (
+    <span className="game-value">
+      {children}
+      <span aria-hidden="true"> ▲</span>
+      <span className="visually-hidden"> (più alto)</span>
+    </span>
   )
 }
 
